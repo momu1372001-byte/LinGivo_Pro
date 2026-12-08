@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "id": "lesson-test-orphan-01",
+  "title": "First Day",
+  "unitId": "unit-test-school",
+  "level": "A1",
+  "order": 1,
+  "steps": [
+    {
+      "id": "vocab",
+      "type": "vocabulary",
+      "items": [
+        { "id": "word-test-teacher", "english": "Teacher", "translation": "مدرس", "emoji": "🧑‍🏫" }
+      ]
+    }
+  ],
+  "metadata": { "fixture": true }
+}

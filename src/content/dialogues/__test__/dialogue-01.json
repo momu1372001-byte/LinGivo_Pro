@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "dialogue-test-01",
+  "title": "At the Café",
+  "level": "A1",
+  "order": 1,
+  "lines": [
+    { "id": "line-1", "speaker": "Sara", "english": "Hello! One coffee, please.", "translation": "مرحبا! قهوة واحدة من فضلك." },
+    { "id": "line-2", "speaker": "Waiter", "english": "Sure, anything else?", "translation": "بالتأكيد، أي شيء آخر؟" }
+  ],
+  "metadata": { "fixture": true }
+}

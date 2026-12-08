@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "title": "Broken lesson without id",
+  "unitId": "unit-test-family",
+  "level": "A1",
+  "order": 9,
+  "steps": []
+}

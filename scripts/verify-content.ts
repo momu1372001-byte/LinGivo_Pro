@@ -1,0 +1,178 @@
+/**
+ * Phase 3 verification harness (run with node --experimental-strip-types).
+ * Exercises: parse failure, unknown type, missing fields, duplicate ids,
+ * orphan lessons with/without unit metadata, ordering, media references,
+ * schema-version handling, and full registry resolution.
+ */
+import assert from 'node:assert/strict';
+import { parseAndValidate, validateEntity } from '../src/content/schemas/validate.ts';
+import { createRegistry, registerFile, resolveRegistry, unitsByLevel } from '../src/content/manifest/registry.ts';
+import type { ContentFile, LessonContent } from '../src/content/schemas/types.ts';
+import unitFamily from '../src/content/units/__test__/unit-family.json';
+import unitSchool from '../src/content/units/__test__/unit-school.json';
+import lessonFamily01 from '../src/content/lessons/__test__/lesson-family-01.json';
+import lessonFamily02 from '../src/content/lessons/__test__/lesson-family-02.json';
+import lessonSchool01 from '../src/content/lessons/__test__/lesson-school-01.json';
+import lessonOrphanInvalid from '../src/content/lessons/__test__/lesson-orphan-invalid.json';
+import story from '../src/content/stories/__test__/story-01.json';
+import dialogue from '../src/content/dialogues/__test__/dialogue-01.json';
+import vocabPack from '../src/content/vocabulary/__test__/pack-animals.json';
+import brokenNoId from '../src/content/lessons/__test__/broken-missing-id.json';
+import brokenNoLevel from '../src/content/units/__test__/broken-missing-level.json';
+
+let passed = 0;
+function ok(name: string, fn: () => void) {
+  fn();
+  passed++;
+  console.log(`  ok - ${name}`);
+}
+
+
+console.log('validation:');
+
+ok('valid lesson passes with zero issues', () => {
+  const { entity, issues } = validateEntity(lessonFamily01, 'lesson-family-01.json');
+  assert.equal(issues.length, 0);
+  assert.equal(entity?.type, 'lesson');
+});
+
+ok('valid unit passes with zero issues', () => {
+  const { entity, issues } = validateEntity(unitFamily, 'unit-family.json');
+  assert.equal(issues.length, 0);
+  assert.equal(entity?.type, 'unit');
+});
+
+ok('lesson missing id reports MISSING_FIELD and no entity', () => {
+  const { entity, issues } = validateEntity(brokenNoId, 'broken-missing-id.json');
+  assert.equal(entity, undefined);
+  assert.ok(issues.some((i) => i.code === 'MISSING_FIELD' && i.field === 'id'));
+});
+
+ok('unit missing level reports INVALID_FIELD', () => {
+  const { entity, issues } = validateEntity(brokenNoLevel, 'broken-missing-level.json');
+  assert.equal(entity, undefined);
+  assert.ok(issues.some((i) => i.code === 'INVALID_FIELD' && i.field === 'level'));
+});
+
+ok('invalid JSON string reports PARSE_FAILED without throwing', () => {
+  const { entity, issues } = parseAndValidate('{not json', 'bad.json');
+  assert.equal(entity, undefined);
+  assert.equal(issues[0].code, 'PARSE_FAILED');
+});
+
+ok('unknown content type reports UNKNOWN_TYPE', () => {
+  const { issues } = validateEntity({ type: 'podcast', id: 'x' }, 'x.json');
+  assert.equal(issues[0].code, 'UNKNOWN_TYPE');
+});
+
+ok('unsupported schemaVersion is reported and blocks acceptance', () => {
+  const bad = { ...unitFamily, schemaVersion: 99 };
+  const { entity, issues } = validateEntity(bad, 'unit.json');
+  assert.ok(issues.some((i) => i.code === 'SCHEMA_VERSION_UNSUPPORTED'));
+  assert.equal(entity, undefined);
+});
+
+ok('exercise with unknown type is flagged', () => {
+  const bad = { ...lessonFamily01, steps: lessonFamily01.steps.map((s: LessonContent['steps'][number]) =>
+    s.type === 'exercises' ? { ...s, items: [{ ...s.items[0], type: 'telepathy' }] } : s
+  ) };
+  const { issues } = validateEntity(bad, 'lesson.json');
+  assert.ok(issues.some((i) => i.code === 'INVALID_FIELD' && i.field === 'type'));
+});
+
+ok('bad media reference shape is flagged', () => {
+  const bad = { ...unitFamily, icon: { href: 'x' } };
+  const { issues } = validateEntity(bad, 'unit.json');
+  assert.ok(issues.some((i) => i.code === 'INVALID_FIELD' && i.field === 'unit.icon'));
+});
+
+ok('valid story, dialogue, vocabulary-pack validate cleanly', () => {
+  for (const [name, raw] of [['story', story], ['dialogue', dialogue], ['vocab', vocabPack]] as const) {
+    const { entity, issues } = validateEntity(raw, name);
+    assert.equal(issues.length, 0, name);
+    assert.ok(entity, name);
+  }
+});
+
+console.log('registry:');
+
+function buildRegistry(): ReturnType<typeof createRegistry> {
+  const registry = createRegistry();
+  for (const f of [unitFamily, unitSchool, lessonFamily01, lessonFamily02, lessonSchool01] as ContentFile[]) {
+    registerFile(registry, { file: f, sourceRef: f.id });
+  }
+  resolveRegistry(registry);
+  return registry;
+}
+
+ok('Scenario A: lessons attach to existing unit and are ordered', () => {
+  const registry = buildRegistry();
+  const family = registry.units.find((n) => n.unit.id === 'unit-test-family');
+  assert.equal(family?.lessons.length, 2);
+  assert.deepEqual(family.lessons.map((l) => l.id), ['lesson-test-family-01', 'lesson-test-family-02']);
+});
+
+ok('Scenario B (metadata supplied): missing unit created from lesson-supplied info', () => {
+  const registry = createRegistry();
+  registerFile(registry, { file: lessonSchool01 as ContentFile, sourceRef: 's1' });
+  resolveRegistry(registry, {
+    'unit-test-school': { title: 'School', level: 'A1', order: 2 },
+  });
+  assert.equal(registry.units.length, 1);
+  assert.equal(registry.units[0].unit.title, 'School');
+  assert.equal(registry.lessons.length, 1);
+});
+
+ok('Scenario B (no metadata): clear error, no silent unit, lesson skipped', () => {
+  const registry = createRegistry();
+  registerFile(registry, { file: lessonOrphanInvalid as ContentFile, sourceRef: 'orphan' });
+  resolveRegistry(registry);
+  assert.equal(registry.units.length, 0);
+  assert.equal(registry.lessons.length, 0);
+  assert.ok(registry.issues.some((i) => i.code === 'MISSING_RELATION' && i.entityRef === 'lesson-test-orphan-02'));
+});
+
+ok('Scenario C: units grouped by level and sorted by order', () => {
+  const registry = buildRegistry();
+  const grouped = unitsByLevel(registry);
+  assert.deepEqual(grouped['A1'].map((n) => n.unit.id), ['unit-test-family', 'unit-test-school']);
+});
+
+ok('duplicate unit id is reported and second registration ignored', () => {
+  const registry = createRegistry();
+  registerFile(registry, { file: unitFamily as ContentFile, sourceRef: 'a' });
+  registerFile(registry, { file: unitFamily as ContentFile, sourceRef: 'b' });
+  resolveRegistry(registry);
+  assert.equal(registry.units.length, 1);
+  assert.ok(registry.issues.some((i) => i.code === 'DUPLICATE_ID'));
+});
+
+ok('duplicate lesson order inside a unit is reported', () => {
+  const registry = createRegistry();
+  const dup = { ...lessonFamily02, order: 1 };
+  registerFile(registry, { file: unitFamily as ContentFile, sourceRef: 'u' });
+  registerFile(registry, { file: lessonFamily01 as ContentFile, sourceRef: 'l1' });
+  registerFile(registry, { file: dup as ContentFile, sourceRef: 'l2' });
+  resolveRegistry(registry);
+  assert.ok(registry.issues.some((i) => i.code === 'INVALID_FIELD' && i.field === 'order'));
+});
+
+ok('story, dialogue and vocabulary-pack are collected in their own collections', () => {
+  const registry = createRegistry();
+  for (const f of [story, dialogue, vocabPack] as ContentFile[]) {
+    registerFile(registry, { file: f, sourceRef: f.id });
+  }
+  resolveRegistry(registry);
+  assert.equal(registry.stories.length, 1);
+  assert.equal(registry.dialogues.length, 1);
+  assert.equal(registry.vocabulary.length, 1);
+});
+
+ok('future content extension via metadata bag survives validation', () => {
+  const extended = { ...lessonFamily01, metadata: { fixture: true, aiHints: { focus: 'listening' } } };
+  const { entity, issues } = validateEntity(extended, 'ext.json');
+  assert.equal(issues.length, 0);
+  assert.equal((entity as LessonContent).metadata?.aiHints?.focus, 'listening');
+});
+
+console.log(`\n${passed} checks passed`);

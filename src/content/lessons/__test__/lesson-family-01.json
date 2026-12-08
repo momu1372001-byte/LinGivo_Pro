@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "id": "lesson-test-family-01",
+  "title": "My Family",
+  "unitId": "unit-test-family",
+  "level": "A1",
+  "order": 1,
+  "icon": { "type": "emoji", "value": "🏠" },
+  "estimatedMinutes": 8,
+  "steps": [
+    {
+      "id": "vocab",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "word-test-father",
+          "english": "Father",
+          "translation": "أب",
+          "pronunciation": { "ipa": "/ˈfɑːðər/" },
+          "emoji": "👨"
+        },
+        {
+          "id": "word-test-mother",
+          "english": "Mother",
+          "translation": "أم",
+          "pronunciation": { "ipa": "/ˈmʌðər/" },
+          "emoji": "👩"
+        }
+      ]
+    },
+    {
+      "id": "sentences",
+      "type": "sentences",
+      "items": [
+        { "id": "sent-test-01", "english": "This is my father.", "translation": "هذا أبي." }
+      ]
+    },
+    {
+      "id": "exercises",
+      "type": "exercises",
+      "items": [
+        {
+          "id": "ex-test-01",
+          "type": "multiple-choice",
+          "prompt": "Father means:",
+          "answer": "أب",
+          "options": ["أب", "أم", "أخ", "أخت"]
+        }
+      ]
+    }
+  ],
+  "metadata": { "fixture": true }
+}

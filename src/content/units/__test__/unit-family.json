@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "type": "unit",
+  "id": "unit-test-family",
+  "title": "Family",
+  "description": "Test unit: family vocabulary",
+  "level": "A1",
+  "order": 1,
+  "icon": { "type": "emoji", "value": "👨‍👩‍👧" },
+  "metadata": { "fixture": true }
+}

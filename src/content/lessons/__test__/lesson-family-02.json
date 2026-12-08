@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "id": "lesson-test-family-02",
+  "title": "Family Sentences",
+  "unitId": "unit-test-family",
+  "level": "A1",
+  "order": 2,
+  "estimatedMinutes": 6,
+  "steps": [
+    {
+      "id": "sentences",
+      "type": "sentences",
+      "items": [
+        { "id": "sent-test-02", "english": "I have one brother.", "translation": "لدي أخ واحد." }
+      ]
+    }
+  ],
+  "metadata": { "fixture": true }
+}

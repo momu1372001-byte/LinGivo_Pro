@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "story-test-01",
+  "title": "A Day at the Park",
+  "level": "A1",
+  "order": 1,
+  "premium": false,
+  "pages": [
+    {
+      "id": "page-1",
+      "text": "Sara goes to the park.",
+      "translation": "تذهب سارة إلى الحديقة.",
+      "image": { "type": "emoji", "value": "🌳" }
+    },
+    {
+      "id": "page-2",
+      "text": "She sees a big tree.",
+      "translation": "ترى شجرة كبيرة."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-test-01",
+      "type": "multiple-choice",
+      "prompt": "Where does Sara go?",
+      "answer": "The park",
+      "options": ["The park", "The school", "The home"]
+    }
+  ],
+  "metadata": { "fixture": true }
+}

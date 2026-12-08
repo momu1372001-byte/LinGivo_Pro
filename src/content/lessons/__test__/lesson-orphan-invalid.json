@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "id": "lesson-test-orphan-02",
+  "title": "Orphan Test",
+  "unitId": "unit-test-does-not-exist",
+  "level": "A1",
+  "order": 3,
+  "steps": [
+    {
+      "id": "vocab",
+      "type": "vocabulary",
+      "items": [
+        { "id": "word-test-x", "english": "Hello", "translation": "مرحبا" }
+      ]
+    }
+  ],
+  "metadata": { "fixture": true }
+}

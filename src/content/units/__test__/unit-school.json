@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "type": "unit",
+  "id": "unit-test-school",
+  "title": "School",
+  "description": "Test unit: school life",
+  "level": "A1",
+  "order": 2,
+  "icon": { "type": "emoji", "value": "🏫" },
+  "metadata": { "fixture": true }
+}

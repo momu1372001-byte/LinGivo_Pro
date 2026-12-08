@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "type": "vocabulary-pack",
+  "id": "vocab-test-animals",
+  "title": "Animals",
+  "level": "A1",
+  "order": 1,
+  "words": [
+    { "id": "word-test-cat", "english": "Cat", "translation": "قطة", "emoji": "🐈" },
+    { "id": "word-test-dog", "english": "Dog", "translation": "كلب", "emoji": "🐕" }
+  ],
+  "metadata": { "fixture": true }
+}
