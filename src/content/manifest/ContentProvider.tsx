@@ -6,7 +6,7 @@
 
 import { useEffect, useState } from 'react';
 import { createContext, useContext, type ReactNode } from 'react';
-import { loadContent, type LoadResult } from '@/content/manifest/loader';
+import { loadContent, type LoadResult, type RemoteContentConfig } from '@/content/manifest/loader';
 import type { UnitNode } from '@/content/manifest/registry';
 import { unitsByLevel } from '@/content/manifest/registry';
 
@@ -22,10 +22,11 @@ const ContentContext = createContext<ContentContextValue | null>(null);
 interface ContentProviderProps {
   children: ReactNode;
   /** Optional remote content source configuration. */
-  remote?: Parameters<typeof loadContent>[0]['remote'];
+  remote?: RemoteContentConfig;
 }
 
 export function ContentProvider({ children, remote }: ContentProviderProps) {
+  const remoteKey = remote?.baseUrl ?? '';
   const [state, setState] = useState<ContentContextValue>({
     status: 'loading',
     units: [],
@@ -46,15 +47,17 @@ export function ContentProvider({ children, remote }: ContentProviderProps) {
           });
         }
       })
-      .catch((err) => {
+      .catch((err: unknown) => {
         if (!cancelled) setState((s) => ({ ...s, status: 'error', result: null }));
         console.error('content loading failed', err);
       });
     return () => {
       cancelled = true;
     };
+    // Reload only when the remote source identity changes; the config object
+    // itself may be recreated on every render by the caller.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [remoteKey]);
 
   return <ContentContext.Provider value={state}>{children}</ContentContext.Provider>;
 }

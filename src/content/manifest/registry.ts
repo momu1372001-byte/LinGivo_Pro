@@ -13,8 +13,8 @@
  * - Duplicate ids and duplicate orders are reported as issues, first wins.
  */
 
-import { collectionKeyForType as collectionKeyForTypeMap, type ContentCollectionKey, type ContentFile, type LessonContent, type UnitContent } from '../schemas/types';
-import type { ValidationIssue } from '../schemas/errors';
+import { collectionKeyForType as collectionKeyForTypeMap, type ContentCollectionKey, type ContentFile, type LessonContent, type UnitContent } from '../schemas/types.ts';
+import type { ValidationIssue } from '../schemas/errors.ts';
 
 export interface ContentIssue extends ValidationIssue {
   sourceRef?: string;
@@ -56,8 +56,19 @@ export function createRegistry(): ContentRegistry {
   return { units: [], lessons: [], stories: [], dialogues: [], vocabulary: [], issues: [] };
 }
 
+// Units and lessons have dedicated registration paths; the generic
+// collections only ever hold story/dialogue/vocabulary files.
 function collectionOf(registry: ContentRegistry, key: ContentCollectionKey): ContentFile[] {
-  return registry[key];
+  switch (key) {
+    case 'stories':
+      return registry.stories;
+    case 'dialogues':
+      return registry.dialogues;
+    case 'vocabulary':
+      return registry.vocabulary;
+    default:
+      return [];
+  }
 }
 
 function collectionKeyFor(file: ContentFile): ContentCollectionKey {
@@ -66,27 +77,36 @@ function collectionKeyFor(file: ContentFile): ContentCollectionKey {
 
 export function registerFile(registry: ContentRegistry, input: RegisterInput): void {
   const { file, sourceRef } = input;
-  const collection = collectionOf(registry, collectionKeyFor(file.type));
-  const duplicate = collection.find((f) => f.id === file.id);
-  if (duplicate) {
-    registry.issues.push({
-      code: 'DUPLICATE_ID',
-      message: `${file.type} id "${file.id}" is already registered`,
-      entityRef: file.id,
-      sourceRef,
-    });
-    return;
-  }
-
   switch (file.type) {
     case 'unit':
       registerUnit(registry, file, sourceRef);
-      break;
-    case 'lesson':
+      return;
+    case 'lesson': {
+      if (registry.lessons.some((f) => f.id === file.id)) {
+        registry.issues.push({
+          code: 'DUPLICATE_ID',
+          message: `lesson id "${file.id}" is already registered`,
+          entityRef: file.id,
+          sourceRef,
+        });
+        return;
+      }
       registry.lessons.push(file);
-      break;
-    default:
+      return;
+    }
+    default: {
+      const collection = collectionOf(registry, collectionKeyFor(file));
+      if (collection.some((f) => f.id === file.id)) {
+        registry.issues.push({
+          code: 'DUPLICATE_ID',
+          message: `${file.type} id "${file.id}" is already registered`,
+          entityRef: file.id,
+          sourceRef,
+        });
+        return;
+      }
       collection.push(file);
+    }
   }
 }
 

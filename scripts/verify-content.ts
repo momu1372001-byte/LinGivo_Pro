@@ -8,17 +8,17 @@ import assert from 'node:assert/strict';
 import { parseAndValidate, validateEntity } from '../src/content/schemas/validate.ts';
 import { createRegistry, registerFile, resolveRegistry, unitsByLevel } from '../src/content/manifest/registry.ts';
 import type { ContentFile, LessonContent } from '../src/content/schemas/types.ts';
-import unitFamily from '../src/content/units/__test__/unit-family.json';
-import unitSchool from '../src/content/units/__test__/unit-school.json';
-import lessonFamily01 from '../src/content/lessons/__test__/lesson-family-01.json';
-import lessonFamily02 from '../src/content/lessons/__test__/lesson-family-02.json';
-import lessonSchool01 from '../src/content/lessons/__test__/lesson-school-01.json';
-import lessonOrphanInvalid from '../src/content/lessons/__test__/lesson-orphan-invalid.json';
-import story from '../src/content/stories/__test__/story-01.json';
-import dialogue from '../src/content/dialogues/__test__/dialogue-01.json';
-import vocabPack from '../src/content/vocabulary/__test__/pack-animals.json';
-import brokenNoId from '../src/content/lessons/__test__/broken-missing-id.json';
-import brokenNoLevel from '../src/content/units/__test__/broken-missing-level.json';
+import unitFamily from '../src/content/units/__test__/unit-family.json' with { type: 'json' };
+import unitSchool from '../src/content/units/__test__/unit-school.json' with { type: 'json' };
+import lessonFamily01 from '../src/content/lessons/__test__/lesson-family-01.json' with { type: 'json' };
+import lessonFamily02 from '../src/content/lessons/__test__/lesson-family-02.json' with { type: 'json' };
+import lessonSchool01 from '../src/content/lessons/__test__/lesson-school-01.json' with { type: 'json' };
+import lessonOrphanInvalid from '../src/content/lessons/__test__/lesson-orphan-invalid.json' with { type: 'json' };
+import story from '../src/content/stories/__test__/story-01.json' with { type: 'json' };
+import dialogue from '../src/content/dialogues/__test__/dialogue-01.json' with { type: 'json' };
+import vocabPack from '../src/content/vocabulary/__test__/pack-animals.json' with { type: 'json' };
+import brokenNoId from '../src/content/lessons/__test__/broken-missing-id.json' with { type: 'json' };
+import brokenNoLevel from '../src/content/units/__test__/broken-missing-level.json' with { type: 'json' };
 
 let passed = 0;
 function ok(name: string, fn: () => void) {

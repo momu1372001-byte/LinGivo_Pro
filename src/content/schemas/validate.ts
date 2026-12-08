@@ -13,11 +13,9 @@ import {
   collectionKeyForType,
   type ContentFile,
   type LessonContent,
-  type LessonStep,
-  type MediaReference,
   type UnitContent,
-} from './types';
-import { ContentValidationError, type ValidationIssue } from './errors';
+} from './types.ts';
+import { ContentValidationError, type ValidationIssue } from './errors.ts';
 
 type JsonRecord = Record<string, unknown>;
 
@@ -156,7 +154,7 @@ export function validateLesson(raw: unknown, ref: string): { entity?: LessonCont
     out.push(issue('INVALID_FIELD', 'lesson.estimatedMinutes must be a number', ref, 'estimatedMinutes'));
   }
 
-  const valid = out.filter((i) => i.code !== 'SCHEMA_VERSION_UNSUPPORTED').length === 0;
+  const valid = out.length === 0;
   return { entity: valid ? (l as unknown as LessonContent) : undefined, issues: out };
 }
 
@@ -175,7 +173,7 @@ export function validateUnit(raw: unknown, ref: string): { entity?: UnitContent;
   validateMediaReference(u.icon, 'unit.icon', ref, out);
   validateMediaReference(u.image, 'unit.image', ref, out);
 
-  const valid = out.every((i) => i.code !== 'SCHEMA_VERSION_UNSUPPORTED');
+  const valid = out.length === 0;
   return { entity: valid ? (u as unknown as UnitContent) : undefined, issues: out };
 }
 
@@ -202,7 +200,7 @@ export function validateStory(raw: unknown, ref: string): { entity?: ContentFile
       validateMediaReference(page?.image, `page ${i}.image`, ref, out);
     });
   }
-  return { entity: out.length === 0 ? (s as ContentFile) : undefined, issues: out };
+  return { entity: out.length === 0 ? (s as unknown as ContentFile) : undefined, issues: out };
 }
 
 export function validateDialogue(raw: unknown, ref: string): { entity?: ContentFile; issues: ValidationIssue[] } {
@@ -226,7 +224,7 @@ export function validateDialogue(raw: unknown, ref: string): { entity?: ContentF
       }
     });
   }
-  return { entity: out.length === 0 ? (d as ContentFile) : undefined, issues: out };
+  return { entity: out.length === 0 ? (d as unknown as ContentFile) : undefined, issues: out };
 }
 
 export function validateVocabularyPack(raw: unknown, ref: string): { entity?: ContentFile; issues: ValidationIssue[] } {
@@ -244,7 +242,7 @@ export function validateVocabularyPack(raw: unknown, ref: string): { entity?: Co
   } else {
     v.words.forEach((w, j) => validateWordItem(w, ref, j, out));
   }
-  return { entity: out.length === 0 ? (v as ContentFile) : undefined, issues: out };
+  return { entity: out.length === 0 ? (v as unknown as ContentFile) : undefined, issues: out };
 }
 
 /** Parse a JSON string and validate by `type`. Never throws for content problems. */

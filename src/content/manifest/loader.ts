@@ -33,6 +33,8 @@ export interface LoadResult {
 
 // Local bundled content: import.meta.glob over content JSON directories.
 // Adding a file to any of these directories makes it available after rebuild.
+// __test__ directories hold fixtures for scripts/verify-content.ts and are
+// deliberately excluded from production discovery.
 const localModules = import.meta.glob<{ default: unknown }>(
   [
     '/src/content/units/**/*.json',
@@ -40,6 +42,7 @@ const localModules = import.meta.glob<{ default: unknown }>(
     '/src/content/stories/**/*.json',
     '/src/content/dialogues/**/*.json',
     '/src/content/vocabulary/**/*.json',
+    '!/src/content/**/__test__/**',
   ],
   { eager: true }
 );

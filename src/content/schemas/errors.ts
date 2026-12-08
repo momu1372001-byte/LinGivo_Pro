@@ -23,7 +23,11 @@ export class ContentValidationError extends Error {
     message: string,
     options?: { entityRef?: string; field?: string; cause?: unknown }
   ) {
-    super(message, { cause: options?.cause });
+    super(message);
+    // ErrorOptions/cause is only in the ES2022 lib; assign it manually for ES2020 targets.
+    if (options?.cause !== undefined) {
+      (this as { cause?: unknown }).cause = options.cause;
+    }
     this.name = 'ContentValidationError';
     this.code = code;
     this.entityRef = options?.entityRef;
