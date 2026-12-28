@@ -4,9 +4,15 @@ on:
   pull_request:
     branches:
       - phase-7/cross-platform-audio
+      - phase-8/authentication-supabase
+      - phase-9/ai-integration
+      - phase-10/performance-security-compatibility
   push:
     branches:
       - "phase-7/**"
+      - "phase-8/**"
+      - "phase-9/**"
+      - "phase-10/**"
 
 permissions:
   contents: read
