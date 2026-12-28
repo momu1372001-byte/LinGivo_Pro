@@ -74,9 +74,11 @@ ok('unsupported schemaVersion is reported and blocks acceptance', () => {
 });
 
 ok('future exercise type is retained for forward compatibility', () => {
-  const bad = { ...lessonFamily01, steps: lessonFamily01.steps.map((s: LessonContent['steps'][number]) =>
-    s.type === 'exercises' ? { ...s, items: [{ ...s.items[0], type: 'telepathy' }] } : s
-  ) };
+  const bad = { ...lessonFamily01, steps: lessonFamily01.steps.map((s: LessonContent['steps'][number]) => {
+    if (s.type !== 'exercises') return s;
+    const items = (s as { items: Array<Record<string, unknown>> }).items;
+    return { ...s, items: [{ ...items[0], type: 'telepathy' }] };
+  }) };
   const { entity, issues } = validateEntity(bad, 'lesson.json');
   assert.equal(issues.length, 0);
   const exerciseStep = (entity as LessonContent).steps.find((s) => s.type === 'exercises') as { items: Array<{ type: string }> } | undefined;
@@ -225,6 +227,8 @@ ok('media lesson steps and empty vocabulary collections validate', () => {
     steps: [{ id: 'watch', type: 'video', title: 'Watch', media: { type: 'url', value: '/media/lesson.mp4', mimeType: 'video/mp4' } }],
   };
   assert.equal(validateEntity(videoLesson, 'video-lesson.json').issues.length, 0);
+  const stringImageLesson = { ...lessonFamily01, steps: [{ id: 'image', type: 'image', media: '/media/family.png' }] };
+  assert.equal(validateEntity(stringImageLesson, 'string-media.json').issues.length, 0);
   const emptyPack = { ...vocabPack, words: [] };
   assert.equal(validateEntity(emptyPack, 'empty-pack.json').issues.length, 0);
 });
