@@ -8,6 +8,8 @@ import { LessonBrowser, LessonPlayer } from '@/features/learning/LessonExperienc
 import { FeatureWorkspace, type FeatureRoute } from '@/features/workspace/FeatureWorkspace';
 import { AuthProvider } from '@/features/auth/AuthProvider';
 import { AuthPage } from '@/features/auth/AuthPage';
+import { useAuth } from '@/features/auth/AuthProvider';
+import { saveLessonProgress, syncLessonProgress } from '@/services/supabase/learningData';
 
 const PROGRESS_KEY = 'lingivo.lesson-progress.v1';
 type LessonProgress = Record<string, { percentage: number; completedAt: string }>;
@@ -25,11 +27,38 @@ function ContentBrowser() {
   const { status, units, result } = useContent();
   const { location, navigate } = useRouter();
   const [progress, setProgress] = useState<LessonProgress>(readProgress);
+  const { user } = useAuth();
+  const [syncedUserId, setSyncedUserId] = useState<string | null>(null);
 
   useEffect(() => {
     try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress)); }
     catch { /* Progress remains available for the current session if storage is blocked. */ }
   }, [progress]);
+
+  useEffect(() => {
+    if (!user) {
+      setSyncedUserId(null);
+      return;
+    }
+    let active = true;
+    setSyncedUserId(null);
+    void syncLessonProgress(user.id, readProgress()).then((merged) => {
+      if (!active) return;
+      setProgress(merged);
+      setSyncedUserId(user.id);
+    }).catch((error: unknown) => {
+      console.error('Could not synchronize lesson progress:', error);
+    });
+    return () => { active = false; };
+  }, [user?.id]);
+
+  useEffect(() => {
+    if (user && syncedUserId === user.id) {
+      void saveLessonProgress(user.id, progress).catch((error: unknown) => {
+        console.error('Could not save lesson progress:', error);
+      });
+    }
+  }, [progress, user?.id, syncedUserId]);
 
   const registry = result?.registry;
   const dictionary = useMemo(() => {
