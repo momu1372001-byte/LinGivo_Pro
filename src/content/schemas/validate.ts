@@ -5,7 +5,6 @@ import {
   type ContentFile,
   type LessonContent,
   type UnitContent,
-  type MediaReference,
 } from './types';
 import { ContentValidationError, type ValidationIssue } from './errors';
 
@@ -28,6 +27,10 @@ function validateStringArray(value: unknown, field: string, ref: string, out: Va
 }
 function validateMediaReference(value: unknown, field: string, ref: string, out: ValidationIssue[]): void {
   if (value === undefined) return;
+  if (typeof value === 'string') {
+    if (!value.trim()) out.push(issue('INVALID_FIELD', `${field} must not be an empty string`, ref, field));
+    return;
+  }
   if (!isRecord(value) || !['url', 'bundled', 'emoji'].includes(String(value.type)) ||
       typeof value.value !== 'string' || value.value.trim().length === 0) {
     out.push(issue('INVALID_FIELD', `${field} must be a media reference with type and non-empty value`, ref, field));
@@ -123,7 +126,8 @@ function validateLessonSteps(raw: unknown, ref: string, out: ValidationIssue[]):
       case 'video':
       case 'audio':
       case 'image':
-        validateMediaReference(step.media, `step ${step.id}.media`, ref, out);
+        if (step.media === undefined) out.push(issue('MISSING_FIELD', `step ${step.id}.media is required`, ref, `steps[${index}].media`));
+        else validateMediaReference(step.media, `step ${step.id}.media`, ref, out);
         break;
       default:
         // Preserve future step kinds. The renderer may add support independently;
@@ -147,6 +151,11 @@ export function validateLesson(raw: unknown, ref: string): { entity?: LessonCont
   if (!isRecord(raw)) return { issues: [issue('PARSE_FAILED', 'lesson JSON is not an object', ref)] };
   validateCommon(raw, ref, out);
   if (typeof raw.unitId !== 'string' || !raw.unitId.trim()) out.push(issue('MISSING_FIELD', 'lesson.unitId is required', ref, 'unitId'));
+  if (isRecord(raw.metadata) && raw.metadata.unit !== undefined) {
+    if (!isRecord(raw.metadata.unit) || typeof raw.metadata.unit.title !== 'string' || !raw.metadata.unit.title.trim()) {
+      out.push(issue('INVALID_FIELD', 'lesson.metadata.unit must include a non-empty title', ref, 'metadata.unit'));
+    }
+  }
   validateLessonSteps(raw.steps, ref, out);
   validateMediaReference(raw.icon, 'lesson.icon', ref, out);
   validateMediaReference(raw.coverImage, 'lesson.coverImage', ref, out);
