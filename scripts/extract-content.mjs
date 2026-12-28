@@ -109,6 +109,16 @@ function expressionAfter(marker, occurrence = 0, mode = 'literal') {
   return readExpression(at + marker.length, mode);
 }
 
+function parseAt(marker) {
+  const at = html.indexOf(marker);
+  if (at < 0) throw new Error(`Source marker not found: ${marker}`);
+  const expression = readExpression(at, 'literal');
+  return vm.runInNewContext(`(${expression})`, Object.create(null), {
+    timeout: 1000,
+    contextCodeGeneration: { strings: false, wasm: false },
+  });
+}
+
 function parseData(marker, occurrence = 0, mode = 'literal') {
   const expression = expressionAfter(marker, occurrence, mode);
   try {
@@ -199,7 +209,7 @@ const SU = parseData('const SU=');
 const ACHraw = parseData('const ACH=');
 const placementQuestions = parseData('const Q=', 3);
 
-const extraSentences = parseData('[[2,');
+const extraSentences = parseAt("[[2,['I want a cup of coffee.'");
 const L = structuredClone(Lbase);
 for (const [lessonIndex, sentence] of extraSentences) {
   if (!L[lessonIndex]) throw new Error(`Extra sentence references missing lesson index ${lessonIndex}`);
