@@ -23,7 +23,7 @@ function ContentBrowser() {
             {unitsGroupedByLevel[level].map(({ unit, lessons }) => (
               <li key={unit.id} className="rounded-card border p-3">
                 <button type="button" onClick={() => navigate('lessons', { unitId: unit.id })} className="w-full text-right">
-                  <span className="mr-2">{unit.icon?.type === 'emoji' ? unit.icon.value : '📘'}</span>
+                  <span className="mr-2">{typeof unit.icon === 'object' && unit.icon?.type === 'emoji' ? unit.icon.value : '📘'}</span>
                   <span className="font-semibold">{unit.title}</span>
                   <span className="block text-sm text-gray-500">{lessons.length} دروس</span>
                 </button>
