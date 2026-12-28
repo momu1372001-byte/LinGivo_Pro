@@ -30,5 +30,5 @@ for (const token of ['X-Content-Type-Options: nosniff', 'X-Frame-Options: DENY',
 }
 assert.ok(workflow.includes('phase-10/performance-security-compatibility'), 'Phase 10 pull request trigger is missing');
 assert.ok(workflow.includes('npm audit --omit=dev --audit-level=high'), 'Production dependency audit is missing');
-assert.equal(packageJson.scripts['verify-platform-hardening'], 'node scripts/verify-platform-hardening.mjs');
+assert.equal(JSON.parse(packageJson).scripts['verify-platform-hardening'], 'node scripts/verify-platform-hardening.mjs');
 console.log('Phase 10 performance, security and compatibility checks passed.');
