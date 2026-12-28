@@ -1,9 +1,4 @@
-/**
- * React binding for the content engine: loads content once on mount and
- * exposes the resolved registry plus loading/error state to the UI. The UI
- * reads units and lessons from here — never hardcoded lists.
- */
-
+/** React binding for the JSON content engine. */
 import { useEffect, useState } from 'react';
 import { createContext, useContext, type ReactNode } from 'react';
 import { loadContent, type LoadResult, type RemoteContentConfig } from '@/content/manifest/loader';
@@ -16,54 +11,52 @@ interface ContentContextValue {
   unitsGroupedByLevel: Record<string, UnitNode[]>;
   result: LoadResult | null;
 }
-
 const ContentContext = createContext<ContentContextValue | null>(null);
 
 interface ContentProviderProps {
   children: ReactNode;
-  /** Optional remote content source configuration. */
   remote?: RemoteContentConfig;
 }
-
 export function ContentProvider({ children, remote }: ContentProviderProps) {
   const remoteKey = remote?.baseUrl ?? '';
   const [state, setState] = useState<ContentContextValue>({
-    status: 'loading',
-    units: [],
-    unitsGroupedByLevel: {},
-    result: null,
+    status: 'loading', units: [], unitsGroupedByLevel: {}, result: null,
   });
 
   useEffect(() => {
-    let cancelled = false;
-    loadContent({ remote })
+    const controller = new AbortController();
+    let active = true;
+    setState((previous) => ({
+      ...previous,
+      status: 'loading',
+    }));
+    loadContent({ remote, signal: controller.signal })
       .then((result) => {
-        if (!cancelled) {
-          setState({
-            status: 'ready',
-            units: result.registry.units,
-            unitsGroupedByLevel: unitsByLevel(result.registry),
-            result,
-          });
-        }
+        if (!active) return;
+        setState({
+          status: 'ready',
+          units: result.registry.units,
+          unitsGroupedByLevel: unitsByLevel(result.registry),
+          result,
+        });
       })
-      .catch((err: unknown) => {
-        if (!cancelled) setState((s) => ({ ...s, status: 'error', result: null }));
-        console.error('content loading failed', err);
+      .catch((error: unknown) => {
+        if (!active) return;
+        setState((previous) => ({ ...previous, status: 'error', result: null }));
+        console.error('content loading failed', error);
       });
     return () => {
-      cancelled = true;
+      active = false;
+      controller.abort();
     };
-    // Reload only when the remote source identity changes; the config object
-    // itself may be recreated on every render by the caller.
+    // Config identity is intentionally represented by the stable source URL.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [remoteKey]);
 
   return <ContentContext.Provider value={state}>{children}</ContentContext.Provider>;
 }
-
 export function useContent(): ContentContextValue {
-  const ctx = useContext(ContentContext);
-  if (!ctx) throw new Error('useContent must be used within ContentProvider');
-  return ctx;
+  const context = useContext(ContentContext);
+  if (!context) throw new Error('useContent must be used within ContentProvider');
+  return context;
 }
