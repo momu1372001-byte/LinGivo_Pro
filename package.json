@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "verify-content": "node --experimental-strip-types scripts/verify-content.ts",
     "extract-content": "node scripts/extract-content.mjs",
-    "verify-lesson-engine": "node --experimental-strip-types scripts/verify-lesson-engine.ts"
+    "verify-lesson-engine": "node --experimental-strip-types scripts/verify-lesson-engine.ts",
+    "verify-audio-services": "node --experimental-strip-types scripts/verify-audio-services.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.4",
