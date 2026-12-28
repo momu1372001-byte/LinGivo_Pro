@@ -5,6 +5,7 @@ import { appConfig } from '@/app/configuration/appConfig';
 import { ContentProvider, useContent } from '@/content/manifest/ContentProvider';
 import type { WordItem } from '@/content/schemas/types';
 import { LessonBrowser, LessonPlayer } from '@/features/learning/LessonExperience';
+import { FeatureWorkspace, type FeatureRoute } from '@/features/workspace/FeatureWorkspace';
 
 const PROGRESS_KEY = 'lingivo.lesson-progress.v1';
 type LessonProgress = Record<string, { percentage: number; completedAt: string }>;
@@ -114,19 +115,47 @@ function ContentBrowser() {
   );
 }
 
+const featureRoutes: FeatureRoute[] = [
+  'vocabulary', 'stories', 'dialogues', 'speaking', 'listening', 'pronunciation',
+  'review', 'practice', 'progress', 'achievements', 'rewards', 'profile', 'settings', 'premium',
+];
+
 function CurrentScreen() {
-  const { location } = useRouter();
+  const { location, navigate } = useRouter();
+  const { status, result } = useContent();
+  const isFeatureRoute = featureRoutes.some((route) => route === location.name);
+  const title = location.name === 'learning' ? 'الدرس'
+    : location.name === 'lessons' ? 'دروس الوحدة'
+    : location.name === 'home' ? 'الرئيسية' : 'Lingivo';
+
   return (
     <div dir="rtl" className="min-h-screen bg-slate-50 font-app text-slate-900">
-      <main className="mx-auto max-w-3xl space-y-5 p-4 sm:p-6">
-        <div className="flex items-center justify-between">
+      <main className="mx-auto max-w-4xl space-y-5 p-4 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-sm font-semibold text-indigo-700">Lingivo</p>
-            <h1 className="mt-1 text-2xl font-black">{location.name === 'learning' ? 'الدرس' : location.name === 'lessons' ? 'دروس الوحدة' : 'التعلم'}</h1>
+            <h1 className="mt-1 text-2xl font-black">{title}</h1>
           </div>
-          {location.name !== 'home' && <span className="rounded-full bg-white px-3 py-1 text-xs text-slate-500">v51 course</span>}
+          <span className="rounded-full bg-white px-3 py-1 text-xs text-slate-500">مرجع المحتوى v51</span>
         </div>
-        <ContentBrowser />
+        <nav aria-label="التنقل الرئيسي" className="flex flex-wrap gap-2 rounded-2xl border border-slate-200 bg-white p-3">
+          {[
+            ['home', 'الرئيسية'], ['vocabulary', 'المفردات'], ['stories', 'القصص'],
+            ['dialogues', 'الحوارات'], ['practice', 'التدريب'], ['review', 'المراجعة'],
+            ['progress', 'التقدم'], ['achievements', 'الإنجازات'], ['profile', 'الملف الشخصي'],
+            ['settings', 'الإعدادات'],
+          ].map(([route, label]) => (
+            <button key={route} type="button" onClick={() => navigate(route as FeatureRoute | 'home')}
+              aria-current={location.name === route ? 'page' : undefined}
+              className={`rounded-xl px-3 py-2 text-xs font-semibold transition ${location.name === route ? 'bg-indigo-600 text-white' : 'bg-slate-50 text-slate-600 hover:bg-indigo-50'}`}>
+              {label}
+            </button>
+          ))}
+        </nav>
+        {isFeatureRoute && result ? (
+          <FeatureWorkspace route={location.name as FeatureRoute} params={location.params} registry={result.registry}
+            onNavigate={(route, params) => navigate(route, params)} />
+        ) : <ContentBrowser />}
       </main>
     </div>
   );
