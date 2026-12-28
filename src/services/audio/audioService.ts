@@ -1,9 +1,12 @@
 import type { AudioAdapter, AudioCapabilities, AudioOptions } from './types';
 import { mediaUri } from './types';
-import { getNativeBridge } from './nativeBridge';
+import { getAudioPlatform, getNativeBridge } from './nativeBridge';
 import { NativeAudioAdapter } from './adapters/nativeAudioAdapter';
 import { WebAudioAdapter } from './adapters/webAudioAdapter';
-function createAdapter(): AudioAdapter { return getNativeBridge() ? new NativeAudioAdapter() : new WebAudioAdapter(); }
+function createAdapter(): AudioAdapter {
+  const platform = getAudioPlatform();
+  return platform === 'android' || platform === 'ios' ? new NativeAudioAdapter() : new WebAudioAdapter();
+}
 export class AudioService {
   private adapter: AudioAdapter;
   constructor(adapter: AudioAdapter = createAdapter()) { this.adapter = adapter; }
