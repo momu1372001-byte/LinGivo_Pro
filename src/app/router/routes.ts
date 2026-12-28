@@ -16,6 +16,7 @@ export const routes: RouteDefinition[] = [
   { name: 'achievements', path: '/achievements', isTab: true, isModal: false },
   { name: 'rewards', path: '/rewards', isTab: true, isModal: false },
   { name: 'profile', path: '/profile', isTab: true, isModal: false },
+  { name: 'account', path: '/account', isTab: true, isModal: false },
   { name: 'settings', path: '/settings', isTab: true, isModal: false },
   { name: 'premium', path: '/premium', isTab: false, isModal: true },
 ];
