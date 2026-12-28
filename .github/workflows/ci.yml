@@ -8,6 +8,7 @@ on:
       - phase-3/dynamic-json-content
       - phase-4/v51-content-extraction
       - phase-5/lesson-exercise-engine
+      - phase-6/feature-reconstruction
   push:
     branches:
       - main
@@ -16,6 +17,7 @@ on:
       - "phase-4/**"
       - "phase-5/**"
       - "phase-6/**"
+      - "phase-7/**"
 
 permissions:
   contents: write
