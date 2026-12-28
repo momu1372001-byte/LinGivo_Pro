@@ -1,0 +1,91 @@
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import type { Session, User } from '@supabase/supabase-js';
+import { appConfig } from '@/app/configuration/appConfig';
+import { getSupabaseClient } from '@/services/supabase/client';
+
+interface AuthContextValue {
+  configured: boolean;
+  loading: boolean;
+  session: Session | null;
+  user: User | null;
+  signIn: (email: string, password: string) => Promise<void>;
+  signUp: (email: string, password: string, displayName: string) => Promise<{ confirmationRequired: boolean }>;
+  signOut: () => Promise<void>;
+  sendPasswordReset: (email: string) => Promise<void>;
+}
+
+const AuthContext = createContext<AuthContextValue | null>(null);
+
+function requireClient() {
+  const client = getSupabaseClient();
+  if (!client) throw new Error('خدمة الحسابات غير مهيأة. أضف بيانات Supabase أولًا.');
+  return client;
+}
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [session, setSession] = useState<Session | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const client = getSupabaseClient();
+    if (!client) {
+      setLoading(false);
+      return;
+    }
+    let active = true;
+    void client.auth.getSession().then(({ data, error }) => {
+      if (!active) return;
+      if (error) console.error('Supabase session restore failed:', error.message);
+      setSession(data.session);
+      setLoading(false);
+    });
+    const { data: listener } = client.auth.onAuthStateChange((_event, nextSession) => {
+      if (active) {
+        setSession(nextSession);
+        setLoading(false);
+      }
+    });
+    return () => {
+      active = false;
+      listener.subscription.unsubscribe();
+    };
+  }, []);
+
+  const value = useMemo<AuthContextValue>(() => ({
+    configured: appConfig.supabase.isConfigured,
+    loading,
+    session,
+    user: session?.user ?? null,
+    async signIn(email, password) {
+      const { error } = await requireClient().auth.signInWithPassword({ email: email.trim(), password });
+      if (error) throw error;
+    },
+    async signUp(email, password, displayName) {
+      const { data, error } = await requireClient().auth.signUp({
+        email: email.trim(),
+        password,
+        options: { data: { display_name: displayName.trim() } },
+      });
+      if (error) throw error;
+      return { confirmationRequired: !data.session };
+    },
+    async signOut() {
+      const { error } = await requireClient().auth.signOut();
+      if (error) throw error;
+    },
+    async sendPasswordReset(email) {
+      const { error } = await requireClient().auth.resetPasswordForEmail(email.trim(), {
+        redirectTo: typeof window !== 'undefined' ? window.location.origin : undefined,
+      });
+      if (error) throw error;
+    },
+  }), [loading, session]);
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+}
+
+export function useAuth() {
+  const context = useContext(AuthContext);
+  if (!context) throw new Error('useAuth must be used within AuthProvider');
+  return context;
+}
