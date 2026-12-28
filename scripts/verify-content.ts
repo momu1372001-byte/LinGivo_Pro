@@ -79,7 +79,8 @@ ok('future exercise type is retained for forward compatibility', () => {
   ) };
   const { entity, issues } = validateEntity(bad, 'lesson.json');
   assert.equal(issues.length, 0);
-  assert.equal((entity as LessonContent).steps.find((s) => s.type === 'exercises')?.items[0].type, 'telepathy');
+  const exerciseStep = (entity as LessonContent).steps.find((s) => s.type === 'exercises') as { items: Array<{ type: string }> } | undefined;
+  assert.equal(exerciseStep?.items[0].type, 'telepathy');
 });
 
 ok('bad media reference shape is flagged', () => {
