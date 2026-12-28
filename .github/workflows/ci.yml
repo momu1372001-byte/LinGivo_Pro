@@ -7,6 +7,7 @@ on:
       - phase-2/architecture-foundation
       - phase-3/dynamic-json-content
       - phase-4/v51-content-extraction
+      - phase-5/lesson-exercise-engine
   push:
     branches:
       - main
@@ -14,6 +15,7 @@ on:
       - "phase-3/**"
       - "phase-4/**"
       - "phase-5/**"
+      - "phase-6/**"
 
 permissions:
   contents: write
