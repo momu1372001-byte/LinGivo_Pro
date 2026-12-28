@@ -199,7 +199,7 @@ for (const [lessonIndex, sentence] of extraSentences) {
 }
 
 const storyRows = [...STORIESbase, ...storyAdditions];
-const dBlocks = allTemplateData('const D=\`');
+const dBlocks = allTemplateData('const D=');
 if (dBlocks.length !== 2) throw new Error(\`Expected two dialogue data blocks, found \${dBlocks.length}\`);
 
 function splitPair(value) {
