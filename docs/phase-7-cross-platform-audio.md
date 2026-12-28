@@ -30,6 +30,7 @@ For iOS, use macOS with Xcode and CocoaPods:
 
 ```bash
 npm run cap:add:ios
+npm run cap:configure:ios
 npm run cap:sync
 npm run cap:open:ios
 ```
