@@ -8,6 +8,7 @@ import { LessonBrowser, LessonPlayer } from '@/features/learning/LessonExperienc
 import { FeatureWorkspace, type FeatureRoute } from '@/features/workspace/FeatureWorkspace';
 import { AuthProvider } from '@/features/auth/AuthProvider';
 import { AuthPage } from '@/features/auth/AuthPage';
+import { AiTutorPage } from '@/features/ai/AiTutorPage';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { saveLessonProgress, syncLessonProgress } from '@/services/supabase/learningData';
 
@@ -167,6 +168,7 @@ function CurrentScreen() {
   }, [passwordRecovery, location.name, navigate]);
   const isFeatureRoute = featureRoutes.some((route) => route === location.name);
   const title = location.name === 'account' ? 'الحساب'
+    : location.name === 'tutor' ? 'المدرّس الذكي'
     : location.name === 'learning' ? 'الدرس'
     : location.name === 'lessons' ? 'دروس الوحدة'
     : location.name === 'home' ? 'الرئيسية' : 'Lingivo';
@@ -186,19 +188,21 @@ function CurrentScreen() {
             ['home', 'الرئيسية'], ['vocabulary', 'المفردات'], ['stories', 'القصص'],
             ['dialogues', 'الحوارات'], ['listening', 'الاستماع'], ['speaking', 'التحدث'], ['pronunciation', 'النطق'], ['practice', 'التدريب'], ['review', 'المراجعة'],
             ['progress', 'التقدم'], ['achievements', 'الإنجازات'], ['profile', 'الملف الشخصي'],
-            ['settings', 'الإعدادات'], ['rewards', 'المكافآت'], ['premium', 'Plus'], ['account', 'الحساب'],
+            ['settings', 'الإعدادات'], ['rewards', 'المكافآت'], ['premium', 'Plus'], ['account', 'الحساب'], ['tutor', 'المدرّس الذكي'],
           ].map(([route, label]) => (
-            <button key={route} type="button" onClick={() => navigate(route as FeatureRoute | 'home')}
+            <button key={route} type="button" onClick={() => navigate(route as FeatureRoute | 'home' | 'account' | 'tutor')}
               aria-current={location.name === route ? 'page' : undefined}
               className={`rounded-xl px-3 py-2 text-xs font-semibold transition ${location.name === route ? 'bg-indigo-600 text-white' : 'bg-slate-50 text-slate-600 hover:bg-indigo-50'}`}>
               {label}
             </button>
           ))}
         </nav>
-        {location.name === 'account' ? <AuthPage onBack={() => navigate('home')} /> : isFeatureRoute && result ? (
-          <FeatureWorkspace route={location.name as FeatureRoute} params={location.params} registry={result.registry}
-            onNavigate={(route, params) => navigate(route, params)} />
-        ) : <ContentBrowser />}
+        {location.name === 'account' ? <AuthPage onBack={() => navigate('home')} />
+          : location.name === 'tutor' ? <AiTutorPage onBack={() => navigate('home')} />
+          : isFeatureRoute && result ? (
+            <FeatureWorkspace route={location.name as FeatureRoute} params={location.params} registry={result.registry}
+              onNavigate={(route, params) => navigate(route, params)} />
+          ) : <ContentBrowser />}
       </main>
     </div>
   );
