@@ -55,7 +55,10 @@ function validateMediaArray(value: unknown, field: string, ref: string, out: Val
     out.push(issue('INVALID_FIELD', `${field} must be an array`, ref, field));
     return;
   }
-  value.forEach((item, index) => validateMediaOrString(item, `${field}[${index}]`, ref, out));
+  value.forEach((item, index) => {
+    if (typeof item === 'string' && !item.trim()) out.push(issue('INVALID_FIELD', `${field}[${index}] must not be empty`, ref, `${field}[${index}]`));
+    else validateMediaOrString(item, `${field}[${index}]`, ref, out);
+  });
 }
 function validateWordItem(raw: unknown, ref: string, index: number, out: ValidationIssue[]): void {
   if (!isRecord(raw) || typeof raw.id !== 'string' || typeof raw.english !== 'string' || typeof raw.translation !== 'string') {
@@ -103,6 +106,11 @@ function validateLessonSteps(raw: unknown, ref: string, out: ValidationIssue[]):
     }
     if (step.items !== undefined && !Array.isArray(step.items)) {
       out.push(issue('INVALID_FIELD', `step ${step.id}.items must be an array`, ref, `steps[${index}].items`));
+      return;
+    }
+    const itemBasedTypes = ['vocabulary', 'sentences', 'grammar', 'exercises', 'review'];
+    if (itemBasedTypes.includes(step.type) && !Array.isArray(step.items)) {
+      out.push(issue('MISSING_FIELD', `step ${step.id}.items is required for type ${step.type}`, ref, `steps[${index}].items`));
       return;
     }
     switch (step.type) {
