@@ -11,7 +11,7 @@
  * - scripts/extraction-report.json
  */
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
@@ -176,8 +176,8 @@ const ND = parseData('const ND=');
 const N = parseData('const N=', 2);
 const LR = parseData('const LR=');
 const TP = parseData('const TP=');
-const TPM = parseData('TPM={');
-const LVN = parseData('LVN={');
+const TPM = parseData('TPM=');
+const LVN = parseData('LVN=');
 const CHATS = parseData('const CHATS=');
 const GEN = parseData('const GEN=');
 const GR = parseData('const GR=');
@@ -191,7 +191,7 @@ const SU = parseData('const SU=');
 const ACHraw = parseData('const ACH=');
 const placementQuestions = parseData('const Q=', 3);
 
-const extraSentences = parseData("[[2,['I want a cup of coffee.'");
+const extraSentences = parseData('[[2,');
 const L = structuredClone(Lbase);
 for (const [lessonIndex, sentence] of extraSentences) {
   if (!L[lessonIndex]) throw new Error(\`Extra sentence references missing lesson index \${lessonIndex}\`);
@@ -576,7 +576,6 @@ for (const [key, value] of Object.entries(expected)) {
 }
 
 const outputFiles = Object.values(directories).reduce((sum, dir) => {
-  const { readdirSync } = require('node:fs');
   return sum + readdirSync(dir).filter((name) => name.endsWith('.json')).length;
 }, 0);
 
