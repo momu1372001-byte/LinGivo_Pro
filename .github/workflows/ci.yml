@@ -12,6 +12,7 @@ on:
       - phase-7/cross-platform-audio
       - phase-8/authentication-supabase
       - phase-9/ai-integration
+      - phase-10/performance-security-compatibility
   push:
     branches:
       - main
@@ -23,6 +24,7 @@ on:
       - "phase-7/**"
       - "phase-8/**"
       - "phase-9/**"
+      - "phase-10/**"
 
 permissions:
   contents: write
@@ -80,6 +82,12 @@ jobs:
 
       - name: Verify AI integration
         run: npm run verify-ai
+
+      - name: Verify performance and security hardening
+        run: npm run verify-platform-hardening
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
 
       - name: TypeScript
         run: npm run typecheck
