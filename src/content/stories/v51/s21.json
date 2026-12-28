@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s21",
+  "title": "The Broken Laptop",
+  "level": "B1",
+  "order": 21,
+  "premium": false,
+  "pages": [
+    {
+      "id": "s21-page-1",
+      "text": "One evening, my laptop suddenly stopped working.",
+      "translation": "في إحدى الأمسيات، توقف حاسوبي المحمول فجأة عن العمل."
+    },
+    {
+      "id": "s21-page-2",
+      "text": "I was very worried because my project was inside it.",
+      "translation": "كنت قلقًا جدًا لأن مشروعي كان بداخله."
+    },
+    {
+      "id": "s21-page-3",
+      "text": "I tried to turn it on again, but the screen stayed black.",
+      "translation": "حاولت تشغيله مرة أخرى، لكن الشاشة بقيت سوداء."
+    },
+    {
+      "id": "s21-page-4",
+      "text": "Then I remembered that my brother knew a lot about computers.",
+      "translation": "ثم تذكرت أن أخي يعرف الكثير عن الحواسيب."
+    },
+    {
+      "id": "s21-page-5",
+      "text": "He looked at it carefully and said that the battery was empty.",
+      "translation": "نظر إليه بعناية وقال إن البطارية فارغة."
+    },
+    {
+      "id": "s21-page-6",
+      "text": "The charger was not connected properly to the wall.",
+      "translation": "لم يكن الشاحن موصولًا بالحائط بشكل صحيح."
+    },
+    {
+      "id": "s21-page-7",
+      "text": "I felt a little embarrassed, but also very relieved.",
+      "translation": "شعرت ببعض الإحراج، لكن أيضًا بارتياح كبير."
+    },
+    {
+      "id": "s21-page-8",
+      "text": "Now I always save my work and check the charger first.",
+      "translation": "الآن أحفظ عملي دائمًا وأفحص الشاحن أولًا."
+    },
+    {
+      "id": "s21-page-9",
+      "text": "It was a small problem, but it taught me to stay calm.",
+      "translation": "كانت مشكلة صغيرة، لكنها علمتني أن أبقى هادئًا."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "💻",
+    "category": "Technology",
+    "color": "#e3d6ff",
+    "sourceData": {
+      "id": "s21",
+      "t": "The Broken Laptop",
+      "l": "B1",
+      "g": "Technology",
+      "e": "💻",
+      "c": "#e3d6ff",
+      "p": [
+        [
+          "One evening, my laptop suddenly stopped working.",
+          "في إحدى الأمسيات، توقف حاسوبي المحمول فجأة عن العمل."
+        ],
+        [
+          "I was very worried because my project was inside it.",
+          "كنت قلقًا جدًا لأن مشروعي كان بداخله."
+        ],
+        [
+          "I tried to turn it on again, but the screen stayed black.",
+          "حاولت تشغيله مرة أخرى، لكن الشاشة بقيت سوداء."
+        ],
+        [
+          "Then I remembered that my brother knew a lot about computers.",
+          "ثم تذكرت أن أخي يعرف الكثير عن الحواسيب."
+        ],
+        [
+          "He looked at it carefully and said that the battery was empty.",
+          "نظر إليه بعناية وقال إن البطارية فارغة."
+        ],
+        [
+          "The charger was not connected properly to the wall.",
+          "لم يكن الشاحن موصولًا بالحائط بشكل صحيح."
+        ],
+        [
+          "I felt a little embarrassed, but also very relieved.",
+          "شعرت ببعض الإحراج، لكن أيضًا بارتياح كبير."
+        ],
+        [
+          "Now I always save my work and check the charger first.",
+          "الآن أحفظ عملي دائمًا وأفحص الشاحن أولًا."
+        ],
+        [
+          "It was a small problem, but it taught me to stay calm.",
+          "كانت مشكلة صغيرة، لكنها علمتني أن أبقى هادئًا."
+        ]
+      ]
+    }
+  }
+}

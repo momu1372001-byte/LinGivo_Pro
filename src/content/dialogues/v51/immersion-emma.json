@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-emma",
+  "title": "تعارف مع إيما",
+  "level": "A1",
+  "order": 1000,
+  "lines": [
+    {
+      "id": "emma-turn-1",
+      "speaker": "Emma",
+      "english": "Hi! I am Emma. What is your name?",
+      "translation": "مرحبًا! أنا إيما. ما اسمك؟"
+    },
+    {
+      "id": "emma-turn-2",
+      "speaker": "Emma",
+      "english": "Where are you from?",
+      "translation": "من أين أنت؟"
+    },
+    {
+      "id": "emma-turn-3",
+      "speaker": "Emma",
+      "english": "Do you study or work?",
+      "translation": "هل تدرس أم تعمل؟"
+    },
+    {
+      "id": "emma-turn-4",
+      "speaker": "Emma",
+      "english": "What food do you like?",
+      "translation": "ما الطعام الذي تحبه؟"
+    },
+    {
+      "id": "emma-turn-5",
+      "speaker": "Emma",
+      "english": "Do you have any hobbies?",
+      "translation": "هل لديك هوايات؟"
+    },
+    {
+      "id": "emma-turn-6",
+      "speaker": "Emma",
+      "english": "Why are you learning English?",
+      "translation": "لماذا تتعلم الإنجليزية؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Emma",
+      "e": "👩‍🦰",
+      "p": 1.3,
+      "t": "تعارف مع إيما",
+      "d": "A1 · 6 أسئلة · ودّية",
+      "c": "#ffe3f1",
+      "end": [
+        "It was lovely talking to you. See you soon, goodbye!",
+        "كان من الرائع الحديث معك. أراك قريبًا، وداعًا!"
+      ],
+      "T": [
+        [
+          "Hi! I am Emma. What is your name?",
+          "مرحبًا! أنا إيما. ما اسمك؟",
+          [
+            [
+              "My name is Ali.",
+              "اسمي علي."
+            ],
+            [
+              "Hello Emma, I am Ali.",
+              "مرحبًا إيما، أنا علي."
+            ],
+            [
+              "I am Ali. Nice to meet you.",
+              "أنا علي. تشرفت بمعرفتك."
+            ]
+          ],
+          [
+            [
+              "name|am ",
+              "Nice to meet you!"
+            ]
+          ]
+        ],
+        [
+          "Where are you from?",
+          "من أين أنت؟",
+          [
+            [
+              "I am from Egypt.",
+              "أنا من مصر."
+            ],
+            [
+              "I live in Cairo.",
+              "أعيش في القاهرة."
+            ],
+            [
+              "I am from Saudi Arabia.",
+              "أنا من السعودية."
+            ]
+          ],
+          [
+            [
+              "egypt|cairo",
+              "Oh, Egypt! I love the pyramids."
+            ],
+            [
+              "saudi|riyadh|jeddah",
+              "Saudi Arabia is beautiful!"
+            ]
+          ]
+        ],
+        [
+          "Do you study or work?",
+          "هل تدرس أم تعمل؟",
+          [
+            [
+              "I am a student.",
+              "أنا طالب."
+            ],
+            [
+              "I work in an office.",
+              "أعمل في مكتب."
+            ],
+            [
+              "I study at university.",
+              "أدرس في الجامعة."
+            ]
+          ],
+          [
+            [
+              "student|study|school|universit",
+              "Great! Learning is fun."
+            ],
+            [
+              "work|office|job",
+              "Nice! Hard work is important."
+            ]
+          ]
+        ],
+        [
+          "What food do you like?",
+          "ما الطعام الذي تحبه؟",
+          [
+            [
+              "I like pizza.",
+              "أحب البيتزا."
+            ],
+            [
+              "I love rice and chicken.",
+              "أحب الأرز والدجاج."
+            ],
+            [
+              "I like fish and salad.",
+              "أحب السمك والسلطة."
+            ]
+          ],
+          [
+            [
+              "pizza|burger",
+              "Yum! I love pizza too."
+            ],
+            [
+              "rice|chicken",
+              "Delicious! I like chicken too."
+            ]
+          ]
+        ],
+        [
+          "Do you have any hobbies?",
+          "هل لديك هوايات؟",
+          [
+            [
+              "I like playing football.",
+              "أحب لعب كرة القدم."
+            ],
+            [
+              "I like reading books.",
+              "أحب قراءة الكتب."
+            ],
+            [
+              "I like watching movies.",
+              "أحب مشاهدة الأفلام."
+            ]
+          ],
+          [
+            [
+              "football|soccer",
+              "Cool! Football is exciting."
+            ],
+            [
+              "read|book",
+              "Wonderful! I love books."
+            ],
+            [
+              "movie|film",
+              "Fun! What a great hobby."
+            ]
+          ]
+        ],
+        [
+          "Why are you learning English?",
+          "لماذا تتعلم الإنجليزية؟",
+          [
+            [
+              "I want to travel.",
+              "أريد السفر."
+            ],
+            [
+              "I want a better job.",
+              "أريد وظيفة أفضل."
+            ],
+            [
+              "I want to talk to people.",
+              "أريد التحدث مع الناس."
+            ]
+          ],
+          [
+            [
+              "travel",
+              "Great idea! English helps in many countries."
+            ],
+            [
+              "job|work",
+              "Good plan! English is very useful at work."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p01",
+  "title": "Hello and Goodbye",
+  "level": "A1",
+  "order": 51,
+  "lines": [
+    {
+      "id": "p01-line-1",
+      "speaker": "Anna",
+      "english": "Hello! How are you?",
+      "translation": "مرحبًا! كيف حالك؟"
+    },
+    {
+      "id": "p01-line-2",
+      "speaker": "Anna",
+      "english": "I am fine, thank you. And you?",
+      "translation": "أنا بخير، شكرًا. وأنت؟"
+    },
+    {
+      "id": "p01-line-3",
+      "speaker": "Anna",
+      "english": "I am great! Good to see you.",
+      "translation": "أنا بأفضل حال! سعيد برؤيتك."
+    },
+    {
+      "id": "p01-line-4",
+      "speaker": "Anna",
+      "english": "Good to see you too.",
+      "translation": "وأنا سعيد برؤيتك أيضًا."
+    },
+    {
+      "id": "p01-line-5",
+      "speaker": "Anna",
+      "english": "I have to go now. Goodbye!",
+      "translation": "عليّ أن أذهب الآن. مع السلامة!"
+    },
+    {
+      "id": "p01-line-6",
+      "speaker": "Anna",
+      "english": "Goodbye! See you tomorrow.",
+      "translation": "مع السلامة! أراك غدًا."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "👩",
+    "emoji": "👋",
+    "arabicTitle": "التحيات والوداع",
+    "topicIndex": 0,
+    "topic": "Everyday Interactions",
+    "sourceData": "p01|Hello and Goodbye|التحيات والوداع|👋|A1|0|Anna|👩|Hello! How are you?=مرحبًا! كيف حالك؟|I am fine, thank you. And you?=أنا بخير، شكرًا. وأنت؟|I am great! Good to see you.=أنا بأفضل حال! سعيد برؤيتك.|Good to see you too.=وأنا سعيد برؤيتك أيضًا.|I have to go now. Goodbye!=عليّ أن أذهب الآن. مع السلامة!|Goodbye! See you tomorrow.=مع السلامة! أراك غدًا."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s13",
+  "title": "My Pet Cat",
+  "level": "A1",
+  "order": 13,
+  "premium": false,
+  "pages": [
+    {
+      "id": "s13-page-1",
+      "text": "I have a small cat.",
+      "translation": "لدي قطة صغيرة."
+    },
+    {
+      "id": "s13-page-2",
+      "text": "Her name is Lily.",
+      "translation": "اسمها ليلي."
+    },
+    {
+      "id": "s13-page-3",
+      "text": "She likes milk and fish.",
+      "translation": "تحب الحليب والسمك."
+    },
+    {
+      "id": "s13-page-4",
+      "text": "She sleeps on my bed.",
+      "translation": "تنام على سريري."
+    },
+    {
+      "id": "s13-page-5",
+      "text": "I love my cat.",
+      "translation": "أحب قطتي."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "🐱",
+    "category": "Animals",
+    "color": "#ffe3f1",
+    "sourceData": {
+      "id": "s13",
+      "t": "My Pet Cat",
+      "l": "A1",
+      "g": "Animals",
+      "e": "🐱",
+      "c": "#ffe3f1",
+      "p": [
+        [
+          "I have a small cat.",
+          "لدي قطة صغيرة."
+        ],
+        [
+          "Her name is Lily.",
+          "اسمها ليلي."
+        ],
+        [
+          "She likes milk and fish.",
+          "تحب الحليب والسمك."
+        ],
+        [
+          "She sleeps on my bed.",
+          "تنام على سريري."
+        ],
+        [
+          "I love my cat.",
+          "أحب قطتي."
+        ]
+      ]
+    }
+  }
+}

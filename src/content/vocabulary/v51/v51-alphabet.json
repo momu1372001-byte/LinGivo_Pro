@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "type": "vocabulary-pack",
+  "id": "v51-alphabet",
+  "title": "الأبجدية",
+  "level": "A1",
+  "order": 10,
+  "words": [
+    {
+      "id": "letter-A",
+      "english": " ",
+      "translation": "A",
+      "metadata": {
+        "sourceOrder": 0
+      }
+    },
+    {
+      "id": "letter-B",
+      "english": " ",
+      "translation": "B",
+      "metadata": {
+        "sourceOrder": 1
+      }
+    },
+    {
+      "id": "letter-C",
+      "english": " ",
+      "translation": "C",
+      "metadata": {
+        "sourceOrder": 2
+      }
+    },
+    {
+      "id": "letter-D",
+      "english": " ",
+      "translation": "D",
+      "metadata": {
+        "sourceOrder": 3
+      }
+    },
+    {
+      "id": "letter-E",
+      "english": " ",
+      "translation": "E",
+      "metadata": {
+        "sourceOrder": 4
+      }
+    },
+    {
+      "id": "letter-F",
+      "english": " ",
+      "translation": "F",
+      "metadata": {
+        "sourceOrder": 5
+      }
+    },
+    {
+      "id": "letter-G",
+      "english": " ",
+      "translation": "G",
+      "metadata": {
+        "sourceOrder": 6
+      }
+    },
+    {
+      "id": "letter-H",
+      "english": " ",
+      "translation": "H",
+      "metadata": {
+        "sourceOrder": 7
+      }
+    },
+    {
+      "id": "letter-I",
+      "english": " ",
+      "translation": "I",
+      "metadata": {
+        "sourceOrder": 8
+      }
+    },
+    {
+      "id": "letter-J",
+      "english": " ",
+      "translation": "J",
+      "metadata": {
+        "sourceOrder": 9
+      }
+    },
+    {
+      "id": "letter-K",
+      "english": " ",
+      "translation": "K",
+      "metadata": {
+        "sourceOrder": 10
+      }
+    },
+    {
+      "id": "letter-L",
+      "english": " ",
+      "translation": "L",
+      "metadata": {
+        "sourceOrder": 11
+      }
+    },
+    {
+      "id": "letter-M",
+      "english": " ",
+      "translation": "M",
+      "metadata": {
+        "sourceOrder": 12
+      }
+    },
+    {
+      "id": "letter-N",
+      "english": " ",
+      "translation": "N",
+      "metadata": {
+        "sourceOrder": 13
+      }
+    },
+    {
+      "id": "letter-O",
+      "english": " ",
+      "translation": "O",
+      "metadata": {
+        "sourceOrder": 14
+      }
+    },
+    {
+      "id": "letter-P",
+      "english": " ",
+      "translation": "P",
+      "metadata": {
+        "sourceOrder": 15
+      }
+    },
+    {
+      "id": "letter-Q",
+      "english": " ",
+      "translation": "Q",
+      "metadata": {
+        "sourceOrder": 16
+      }
+    },
+    {
+      "id": "letter-R",
+      "english": " ",
+      "translation": "R",
+      "metadata": {
+        "sourceOrder": 17
+      }
+    },
+    {
+      "id": "letter-S",
+      "english": " ",
+      "translation": "S",
+      "metadata": {
+        "sourceOrder": 18
+      }
+    },
+    {
+      "id": "letter-T",
+      "english": " ",
+      "translation": "T",
+      "metadata": {
+        "sourceOrder": 19
+      }
+    },
+    {
+      "id": "letter-U",
+      "english": " ",
+      "translation": "U",
+      "metadata": {
+        "sourceOrder": 20
+      }
+    },
+    {
+      "id": "letter-V",
+      "english": " ",
+      "translation": "V",
+      "metadata": {
+        "sourceOrder": 21
+      }
+    },
+    {
+      "id": "letter-W",
+      "english": " ",
+      "translation": "W",
+      "metadata": {
+        "sourceOrder": 22
+      }
+    },
+    {
+      "id": "letter-X",
+      "english": " ",
+      "translation": "X",
+      "metadata": {
+        "sourceOrder": 23
+      }
+    },
+    {
+      "id": "letter-Y",
+      "english": " ",
+      "translation": "Y",
+      "metadata": {
+        "sourceOrder": 24
+      }
+    },
+    {
+      "id": "letter-Z",
+      "english": " ",
+      "translation": "Z",
+      "metadata": {
+        "sourceOrder": 25
+      }
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceData": [
+      "A apple",
+      "B book",
+      "C cat",
+      "D dog",
+      "E egg",
+      "F fish",
+      "G girl",
+      "H house",
+      "I ice",
+      "J juice",
+      "K key",
+      "L lemon",
+      "M moon",
+      "N nose",
+      "O orange",
+      "P pen",
+      "Q queen",
+      "R rain",
+      "S sun",
+      "T tree",
+      "U umbrella",
+      "V violin",
+      "W water",
+      "X xylophone",
+      "Y yellow",
+      "Z zebra"
+    ]
+  }
+}

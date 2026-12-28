@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p42",
+  "title": "Giving Constructive Feedback",
+  "level": "C1",
+  "order": 92,
+  "lines": [
+    {
+      "id": "p42-line-1",
+      "speaker": "Colleague",
+      "english": "What did you make of my report?",
+      "translation": "ما رأيك في تقريري؟"
+    },
+    {
+      "id": "p42-line-2",
+      "speaker": "Colleague",
+      "english": "The analysis is thorough, though the conclusion feels rushed.",
+      "translation": "التحليل شامل، لكن الخاتمة تبدو متعجلة."
+    },
+    {
+      "id": "p42-line-3",
+      "speaker": "Colleague",
+      "english": "How would you go about improving it?",
+      "translation": "كيف كنت ستحسنها؟"
+    },
+    {
+      "id": "p42-line-4",
+      "speaker": "Colleague",
+      "english": "I would tie each recommendation back to the evidence.",
+      "translation": "كنت سأربط كل توصية بالدليل."
+    },
+    {
+      "id": "p42-line-5",
+      "speaker": "Colleague",
+      "english": "That makes a lot of sense.",
+      "translation": "هذا منطقي جدًا."
+    },
+    {
+      "id": "p42-line-6",
+      "speaker": "Colleague",
+      "english": "Overall, you are very much on the right track.",
+      "translation": "عمومًا أنت على الطريق الصحيح تمامًا."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "👩‍💻",
+    "emoji": "📝",
+    "arabicTitle": "تقديم نقد بنّاء",
+    "topicIndex": 1,
+    "topic": "Workplace Interactions",
+    "sourceData": "p42|Giving Constructive Feedback|تقديم نقد بنّاء|📝|C1|1|Colleague|👩‍💻|What did you make of my report?=ما رأيك في تقريري؟|The analysis is thorough, though the conclusion feels rushed.=التحليل شامل، لكن الخاتمة تبدو متعجلة.|How would you go about improving it?=كيف كنت ستحسنها؟|I would tie each recommendation back to the evidence.=كنت سأربط كل توصية بالدليل.|That makes a lot of sense.=هذا منطقي جدًا.|Overall, you are very much on the right track.=عمومًا أنت على الطريق الصحيح تمامًا."
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "id": "v51-lesson-15",
+  "title": "Intermediate 2: Restaurant",
+  "description": "متوسط 2: المطعم",
+  "unitId": "v51-intermediate",
+  "level": "A2",
+  "order": 15,
+  "steps": [
+    {
+      "id": "v51-lesson-15-vocabulary",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "v51-lesson-15-word-1",
+          "english": "menu",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "menu"
+          }
+        },
+        {
+          "id": "v51-lesson-15-word-2",
+          "english": "order",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "order"
+          }
+        },
+        {
+          "id": "v51-lesson-15-word-3",
+          "english": "waiter",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "waiter"
+          }
+        },
+        {
+          "id": "v51-lesson-15-word-4",
+          "english": "dinner",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "dinner"
+          }
+        },
+        {
+          "id": "v51-lesson-15-word-5",
+          "english": "delicious",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "delicious"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-15-sentences",
+      "type": "sentences",
+      "items": [
+        {
+          "id": "v51-lesson-15-sentence-1",
+          "english": "Can I see the menu, please?",
+          "translation": "هل يمكنني رؤية قائمة الطعام من فضلك؟",
+          "metadata": {}
+        },
+        {
+          "id": "v51-lesson-15-sentence-2",
+          "english": "The waiter brings our dinner.",
+          "translation": "النادل يحضر عشاءنا.",
+          "metadata": {}
+        },
+        {
+          "id": "v51-lesson-15-sentence-3",
+          "english": "I would like to order the chicken, it looks delicious.",
+          "translation": "أود أن أطلب الدجاج، يبدو لذيذًا.",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-15-exercises",
+      "type": "exercises",
+      "items": [
+        {
+          "id": "v51-lesson-15-question-1",
+          "type": "reading",
+          "prompt": "What did the friend order?",
+          "answer": "fish",
+          "options": [
+            "fish",
+            "chicken",
+            "bread"
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reading",
+            "rawRow": "We went to a small restaurant for dinner. The waiter gave us the menu. I ordered chicken and my friend ordered fish. The food was delicious.|ذهبنا إلى مطعم صغير للعشاء. أعطانا النادل قائمة الطعام. طلبتُ دجاجًا وطلب صديقي سمكًا. كان الطعام لذيذًا.|What did the friend order?|fish;chicken;bread|0",
+            "passage": "We went to a small restaurant for dinner. The waiter gave us the menu. I ordered chicken and my friend ordered fish. The food was delicious.",
+            "passageTranslation": "ذهبنا إلى مطعم صغير للعشاء. أعطانا النادل قائمة الطعام. طلبتُ دجاجًا وطلب صديقي سمكًا. كان الطعام لذيذًا."
+          }
+        },
+        {
+          "id": "v51-lesson-15-question-2",
+          "type": "fill-blank",
+          "prompt": "Could I have the ___, please?",
+          "answer": "menu",
+          "options": [
+            "menu",
+            "rain",
+            "train"
+          ],
+          "correctIndex": 0,
+          "hint": "menu = قائمة الطعام.",
+          "metadata": {
+            "sourceKind": "fill",
+            "rawRow": "Could I have the ___, please?|menu;rain;train|0|menu = قائمة الطعام."
+          }
+        },
+        {
+          "id": "v51-lesson-15-question-3",
+          "type": "multiple-choice",
+          "prompt": "Are you ready to order?",
+          "answer": "Yes, I would like the chicken.",
+          "options": [
+            "Yes, I would like the chicken.",
+            "No, I am from Cairo.",
+            "It is delicious."
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reply",
+            "rawRow": "Are you ready to order?|Yes, I would like the chicken.;No, I am from Cairo.;It is delicious.|0"
+          }
+        },
+        {
+          "id": "v51-lesson-15-question-4",
+          "type": "multiple-choice",
+          "prompt": "I would like ___ water, please.",
+          "answer": "some",
+          "options": [
+            "some",
+            "any",
+            "much"
+          ],
+          "correctIndex": 0,
+          "hint": "في الطلب المهذب نقول some.",
+          "metadata": {
+            "sourceKind": "vocabulary",
+            "rawRow": "I would like ___ water, please.|some;any;much|0|في الطلب المهذب نقول some."
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceSection": "NU",
+    "sourceIndex": 1,
+    "sourceData": [
+      "Intermediate 2: Restaurant",
+      "متوسط 2: المطعم",
+      [
+        "menu|قائمة الطعام|📜|/ˈmɛnjuː/",
+        "order|يطلب|🧾|/ˈɔːrdər/",
+        "waiter|نادل|🤵|/ˈweɪtər/",
+        "dinner|عشاء|🍽️|/ˈdɪnər/",
+        "delicious|لذيذ|😋|/dɪˈlɪʃəs/"
+      ],
+      [
+        [
+          "Can I see the menu, please?",
+          "هل يمكنني رؤية قائمة الطعام من فضلك؟"
+        ],
+        [
+          "The waiter brings our dinner.",
+          "النادل يحضر عشاءنا."
+        ],
+        [
+          "I would like to order the chicken, it looks delicious.",
+          "أود أن أطلب الدجاج، يبدو لذيذًا."
+        ]
+      ]
+    ],
+    "sourceExerciseRows": [
+      "We went to a small restaurant for dinner. The waiter gave us the menu. I ordered chicken and my friend ordered fish. The food was delicious.|ذهبنا إلى مطعم صغير للعشاء. أعطانا النادل قائمة الطعام. طلبتُ دجاجًا وطلب صديقي سمكًا. كان الطعام لذيذًا.|What did the friend order?|fish;chicken;bread|0",
+      "Could I have the ___, please?|menu;rain;train|0|menu = قائمة الطعام.",
+      "Are you ready to order?|Yes, I would like the chicken.;No, I am from Cairo.;It is delicious.|0",
+      "I would like ___ water, please.|some;any;much|0|في الطلب المهذب نقول some."
+    ]
+  }
+}

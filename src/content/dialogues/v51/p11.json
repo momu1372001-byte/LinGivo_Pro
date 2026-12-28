@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p11",
+  "title": "My Home",
+  "level": "A2",
+  "order": 61,
+  "lines": [
+    {
+      "id": "p11-line-1",
+      "speaker": "Friend",
+      "english": "Tell me about your new apartment.",
+      "translation": "حدّثني عن شقتك الجديدة."
+    },
+    {
+      "id": "p11-line-2",
+      "speaker": "Friend",
+      "english": "It has two bedrooms and a small kitchen.",
+      "translation": "فيها غرفتا نوم ومطبخ صغير."
+    },
+    {
+      "id": "p11-line-3",
+      "speaker": "Friend",
+      "english": "Is there a balcony?",
+      "translation": "هل يوجد شرفة؟"
+    },
+    {
+      "id": "p11-line-4",
+      "speaker": "Friend",
+      "english": "Yes, there is a big balcony with a nice view.",
+      "translation": "نعم، توجد شرفة كبيرة بإطلالة جميلة."
+    },
+    {
+      "id": "p11-line-5",
+      "speaker": "Friend",
+      "english": "Are there any shops near it?",
+      "translation": "هل توجد محلات قريبة منها؟"
+    },
+    {
+      "id": "p11-line-6",
+      "speaker": "Friend",
+      "english": "Yes, there is a supermarket across the street.",
+      "translation": "نعم، يوجد سوبرماركت عبر الشارع."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🙂",
+    "emoji": "🏡",
+    "arabicTitle": "بيتي",
+    "topicIndex": 7,
+    "topic": "Home Life",
+    "sourceData": "p11|My Home|بيتي|🏡|A2|7|Friend|🙂|Tell me about your new apartment.=حدّثني عن شقتك الجديدة.|It has two bedrooms and a small kitchen.=فيها غرفتا نوم ومطبخ صغير.|Is there a balcony?=هل يوجد شرفة؟|Yes, there is a big balcony with a nice view.=نعم، توجد شرفة كبيرة بإطلالة جميلة.|Are there any shops near it?=هل توجد محلات قريبة منها؟|Yes, there is a supermarket across the street.=نعم، يوجد سوبرماركت عبر الشارع."
+  }
+}

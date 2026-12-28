@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "id": "v51-lesson-22",
+  "title": "Advanced 3: Lifestyle",
+  "description": "متقدم 3: نمط الحياة والصحة",
+  "unitId": "v51-advanced",
+  "level": "B1",
+  "order": 22,
+  "steps": [
+    {
+      "id": "v51-lesson-22-vocabulary",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "v51-lesson-22-word-1",
+          "english": "healthy",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "healthy"
+          }
+        },
+        {
+          "id": "v51-lesson-22-word-2",
+          "english": "exercise",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "exercise"
+          }
+        },
+        {
+          "id": "v51-lesson-22-word-3",
+          "english": "stress",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "stress"
+          }
+        },
+        {
+          "id": "v51-lesson-22-word-4",
+          "english": "balance",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "balance"
+          }
+        },
+        {
+          "id": "v51-lesson-22-word-5",
+          "english": "habit",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "habit"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-22-sentences",
+      "type": "sentences",
+      "items": [
+        {
+          "id": "v51-lesson-22-sentence-1",
+          "english": "A healthy habit can change your whole life.",
+          "translation": "العادة الصحية يمكن أن تغيّر حياتك كلها.",
+          "metadata": {}
+        },
+        {
+          "id": "v51-lesson-22-sentence-2",
+          "english": "Regular exercise helps reduce stress.",
+          "translation": "التمرين المنتظم يساعد على تقليل الضغط النفسي.",
+          "metadata": {}
+        },
+        {
+          "id": "v51-lesson-22-sentence-3",
+          "english": "It is important to keep a balance between work and rest.",
+          "translation": "من المهم الحفاظ على توازن بين العمل والراحة.",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-22-exercises",
+      "type": "exercises",
+      "items": [
+        {
+          "id": "v51-lesson-22-question-1",
+          "type": "reading",
+          "prompt": "What did Ahmed start to do?",
+          "answer": "exercise regularly",
+          "options": [
+            "exercise regularly",
+            "change jobs",
+            "travel abroad"
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reading",
+            "rawRow": "Ahmed felt stressed at work. He started to exercise three times a week and to eat healthy food. After a month he felt calm, and he found a better balance in his life.|شعر أحمد بالضغط في العمل. بدأ يتمرن ثلاث مرات أسبوعيًا ويأكل طعامًا صحيًا. بعد شهر شعر بالهدوء ووجد توازنًا أفضل في حياته.|What did Ahmed start to do?|exercise regularly;change jobs;travel abroad|0",
+            "passage": "Ahmed felt stressed at work. He started to exercise three times a week and to eat healthy food. After a month he felt calm, and he found a better balance in his life.",
+            "passageTranslation": "شعر أحمد بالضغط في العمل. بدأ يتمرن ثلاث مرات أسبوعيًا ويأكل طعامًا صحيًا. بعد شهر شعر بالهدوء ووجد توازنًا أفضل في حياته."
+          }
+        },
+        {
+          "id": "v51-lesson-22-question-2",
+          "type": "fill-blank",
+          "prompt": "You should ___ every day.",
+          "answer": "exercise",
+          "options": [
+            "exercise",
+            "exercises",
+            "exercised"
+          ],
+          "correctIndex": 0,
+          "hint": "بعد should نستخدم الفعل الأساسي.",
+          "metadata": {
+            "sourceKind": "fill",
+            "rawRow": "You should ___ every day.|exercise;exercises;exercised|0|بعد should نستخدم الفعل الأساسي."
+          }
+        },
+        {
+          "id": "v51-lesson-22-question-3",
+          "type": "multiple-choice",
+          "prompt": "How do you reduce stress?",
+          "answer": "I walk and sleep well.",
+          "options": [
+            "I walk and sleep well.",
+            "I am a student.",
+            "It is sunny."
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reply",
+            "rawRow": "How do you reduce stress?|I walk and sleep well.;I am a student.;It is sunny.|0"
+          }
+        },
+        {
+          "id": "v51-lesson-22-question-4",
+          "type": "multiple-choice",
+          "prompt": "Good habits keep us ___.",
+          "answer": "healthy",
+          "options": [
+            "healthy",
+            "health",
+            "healthily"
+          ],
+          "correctIndex": 0,
+          "hint": "بعد keep us نحتاج صفة: healthy.",
+          "metadata": {
+            "sourceKind": "vocabulary",
+            "rawRow": "Good habits keep us ___.|healthy;health;healthily|0|بعد keep us نحتاج صفة: healthy."
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceSection": "NU",
+    "sourceIndex": 8,
+    "sourceData": [
+      "Advanced 3: Lifestyle",
+      "متقدم 3: نمط الحياة والصحة",
+      [
+        "healthy|صحي|🥗|/ˈhɛlθi/",
+        "exercise|تمرين|🏋️|/ˈɛksərsaɪz/",
+        "stress|ضغط نفسي|😰|/strɛs/",
+        "balance|توازن|⚖️|/ˈbæləns/",
+        "habit|عادة|🔁|/ˈhæbɪt/"
+      ],
+      [
+        [
+          "A healthy habit can change your whole life.",
+          "العادة الصحية يمكن أن تغيّر حياتك كلها."
+        ],
+        [
+          "Regular exercise helps reduce stress.",
+          "التمرين المنتظم يساعد على تقليل الضغط النفسي."
+        ],
+        [
+          "It is important to keep a balance between work and rest.",
+          "من المهم الحفاظ على توازن بين العمل والراحة."
+        ]
+      ]
+    ],
+    "sourceExerciseRows": [
+      "Ahmed felt stressed at work. He started to exercise three times a week and to eat healthy food. After a month he felt calm, and he found a better balance in his life.|شعر أحمد بالضغط في العمل. بدأ يتمرن ثلاث مرات أسبوعيًا ويأكل طعامًا صحيًا. بعد شهر شعر بالهدوء ووجد توازنًا أفضل في حياته.|What did Ahmed start to do?|exercise regularly;change jobs;travel abroad|0",
+      "You should ___ every day.|exercise;exercises;exercised|0|بعد should نستخدم الفعل الأساسي.",
+      "How do you reduce stress?|I walk and sleep well.;I am a student.;It is sunny.|0",
+      "Good habits keep us ___.|healthy;health;healthily|0|بعد keep us نحتاج صفة: healthy."
+    ]
+  }
+}

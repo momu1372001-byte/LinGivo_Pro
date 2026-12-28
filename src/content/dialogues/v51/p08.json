@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p08",
+  "title": "What Is This?",
+  "level": "A1",
+  "order": 58,
+  "lines": [
+    {
+      "id": "p08-line-1",
+      "speaker": "Teacher",
+      "english": "What is this?",
+      "translation": "ما هذا؟"
+    },
+    {
+      "id": "p08-line-2",
+      "speaker": "Teacher",
+      "english": "It is a book.",
+      "translation": "إنه كتاب."
+    },
+    {
+      "id": "p08-line-3",
+      "speaker": "Teacher",
+      "english": "What color is it?",
+      "translation": "ما لونه؟"
+    },
+    {
+      "id": "p08-line-4",
+      "speaker": "Teacher",
+      "english": "It is red.",
+      "translation": "لونه أحمر."
+    },
+    {
+      "id": "p08-line-5",
+      "speaker": "Teacher",
+      "english": "Is that your bag?",
+      "translation": "هل تلك حقيبتك؟"
+    },
+    {
+      "id": "p08-line-6",
+      "speaker": "Teacher",
+      "english": "Yes, it is my bag.",
+      "translation": "نعم، إنها حقيبتي."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🧑‍🏫",
+    "emoji": "🎨",
+    "arabicTitle": "ما هذا؟",
+    "topicIndex": 0,
+    "topic": "Everyday Interactions",
+    "sourceData": "p08|What Is This?|ما هذا؟|🎨|A1|0|Teacher|🧑‍🏫|What is this?=ما هذا؟|It is a book.=إنه كتاب.|What color is it?=ما لونه؟|It is red.=لونه أحمر.|Is that your bag?=هل تلك حقيبتك؟|Yes, it is my bag.=نعم، إنها حقيبتي."
+  }
+}

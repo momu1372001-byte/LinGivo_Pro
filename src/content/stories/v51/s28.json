@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s28",
+  "title": "Moving to a New City",
+  "level": "B1",
+  "order": 28,
+  "premium": false,
+  "pages": [
+    {
+      "id": "s28-page-1",
+      "text": "Last year, my family moved to a new city because of my father work.",
+      "translation": "في العام الماضي، انتقلت عائلتي إلى مدينة جديدة بسبب عمل والدي."
+    },
+    {
+      "id": "s28-page-2",
+      "text": "At first, everything felt strange, and I missed my old friends.",
+      "translation": "في البداية بدا كل شيء غريبًا واشتقت إلى أصدقائي القدامى."
+    },
+    {
+      "id": "s28-page-3",
+      "text": "The streets were busy, and I often got lost on my way to school.",
+      "translation": "كانت الشوارع مزدحمة وكنت أضيع كثيرًا في طريقي إلى المدرسة."
+    },
+    {
+      "id": "s28-page-4",
+      "text": "Slowly, I joined a football club and met kind classmates.",
+      "translation": "شيئًا فشيئًا، انضممت إلى نادي كرة قدم وتعرفت على زملاء لطفاء."
+    },
+    {
+      "id": "s28-page-5",
+      "text": "Today, I feel that this city is truly my second home.",
+      "translation": "اليوم أشعر أن هذه المدينة هي بيتي الثاني حقًا."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "🏙️",
+    "category": "Life",
+    "color": "#d6e4ff",
+    "sourceData": {
+      "id": "s28",
+      "t": "Moving to a New City",
+      "l": "B1",
+      "g": "Life",
+      "e": "🏙️",
+      "c": "#d6e4ff",
+      "p": [
+        [
+          "Last year, my family moved to a new city because of my father work.",
+          "في العام الماضي، انتقلت عائلتي إلى مدينة جديدة بسبب عمل والدي."
+        ],
+        [
+          "At first, everything felt strange, and I missed my old friends.",
+          "في البداية بدا كل شيء غريبًا واشتقت إلى أصدقائي القدامى."
+        ],
+        [
+          "The streets were busy, and I often got lost on my way to school.",
+          "كانت الشوارع مزدحمة وكنت أضيع كثيرًا في طريقي إلى المدرسة."
+        ],
+        [
+          "Slowly, I joined a football club and met kind classmates.",
+          "شيئًا فشيئًا، انضممت إلى نادي كرة قدم وتعرفت على زملاء لطفاء."
+        ],
+        [
+          "Today, I feel that this city is truly my second home.",
+          "اليوم أشعر أن هذه المدينة هي بيتي الثاني حقًا."
+        ]
+      ]
+    }
+  }
+}

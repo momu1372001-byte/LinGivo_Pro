@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d25",
+  "title": "Airport Check-in",
+  "level": "B1",
+  "order": 25,
+  "lines": [
+    {
+      "id": "d25-line-1",
+      "speaker": "Check-in Agent",
+      "english": "Good morning. May I see your passport?",
+      "translation": "صباح الخير. هل أرى جواز سفرك؟"
+    },
+    {
+      "id": "d25-line-2",
+      "speaker": "Check-in Agent",
+      "english": "Here you go.",
+      "translation": "تفضل."
+    },
+    {
+      "id": "d25-line-3",
+      "speaker": "Check-in Agent",
+      "english": "Are you checking any bags today?",
+      "translation": "هل ستشحن حقائب اليوم؟"
+    },
+    {
+      "id": "d25-line-4",
+      "speaker": "Check-in Agent",
+      "english": "Yes, just this suitcase.",
+      "translation": "نعم، هذه الحقيبة فقط."
+    },
+    {
+      "id": "d25-line-5",
+      "speaker": "Check-in Agent",
+      "english": "Would you prefer a window or an aisle seat?",
+      "translation": "هل تفضل مقعد نافذة أم ممر؟"
+    },
+    {
+      "id": "d25-line-6",
+      "speaker": "Check-in Agent",
+      "english": "A window seat, please.",
+      "translation": "مقعد نافذة من فضلك."
+    },
+    {
+      "id": "d25-line-7",
+      "speaker": "Check-in Agent",
+      "english": "Your flight boards at gate twelve in an hour.",
+      "translation": "رحلتك تصعد من البوابة اثنتي عشرة بعد ساعة."
+    },
+    {
+      "id": "d25-line-8",
+      "speaker": "Check-in Agent",
+      "english": "Perfect. Thank you for your help.",
+      "translation": "ممتاز. شكرًا على مساعدتك."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "ND",
+    "speakerEmoji": "🧑‍✈️",
+    "emoji": "✈️",
+    "topicIndex": 5,
+    "topic": "Travel",
+    "sourceData": [
+      "d25",
+      "Airport Check-in",
+      "✈️",
+      "B1",
+      "Check-in Agent",
+      "🧑‍✈️",
+      [
+        [
+          "Good morning. May I see your passport?",
+          "صباح الخير. هل أرى جواز سفرك؟"
+        ],
+        [
+          "Here you go.",
+          "تفضل."
+        ],
+        [
+          "Are you checking any bags today?",
+          "هل ستشحن حقائب اليوم؟"
+        ],
+        [
+          "Yes, just this suitcase.",
+          "نعم، هذه الحقيبة فقط."
+        ],
+        [
+          "Would you prefer a window or an aisle seat?",
+          "هل تفضل مقعد نافذة أم ممر؟"
+        ],
+        [
+          "A window seat, please.",
+          "مقعد نافذة من فضلك."
+        ],
+        [
+          "Your flight boards at gate twelve in an hour.",
+          "رحلتك تصعد من البوابة اثنتي عشرة بعد ساعة."
+        ],
+        [
+          "Perfect. Thank you for your help.",
+          "ممتاز. شكرًا على مساعدتك."
+        ]
+      ]
+    ]
+  }
+}

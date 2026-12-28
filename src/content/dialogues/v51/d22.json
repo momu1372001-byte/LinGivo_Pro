@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d22",
+  "title": "Complaining About a Product",
+  "level": "B1",
+  "order": 22,
+  "lines": [
+    {
+      "id": "d22-line-1",
+      "speaker": "Support Agent",
+      "english": "Thank you for calling. How can I help you?",
+      "translation": "شكرًا لاتصالك. كيف أساعدك؟"
+    },
+    {
+      "id": "d22-line-2",
+      "speaker": "Support Agent",
+      "english": "I bought a phone last week and it does not work.",
+      "translation": "اشتريت هاتفًا الأسبوع الماضي ولا يعمل."
+    },
+    {
+      "id": "d22-line-3",
+      "speaker": "Support Agent",
+      "english": "I am sorry to hear that. What is the problem exactly?",
+      "translation": "يؤسفني ذلك. ما المشكلة بالضبط؟"
+    },
+    {
+      "id": "d22-line-4",
+      "speaker": "Support Agent",
+      "english": "The screen turns off by itself.",
+      "translation": "الشاشة تنطفئ من تلقاء نفسها."
+    },
+    {
+      "id": "d22-line-5",
+      "speaker": "Support Agent",
+      "english": "Have you tried restarting it?",
+      "translation": "هل جرّبت إعادة تشغيله؟"
+    },
+    {
+      "id": "d22-line-6",
+      "speaker": "Support Agent",
+      "english": "Yes, many times, but nothing changed.",
+      "translation": "نعم، مرات كثيرة، لكن لم يتغير شيء."
+    },
+    {
+      "id": "d22-line-7",
+      "speaker": "Support Agent",
+      "english": "In that case, we can replace it for free.",
+      "translation": "في هذه الحالة يمكننا استبداله مجانًا."
+    },
+    {
+      "id": "d22-line-8",
+      "speaker": "Support Agent",
+      "english": "That would be great. What do I need to do?",
+      "translation": "سيكون ذلك رائعًا. ماذا عليّ أن أفعل؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "ND",
+    "speakerEmoji": "🧑‍💻",
+    "emoji": "🎧",
+    "topicIndex": 2,
+    "topic": "Shopping",
+    "sourceData": [
+      "d22",
+      "Complaining About a Product",
+      "🎧",
+      "B1",
+      "Support Agent",
+      "🧑‍💻",
+      [
+        [
+          "Thank you for calling. How can I help you?",
+          "شكرًا لاتصالك. كيف أساعدك؟"
+        ],
+        [
+          "I bought a phone last week and it does not work.",
+          "اشتريت هاتفًا الأسبوع الماضي ولا يعمل."
+        ],
+        [
+          "I am sorry to hear that. What is the problem exactly?",
+          "يؤسفني ذلك. ما المشكلة بالضبط؟"
+        ],
+        [
+          "The screen turns off by itself.",
+          "الشاشة تنطفئ من تلقاء نفسها."
+        ],
+        [
+          "Have you tried restarting it?",
+          "هل جرّبت إعادة تشغيله؟"
+        ],
+        [
+          "Yes, many times, but nothing changed.",
+          "نعم، مرات كثيرة، لكن لم يتغير شيء."
+        ],
+        [
+          "In that case, we can replace it for free.",
+          "في هذه الحالة يمكننا استبداله مجانًا."
+        ],
+        [
+          "That would be great. What do I need to do?",
+          "سيكون ذلك رائعًا. ماذا عليّ أن أفعل؟"
+        ]
+      ]
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p23",
+  "title": "Making a Complaint",
+  "level": "B1",
+  "order": 73,
+  "lines": [
+    {
+      "id": "p23-line-1",
+      "speaker": "Customer Service",
+      "english": "How can I help you today?",
+      "translation": "كيف يمكنني مساعدتك اليوم؟"
+    },
+    {
+      "id": "p23-line-2",
+      "speaker": "Customer Service",
+      "english": "I bought this laptop last week, and it has stopped working.",
+      "translation": "اشتريت هذا اللابتوب الأسبوع الماضي وقد توقف عن العمل."
+    },
+    {
+      "id": "p23-line-3",
+      "speaker": "Customer Service",
+      "english": "I am sorry to hear that. Do you have the receipt?",
+      "translation": "يؤسفني سماع ذلك. هل لديك الإيصال؟"
+    },
+    {
+      "id": "p23-line-4",
+      "speaker": "Customer Service",
+      "english": "Yes, here it is. I would like a refund or a replacement.",
+      "translation": "نعم، تفضل. أريد استردادًا أو بديلًا."
+    },
+    {
+      "id": "p23-line-5",
+      "speaker": "Customer Service",
+      "english": "I can offer you a replacement right away.",
+      "translation": "يمكنني أن أعرض عليك بديلًا فورًا."
+    },
+    {
+      "id": "p23-line-6",
+      "speaker": "Customer Service",
+      "english": "That would be fine, thank you for your help.",
+      "translation": "هذا مناسب، شكرًا لمساعدتك."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🎧",
+    "emoji": "📣",
+    "arabicTitle": "تقديم شكوى",
+    "topicIndex": 2,
+    "topic": "Shopping",
+    "sourceData": "p23|Making a Complaint|تقديم شكوى|📣|B1|2|Customer Service|🎧|How can I help you today?=كيف يمكنني مساعدتك اليوم؟|I bought this laptop last week, and it has stopped working.=اشتريت هذا اللابتوب الأسبوع الماضي وقد توقف عن العمل.|I am sorry to hear that. Do you have the receipt?=يؤسفني سماع ذلك. هل لديك الإيصال؟|Yes, here it is. I would like a refund or a replacement.=نعم، تفضل. أريد استردادًا أو بديلًا.|I can offer you a replacement right away.=يمكنني أن أعرض عليك بديلًا فورًا.|That would be fine, thank you for your help.=هذا مناسب، شكرًا لمساعدتك."
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "id": "v51-lesson-06",
+  "title": "Unit 6: Numbers",
+  "description": "الوحدة 6: الأرقام",
+  "unitId": "v51-basic",
+  "level": "A1",
+  "order": 6,
+  "steps": [
+    {
+      "id": "v51-lesson-06-vocabulary",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "v51-lesson-06-word-1",
+          "english": "one",
+          "translation": "واحد",
+          "emoji": "1️⃣",
+          "pronunciation": {
+            "ipa": "/wʌn/"
+          },
+          "metadata": {
+            "sourceKey": "one"
+          }
+        },
+        {
+          "id": "v51-lesson-06-word-2",
+          "english": "two",
+          "translation": "اثنان",
+          "emoji": "2️⃣",
+          "pronunciation": {
+            "ipa": "/tuː/"
+          },
+          "metadata": {
+            "sourceKey": "two"
+          }
+        },
+        {
+          "id": "v51-lesson-06-word-3",
+          "english": "three",
+          "translation": "ثلاثة",
+          "emoji": "3️⃣",
+          "pronunciation": {
+            "ipa": "/θriː/"
+          },
+          "metadata": {
+            "sourceKey": "three"
+          }
+        },
+        {
+          "id": "v51-lesson-06-word-4",
+          "english": "four",
+          "translation": "أربعة",
+          "emoji": "4️⃣",
+          "pronunciation": {
+            "ipa": "/fɔːr/"
+          },
+          "metadata": {
+            "sourceKey": "four"
+          }
+        },
+        {
+          "id": "v51-lesson-06-word-5",
+          "english": "five",
+          "translation": "خمسة",
+          "emoji": "5️⃣",
+          "pronunciation": {
+            "ipa": "/faɪv/"
+          },
+          "metadata": {
+            "sourceKey": "five"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-06-sentences",
+      "type": "sentences",
+      "items": [
+        {
+          "id": "v51-lesson-06-sentence-1",
+          "english": "I have two apples.",
+          "translation": "لدي تفاحتان.",
+          "metadata": {
+            "sourceWordTokens": [
+              "I",
+              "have",
+              "two",
+              "apples"
+            ],
+            "sourceDistractors": [
+              "one",
+              "three"
+            ]
+          }
+        },
+        {
+          "id": "v51-lesson-06-sentence-2",
+          "english": "She has three friends.",
+          "translation": "لديها ثلاثة أصدقاء.",
+          "metadata": {
+            "sourceWordTokens": [
+              "She",
+              "has",
+              "three",
+              "friends"
+            ],
+            "sourceDistractors": [
+              "two",
+              "four"
+            ]
+          }
+        },
+        {
+          "id": "v51-lesson-06-sentence-3",
+          "english": "He has one brother and two sisters.",
+          "translation": "لديه أخ واحد وأختان.",
+          "metadata": {
+            "sourceWordTokens": [
+              "He",
+              "has",
+              "one",
+              "brother",
+              "and",
+              "two",
+              "sisters"
+            ],
+            "sourceDistractors": [
+              "three",
+              "four"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-06-exercises",
+      "type": "exercises",
+      "items": [
+        {
+          "id": "v51-lesson-06-question-1",
+          "type": "reading",
+          "prompt": "How many sisters?",
+          "answer": "three",
+          "options": [
+            "three",
+            "two",
+            "five"
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reading",
+            "rawRow": "I have two brothers and three sisters. We are five in the family.|لدي أخوان وثلاث أخوات. نحن خمسة في العائلة.|How many sisters?|three;two;five|0",
+            "passage": "I have two brothers and three sisters. We are five in the family.",
+            "passageTranslation": "لدي أخوان وثلاث أخوات. نحن خمسة في العائلة."
+          }
+        },
+        {
+          "id": "v51-lesson-06-question-2",
+          "type": "fill-blank",
+          "prompt": "One, two, ___, four.",
+          "answer": "three",
+          "options": [
+            "three",
+            "five",
+            "six"
+          ],
+          "correctIndex": 0,
+          "hint": "الترتيب: واحد، اثنان، ثلاثة.",
+          "metadata": {
+            "sourceKind": "fill",
+            "rawRow": "One, two, ___, four.|three;five;six|0|الترتيب: واحد، اثنان، ثلاثة."
+          }
+        },
+        {
+          "id": "v51-lesson-06-question-3",
+          "type": "multiple-choice",
+          "prompt": "How many apples?",
+          "answer": "Five apples.",
+          "options": [
+            "Five apples.",
+            "Yes, I am.",
+            "In Egypt."
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reply",
+            "rawRow": "How many apples?|Five apples.;Yes, I am.;In Egypt.|0"
+          }
+        },
+        {
+          "id": "v51-lesson-06-question-4",
+          "type": "multiple-choice",
+          "prompt": "Three plus two is ___.",
+          "answer": "five",
+          "options": [
+            "five",
+            "four",
+            "one"
+          ],
+          "correctIndex": 0,
+          "hint": "3 + 2 = 5.",
+          "metadata": {
+            "sourceKind": "vocabulary",
+            "rawRow": "Three plus two is ___.|five;four;one|0|3 + 2 = 5."
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceSection": "L",
+    "sourceIndex": 5,
+    "sourceData": {
+      "t": "Unit 6: Numbers",
+      "a": "الوحدة 6: الأرقام",
+      "w": [
+        "one",
+        "two",
+        "three",
+        "four",
+        "five"
+      ],
+      "s": [
+        [
+          "I have two apples.",
+          "لدي تفاحتان.",
+          [
+            "I",
+            "have",
+            "two",
+            "apples"
+          ],
+          [
+            "one",
+            "three"
+          ]
+        ],
+        [
+          "She has three friends.",
+          "لديها ثلاثة أصدقاء.",
+          [
+            "She",
+            "has",
+            "three",
+            "friends"
+          ],
+          [
+            "two",
+            "four"
+          ]
+        ],
+        [
+          "He has one brother and two sisters.",
+          "لديه أخ واحد وأختان.",
+          [
+            "He",
+            "has",
+            "one",
+            "brother",
+            "and",
+            "two",
+            "sisters"
+          ],
+          [
+            "three",
+            "four"
+          ]
+        ]
+      ]
+    },
+    "sourceExerciseRows": [
+      "I have two brothers and three sisters. We are five in the family.|لدي أخوان وثلاث أخوات. نحن خمسة في العائلة.|How many sisters?|three;two;five|0",
+      "One, two, ___, four.|three;five;six|0|الترتيب: واحد، اثنان، ثلاثة.",
+      "How many apples?|Five apples.;Yes, I am.;In Egypt.|0",
+      "Three plus two is ___.|five;four;one|0|3 + 2 = 5."
+    ]
+  }
+}

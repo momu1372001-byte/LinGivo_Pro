@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d21",
+  "title": "At the Bank",
+  "level": "A2",
+  "order": 21,
+  "lines": [
+    {
+      "id": "d21-line-1",
+      "speaker": "Clerk",
+      "english": "Good morning. What can I do for you?",
+      "translation": "صباح الخير. ماذا أفعل لك؟"
+    },
+    {
+      "id": "d21-line-2",
+      "speaker": "Clerk",
+      "english": "I want to open a bank account.",
+      "translation": "أريد فتح حساب بنكي."
+    },
+    {
+      "id": "d21-line-3",
+      "speaker": "Clerk",
+      "english": "Do you have your ID card?",
+      "translation": "هل معك بطاقة الهوية؟"
+    },
+    {
+      "id": "d21-line-4",
+      "speaker": "Clerk",
+      "english": "Yes, here it is.",
+      "translation": "نعم، تفضل."
+    },
+    {
+      "id": "d21-line-5",
+      "speaker": "Clerk",
+      "english": "Please fill in this form.",
+      "translation": "من فضلك املأ هذا النموذج."
+    },
+    {
+      "id": "d21-line-6",
+      "speaker": "Clerk",
+      "english": "Should I write my phone number?",
+      "translation": "هل أكتب رقم هاتفي؟"
+    },
+    {
+      "id": "d21-line-7",
+      "speaker": "Clerk",
+      "english": "Yes, and your address, please.",
+      "translation": "نعم، وعنوانك من فضلك."
+    },
+    {
+      "id": "d21-line-8",
+      "speaker": "Clerk",
+      "english": "Done. When can I get my card?",
+      "translation": "انتهيت. متى أستلم بطاقتي؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "ND",
+    "speakerEmoji": "🧑‍💻",
+    "emoji": "🏦",
+    "topicIndex": 0,
+    "topic": "Everyday Interactions",
+    "sourceData": [
+      "d21",
+      "At the Bank",
+      "🏦",
+      "A2",
+      "Clerk",
+      "🧑‍💻",
+      [
+        [
+          "Good morning. What can I do for you?",
+          "صباح الخير. ماذا أفعل لك؟"
+        ],
+        [
+          "I want to open a bank account.",
+          "أريد فتح حساب بنكي."
+        ],
+        [
+          "Do you have your ID card?",
+          "هل معك بطاقة الهوية؟"
+        ],
+        [
+          "Yes, here it is.",
+          "نعم، تفضل."
+        ],
+        [
+          "Please fill in this form.",
+          "من فضلك املأ هذا النموذج."
+        ],
+        [
+          "Should I write my phone number?",
+          "هل أكتب رقم هاتفي؟"
+        ],
+        [
+          "Yes, and your address, please.",
+          "نعم، وعنوانك من فضلك."
+        ],
+        [
+          "Done. When can I get my card?",
+          "انتهيت. متى أستلم بطاقتي؟"
+        ]
+      ]
+    ]
+  }
+}

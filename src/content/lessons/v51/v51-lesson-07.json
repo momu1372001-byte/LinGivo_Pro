@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "id": "v51-lesson-07",
+  "title": "Unit 7: Places",
+  "description": "الوحدة 7: الأماكن",
+  "unitId": "v51-basic",
+  "level": "A1",
+  "order": 7,
+  "steps": [
+    {
+      "id": "v51-lesson-07-vocabulary",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "v51-lesson-07-word-1",
+          "english": "home",
+          "translation": "منزل",
+          "emoji": "🏠",
+          "pronunciation": {
+            "ipa": "/hoʊm/"
+          },
+          "metadata": {
+            "sourceKey": "home"
+          }
+        },
+        {
+          "id": "v51-lesson-07-word-2",
+          "english": "school",
+          "translation": "مدرسة",
+          "emoji": "🏫",
+          "pronunciation": {
+            "ipa": "/skuːl/"
+          },
+          "metadata": {
+            "sourceKey": "school"
+          }
+        },
+        {
+          "id": "v51-lesson-07-word-3",
+          "english": "market",
+          "translation": "سوق",
+          "emoji": "🛒",
+          "pronunciation": {
+            "ipa": "/ˈmɑːrkɪt/"
+          },
+          "metadata": {
+            "sourceKey": "market"
+          }
+        },
+        {
+          "id": "v51-lesson-07-word-4",
+          "english": "city",
+          "translation": "مدينة",
+          "emoji": "🏙️",
+          "pronunciation": {
+            "ipa": "/ˈsɪti/"
+          },
+          "metadata": {
+            "sourceKey": "city"
+          }
+        },
+        {
+          "id": "v51-lesson-07-word-5",
+          "english": "go",
+          "translation": "يذهب",
+          "emoji": "🚶",
+          "pronunciation": {
+            "ipa": "/ɡoʊ/"
+          },
+          "metadata": {
+            "sourceKey": "go"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-07-sentences",
+      "type": "sentences",
+      "items": [
+        {
+          "id": "v51-lesson-07-sentence-1",
+          "english": "I go to school.",
+          "translation": "أذهب إلى المدرسة.",
+          "metadata": {
+            "sourceWordTokens": [
+              "I",
+              "go",
+              "to",
+              "school"
+            ],
+            "sourceDistractors": [
+              "home",
+              "market"
+            ]
+          }
+        },
+        {
+          "id": "v51-lesson-07-sentence-2",
+          "english": "My home is in the city.",
+          "translation": "منزلي في المدينة.",
+          "metadata": {
+            "sourceWordTokens": [
+              "My",
+              "home",
+              "is",
+              "in",
+              "the",
+              "city"
+            ],
+            "sourceDistractors": [
+              "school",
+              "market"
+            ]
+          }
+        },
+        {
+          "id": "v51-lesson-07-sentence-3",
+          "english": "We go to the market together.",
+          "translation": "نذهب إلى السوق معًا.",
+          "metadata": {
+            "sourceWordTokens": [
+              "We",
+              "go",
+              "to",
+              "the",
+              "market",
+              "together"
+            ],
+            "sourceDistractors": [
+              "home",
+              "city"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-07-exercises",
+      "type": "exercises",
+      "items": [
+        {
+          "id": "v51-lesson-07-question-1",
+          "type": "reading",
+          "prompt": "Where do they go after school?",
+          "answer": "the market",
+          "options": [
+            "the market",
+            "the city",
+            "the hotel"
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reading",
+            "rawRow": "I go to school every day. After school I go to the market with my mother. Then we go home.|أذهب إلى المدرسة كل يوم. بعد المدرسة أذهب إلى السوق مع أمي. ثم نذهب إلى البيت.|Where do they go after school?|the market;the city;the hotel|0",
+            "passage": "I go to school every day. After school I go to the market with my mother. Then we go home.",
+            "passageTranslation": "أذهب إلى المدرسة كل يوم. بعد المدرسة أذهب إلى السوق مع أمي. ثم نذهب إلى البيت."
+          }
+        },
+        {
+          "id": "v51-lesson-07-question-2",
+          "type": "fill-blank",
+          "prompt": "I go ___ school.",
+          "answer": "to",
+          "options": [
+            "to",
+            "at",
+            "is"
+          ],
+          "correctIndex": 0,
+          "hint": "نقول go to + مكان.",
+          "metadata": {
+            "sourceKind": "fill",
+            "rawRow": "I go ___ school.|to;at;is|0|نقول go to + مكان."
+          }
+        },
+        {
+          "id": "v51-lesson-07-question-3",
+          "type": "multiple-choice",
+          "prompt": "Where do you go?",
+          "answer": "I go to school.",
+          "options": [
+            "I go to school.",
+            "I am red.",
+            "It is hot."
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reply",
+            "rawRow": "Where do you go?|I go to school.;I am red.;It is hot.|0"
+          }
+        },
+        {
+          "id": "v51-lesson-07-question-4",
+          "type": "multiple-choice",
+          "prompt": "We study at ___.",
+          "answer": "school",
+          "options": [
+            "school",
+            "market",
+            "hotel"
+          ],
+          "correctIndex": 0,
+          "hint": "school = مدرسة.",
+          "metadata": {
+            "sourceKind": "vocabulary",
+            "rawRow": "We study at ___.|school;market;hotel|0|school = مدرسة."
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceSection": "L",
+    "sourceIndex": 6,
+    "sourceData": {
+      "t": "Unit 7: Places",
+      "a": "الوحدة 7: الأماكن",
+      "w": [
+        "home",
+        "school",
+        "market",
+        "city",
+        "go"
+      ],
+      "s": [
+        [
+          "I go to school.",
+          "أذهب إلى المدرسة.",
+          [
+            "I",
+            "go",
+            "to",
+            "school"
+          ],
+          [
+            "home",
+            "market"
+          ]
+        ],
+        [
+          "My home is in the city.",
+          "منزلي في المدينة.",
+          [
+            "My",
+            "home",
+            "is",
+            "in",
+            "the",
+            "city"
+          ],
+          [
+            "school",
+            "market"
+          ]
+        ],
+        [
+          "We go to the market together.",
+          "نذهب إلى السوق معًا.",
+          [
+            "We",
+            "go",
+            "to",
+            "the",
+            "market",
+            "together"
+          ],
+          [
+            "home",
+            "city"
+          ]
+        ]
+      ]
+    },
+    "sourceExerciseRows": [
+      "I go to school every day. After school I go to the market with my mother. Then we go home.|أذهب إلى المدرسة كل يوم. بعد المدرسة أذهب إلى السوق مع أمي. ثم نذهب إلى البيت.|Where do they go after school?|the market;the city;the hotel|0",
+      "I go ___ school.|to;at;is|0|نقول go to + مكان.",
+      "Where do you go?|I go to school.;I am red.;It is hot.|0",
+      "We study at ___.|school;market;hotel|0|school = مدرسة."
+    ]
+  }
+}

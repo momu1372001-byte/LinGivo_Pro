@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s26",
+  "title": "A Walk in the Park",
+  "level": "A1",
+  "order": 26,
+  "premium": false,
+  "pages": [
+    {
+      "id": "s26-page-1",
+      "text": "The park is green and quiet.",
+      "translation": "الحديقة خضراء وهادئة."
+    },
+    {
+      "id": "s26-page-2",
+      "text": "I walk with my friend Sam.",
+      "translation": "أمشي مع صديقي سام."
+    },
+    {
+      "id": "s26-page-3",
+      "text": "We see ducks near the lake.",
+      "translation": "نرى بطًّا قرب البحيرة."
+    },
+    {
+      "id": "s26-page-4",
+      "text": "The sun is warm and the sky is blue.",
+      "translation": "الشمس دافئة والسماء زرقاء."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "🌳",
+    "category": "Nature",
+    "color": "#d7f3e6",
+    "sourceData": {
+      "id": "s26",
+      "t": "A Walk in the Park",
+      "l": "A1",
+      "g": "Nature",
+      "e": "🌳",
+      "c": "#d7f3e6",
+      "p": [
+        [
+          "The park is green and quiet.",
+          "الحديقة خضراء وهادئة."
+        ],
+        [
+          "I walk with my friend Sam.",
+          "أمشي مع صديقي سام."
+        ],
+        [
+          "We see ducks near the lake.",
+          "نرى بطًّا قرب البحيرة."
+        ],
+        [
+          "The sun is warm and the sky is blue.",
+          "الشمس دافئة والسماء زرقاء."
+        ]
+      ]
+    }
+  }
+}

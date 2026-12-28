@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "id": "v51-lesson-20",
+  "title": "Advanced 1: Environment",
+  "description": "متقدم 1: البيئة",
+  "unitId": "v51-advanced",
+  "level": "B1",
+  "order": 20,
+  "steps": [
+    {
+      "id": "v51-lesson-20-vocabulary",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "v51-lesson-20-word-1",
+          "english": "environment",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "environment"
+          }
+        },
+        {
+          "id": "v51-lesson-20-word-2",
+          "english": "pollution",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "pollution"
+          }
+        },
+        {
+          "id": "v51-lesson-20-word-3",
+          "english": "recycle",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "recycle"
+          }
+        },
+        {
+          "id": "v51-lesson-20-word-4",
+          "english": "energy",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "energy"
+          }
+        },
+        {
+          "id": "v51-lesson-20-word-5",
+          "english": "climate",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "climate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-20-sentences",
+      "type": "sentences",
+      "items": [
+        {
+          "id": "v51-lesson-20-sentence-1",
+          "english": "We must protect the environment for future generations.",
+          "translation": "يجب أن نحمي البيئة للأجيال القادمة.",
+          "metadata": {}
+        },
+        {
+          "id": "v51-lesson-20-sentence-2",
+          "english": "Pollution is a serious problem in big cities.",
+          "translation": "التلوث مشكلة خطيرة في المدن الكبيرة.",
+          "metadata": {}
+        },
+        {
+          "id": "v51-lesson-20-sentence-3",
+          "english": "Recycling and saving energy can reduce climate change.",
+          "translation": "إعادة التدوير وتوفير الطاقة يمكن أن يقللا تغيّر المناخ.",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-20-exercises",
+      "type": "exercises",
+      "items": [
+        {
+          "id": "v51-lesson-20-question-1",
+          "type": "reading",
+          "prompt": "What does the mayor want?",
+          "answer": "people to recycle",
+          "options": [
+            "people to recycle",
+            "more cars",
+            "more factories"
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reading",
+            "rawRow": "Our city has a pollution problem. Cars make the air dirty. The mayor wants people to recycle and use less energy to protect the environment.|مدينتنا فيها مشكلة تلوث. السيارات تجعل الهواء ملوثًا. يريد العمدة من الناس إعادة التدوير واستخدام طاقة أقل لحماية البيئة.|What does the mayor want?|people to recycle;more cars;more factories|0",
+            "passage": "Our city has a pollution problem. Cars make the air dirty. The mayor wants people to recycle and use less energy to protect the environment.",
+            "passageTranslation": "مدينتنا فيها مشكلة تلوث. السيارات تجعل الهواء ملوثًا. يريد العمدة من الناس إعادة التدوير واستخدام طاقة أقل لحماية البيئة."
+          }
+        },
+        {
+          "id": "v51-lesson-20-question-2",
+          "type": "fill-blank",
+          "prompt": "We should ___ plastic.",
+          "answer": "recycle",
+          "options": [
+            "recycle",
+            "recycled",
+            "recycling"
+          ],
+          "correctIndex": 0,
+          "hint": "بعد should يأتي الفعل الأساسي.",
+          "metadata": {
+            "sourceKind": "fill",
+            "rawRow": "We should ___ plastic.|recycle;recycled;recycling|0|بعد should يأتي الفعل الأساسي."
+          }
+        },
+        {
+          "id": "v51-lesson-20-question-3",
+          "type": "multiple-choice",
+          "prompt": "How can we protect the environment?",
+          "answer": "We can recycle and save energy.",
+          "options": [
+            "We can recycle and save energy.",
+            "We can buy a ticket.",
+            "We can watch a movie."
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reply",
+            "rawRow": "How can we protect the environment?|We can recycle and save energy.;We can buy a ticket.;We can watch a movie.|0"
+          }
+        },
+        {
+          "id": "v51-lesson-20-question-4",
+          "type": "multiple-choice",
+          "prompt": "Solar ___ is clean and free.",
+          "answer": "energy",
+          "options": [
+            "energy",
+            "pollution",
+            "stress"
+          ],
+          "correctIndex": 0,
+          "hint": "energy = طاقة.",
+          "metadata": {
+            "sourceKind": "vocabulary",
+            "rawRow": "Solar ___ is clean and free.|energy;pollution;stress|0|energy = طاقة."
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceSection": "NU",
+    "sourceIndex": 6,
+    "sourceData": [
+      "Advanced 1: Environment",
+      "متقدم 1: البيئة",
+      [
+        "environment|البيئة|🌍|/ɪnˈvaɪrənmənt/",
+        "pollution|التلوث|🏭|/pəˈluːʃən/",
+        "recycle|يعيد التدوير|♻️|/riːˈsaɪkəl/",
+        "energy|طاقة|⚡|/ˈɛnərdʒi/",
+        "climate|مناخ|🌡️|/ˈklaɪmət/"
+      ],
+      [
+        [
+          "We must protect the environment for future generations.",
+          "يجب أن نحمي البيئة للأجيال القادمة."
+        ],
+        [
+          "Pollution is a serious problem in big cities.",
+          "التلوث مشكلة خطيرة في المدن الكبيرة."
+        ],
+        [
+          "Recycling and saving energy can reduce climate change.",
+          "إعادة التدوير وتوفير الطاقة يمكن أن يقللا تغيّر المناخ."
+        ]
+      ]
+    ],
+    "sourceExerciseRows": [
+      "Our city has a pollution problem. Cars make the air dirty. The mayor wants people to recycle and use less energy to protect the environment.|مدينتنا فيها مشكلة تلوث. السيارات تجعل الهواء ملوثًا. يريد العمدة من الناس إعادة التدوير واستخدام طاقة أقل لحماية البيئة.|What does the mayor want?|people to recycle;more cars;more factories|0",
+      "We should ___ plastic.|recycle;recycled;recycling|0|بعد should يأتي الفعل الأساسي.",
+      "How can we protect the environment?|We can recycle and save energy.;We can buy a ticket.;We can watch a movie.|0",
+      "Solar ___ is clean and free.|energy;pollution;stress|0|energy = طاقة."
+    ]
+  }
+}

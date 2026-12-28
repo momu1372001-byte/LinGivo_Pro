@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s12",
+  "title": "My Morning",
+  "level": "A1",
+  "order": 12,
+  "premium": false,
+  "pages": [
+    {
+      "id": "s12-page-1",
+      "text": "I wake up at seven.",
+      "translation": "أستيقظ في السابعة."
+    },
+    {
+      "id": "s12-page-2",
+      "text": "I wash my face.",
+      "translation": "أغسل وجهي."
+    },
+    {
+      "id": "s12-page-3",
+      "text": "I eat bread and drink tea.",
+      "translation": "آكل الخبز وأشرب الشاي."
+    },
+    {
+      "id": "s12-page-4",
+      "text": "Then I go to school.",
+      "translation": "ثم أذهب إلى المدرسة."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "🌅",
+    "category": "Daily Life",
+    "color": "#fff0c9",
+    "sourceData": {
+      "id": "s12",
+      "t": "My Morning",
+      "l": "A1",
+      "g": "Daily Life",
+      "e": "🌅",
+      "c": "#fff0c9",
+      "p": [
+        [
+          "I wake up at seven.",
+          "أستيقظ في السابعة."
+        ],
+        [
+          "I wash my face.",
+          "أغسل وجهي."
+        ],
+        [
+          "I eat bread and drink tea.",
+          "آكل الخبز وأشرب الشاي."
+        ],
+        [
+          "Then I go to school.",
+          "ثم أذهب إلى المدرسة."
+        ]
+      ]
+    }
+  }
+}

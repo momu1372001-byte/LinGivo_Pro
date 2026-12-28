@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "id": "v51-lesson-09",
+  "title": "Unit 9: Weather",
+  "description": "الوحدة 9: الطقس",
+  "unitId": "v51-basic",
+  "level": "A1",
+  "order": 9,
+  "steps": [
+    {
+      "id": "v51-lesson-09-vocabulary",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "v51-lesson-09-word-1",
+          "english": "sun",
+          "translation": "شمس",
+          "emoji": "☀️",
+          "pronunciation": {
+            "ipa": "/sʌn/"
+          },
+          "metadata": {
+            "sourceKey": "sun"
+          }
+        },
+        {
+          "id": "v51-lesson-09-word-2",
+          "english": "rain",
+          "translation": "مطر",
+          "emoji": "🌧️",
+          "pronunciation": {
+            "ipa": "/reɪn/"
+          },
+          "metadata": {
+            "sourceKey": "rain"
+          }
+        },
+        {
+          "id": "v51-lesson-09-word-3",
+          "english": "hot",
+          "translation": "حار",
+          "emoji": "🥵",
+          "pronunciation": {
+            "ipa": "/hɑːt/"
+          },
+          "metadata": {
+            "sourceKey": "hot"
+          }
+        },
+        {
+          "id": "v51-lesson-09-word-4",
+          "english": "cold",
+          "translation": "بارد",
+          "emoji": "🥶",
+          "pronunciation": {
+            "ipa": "/koʊld/"
+          },
+          "metadata": {
+            "sourceKey": "cold"
+          }
+        },
+        {
+          "id": "v51-lesson-09-word-5",
+          "english": "today",
+          "translation": "اليوم",
+          "emoji": "📅",
+          "pronunciation": {
+            "ipa": "/təˈdeɪ/"
+          },
+          "metadata": {
+            "sourceKey": "today"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-09-sentences",
+      "type": "sentences",
+      "items": [
+        {
+          "id": "v51-lesson-09-sentence-1",
+          "english": "The sun is hot today.",
+          "translation": "الشمس حارة اليوم.",
+          "metadata": {
+            "sourceWordTokens": [
+              "The",
+              "sun",
+              "is",
+              "hot",
+              "today"
+            ],
+            "sourceDistractors": [
+              "rain",
+              "cold"
+            ]
+          }
+        },
+        {
+          "id": "v51-lesson-09-sentence-2",
+          "english": "I do not like the rain.",
+          "translation": "لا أحب المطر.",
+          "metadata": {
+            "sourceWordTokens": [
+              "I",
+              "do",
+              "not",
+              "like",
+              "the",
+              "rain"
+            ],
+            "sourceDistractors": [
+              "sun",
+              "want"
+            ]
+          }
+        },
+        {
+          "id": "v51-lesson-09-sentence-3",
+          "english": "Today is a cold day.",
+          "translation": "اليوم يوم بارد.",
+          "metadata": {
+            "sourceWordTokens": [
+              "Today",
+              "is",
+              "a",
+              "cold",
+              "day"
+            ],
+            "sourceDistractors": [
+              "hot",
+              "the"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-09-exercises",
+      "type": "exercises",
+      "items": [
+        {
+          "id": "v51-lesson-09-question-1",
+          "type": "reading",
+          "prompt": "How is the weather today?",
+          "answer": "hot",
+          "options": [
+            "hot",
+            "cold",
+            "rainy"
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reading",
+            "rawRow": "Today is hot and sunny. Tomorrow it will rain and it will be cold.|اليوم حار ومشمس. غدًا سيمطر وسيكون باردًا.|How is the weather today?|hot;cold;rainy|0",
+            "passage": "Today is hot and sunny. Tomorrow it will rain and it will be cold.",
+            "passageTranslation": "اليوم حار ومشمس. غدًا سيمطر وسيكون باردًا."
+          }
+        },
+        {
+          "id": "v51-lesson-09-question-2",
+          "type": "fill-blank",
+          "prompt": "It is ___ today.",
+          "answer": "hot",
+          "options": [
+            "hot",
+            "hand",
+            "head"
+          ],
+          "correctIndex": 0,
+          "hint": "hot = حار.",
+          "metadata": {
+            "sourceKind": "fill",
+            "rawRow": "It is ___ today.|hot;hand;head|0|hot = حار."
+          }
+        },
+        {
+          "id": "v51-lesson-09-question-3",
+          "type": "multiple-choice",
+          "prompt": "How is the weather?",
+          "answer": "It is sunny.",
+          "options": [
+            "It is sunny.",
+            "I am a doctor.",
+            "I like coffee."
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reply",
+            "rawRow": "How is the weather?|It is sunny.;I am a doctor.;I like coffee.|0"
+          }
+        },
+        {
+          "id": "v51-lesson-09-question-4",
+          "type": "multiple-choice",
+          "prompt": "We need an umbrella when it ___.",
+          "answer": "rains",
+          "options": [
+            "rains",
+            "sun",
+            "hot"
+          ],
+          "correctIndex": 0,
+          "hint": "rains = يمطر.",
+          "metadata": {
+            "sourceKind": "vocabulary",
+            "rawRow": "We need an umbrella when it ___.|rains;sun;hot|0|rains = يمطر."
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceSection": "L",
+    "sourceIndex": 8,
+    "sourceData": {
+      "t": "Unit 9: Weather",
+      "a": "الوحدة 9: الطقس",
+      "w": [
+        "sun",
+        "rain",
+        "hot",
+        "cold",
+        "today"
+      ],
+      "s": [
+        [
+          "The sun is hot today.",
+          "الشمس حارة اليوم.",
+          [
+            "The",
+            "sun",
+            "is",
+            "hot",
+            "today"
+          ],
+          [
+            "rain",
+            "cold"
+          ]
+        ],
+        [
+          "I do not like the rain.",
+          "لا أحب المطر.",
+          [
+            "I",
+            "do",
+            "not",
+            "like",
+            "the",
+            "rain"
+          ],
+          [
+            "sun",
+            "want"
+          ]
+        ],
+        [
+          "Today is a cold day.",
+          "اليوم يوم بارد.",
+          [
+            "Today",
+            "is",
+            "a",
+            "cold",
+            "day"
+          ],
+          [
+            "hot",
+            "the"
+          ]
+        ]
+      ]
+    },
+    "sourceExerciseRows": [
+      "Today is hot and sunny. Tomorrow it will rain and it will be cold.|اليوم حار ومشمس. غدًا سيمطر وسيكون باردًا.|How is the weather today?|hot;cold;rainy|0",
+      "It is ___ today.|hot;hand;head|0|hot = حار.",
+      "How is the weather?|It is sunny.;I am a doctor.;I like coffee.|0",
+      "We need an umbrella when it ___.|rains;sun;hot|0|rains = يمطر."
+    ]
+  }
+}

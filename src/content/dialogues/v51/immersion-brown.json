@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-brown",
+  "title": "مقابلة عمل مع Mr. Brown",
+  "level": "B1",
+  "order": 1002,
+  "lines": [
+    {
+      "id": "brown-turn-1",
+      "speaker": "Mr. Brown",
+      "english": "Good morning. Please have a seat. Can you tell me a little about yourself?",
+      "translation": "صباح الخير. تفضل بالجلوس. هل تحدثني قليلًا عن نفسك؟"
+    },
+    {
+      "id": "brown-turn-2",
+      "speaker": "Mr. Brown",
+      "english": "Why do you want to work for our company?",
+      "translation": "لماذا تريد العمل في شركتنا؟"
+    },
+    {
+      "id": "brown-turn-3",
+      "speaker": "Mr. Brown",
+      "english": "What would you say is your biggest strength?",
+      "translation": "ما أكبر نقطة قوة لديك؟"
+    },
+    {
+      "id": "brown-turn-4",
+      "speaker": "Mr. Brown",
+      "english": "And what is a weakness that you are working on?",
+      "translation": "وما نقطة الضعف التي تعمل على تحسينها؟"
+    },
+    {
+      "id": "brown-turn-5",
+      "speaker": "Mr. Brown",
+      "english": "Can you describe a difficult situation you handled?",
+      "translation": "هل تصف موقفًا صعبًا تعاملت معه؟"
+    },
+    {
+      "id": "brown-turn-6",
+      "speaker": "Mr. Brown",
+      "english": "Do you have any questions for me?",
+      "translation": "هل لديك أسئلة لي؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Mr. Brown",
+      "e": "👨‍💼",
+      "p": 0.7,
+      "t": "مقابلة عمل مع Mr. Brown",
+      "d": "B1 · 6 أسئلة · رسمي",
+      "c": "#d6e4ff",
+      "end": [
+        "Thank you for your time. We will be in touch soon. Goodbye!",
+        "شكرًا لوقتك. سنتواصل معك قريبًا. وداعًا!"
+      ],
+      "T": [
+        [
+          "Good morning. Please have a seat. Can you tell me a little about yourself?",
+          "صباح الخير. تفضل بالجلوس. هل تحدثني قليلًا عن نفسك؟",
+          [
+            [
+              "I am a hard working person with three years of experience.",
+              "أنا شخص مجتهد ولدي ثلاث سنوات خبرة."
+            ],
+            [
+              "I graduated last year and I am looking for my first job.",
+              "تخرجت العام الماضي وأبحث عن أول وظيفة."
+            ],
+            [
+              "I am a team player and I enjoy learning new things.",
+              "أحب العمل الجماعي وتعلم الجديد."
+            ]
+          ],
+          [
+            [
+              "experience|year",
+              "That is a solid background."
+            ],
+            [
+              "graduat|first job",
+              "Everyone starts somewhere, and fresh energy is valuable."
+            ]
+          ]
+        ],
+        [
+          "Why do you want to work for our company?",
+          "لماذا تريد العمل في شركتنا؟",
+          [
+            [
+              "I admire your products and your team.",
+              "أُعجب بمنتجاتكم وفريقكم."
+            ],
+            [
+              "I think I can grow and learn here.",
+              "أعتقد أنني أستطيع النمو والتعلم هنا."
+            ],
+            [
+              "Your company has a great reputation.",
+              "شركتكم ذات سمعة ممتازة."
+            ]
+          ],
+          [
+            [
+              "admire|product",
+              "Thank you, we work very hard on them."
+            ],
+            [
+              "grow|learn",
+              "We value people who want to develop."
+            ],
+            [
+              "reputation",
+              "We are proud of our reputation."
+            ]
+          ]
+        ],
+        [
+          "What would you say is your biggest strength?",
+          "ما أكبر نقطة قوة لديك؟",
+          [
+            [
+              "I am very organized and I meet deadlines.",
+              "أنا منظم جدًا وألتزم بالمواعيد."
+            ],
+            [
+              "I solve problems calmly under pressure.",
+              "أحل المشكلات بهدوء تحت الضغط."
+            ],
+            [
+              "I communicate clearly with other people.",
+              "أتواصل بوضوح مع الآخرين."
+            ]
+          ],
+          [
+            [
+              "organi|deadline",
+              "Being organized is essential here."
+            ],
+            [
+              "problem|pressure|calm",
+              "Staying calm is a rare skill."
+            ],
+            [
+              "communicat",
+              "Good communication solves half of our problems."
+            ]
+          ]
+        ],
+        [
+          "And what is a weakness that you are working on?",
+          "وما نقطة الضعف التي تعمل على تحسينها؟",
+          [
+            [
+              "Sometimes I focus too much on small details.",
+              "أحيانًا أركز كثيرًا على التفاصيل الصغيرة."
+            ],
+            [
+              "I used to be shy, but I am improving.",
+              "كنت خجولًا، لكنني أتحسن."
+            ],
+            [
+              "I am learning to ask for help sooner.",
+              "أتعلم طلب المساعدة مبكرًا."
+            ]
+          ],
+          [
+            [
+              "detail",
+              "Attention to detail can be useful too."
+            ],
+            [
+              "shy",
+              "It takes courage to improve."
+            ],
+            [
+              "help",
+              "Asking for help is a sign of maturity."
+            ]
+          ]
+        ],
+        [
+          "Can you describe a difficult situation you handled?",
+          "هل تصف موقفًا صعبًا تعاملت معه؟",
+          [
+            [
+              "Once I led a group project when our leader left.",
+              "ذات مرة قدت مشروعًا جماعيًا عندما غادر قائدنا."
+            ],
+            [
+              "We had a tight deadline, so I planned every step.",
+              "كان الموعد ضيقًا فخططت لكل خطوة."
+            ],
+            [
+              "A customer was angry, and I listened and fixed the problem.",
+              "كان عميل غاضبًا فاستمعت له وحللت المشكلة."
+            ]
+          ],
+          [
+            [
+              "led|lead|project",
+              "Taking the lead is impressive."
+            ],
+            [
+              "deadline|plan",
+              "Good planning makes a big difference."
+            ],
+            [
+              "customer|angry",
+              "Listening is the best way to calm people."
+            ]
+          ]
+        ],
+        [
+          "Do you have any questions for me?",
+          "هل لديك أسئلة لي؟",
+          [
+            [
+              "What does a typical day look like here?",
+              "كيف يبدو اليوم المعتاد هنا؟"
+            ],
+            [
+              "Are there opportunities for training?",
+              "هل توجد فرص للتدريب؟"
+            ],
+            [
+              "When can I expect to hear from you?",
+              "متى أتوقع أن تتواصلوا معي؟"
+            ]
+          ],
+          [
+            [
+              "day",
+              "Busy, but friendly and full of teamwork."
+            ],
+            [
+              "train|opportunit",
+              "Yes, we offer courses every year."
+            ],
+            [
+              "hear|when",
+              "We will contact you within a week."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

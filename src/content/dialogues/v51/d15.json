@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d15",
+  "title": "At the Pet Shop",
+  "level": "A1",
+  "order": 15,
+  "lines": [
+    {
+      "id": "d15-line-1",
+      "speaker": "Shopkeeper",
+      "english": "Welcome! Can I help you?",
+      "translation": "أهلًا! هل أساعدك؟"
+    },
+    {
+      "id": "d15-line-2",
+      "speaker": "Shopkeeper",
+      "english": "I want a small dog.",
+      "translation": "أريد كلبًا صغيرًا."
+    },
+    {
+      "id": "d15-line-3",
+      "speaker": "Shopkeeper",
+      "english": "This one is only two months old.",
+      "translation": "هذا عمره شهران فقط."
+    },
+    {
+      "id": "d15-line-4",
+      "speaker": "Shopkeeper",
+      "english": "He is so cute! What does he eat?",
+      "translation": "إنه لطيف جدًا! ماذا يأكل؟"
+    },
+    {
+      "id": "d15-line-5",
+      "speaker": "Shopkeeper",
+      "english": "He eats milk and soft food.",
+      "translation": "يأكل الحليب والطعام الطري."
+    },
+    {
+      "id": "d15-line-6",
+      "speaker": "Shopkeeper",
+      "english": "I will take him. Thank you!",
+      "translation": "سآخذه. شكرًا لك!"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "ND",
+    "speakerEmoji": "🧑‍🦰",
+    "emoji": "🐶",
+    "topicIndex": 7,
+    "topic": "Home Life",
+    "sourceData": [
+      "d15",
+      "At the Pet Shop",
+      "🐶",
+      "A1",
+      "Shopkeeper",
+      "🧑‍🦰",
+      [
+        [
+          "Welcome! Can I help you?",
+          "أهلًا! هل أساعدك؟"
+        ],
+        [
+          "I want a small dog.",
+          "أريد كلبًا صغيرًا."
+        ],
+        [
+          "This one is only two months old.",
+          "هذا عمره شهران فقط."
+        ],
+        [
+          "He is so cute! What does he eat?",
+          "إنه لطيف جدًا! ماذا يأكل؟"
+        ],
+        [
+          "He eats milk and soft food.",
+          "يأكل الحليب والطعام الطري."
+        ],
+        [
+          "I will take him. Thank you!",
+          "سآخذه. شكرًا لك!"
+        ]
+      ]
+    ]
+  }
+}

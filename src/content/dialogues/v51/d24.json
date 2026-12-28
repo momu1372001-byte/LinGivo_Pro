@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d24",
+  "title": "Meeting a New Colleague",
+  "level": "B1",
+  "order": 24,
+  "lines": [
+    {
+      "id": "d24-line-1",
+      "speaker": "Colleague",
+      "english": "Hi, you must be the new employee. Welcome!",
+      "translation": "مرحبًا، لا بد أنك الموظف الجديد. أهلًا بك!"
+    },
+    {
+      "id": "d24-line-2",
+      "speaker": "Colleague",
+      "english": "Thank you. I am glad to be here.",
+      "translation": "شكرًا. يسعدني وجودي هنا."
+    },
+    {
+      "id": "d24-line-3",
+      "speaker": "Colleague",
+      "english": "Have you worked in this field before?",
+      "translation": "هل عملت في هذا المجال من قبل؟"
+    },
+    {
+      "id": "d24-line-4",
+      "speaker": "Colleague",
+      "english": "Yes, I worked in marketing for two years.",
+      "translation": "نعم، عملت في التسويق لمدة سنتين."
+    },
+    {
+      "id": "d24-line-5",
+      "speaker": "Colleague",
+      "english": "Great. If you need anything, just ask me.",
+      "translation": "رائع. إن احتجت شيئًا فاسألني."
+    },
+    {
+      "id": "d24-line-6",
+      "speaker": "Colleague",
+      "english": "I appreciate it. Where can I find the manager?",
+      "translation": "أقدّر ذلك. أين أجد المدير؟"
+    },
+    {
+      "id": "d24-line-7",
+      "speaker": "Colleague",
+      "english": "His office is at the end of the corridor.",
+      "translation": "مكتبه في نهاية الممر."
+    },
+    {
+      "id": "d24-line-8",
+      "speaker": "Colleague",
+      "english": "Thanks a lot. See you at lunch?",
+      "translation": "شكرًا جزيلًا. نلتقي على الغداء؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "ND",
+    "speakerEmoji": "🧑‍💼",
+    "emoji": "💼",
+    "topicIndex": 1,
+    "topic": "Workplace Interactions",
+    "sourceData": [
+      "d24",
+      "Meeting a New Colleague",
+      "💼",
+      "B1",
+      "Colleague",
+      "🧑‍💼",
+      [
+        [
+          "Hi, you must be the new employee. Welcome!",
+          "مرحبًا، لا بد أنك الموظف الجديد. أهلًا بك!"
+        ],
+        [
+          "Thank you. I am glad to be here.",
+          "شكرًا. يسعدني وجودي هنا."
+        ],
+        [
+          "Have you worked in this field before?",
+          "هل عملت في هذا المجال من قبل؟"
+        ],
+        [
+          "Yes, I worked in marketing for two years.",
+          "نعم، عملت في التسويق لمدة سنتين."
+        ],
+        [
+          "Great. If you need anything, just ask me.",
+          "رائع. إن احتجت شيئًا فاسألني."
+        ],
+        [
+          "I appreciate it. Where can I find the manager?",
+          "أقدّر ذلك. أين أجد المدير؟"
+        ],
+        [
+          "His office is at the end of the corridor.",
+          "مكتبه في نهاية الممر."
+        ],
+        [
+          "Thanks a lot. See you at lunch?",
+          "شكرًا جزيلًا. نلتقي على الغداء؟"
+        ]
+      ]
+    ]
+  }
+}

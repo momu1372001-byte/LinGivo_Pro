@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s23",
+  "title": "The Power of Habits",
+  "level": "B2",
+  "order": 23,
+  "premium": false,
+  "pages": [
+    {
+      "id": "s23-page-1",
+      "text": "Our daily lives are shaped by habits far more than we usually admit.",
+      "translation": "تتشكل حياتنا اليومية بالعادات أكثر بكثير مما نعترف عادةً."
+    },
+    {
+      "id": "s23-page-2",
+      "text": "Whether we brush our teeth or check our phones, we often act without thinking.",
+      "translation": "سواء نظّفنا أسناننا أو تفقدنا هواتفنا، فإننا غالبًا نتصرف دون تفكير."
+    },
+    {
+      "id": "s23-page-3",
+      "text": "Researchers say that a habit begins with a signal, followed by an action and a reward.",
+      "translation": "يقول الباحثون إن العادة تبدأ بإشارة، يتبعها فعل ثم مكافأة."
+    },
+    {
+      "id": "s23-page-4",
+      "text": "If we understand this cycle, we can change our behavior more easily.",
+      "translation": "إذا فهمنا هذه الدورة، يمكننا تغيير سلوكنا بسهولة أكبر."
+    },
+    {
+      "id": "s23-page-5",
+      "text": "For example, instead of eating sweets after dinner, you could drink warm tea.",
+      "translation": "على سبيل المثال، بدلًا من أكل الحلوى بعد العشاء، يمكنك شرب شاي دافئ."
+    },
+    {
+      "id": "s23-page-6",
+      "text": "The signal remains the same, but the action and the reward become healthier.",
+      "translation": "تبقى الإشارة نفسها، لكن الفعل والمكافأة يصبحان أكثر صحة."
+    },
+    {
+      "id": "s23-page-7",
+      "text": "It is also wise to start with very small changes that feel almost effortless.",
+      "translation": "ومن الحكمة أيضًا أن نبدأ بتغييرات صغيرة جدًا تبدو سهلة تقريبًا."
+    },
+    {
+      "id": "s23-page-8",
+      "text": "Over time, these tiny steps accumulate and produce remarkable results.",
+      "translation": "مع مرور الوقت، تتراكم هذه الخطوات الصغيرة وتحقق نتائج لافتة."
+    },
+    {
+      "id": "s23-page-9",
+      "text": "Patience is essential, because real change rarely happens overnight.",
+      "translation": "الصبر ضروري، لأن التغيير الحقيقي نادرًا ما يحدث بين ليلة وضحاها."
+    },
+    {
+      "id": "s23-page-10",
+      "text": "In the end, we do not become what we want, but what we repeatedly do.",
+      "translation": "في النهاية، لا نصبح ما نريد، بل ما نفعله مرارًا."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "🔁",
+    "category": "Self-Development",
+    "color": "#fff0c9",
+    "sourceData": {
+      "id": "s23",
+      "t": "The Power of Habits",
+      "l": "B2",
+      "g": "Self-Development",
+      "e": "🔁",
+      "c": "#fff0c9",
+      "p": [
+        [
+          "Our daily lives are shaped by habits far more than we usually admit.",
+          "تتشكل حياتنا اليومية بالعادات أكثر بكثير مما نعترف عادةً."
+        ],
+        [
+          "Whether we brush our teeth or check our phones, we often act without thinking.",
+          "سواء نظّفنا أسناننا أو تفقدنا هواتفنا، فإننا غالبًا نتصرف دون تفكير."
+        ],
+        [
+          "Researchers say that a habit begins with a signal, followed by an action and a reward.",
+          "يقول الباحثون إن العادة تبدأ بإشارة، يتبعها فعل ثم مكافأة."
+        ],
+        [
+          "If we understand this cycle, we can change our behavior more easily.",
+          "إذا فهمنا هذه الدورة، يمكننا تغيير سلوكنا بسهولة أكبر."
+        ],
+        [
+          "For example, instead of eating sweets after dinner, you could drink warm tea.",
+          "على سبيل المثال، بدلًا من أكل الحلوى بعد العشاء، يمكنك شرب شاي دافئ."
+        ],
+        [
+          "The signal remains the same, but the action and the reward become healthier.",
+          "تبقى الإشارة نفسها، لكن الفعل والمكافأة يصبحان أكثر صحة."
+        ],
+        [
+          "It is also wise to start with very small changes that feel almost effortless.",
+          "ومن الحكمة أيضًا أن نبدأ بتغييرات صغيرة جدًا تبدو سهلة تقريبًا."
+        ],
+        [
+          "Over time, these tiny steps accumulate and produce remarkable results.",
+          "مع مرور الوقت، تتراكم هذه الخطوات الصغيرة وتحقق نتائج لافتة."
+        ],
+        [
+          "Patience is essential, because real change rarely happens overnight.",
+          "الصبر ضروري، لأن التغيير الحقيقي نادرًا ما يحدث بين ليلة وضحاها."
+        ],
+        [
+          "In the end, we do not become what we want, but what we repeatedly do.",
+          "في النهاية، لا نصبح ما نريد، بل ما نفعله مرارًا."
+        ]
+      ]
+    }
+  }
+}

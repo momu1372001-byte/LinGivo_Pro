@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d11",
+  "title": "Buying Fruit",
+  "level": "A1",
+  "order": 11,
+  "lines": [
+    {
+      "id": "d11-line-1",
+      "speaker": "Seller",
+      "english": "Hello! What do you want?",
+      "translation": "مرحبًا! ماذا تريد؟"
+    },
+    {
+      "id": "d11-line-2",
+      "speaker": "Seller",
+      "english": "I want some apples.",
+      "translation": "أريد بعض التفاح."
+    },
+    {
+      "id": "d11-line-3",
+      "speaker": "Seller",
+      "english": "How many apples?",
+      "translation": "كم تفاحة؟"
+    },
+    {
+      "id": "d11-line-4",
+      "speaker": "Seller",
+      "english": "Five apples, please.",
+      "translation": "خمس تفاحات من فضلك."
+    },
+    {
+      "id": "d11-line-5",
+      "speaker": "Seller",
+      "english": "Here you are. Five pounds.",
+      "translation": "تفضل. خمسة جنيهات."
+    },
+    {
+      "id": "d11-line-6",
+      "speaker": "Seller",
+      "english": "Thank you. Goodbye!",
+      "translation": "شكرًا لك. إلى اللقاء!"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "ND",
+    "speakerEmoji": "👨‍🌾",
+    "emoji": "🍎",
+    "topicIndex": 2,
+    "topic": "Shopping",
+    "sourceData": [
+      "d11",
+      "Buying Fruit",
+      "🍎",
+      "A1",
+      "Seller",
+      "👨‍🌾",
+      [
+        [
+          "Hello! What do you want?",
+          "مرحبًا! ماذا تريد؟"
+        ],
+        [
+          "I want some apples.",
+          "أريد بعض التفاح."
+        ],
+        [
+          "How many apples?",
+          "كم تفاحة؟"
+        ],
+        [
+          "Five apples, please.",
+          "خمس تفاحات من فضلك."
+        ],
+        [
+          "Here you are. Five pounds.",
+          "تفضل. خمسة جنيهات."
+        ],
+        [
+          "Thank you. Goodbye!",
+          "شكرًا لك. إلى اللقاء!"
+        ]
+      ]
+    ]
+  }
+}

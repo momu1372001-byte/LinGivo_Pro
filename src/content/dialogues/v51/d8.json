@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d8",
+  "title": "Checking in at the hotel",
+  "level": "A1",
+  "order": 8,
+  "lines": [
+    {
+      "id": "d8-line-1",
+      "speaker": "Receptionist",
+      "english": "Good evening. I have a reservation under Ali.",
+      "translation": "مساء الخير. لدي حجز باسم علي."
+    },
+    {
+      "id": "d8-line-2",
+      "speaker": "Receptionist",
+      "english": "Welcome, Mr. Ali. How many nights?",
+      "translation": "أهلًا بك سيد علي. كم ليلة؟"
+    },
+    {
+      "id": "d8-line-3",
+      "speaker": "Receptionist",
+      "english": "Three nights, please.",
+      "translation": "ثلاث ليالٍ من فضلك."
+    },
+    {
+      "id": "d8-line-4",
+      "speaker": "Receptionist",
+      "english": "Your room is on the second floor.",
+      "translation": "غرفتك في الطابق الثاني."
+    },
+    {
+      "id": "d8-line-5",
+      "speaker": "Receptionist",
+      "english": "Is breakfast included in the price?",
+      "translation": "هل الفطور مشمول في السعر؟"
+    },
+    {
+      "id": "d8-line-6",
+      "speaker": "Receptionist",
+      "english": "Yes, it is served from seven to ten.",
+      "translation": "نعم، يُقدَّم من السابعة حتى العاشرة."
+    },
+    {
+      "id": "d8-line-7",
+      "speaker": "Receptionist",
+      "english": "Great. Can I have the key, please?",
+      "translation": "رائع. هل أستطيع أخذ المفتاح من فضلك؟"
+    },
+    {
+      "id": "d8-line-8",
+      "speaker": "Receptionist",
+      "english": "Of course. Enjoy your stay!",
+      "translation": "بالتأكيد. أتمنى لك إقامة طيبة!"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "IMM",
+    "speakerEmoji": "🛎️",
+    "emoji": "🏨",
+    "topicIndex": 5,
+    "topic": "Travel",
+    "sourceData": {
+      "id": "d8",
+      "t": "Checking in at the hotel",
+      "e": "🏨",
+      "l": "A2",
+      "d": [
+        [
+          "Good evening. I have a reservation under Ali.",
+          "مساء الخير. لدي حجز باسم علي."
+        ],
+        [
+          "Welcome, Mr. Ali. How many nights?",
+          "أهلًا بك سيد علي. كم ليلة؟"
+        ],
+        [
+          "Three nights, please.",
+          "ثلاث ليالٍ من فضلك."
+        ],
+        [
+          "Your room is on the second floor.",
+          "غرفتك في الطابق الثاني."
+        ],
+        [
+          "Is breakfast included in the price?",
+          "هل الفطور مشمول في السعر؟"
+        ],
+        [
+          "Yes, it is served from seven to ten.",
+          "نعم، يُقدَّم من السابعة حتى العاشرة."
+        ],
+        [
+          "Great. Can I have the key, please?",
+          "رائع. هل أستطيع أخذ المفتاح من فضلك؟"
+        ],
+        [
+          "Of course. Enjoy your stay!",
+          "بالتأكيد. أتمنى لك إقامة طيبة!"
+        ]
+      ]
+    }
+  }
+}

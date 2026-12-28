@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p24",
+  "title": "Giving Advice",
+  "level": "B1",
+  "order": 74,
+  "lines": [
+    {
+      "id": "p24-line-1",
+      "speaker": "Friend",
+      "english": "I cannot sleep well these days.",
+      "translation": "لا أستطيع النوم جيدًا هذه الأيام."
+    },
+    {
+      "id": "p24-line-2",
+      "speaker": "Friend",
+      "english": "You should avoid coffee in the evening.",
+      "translation": "عليك تجنّب القهوة في المساء."
+    },
+    {
+      "id": "p24-line-3",
+      "speaker": "Friend",
+      "english": "I already do. I think I am stressed about work.",
+      "translation": "أفعل ذلك أصلًا. أظن أنني متوتر بسبب العمل."
+    },
+    {
+      "id": "p24-line-4",
+      "speaker": "Friend",
+      "english": "If I were you, I would take a short break.",
+      "translation": "لو كنت مكانك لأخذت استراحة قصيرة."
+    },
+    {
+      "id": "p24-line-5",
+      "speaker": "Friend",
+      "english": "That is a good idea. Maybe I should go for walks.",
+      "translation": "فكرة جيدة. ربما عليّ أن أخرج للمشي."
+    },
+    {
+      "id": "p24-line-6",
+      "speaker": "Friend",
+      "english": "Yes, and try to go to bed at the same time every night.",
+      "translation": "نعم، وحاول النوم في الوقت نفسه كل ليلة."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🙂",
+    "emoji": "💡",
+    "arabicTitle": "تقديم النصائح",
+    "topicIndex": 6,
+    "topic": "Health & Sickness",
+    "sourceData": "p24|Giving Advice|تقديم النصائح|💡|B1|6|Friend|🙂|I cannot sleep well these days.=لا أستطيع النوم جيدًا هذه الأيام.|You should avoid coffee in the evening.=عليك تجنّب القهوة في المساء.|I already do. I think I am stressed about work.=أفعل ذلك أصلًا. أظن أنني متوتر بسبب العمل.|If I were you, I would take a short break.=لو كنت مكانك لأخذت استراحة قصيرة.|That is a good idea. Maybe I should go for walks.=فكرة جيدة. ربما عليّ أن أخرج للمشي.|Yes, and try to go to bed at the same time every night.=نعم، وحاول النوم في الوقت نفسه كل ليلة."
+  }
+}

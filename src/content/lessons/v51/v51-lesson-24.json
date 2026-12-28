@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "id": "v51-lesson-24",
+  "title": "Advanced 5: Business",
+  "description": "متقدم 5: الأعمال والاقتصاد",
+  "unitId": "v51-advanced",
+  "level": "B1",
+  "order": 24,
+  "steps": [
+    {
+      "id": "v51-lesson-24-vocabulary",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "v51-lesson-24-word-1",
+          "english": "business",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "business"
+          }
+        },
+        {
+          "id": "v51-lesson-24-word-2",
+          "english": "economy",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "economy"
+          }
+        },
+        {
+          "id": "v51-lesson-24-word-3",
+          "english": "customer",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "customer"
+          }
+        },
+        {
+          "id": "v51-lesson-24-word-4",
+          "english": "profit",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "profit"
+          }
+        },
+        {
+          "id": "v51-lesson-24-word-5",
+          "english": "invest",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "invest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-24-sentences",
+      "type": "sentences",
+      "items": [
+        {
+          "id": "v51-lesson-24-sentence-1",
+          "english": "The economy affects every business in the country.",
+          "translation": "الاقتصاد يؤثر على كل عمل تجاري في البلد.",
+          "metadata": {}
+        },
+        {
+          "id": "v51-lesson-24-sentence-2",
+          "english": "A good company always listens to its customers.",
+          "translation": "الشركة الجيدة تستمع دائمًا إلى عملائها.",
+          "metadata": {}
+        },
+        {
+          "id": "v51-lesson-24-sentence-3",
+          "english": "Smart people invest their money to make a profit.",
+          "translation": "الأذكياء يستثمرون أموالهم لتحقيق ربح.",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-24-exercises",
+      "type": "exercises",
+      "items": [
+        {
+          "id": "v51-lesson-24-question-1",
+          "type": "reading",
+          "prompt": "What does Lina do with her profit?",
+          "answer": "she invests it",
+          "options": [
+            "she invests it",
+            "she spends it all",
+            "she hides it"
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reading",
+            "rawRow": "Lina started a small business. At first the profit was low, but good service attracted more customers. Now she invests her profit to grow the company.|بدأت لينا عملًا تجاريًا صغيرًا. في البداية كان الربح قليلًا لكن الخدمة الجيدة جذبت عملاء أكثر. الآن تستثمر أرباحها لتنمية الشركة.|What does Lina do with her profit?|she invests it;she spends it all;she hides it|0",
+            "passage": "Lina started a small business. At first the profit was low, but good service attracted more customers. Now she invests her profit to grow the company.",
+            "passageTranslation": "بدأت لينا عملًا تجاريًا صغيرًا. في البداية كان الربح قليلًا لكن الخدمة الجيدة جذبت عملاء أكثر. الآن تستثمر أرباحها لتنمية الشركة."
+          }
+        },
+        {
+          "id": "v51-lesson-24-question-2",
+          "type": "fill-blank",
+          "prompt": "A good company ___ its customers.",
+          "answer": "listens to",
+          "options": [
+            "listens to",
+            "listen",
+            "listening"
+          ],
+          "correctIndex": 0,
+          "hint": "الفاعل مفرد فنضيف s: listens to.",
+          "metadata": {
+            "sourceKind": "fill",
+            "rawRow": "A good company ___ its customers.|listens to;listen;listening|0|الفاعل مفرد فنضيف s: listens to."
+          }
+        },
+        {
+          "id": "v51-lesson-24-question-3",
+          "type": "multiple-choice",
+          "prompt": "Why is the economy important?",
+          "answer": "It affects jobs and prices.",
+          "options": [
+            "It affects jobs and prices.",
+            "It is red and big.",
+            "I like music."
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reply",
+            "rawRow": "Why is the economy important?|It affects jobs and prices.;It is red and big.;I like music.|0"
+          }
+        },
+        {
+          "id": "v51-lesson-24-question-4",
+          "type": "multiple-choice",
+          "prompt": "If you invest wisely, you can make a ___.",
+          "answer": "profit",
+          "options": [
+            "profit",
+            "customer",
+            "habit"
+          ],
+          "correctIndex": 0,
+          "hint": "make a profit = تحقق ربحًا.",
+          "metadata": {
+            "sourceKind": "vocabulary",
+            "rawRow": "If you invest wisely, you can make a ___.|profit;customer;habit|0|make a profit = تحقق ربحًا."
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceSection": "NU",
+    "sourceIndex": 10,
+    "sourceData": [
+      "Advanced 5: Business",
+      "متقدم 5: الأعمال والاقتصاد",
+      [
+        "business|عمل تجاري|🏪|/ˈbɪznəs/",
+        "economy|الاقتصاد|📊|/ɪˈkɑːnəmi/",
+        "customer|عميل|🙋|/ˈkʌstəmər/",
+        "profit|ربح|💹|/ˈprɑːfɪt/",
+        "invest|يستثمر|🏦|/ɪnˈvɛst/"
+      ],
+      [
+        [
+          "The economy affects every business in the country.",
+          "الاقتصاد يؤثر على كل عمل تجاري في البلد."
+        ],
+        [
+          "A good company always listens to its customers.",
+          "الشركة الجيدة تستمع دائمًا إلى عملائها."
+        ],
+        [
+          "Smart people invest their money to make a profit.",
+          "الأذكياء يستثمرون أموالهم لتحقيق ربح."
+        ]
+      ]
+    ],
+    "sourceExerciseRows": [
+      "Lina started a small business. At first the profit was low, but good service attracted more customers. Now she invests her profit to grow the company.|بدأت لينا عملًا تجاريًا صغيرًا. في البداية كان الربح قليلًا لكن الخدمة الجيدة جذبت عملاء أكثر. الآن تستثمر أرباحها لتنمية الشركة.|What does Lina do with her profit?|she invests it;she spends it all;she hides it|0",
+      "A good company ___ its customers.|listens to;listen;listening|0|الفاعل مفرد فنضيف s: listens to.",
+      "Why is the economy important?|It affects jobs and prices.;It is red and big.;I like music.|0",
+      "If you invest wisely, you can make a ___.|profit;customer;habit|0|make a profit = تحقق ربحًا."
+    ]
+  }
+}

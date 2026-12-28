@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d31",
+  "title": "Discussing the News",
+  "level": "B2",
+  "order": 31,
+  "lines": [
+    {
+      "id": "d31-line-1",
+      "speaker": "Colleague",
+      "english": "Did you read the article about remote work?",
+      "translation": "هل قرأت المقال عن العمل عن بُعد؟"
+    },
+    {
+      "id": "d31-line-2",
+      "speaker": "Colleague",
+      "english": "Yes, it argues that productivity actually increases at home.",
+      "translation": "نعم، يرى أن الإنتاجية ترتفع فعلًا في المنزل."
+    },
+    {
+      "id": "d31-line-3",
+      "speaker": "Colleague",
+      "english": "I am not convinced. Many people feel isolated when they work alone.",
+      "translation": "لست مقتنعًا. كثيرون يشعرون بالعزلة عند العمل وحدهم."
+    },
+    {
+      "id": "d31-line-4",
+      "speaker": "Colleague",
+      "english": "That is a fair point, although a hybrid model might solve the problem.",
+      "translation": "هذه نقطة وجيهة، رغم أن النموذج المختلط قد يحل المشكلة."
+    },
+    {
+      "id": "d31-line-5",
+      "speaker": "Colleague",
+      "english": "Perhaps, but it depends on how companies organize the schedule.",
+      "translation": "ربما، لكن ذلك يعتمد على كيفية تنظيم الشركات للجدول."
+    },
+    {
+      "id": "d31-line-6",
+      "speaker": "Colleague",
+      "english": "Exactly. Flexibility only works when expectations are clear.",
+      "translation": "تمامًا. المرونة لا تنجح إلا حين تكون التوقعات واضحة."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "N",
+    "speakerEmoji": "🧑‍💼",
+    "emoji": "📰",
+    "topicIndex": 8,
+    "topic": "Leisure & Entertainment",
+    "sourceData": [
+      "d31",
+      "Discussing the News",
+      "📰",
+      "B2",
+      8,
+      "Colleague",
+      "🧑‍💼",
+      [
+        [
+          "Did you read the article about remote work?",
+          "هل قرأت المقال عن العمل عن بُعد؟"
+        ],
+        [
+          "Yes, it argues that productivity actually increases at home.",
+          "نعم، يرى أن الإنتاجية ترتفع فعلًا في المنزل."
+        ],
+        [
+          "I am not convinced. Many people feel isolated when they work alone.",
+          "لست مقتنعًا. كثيرون يشعرون بالعزلة عند العمل وحدهم."
+        ],
+        [
+          "That is a fair point, although a hybrid model might solve the problem.",
+          "هذه نقطة وجيهة، رغم أن النموذج المختلط قد يحل المشكلة."
+        ],
+        [
+          "Perhaps, but it depends on how companies organize the schedule.",
+          "ربما، لكن ذلك يعتمد على كيفية تنظيم الشركات للجدول."
+        ],
+        [
+          "Exactly. Flexibility only works when expectations are clear.",
+          "تمامًا. المرونة لا تنجح إلا حين تكون التوقعات واضحة."
+        ]
+      ]
+    ]
+  }
+}

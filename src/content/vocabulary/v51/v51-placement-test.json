@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "type": "vocabulary-pack",
+  "id": "v51-placement-test",
+  "title": "اختبار تحديد المستوى",
+  "level": "A1",
+  "order": 14,
+  "words": [],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "kind": "placement-test",
+    "questions": [
+      {
+        "id": "placement-1",
+        "prompt": "I ___ from Egypt.",
+        "options": [
+          "am",
+          "is",
+          "are"
+        ],
+        "correctIndex": 0,
+        "correctAnswer": "am"
+      },
+      {
+        "id": "placement-2",
+        "prompt": "___ you have a brother?",
+        "options": [
+          "Do",
+          "Does",
+          "Is"
+        ],
+        "correctIndex": 0,
+        "correctAnswer": "Do"
+      },
+      {
+        "id": "placement-3",
+        "prompt": "Yesterday I ___ to the market.",
+        "options": [
+          "go",
+          "went",
+          "gone"
+        ],
+        "correctIndex": 1,
+        "correctAnswer": "went"
+      },
+      {
+        "id": "placement-4",
+        "prompt": "This phone is ___ than that one.",
+        "options": [
+          "cheap",
+          "cheaper",
+          "cheapest"
+        ],
+        "correctIndex": 1,
+        "correctAnswer": "cheaper"
+      },
+      {
+        "id": "placement-5",
+        "prompt": "I have lived here ___ 2019.",
+        "options": [
+          "for",
+          "since",
+          "from"
+        ],
+        "correctIndex": 1,
+        "correctAnswer": "since"
+      },
+      {
+        "id": "placement-6",
+        "prompt": "You ___ see a doctor if you feel sick.",
+        "options": [
+          "should",
+          "must to",
+          "can to"
+        ],
+        "correctIndex": 0,
+        "correctAnswer": "should"
+      },
+      {
+        "id": "placement-7",
+        "prompt": "If I ___ more time, I would learn French.",
+        "options": [
+          "have",
+          "had",
+          "will have"
+        ],
+        "correctIndex": 1,
+        "correctAnswer": "had"
+      },
+      {
+        "id": "placement-8",
+        "prompt": "He said he ___ call me later.",
+        "options": [
+          "will",
+          "would",
+          "is"
+        ],
+        "correctIndex": 1,
+        "correctAnswer": "would"
+      },
+      {
+        "id": "placement-9",
+        "prompt": "Rarely ___ such a beautiful view.",
+        "options": [
+          "have I seen",
+          "I have seen",
+          "I saw"
+        ],
+        "correctIndex": 0,
+        "correctAnswer": "have I seen"
+      },
+      {
+        "id": "placement-10",
+        "prompt": "The proposal, ___ was widely criticized, was withdrawn.",
+        "options": [
+          "which",
+          "that",
+          "what"
+        ],
+        "correctIndex": 0,
+        "correctAnswer": "which"
+      }
+    ],
+    "sourceData": [
+      [
+        "I ___ from Egypt.",
+        "am|is|are",
+        0
+      ],
+      [
+        "___ you have a brother?",
+        "Do|Does|Is",
+        0
+      ],
+      [
+        "Yesterday I ___ to the market.",
+        "go|went|gone",
+        1
+      ],
+      [
+        "This phone is ___ than that one.",
+        "cheap|cheaper|cheapest",
+        1
+      ],
+      [
+        "I have lived here ___ 2019.",
+        "for|since|from",
+        1
+      ],
+      [
+        "You ___ see a doctor if you feel sick.",
+        "should|must to|can to",
+        0
+      ],
+      [
+        "If I ___ more time, I would learn French.",
+        "have|had|will have",
+        1
+      ],
+      [
+        "He said he ___ call me later.",
+        "will|would|is",
+        1
+      ],
+      [
+        "Rarely ___ such a beautiful view.",
+        "have I seen|I have seen|I saw",
+        0
+      ],
+      [
+        "The proposal, ___ was widely criticized, was withdrawn.",
+        "which|that|what",
+        0
+      ]
+    ]
+  }
+}

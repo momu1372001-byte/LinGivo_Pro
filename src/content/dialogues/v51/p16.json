@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p16",
+  "title": "Hobbies and Free Time",
+  "level": "A2",
+  "order": 66,
+  "lines": [
+    {
+      "id": "p16-line-1",
+      "speaker": "Friend",
+      "english": "What do you do in your free time?",
+      "translation": "ماذا تفعل في وقت فراغك؟"
+    },
+    {
+      "id": "p16-line-2",
+      "speaker": "Friend",
+      "english": "I usually play football with my friends.",
+      "translation": "عادةً ألعب كرة القدم مع أصدقائي."
+    },
+    {
+      "id": "p16-line-3",
+      "speaker": "Friend",
+      "english": "How often do you play?",
+      "translation": "كم مرة تلعب؟"
+    },
+    {
+      "id": "p16-line-4",
+      "speaker": "Friend",
+      "english": "Twice a week, on Tuesday and Friday.",
+      "translation": "مرتين أسبوعيًا، الثلاثاء والجمعة."
+    },
+    {
+      "id": "p16-line-5",
+      "speaker": "Friend",
+      "english": "Do you have any other hobbies?",
+      "translation": "هل لديك هوايات أخرى؟"
+    },
+    {
+      "id": "p16-line-6",
+      "speaker": "Friend",
+      "english": "Yes, I enjoy reading and drawing.",
+      "translation": "نعم، أستمتع بالقراءة والرسم."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🙂",
+    "emoji": "🎸",
+    "arabicTitle": "الهوايات ووقت الفراغ",
+    "topicIndex": 8,
+    "topic": "Leisure & Entertainment",
+    "sourceData": "p16|Hobbies and Free Time|الهوايات ووقت الفراغ|🎸|A2|8|Friend|🙂|What do you do in your free time?=ماذا تفعل في وقت فراغك؟|I usually play football with my friends.=عادةً ألعب كرة القدم مع أصدقائي.|How often do you play?=كم مرة تلعب؟|Twice a week, on Tuesday and Friday.=مرتين أسبوعيًا، الثلاثاء والجمعة.|Do you have any other hobbies?=هل لديك هوايات أخرى؟|Yes, I enjoy reading and drawing.=نعم، أستمتع بالقراءة والرسم."
+  }
+}

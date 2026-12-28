@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s2",
+  "title": "A New Job",
+  "level": "A2",
+  "order": 2,
+  "premium": false,
+  "pages": [
+    {
+      "id": "s2-page-1",
+      "text": "Today is my first day at work.",
+      "translation": "اليوم هو أول يوم لي في العمل."
+    },
+    {
+      "id": "s2-page-2",
+      "text": "My new boss is very kind.",
+      "translation": "مديري الجديد لطيف جدًا."
+    },
+    {
+      "id": "s2-page-3",
+      "text": "I like my new job.",
+      "translation": "أحب وظيفتي الجديدة."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "💻",
+    "color": "#ffe7c9",
+    "sourceData": {
+      "id": "s2",
+      "t": "A New Job",
+      "l": "A2",
+      "e": "💻",
+      "c": "#ffe7c9",
+      "p": [
+        [
+          "Today is my first day at work.",
+          "اليوم هو أول يوم لي في العمل."
+        ],
+        [
+          "My new boss is very kind.",
+          "مديري الجديد لطيف جدًا."
+        ],
+        [
+          "I like my new job.",
+          "أحب وظيفتي الجديدة."
+        ]
+      ]
+    }
+  }
+}

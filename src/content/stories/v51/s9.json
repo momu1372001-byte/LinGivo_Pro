@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s9",
+  "title": "A Rainy Day",
+  "level": "A2",
+  "order": 9,
+  "premium": false,
+  "pages": [
+    {
+      "id": "s9-page-1",
+      "text": "It is a rainy day in the city.",
+      "translation": "إنه يوم ماطر في المدينة."
+    },
+    {
+      "id": "s9-page-2",
+      "text": "I do not go out today.",
+      "translation": "لا أخرج اليوم."
+    },
+    {
+      "id": "s9-page-3",
+      "text": "I stay at home with my family.",
+      "translation": "أبقى في المنزل مع عائلتي."
+    },
+    {
+      "id": "s9-page-4",
+      "text": "My mother makes hot coffee for us.",
+      "translation": "أمي تصنع لنا قهوة ساخنة."
+    },
+    {
+      "id": "s9-page-5",
+      "text": "We watch a movie and listen to music.",
+      "translation": "نشاهد فيلمًا ونستمع إلى الموسيقى."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "🌧️",
+    "color": "#d6e8ff",
+    "sourceData": {
+      "id": "s9",
+      "t": "A Rainy Day",
+      "l": "A2",
+      "e": "🌧️",
+      "c": "#d6e8ff",
+      "p": [
+        [
+          "It is a rainy day in the city.",
+          "إنه يوم ماطر في المدينة."
+        ],
+        [
+          "I do not go out today.",
+          "لا أخرج اليوم."
+        ],
+        [
+          "I stay at home with my family.",
+          "أبقى في المنزل مع عائلتي."
+        ],
+        [
+          "My mother makes hot coffee for us.",
+          "أمي تصنع لنا قهوة ساخنة."
+        ],
+        [
+          "We watch a movie and listen to music.",
+          "نشاهد فيلمًا ونستمع إلى الموسيقى."
+        ]
+      ]
+    }
+  }
+}

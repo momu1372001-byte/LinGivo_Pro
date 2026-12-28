@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d37",
+  "title": "My Evening",
+  "level": "A1",
+  "order": 37,
+  "lines": [
+    {
+      "id": "d37-line-1",
+      "speaker": "Mom",
+      "english": "Are you hungry?",
+      "translation": "هل أنت جائع؟"
+    },
+    {
+      "id": "d37-line-2",
+      "speaker": "Mom",
+      "english": "Yes, I want dinner.",
+      "translation": "نعم، أريد العشاء."
+    },
+    {
+      "id": "d37-line-3",
+      "speaker": "Mom",
+      "english": "What do you do after dinner?",
+      "translation": "ماذا تفعل بعد العشاء؟"
+    },
+    {
+      "id": "d37-line-4",
+      "speaker": "Mom",
+      "english": "I watch TV with my family.",
+      "translation": "أشاهد التلفاز مع عائلتي."
+    },
+    {
+      "id": "d37-line-5",
+      "speaker": "Mom",
+      "english": "When do you go to bed?",
+      "translation": "متى تنام؟"
+    },
+    {
+      "id": "d37-line-6",
+      "speaker": "Mom",
+      "english": "I go to bed at ten.",
+      "translation": "أنام في العاشرة."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-daily",
+    "speakerEmoji": "👩",
+    "emoji": "🌙",
+    "sourceData": "d37|My Evening|🌙|A1|Mom|👩|Are you hungry?=هل أنت جائع؟|Yes, I want dinner.=نعم، أريد العشاء.|What do you do after dinner?=ماذا تفعل بعد العشاء؟|I watch TV with my family.=أشاهد التلفاز مع عائلتي.|When do you go to bed?=متى تنام؟|I go to bed at ten.=أنام في العاشرة."
+  }
+}

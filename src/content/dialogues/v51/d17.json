@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d17",
+  "title": "At the Pharmacy",
+  "level": "A2",
+  "order": 17,
+  "lines": [
+    {
+      "id": "d17-line-1",
+      "speaker": "Pharmacist",
+      "english": "Good afternoon. How can I help you?",
+      "translation": "طاب يومك. كيف أساعدك؟"
+    },
+    {
+      "id": "d17-line-2",
+      "speaker": "Pharmacist",
+      "english": "I have a bad cough.",
+      "translation": "لدي سعال شديد."
+    },
+    {
+      "id": "d17-line-3",
+      "speaker": "Pharmacist",
+      "english": "How long have you had it?",
+      "translation": "منذ متى وأنت تعاني منه؟"
+    },
+    {
+      "id": "d17-line-4",
+      "speaker": "Pharmacist",
+      "english": "For three days.",
+      "translation": "منذ ثلاثة أيام."
+    },
+    {
+      "id": "d17-line-5",
+      "speaker": "Pharmacist",
+      "english": "Take this syrup twice a day.",
+      "translation": "تناول هذا الشراب مرتين يوميًا."
+    },
+    {
+      "id": "d17-line-6",
+      "speaker": "Pharmacist",
+      "english": "Is it safe for children?",
+      "translation": "هل هو آمن للأطفال؟"
+    },
+    {
+      "id": "d17-line-7",
+      "speaker": "Pharmacist",
+      "english": "Yes, but not under two years old.",
+      "translation": "نعم، لكن ليس لمن هم دون سنتين."
+    },
+    {
+      "id": "d17-line-8",
+      "speaker": "Pharmacist",
+      "english": "Thank you very much.",
+      "translation": "شكرًا جزيلًا."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "ND",
+    "speakerEmoji": "👨‍⚕️",
+    "emoji": "💊",
+    "topicIndex": 6,
+    "topic": "Health & Sickness",
+    "sourceData": [
+      "d17",
+      "At the Pharmacy",
+      "💊",
+      "A2",
+      "Pharmacist",
+      "👨‍⚕️",
+      [
+        [
+          "Good afternoon. How can I help you?",
+          "طاب يومك. كيف أساعدك؟"
+        ],
+        [
+          "I have a bad cough.",
+          "لدي سعال شديد."
+        ],
+        [
+          "How long have you had it?",
+          "منذ متى وأنت تعاني منه؟"
+        ],
+        [
+          "For three days.",
+          "منذ ثلاثة أيام."
+        ],
+        [
+          "Take this syrup twice a day.",
+          "تناول هذا الشراب مرتين يوميًا."
+        ],
+        [
+          "Is it safe for children?",
+          "هل هو آمن للأطفال؟"
+        ],
+        [
+          "Yes, but not under two years old.",
+          "نعم، لكن ليس لمن هم دون سنتين."
+        ],
+        [
+          "Thank you very much.",
+          "شكرًا جزيلًا."
+        ]
+      ]
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p10",
+  "title": "Where Is It?",
+  "level": "A1",
+  "order": 60,
+  "lines": [
+    {
+      "id": "p10-line-1",
+      "speaker": "Local",
+      "english": "Excuse me, where is the bathroom?",
+      "translation": "عفوًا، أين دورة المياه؟"
+    },
+    {
+      "id": "p10-line-2",
+      "speaker": "Local",
+      "english": "It is next to the door.",
+      "translation": "بجانب الباب."
+    },
+    {
+      "id": "p10-line-3",
+      "speaker": "Local",
+      "english": "Is the bank near here?",
+      "translation": "هل البنك قريب من هنا؟"
+    },
+    {
+      "id": "p10-line-4",
+      "speaker": "Local",
+      "english": "Yes, it is on the left.",
+      "translation": "نعم، إنه على اليسار."
+    },
+    {
+      "id": "p10-line-5",
+      "speaker": "Local",
+      "english": "Is it far?",
+      "translation": "هل هو بعيد؟"
+    },
+    {
+      "id": "p10-line-6",
+      "speaker": "Local",
+      "english": "No, it is only two minutes away.",
+      "translation": "لا، يبعد دقيقتين فقط."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🧭",
+    "emoji": "📍",
+    "arabicTitle": "أين المكان؟",
+    "topicIndex": 4,
+    "topic": "Transport",
+    "sourceData": "p10|Where Is It?|أين المكان؟|📍|A1|4|Local|🧭|Excuse me, where is the bathroom?=عفوًا، أين دورة المياه؟|It is next to the door.=بجانب الباب.|Is the bank near here?=هل البنك قريب من هنا؟|Yes, it is on the left.=نعم، إنه على اليسار.|Is it far?=هل هو بعيد؟|No, it is only two minutes away.=لا، يبعد دقيقتين فقط."
+  }
+}

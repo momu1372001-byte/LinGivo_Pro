@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "type": "vocabulary-pack",
+  "id": "v51-irregular-verbs",
+  "title": "أفعال شاذة",
+  "level": "A2",
+  "order": 8,
+  "words": [],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "kind": "irregular-verbs",
+    "verbs": [
+      {
+        "id": "verb-1",
+        "base": "be",
+        "past": "was/were",
+        "pastParticiple": "been",
+        "translation": "يكون"
+      },
+      {
+        "id": "verb-2",
+        "base": "go",
+        "past": "went",
+        "pastParticiple": "gone",
+        "translation": "يذهب"
+      },
+      {
+        "id": "verb-3",
+        "base": "have",
+        "past": "had",
+        "pastParticiple": "had",
+        "translation": "يملك"
+      },
+      {
+        "id": "verb-4",
+        "base": "do",
+        "past": "did",
+        "pastParticiple": "done",
+        "translation": "يفعل"
+      },
+      {
+        "id": "verb-5",
+        "base": "say",
+        "past": "said",
+        "pastParticiple": "said",
+        "translation": "يقول"
+      },
+      {
+        "id": "verb-6",
+        "base": "get",
+        "past": "got",
+        "pastParticiple": "got",
+        "translation": "يحصل"
+      },
+      {
+        "id": "verb-7",
+        "base": "make",
+        "past": "made",
+        "pastParticiple": "made",
+        "translation": "يصنع"
+      },
+      {
+        "id": "verb-8",
+        "base": "know",
+        "past": "knew",
+        "pastParticiple": "known",
+        "translation": "يعرف"
+      },
+      {
+        "id": "verb-9",
+        "base": "think",
+        "past": "thought",
+        "pastParticiple": "thought",
+        "translation": "يفكر"
+      },
+      {
+        "id": "verb-10",
+        "base": "take",
+        "past": "took",
+        "pastParticiple": "taken",
+        "translation": "يأخذ"
+      },
+      {
+        "id": "verb-11",
+        "base": "see",
+        "past": "saw",
+        "pastParticiple": "seen",
+        "translation": "يرى"
+      },
+      {
+        "id": "verb-12",
+        "base": "come",
+        "past": "came",
+        "pastParticiple": "come",
+        "translation": "يأتي"
+      },
+      {
+        "id": "verb-13",
+        "base": "give",
+        "past": "gave",
+        "pastParticiple": "given",
+        "translation": "يعطي"
+      },
+      {
+        "id": "verb-14",
+        "base": "find",
+        "past": "found",
+        "pastParticiple": "found",
+        "translation": "يجد"
+      },
+      {
+        "id": "verb-15",
+        "base": "eat",
+        "past": "ate",
+        "pastParticiple": "eaten",
+        "translation": "يأكل"
+      },
+      {
+        "id": "verb-16",
+        "base": "drink",
+        "past": "drank",
+        "pastParticiple": "drunk",
+        "translation": "يشرب"
+      },
+      {
+        "id": "verb-17",
+        "base": "write",
+        "past": "wrote",
+        "pastParticiple": "written",
+        "translation": "يكتب"
+      },
+      {
+        "id": "verb-18",
+        "base": "read",
+        "past": "read",
+        "pastParticiple": "read",
+        "translation": "يقرأ"
+      },
+      {
+        "id": "verb-19",
+        "base": "buy",
+        "past": "bought",
+        "pastParticiple": "bought",
+        "translation": "يشتري"
+      },
+      {
+        "id": "verb-20",
+        "base": "speak",
+        "past": "spoke",
+        "pastParticiple": "spoken",
+        "translation": "يتحدث"
+      },
+      {
+        "id": "verb-21",
+        "base": "sleep",
+        "past": "slept",
+        "pastParticiple": "slept",
+        "translation": "ينام"
+      },
+      {
+        "id": "verb-22",
+        "base": "run",
+        "past": "ran",
+        "pastParticiple": "run",
+        "translation": "يركض"
+      },
+      {
+        "id": "verb-23",
+        "base": "begin",
+        "past": "began",
+        "pastParticiple": "begun",
+        "translation": "يبدأ"
+      },
+      {
+        "id": "verb-24",
+        "base": "drive",
+        "past": "drove",
+        "pastParticiple": "driven",
+        "translation": "يقود"
+      }
+    ],
+    "sourceData": "be|was/were|been|يكون;go|went|gone|يذهب;have|had|had|يملك;do|did|done|يفعل;say|said|said|يقول;get|got|got|يحصل;make|made|made|يصنع;know|knew|known|يعرف;think|thought|thought|يفكر;take|took|taken|يأخذ;see|saw|seen|يرى;come|came|come|يأتي;give|gave|given|يعطي;find|found|found|يجد;eat|ate|eaten|يأكل;drink|drank|drunk|يشرب;write|wrote|written|يكتب;read|read|read|يقرأ;buy|bought|bought|يشتري;speak|spoke|spoken|يتحدث;sleep|slept|slept|ينام;run|ran|run|يركض;begin|began|begun|يبدأ;drive|drove|driven|يقود"
+  }
+}

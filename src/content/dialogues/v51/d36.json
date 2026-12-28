@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d36",
+  "title": "Going to School",
+  "level": "A1",
+  "order": 36,
+  "lines": [
+    {
+      "id": "d36-line-1",
+      "speaker": "Classmate",
+      "english": "How do you go to school?",
+      "translation": "كيف تذهب إلى المدرسة؟"
+    },
+    {
+      "id": "d36-line-2",
+      "speaker": "Classmate",
+      "english": "I go by bus.",
+      "translation": "أذهب بالحافلة."
+    },
+    {
+      "id": "d36-line-3",
+      "speaker": "Classmate",
+      "english": "Is your school far?",
+      "translation": "هل مدرستك بعيدة؟"
+    },
+    {
+      "id": "d36-line-4",
+      "speaker": "Classmate",
+      "english": "No, it is near my home.",
+      "translation": "لا، إنها قريبة من بيتي."
+    },
+    {
+      "id": "d36-line-5",
+      "speaker": "Classmate",
+      "english": "What do you study today?",
+      "translation": "ماذا تدرس اليوم؟"
+    },
+    {
+      "id": "d36-line-6",
+      "speaker": "Classmate",
+      "english": "I study English and math.",
+      "translation": "أدرس الإنجليزية والرياضيات."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-daily",
+    "speakerEmoji": "🧒",
+    "emoji": "🎒",
+    "sourceData": "d36|Going to School|🎒|A1|Classmate|🧒|How do you go to school?=كيف تذهب إلى المدرسة؟|I go by bus.=أذهب بالحافلة.|Is your school far?=هل مدرستك بعيدة؟|No, it is near my home.=لا، إنها قريبة من بيتي.|What do you study today?=ماذا تدرس اليوم؟|I study English and math.=أدرس الإنجليزية والرياضيات."
+  }
+}

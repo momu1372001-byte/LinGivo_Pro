@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d50",
+  "title": "Talking About My Habits",
+  "level": "B2",
+  "order": 50,
+  "lines": [
+    {
+      "id": "d50-line-1",
+      "speaker": "Coach",
+      "english": "What daily habits have improved your life most?",
+      "translation": "ما العادات اليومية التي حسّنت حياتك أكثر؟"
+    },
+    {
+      "id": "d50-line-2",
+      "speaker": "Coach",
+      "english": "Writing a short plan each morning has helped me stay focused.",
+      "translation": "كتابة خطة قصيرة كل صباح ساعدتني على التركيز."
+    },
+    {
+      "id": "d50-line-3",
+      "speaker": "Coach",
+      "english": "Interesting. How long have you been doing that?",
+      "translation": "مثير. منذ متى تفعل ذلك؟"
+    },
+    {
+      "id": "d50-line-4",
+      "speaker": "Coach",
+      "english": "For about six months, and I have noticed that I waste far less time.",
+      "translation": "منذ نحو ستة أشهر، ولاحظت أنني أضيّع وقتًا أقل بكثير."
+    },
+    {
+      "id": "d50-line-5",
+      "speaker": "Coach",
+      "english": "Do you ever skip it?",
+      "translation": "هل تتخطاه أحيانًا؟"
+    },
+    {
+      "id": "d50-line-6",
+      "speaker": "Coach",
+      "english": "Occasionally, but I never let it become a pattern.",
+      "translation": "أحيانًا، لكنني لا أدعه يتحول إلى عادة."
+    },
+    {
+      "id": "d50-line-7",
+      "speaker": "Coach",
+      "english": "What advice would you give to someone starting?",
+      "translation": "ما نصيحتك لمن يبدأ؟"
+    },
+    {
+      "id": "d50-line-8",
+      "speaker": "Coach",
+      "english": "Begin with something small, and be consistent rather than perfect.",
+      "translation": "ابدأ بشيء صغير وكن منتظمًا بدل أن تكون مثاليًا."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-daily",
+    "speakerEmoji": "🧑‍🏫",
+    "emoji": "🔁",
+    "sourceData": "d50|Talking About My Habits|🔁|B2|Coach|🧑‍🏫|What daily habits have improved your life most?=ما العادات اليومية التي حسّنت حياتك أكثر؟|Writing a short plan each morning has helped me stay focused.=كتابة خطة قصيرة كل صباح ساعدتني على التركيز.|Interesting. How long have you been doing that?=مثير. منذ متى تفعل ذلك؟|For about six months, and I have noticed that I waste far less time.=منذ نحو ستة أشهر، ولاحظت أنني أضيّع وقتًا أقل بكثير.|Do you ever skip it?=هل تتخطاه أحيانًا؟|Occasionally, but I never let it become a pattern.=أحيانًا، لكنني لا أدعه يتحول إلى عادة.|What advice would you give to someone starting?=ما نصيحتك لمن يبدأ؟|Begin with something small, and be consistent rather than perfect.=ابدأ بشيء صغير وكن منتظمًا بدل أن تكون مثاليًا."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d38",
+  "title": "Who Lives With You",
+  "level": "A1",
+  "order": 38,
+  "lines": [
+    {
+      "id": "d38-line-1",
+      "speaker": "Neighbor",
+      "english": "Who lives with you?",
+      "translation": "من يعيش معك؟"
+    },
+    {
+      "id": "d38-line-2",
+      "speaker": "Neighbor",
+      "english": "I live with my parents.",
+      "translation": "أعيش مع والديّ."
+    },
+    {
+      "id": "d38-line-3",
+      "speaker": "Neighbor",
+      "english": "Do you have a brother?",
+      "translation": "هل لديك أخ؟"
+    },
+    {
+      "id": "d38-line-4",
+      "speaker": "Neighbor",
+      "english": "Yes, I have one brother.",
+      "translation": "نعم، لدي أخ واحد."
+    },
+    {
+      "id": "d38-line-5",
+      "speaker": "Neighbor",
+      "english": "What is his name?",
+      "translation": "ما اسمه؟"
+    },
+    {
+      "id": "d38-line-6",
+      "speaker": "Neighbor",
+      "english": "His name is Omar.",
+      "translation": "اسمه عمر."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-daily",
+    "speakerEmoji": "🧑",
+    "emoji": "🏠",
+    "sourceData": "d38|Who Lives With You|🏠|A1|Neighbor|🧑|Who lives with you?=من يعيش معك؟|I live with my parents.=أعيش مع والديّ.|Do you have a brother?=هل لديك أخ؟|Yes, I have one brother.=نعم، لدي أخ واحد.|What is his name?=ما اسمه؟|His name is Omar.=اسمه عمر."
+  }
+}

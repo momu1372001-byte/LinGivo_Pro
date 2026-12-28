@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s5",
+  "title": "At the Café",
+  "level": "A1",
+  "order": 5,
+  "premium": false,
+  "pages": [
+    {
+      "id": "s5-page-1",
+      "text": "I go to a café every day.",
+      "translation": "أذهب إلى المقهى كل يوم."
+    },
+    {
+      "id": "s5-page-2",
+      "text": "I want a coffee and bread.",
+      "translation": "أريد قهوة وخبزًا."
+    },
+    {
+      "id": "s5-page-3",
+      "text": "The waiter is my friend.",
+      "translation": "النادل صديقي."
+    },
+    {
+      "id": "s5-page-4",
+      "text": "I like this place.",
+      "translation": "أحب هذا المكان."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "☕",
+    "color": "#fff0c9",
+    "sourceData": {
+      "id": "s5",
+      "t": "At the Café",
+      "l": "A1",
+      "e": "☕",
+      "c": "#fff0c9",
+      "p": [
+        [
+          "I go to a café every day.",
+          "أذهب إلى المقهى كل يوم."
+        ],
+        [
+          "I want a coffee and bread.",
+          "أريد قهوة وخبزًا."
+        ],
+        [
+          "The waiter is my friend.",
+          "النادل صديقي."
+        ],
+        [
+          "I like this place.",
+          "أحب هذا المكان."
+        ]
+      ]
+    }
+  }
+}

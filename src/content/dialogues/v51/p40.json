@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p40",
+  "title": "Cultural Perspectives",
+  "level": "C1",
+  "order": 90,
+  "lines": [
+    {
+      "id": "p40-line-1",
+      "speaker": "Traveler",
+      "english": "What surprised you most when you moved abroad?",
+      "translation": "ما أكثر ما فاجأك عند انتقالك للخارج؟"
+    },
+    {
+      "id": "p40-line-2",
+      "speaker": "Traveler",
+      "english": "The pace of life, which felt remarkably relaxed compared with home.",
+      "translation": "إيقاع الحياة، الذي بدا هادئًا جدًا مقارنة ببلدي."
+    },
+    {
+      "id": "p40-line-3",
+      "speaker": "Traveler",
+      "english": "Did you find it hard to adapt?",
+      "translation": "هل وجدت التكيّف صعبًا؟"
+    },
+    {
+      "id": "p40-line-4",
+      "speaker": "Traveler",
+      "english": "Initially, yes, since many unspoken rules differed from what I was used to.",
+      "translation": "في البداية نعم، فكثير من القواعد غير المعلنة اختلفت عما اعتدته."
+    },
+    {
+      "id": "p40-line-5",
+      "speaker": "Traveler",
+      "english": "What did you learn from that?",
+      "translation": "ماذا تعلمت من ذلك؟"
+    },
+    {
+      "id": "p40-line-6",
+      "speaker": "Traveler",
+      "english": "That understanding a culture requires patience and genuine curiosity.",
+      "translation": "أن فهم أي ثقافة يتطلب صبرًا وفضولًا حقيقيًا."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🧳",
+    "emoji": "🌐",
+    "arabicTitle": "وجهات نظر ثقافية",
+    "topicIndex": 5,
+    "topic": "Travel",
+    "sourceData": "p40|Cultural Perspectives|وجهات نظر ثقافية|🌐|C1|5|Traveler|🧳|What surprised you most when you moved abroad?=ما أكثر ما فاجأك عند انتقالك للخارج؟|The pace of life, which felt remarkably relaxed compared with home.=إيقاع الحياة، الذي بدا هادئًا جدًا مقارنة ببلدي.|Did you find it hard to adapt?=هل وجدت التكيّف صعبًا؟|Initially, yes, since many unspoken rules differed from what I was used to.=في البداية نعم، فكثير من القواعد غير المعلنة اختلفت عما اعتدته.|What did you learn from that?=ماذا تعلمت من ذلك؟|That understanding a culture requires patience and genuine curiosity.=أن فهم أي ثقافة يتطلب صبرًا وفضولًا حقيقيًا."
+  }
+}

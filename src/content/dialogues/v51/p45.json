@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p45",
+  "title": "Analysing Data",
+  "level": "C1",
+  "order": 95,
+  "lines": [
+    {
+      "id": "p45-line-1",
+      "speaker": "Analyst",
+      "english": "What do these figures suggest?",
+      "translation": "ماذا توحي هذه الأرقام؟"
+    },
+    {
+      "id": "p45-line-2",
+      "speaker": "Analyst",
+      "english": "There is a marked upward trend since spring.",
+      "translation": "هناك اتجاه صاعد واضح منذ الربيع."
+    },
+    {
+      "id": "p45-line-3",
+      "speaker": "Analyst",
+      "english": "Could it simply be seasonal?",
+      "translation": "ألا يكون موسميًا فحسب؟"
+    },
+    {
+      "id": "p45-line-4",
+      "speaker": "Analyst",
+      "english": "Possibly, but the pattern did not occur last year.",
+      "translation": "ربما، لكن النمط لم يحدث العام الماضي."
+    },
+    {
+      "id": "p45-line-5",
+      "speaker": "Analyst",
+      "english": "So we should not jump to conclusions.",
+      "translation": "إذن لا نتسرع في الاستنتاج."
+    },
+    {
+      "id": "p45-line-6",
+      "speaker": "Analyst",
+      "english": "Agreed, further research is warranted.",
+      "translation": "أوافق، الأمر يستدعي مزيدًا من البحث."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "👩‍🔬",
+    "emoji": "📊",
+    "arabicTitle": "تحليل البيانات",
+    "topicIndex": 1,
+    "topic": "Workplace Interactions",
+    "sourceData": "p45|Analysing Data|تحليل البيانات|📊|C1|1|Analyst|👩‍🔬|What do these figures suggest?=ماذا توحي هذه الأرقام؟|There is a marked upward trend since spring.=هناك اتجاه صاعد واضح منذ الربيع.|Could it simply be seasonal?=ألا يكون موسميًا فحسب؟|Possibly, but the pattern did not occur last year.=ربما، لكن النمط لم يحدث العام الماضي.|So we should not jump to conclusions.=إذن لا نتسرع في الاستنتاج.|Agreed, further research is warranted.=أوافق، الأمر يستدعي مزيدًا من البحث."
+  }
+}

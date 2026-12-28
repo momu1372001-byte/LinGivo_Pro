@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d1",
+  "title": "Ordering at a Café",
+  "level": "A1",
+  "order": 1,
+  "lines": [
+    {
+      "id": "d1-line-1",
+      "speaker": "Barista",
+      "english": "Hi! What would you like?",
+      "translation": "مرحبًا! ماذا تريد؟"
+    },
+    {
+      "id": "d1-line-2",
+      "speaker": "Barista",
+      "english": "A coffee, please.",
+      "translation": "قهوة من فضلك."
+    },
+    {
+      "id": "d1-line-3",
+      "speaker": "Barista",
+      "english": "Anything else?",
+      "translation": "هل تريد شيئًا آخر؟"
+    },
+    {
+      "id": "d1-line-4",
+      "speaker": "Barista",
+      "english": "No, thank you.",
+      "translation": "لا، شكرًا."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "IMM",
+    "speakerEmoji": "🧑‍🍳",
+    "emoji": "☕",
+    "topicIndex": 3,
+    "topic": "Ordering Food",
+    "sourceData": {
+      "id": "d1",
+      "t": "Ordering at a Café",
+      "e": "☕",
+      "d": [
+        [
+          "Hi! What would you like?",
+          "مرحبًا! ماذا تريد؟"
+        ],
+        [
+          "A coffee, please.",
+          "قهوة من فضلك."
+        ],
+        [
+          "Anything else?",
+          "هل تريد شيئًا آخر؟"
+        ],
+        [
+          "No, thank you.",
+          "لا، شكرًا."
+        ]
+      ]
+    }
+  }
+}

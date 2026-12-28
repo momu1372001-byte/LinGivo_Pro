@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p28",
+  "title": "Rules and Obligations",
+  "level": "B1",
+  "order": 78,
+  "lines": [
+    {
+      "id": "p28-line-1",
+      "speaker": "Supervisor",
+      "english": "Do I have to wear a uniform here?",
+      "translation": "هل عليّ ارتداء زيّ موحّد هنا؟"
+    },
+    {
+      "id": "p28-line-2",
+      "speaker": "Supervisor",
+      "english": "Yes, you must wear it during working hours.",
+      "translation": "نعم، يجب أن ترتديه أثناء ساعات العمل."
+    },
+    {
+      "id": "p28-line-3",
+      "speaker": "Supervisor",
+      "english": "Can I use my phone at my desk?",
+      "translation": "هل يمكنني استخدام هاتفي على مكتبي؟"
+    },
+    {
+      "id": "p28-line-4",
+      "speaker": "Supervisor",
+      "english": "You can, but you must not use it in meetings.",
+      "translation": "يمكنك، لكن لا يجوز استخدامه في الاجتماعات."
+    },
+    {
+      "id": "p28-line-5",
+      "speaker": "Supervisor",
+      "english": "Do I have to work on weekends?",
+      "translation": "هل عليّ العمل في عطلة نهاية الأسبوع؟"
+    },
+    {
+      "id": "p28-line-6",
+      "speaker": "Supervisor",
+      "english": "No, you do not have to, unless there is an emergency.",
+      "translation": "لا، ليس عليك ذلك، إلا في حالة طارئة."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🧑‍💼",
+    "emoji": "📜",
+    "arabicTitle": "القواعد والواجبات",
+    "topicIndex": 1,
+    "topic": "Workplace Interactions",
+    "sourceData": "p28|Rules and Obligations|القواعد والواجبات|📜|B1|1|Supervisor|🧑‍💼|Do I have to wear a uniform here?=هل عليّ ارتداء زيّ موحّد هنا؟|Yes, you must wear it during working hours.=نعم، يجب أن ترتديه أثناء ساعات العمل.|Can I use my phone at my desk?=هل يمكنني استخدام هاتفي على مكتبي؟|You can, but you must not use it in meetings.=يمكنك، لكن لا يجوز استخدامه في الاجتماعات.|Do I have to work on weekends?=هل عليّ العمل في عطلة نهاية الأسبوع؟|No, you do not have to, unless there is an emergency.=لا، ليس عليك ذلك، إلا في حالة طارئة."
+  }
+}

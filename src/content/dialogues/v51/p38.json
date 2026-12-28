@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p38",
+  "title": "Everyday Idioms",
+  "level": "C1",
+  "order": 88,
+  "lines": [
+    {
+      "id": "p38-line-1",
+      "speaker": "Friend",
+      "english": "How did the interview go?",
+      "translation": "كيف سارت المقابلة؟"
+    },
+    {
+      "id": "p38-line-2",
+      "speaker": "Friend",
+      "english": "It went like a dream, although I was nervous at first.",
+      "translation": "سارت كالحلم، رغم أنني كنت متوترًا في البداية."
+    },
+    {
+      "id": "p38-line-3",
+      "speaker": "Friend",
+      "english": "Well, you broke the ice with a joke, I suppose.",
+      "translation": "أظنك كسرت الجليد بنكتة."
+    },
+    {
+      "id": "p38-line-4",
+      "speaker": "Friend",
+      "english": "Exactly. After that, everything fell into place.",
+      "translation": "تمامًا. بعدها اتضح كل شيء وسار على ما يرام."
+    },
+    {
+      "id": "p38-line-5",
+      "speaker": "Friend",
+      "english": "Do not count your chickens before they hatch, though.",
+      "translation": "لكن لا تحسب حسابك قبل أن تتأكد."
+    },
+    {
+      "id": "p38-line-6",
+      "speaker": "Friend",
+      "english": "Fair enough. I will keep my fingers crossed until they call.",
+      "translation": "معك حق. سأبقى متفائلًا حتى يتصلوا."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🙂",
+    "emoji": "🧠",
+    "arabicTitle": "التعابير الاصطلاحية",
+    "topicIndex": 8,
+    "topic": "Leisure & Entertainment",
+    "sourceData": "p38|Everyday Idioms|التعابير الاصطلاحية|🧠|C1|8|Friend|🙂|How did the interview go?=كيف سارت المقابلة؟|It went like a dream, although I was nervous at first.=سارت كالحلم، رغم أنني كنت متوترًا في البداية.|Well, you broke the ice with a joke, I suppose.=أظنك كسرت الجليد بنكتة.|Exactly. After that, everything fell into place.=تمامًا. بعدها اتضح كل شيء وسار على ما يرام.|Do not count your chickens before they hatch, though.=لكن لا تحسب حسابك قبل أن تتأكد.|Fair enough. I will keep my fingers crossed until they call.=معك حق. سأبقى متفائلًا حتى يتصلوا."
+  }
+}

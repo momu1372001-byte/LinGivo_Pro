@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d7",
+  "title": "Asking for directions",
+  "level": "A1",
+  "order": 7,
+  "lines": [
+    {
+      "id": "d7-line-1",
+      "speaker": "Local",
+      "english": "Excuse me, where is the bank?",
+      "translation": "لو سمحت، أين البنك؟"
+    },
+    {
+      "id": "d7-line-2",
+      "speaker": "Local",
+      "english": "Go straight and turn left.",
+      "translation": "اذهب مباشرة ثم انعطف يسارًا."
+    },
+    {
+      "id": "d7-line-3",
+      "speaker": "Local",
+      "english": "Is it far from here?",
+      "translation": "هل هو بعيد من هنا؟"
+    },
+    {
+      "id": "d7-line-4",
+      "speaker": "Local",
+      "english": "No, it is five minutes on foot.",
+      "translation": "لا، يبعد خمس دقائق سيرًا."
+    },
+    {
+      "id": "d7-line-5",
+      "speaker": "Local",
+      "english": "Thank you so much for your help.",
+      "translation": "شكرًا جزيلًا على مساعدتك."
+    },
+    {
+      "id": "d7-line-6",
+      "speaker": "Local",
+      "english": "You are welcome. Have a nice day!",
+      "translation": "العفو. أتمنى لك يومًا سعيدًا!"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "IMM",
+    "speakerEmoji": "🧭",
+    "emoji": "🧭",
+    "topicIndex": 4,
+    "topic": "Transport",
+    "sourceData": {
+      "id": "d7",
+      "t": "Asking for directions",
+      "e": "🧭",
+      "l": "A2",
+      "d": [
+        [
+          "Excuse me, where is the bank?",
+          "لو سمحت، أين البنك؟"
+        ],
+        [
+          "Go straight and turn left.",
+          "اذهب مباشرة ثم انعطف يسارًا."
+        ],
+        [
+          "Is it far from here?",
+          "هل هو بعيد من هنا؟"
+        ],
+        [
+          "No, it is five minutes on foot.",
+          "لا، يبعد خمس دقائق سيرًا."
+        ],
+        [
+          "Thank you so much for your help.",
+          "شكرًا جزيلًا على مساعدتك."
+        ],
+        [
+          "You are welcome. Have a nice day!",
+          "العفو. أتمنى لك يومًا سعيدًا!"
+        ]
+      ]
+    }
+  }
+}

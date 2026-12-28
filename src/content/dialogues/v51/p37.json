@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p37",
+  "title": "Tactful Disagreement",
+  "level": "C1",
+  "order": 87,
+  "lines": [
+    {
+      "id": "p37-line-1",
+      "speaker": "Senior Colleague",
+      "english": "I understand where you are coming from, but I would like to offer a different perspective.",
+      "translation": "أفهم منطلقك، لكنني أودّ تقديم منظور مختلف."
+    },
+    {
+      "id": "p37-line-2",
+      "speaker": "Senior Colleague",
+      "english": "Please do. I am open to challenging my assumptions.",
+      "translation": "تفضّل. أنا منفتح على مراجعة افتراضاتي."
+    },
+    {
+      "id": "p37-line-3",
+      "speaker": "Senior Colleague",
+      "english": "My concern is that the proposal overlooks the needs of smaller clients.",
+      "translation": "قلقي أن المقترح يغفل احتياجات العملاء الأصغر."
+    },
+    {
+      "id": "p37-line-4",
+      "speaker": "Senior Colleague",
+      "english": "That is a fair criticism, and one I had not fully considered.",
+      "translation": "نقد وجيه، ولم أفكر فيه بالكامل."
+    },
+    {
+      "id": "p37-line-5",
+      "speaker": "Senior Colleague",
+      "english": "Perhaps we could pilot it first and adjust accordingly.",
+      "translation": "ربما نجربه تجريبيًا أولًا ونعدّل وفقًا لذلك."
+    },
+    {
+      "id": "p37-line-6",
+      "speaker": "Senior Colleague",
+      "english": "That seems like a sensible compromise.",
+      "translation": "يبدو أنه حل وسط معقول."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🧑‍💼",
+    "emoji": "🕊️",
+    "arabicTitle": "الاختلاف بدبلوماسية",
+    "topicIndex": 1,
+    "topic": "Workplace Interactions",
+    "sourceData": "p37|Tactful Disagreement|الاختلاف بدبلوماسية|🕊️|C1|1|Senior Colleague|🧑‍💼|I understand where you are coming from, but I would like to offer a different perspective.=أفهم منطلقك، لكنني أودّ تقديم منظور مختلف.|Please do. I am open to challenging my assumptions.=تفضّل. أنا منفتح على مراجعة افتراضاتي.|My concern is that the proposal overlooks the needs of smaller clients.=قلقي أن المقترح يغفل احتياجات العملاء الأصغر.|That is a fair criticism, and one I had not fully considered.=نقد وجيه، ولم أفكر فيه بالكامل.|Perhaps we could pilot it first and adjust accordingly.=ربما نجربه تجريبيًا أولًا ونعدّل وفقًا لذلك.|That seems like a sensible compromise.=يبدو أنه حل وسط معقول."
+  }
+}

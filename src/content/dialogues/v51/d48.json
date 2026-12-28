@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d48",
+  "title": "Balancing Work and Life",
+  "level": "B2",
+  "order": 48,
+  "lines": [
+    {
+      "id": "d48-line-1",
+      "speaker": "Friend",
+      "english": "You seem to work late every day. How do you cope?",
+      "translation": "يبدو أنك تعمل متأخرًا كل يوم. كيف تتأقلم؟"
+    },
+    {
+      "id": "d48-line-2",
+      "speaker": "Friend",
+      "english": "Honestly, it is exhausting, but I try to set boundaries in the evening.",
+      "translation": "بصراحة الأمر مرهق، لكنني أحاول وضع حدود في المساء."
+    },
+    {
+      "id": "d48-line-3",
+      "speaker": "Friend",
+      "english": "Such as?",
+      "translation": "مثل ماذا؟"
+    },
+    {
+      "id": "d48-line-4",
+      "speaker": "Friend",
+      "english": "I switch off my notifications after eight and spend time with my family.",
+      "translation": "أغلق الإشعارات بعد الثامنة وأقضي الوقت مع عائلتي."
+    },
+    {
+      "id": "d48-line-5",
+      "speaker": "Friend",
+      "english": "Does your manager accept that?",
+      "translation": "هل يتقبل مديرك ذلك؟"
+    },
+    {
+      "id": "d48-line-6",
+      "speaker": "Friend",
+      "english": "Most of the time, as long as I deliver results on schedule.",
+      "translation": "في الغالب، ما دمت أنجز النتائج في موعدها."
+    },
+    {
+      "id": "d48-line-7",
+      "speaker": "Friend",
+      "english": "I admire your discipline. I struggle to disconnect.",
+      "translation": "أعجب بانضباطك. أجد صعوبة في الانفصال."
+    },
+    {
+      "id": "d48-line-8",
+      "speaker": "Friend",
+      "english": "It took me months, but it improved my sleep and my mood.",
+      "translation": "استغرق الأمر شهورًا، لكنه حسّن نومي ومزاجي."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-daily",
+    "speakerEmoji": "🧑",
+    "emoji": "⚖️",
+    "sourceData": "d48|Balancing Work and Life|⚖️|B2|Friend|🧑|You seem to work late every day. How do you cope?=يبدو أنك تعمل متأخرًا كل يوم. كيف تتأقلم؟|Honestly, it is exhausting, but I try to set boundaries in the evening.=بصراحة الأمر مرهق، لكنني أحاول وضع حدود في المساء.|Such as?=مثل ماذا؟|I switch off my notifications after eight and spend time with my family.=أغلق الإشعارات بعد الثامنة وأقضي الوقت مع عائلتي.|Does your manager accept that?=هل يتقبل مديرك ذلك؟|Most of the time, as long as I deliver results on schedule.=في الغالب، ما دمت أنجز النتائج في موعدها.|I admire your discipline. I struggle to disconnect.=أعجب بانضباطك. أجد صعوبة في الانفصال.|It took me months, but it improved my sleep and my mood.=استغرق الأمر شهورًا، لكنه حسّن نومي ومزاجي."
+  }
+}

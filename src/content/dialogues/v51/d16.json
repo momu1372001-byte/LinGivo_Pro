@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d16",
+  "title": "Taking a Taxi",
+  "level": "A2",
+  "order": 16,
+  "lines": [
+    {
+      "id": "d16-line-1",
+      "speaker": "Driver",
+      "english": "Hello! Where do you want to go?",
+      "translation": "مرحبًا! إلى أين تريد الذهاب؟"
+    },
+    {
+      "id": "d16-line-2",
+      "speaker": "Driver",
+      "english": "To the airport, please.",
+      "translation": "إلى المطار من فضلك."
+    },
+    {
+      "id": "d16-line-3",
+      "speaker": "Driver",
+      "english": "No problem. Do you have any bags?",
+      "translation": "لا مشكلة. هل لديك حقائب؟"
+    },
+    {
+      "id": "d16-line-4",
+      "speaker": "Driver",
+      "english": "Yes, I have two big bags.",
+      "translation": "نعم، لدي حقيبتان كبيرتان."
+    },
+    {
+      "id": "d16-line-5",
+      "speaker": "Driver",
+      "english": "It takes about thirty minutes. Is that OK?",
+      "translation": "يستغرق نحو ثلاثين دقيقة. هل هذا مناسب؟"
+    },
+    {
+      "id": "d16-line-6",
+      "speaker": "Driver",
+      "english": "Yes, but I am in a hurry.",
+      "translation": "نعم، لكنني مستعجل."
+    },
+    {
+      "id": "d16-line-7",
+      "speaker": "Driver",
+      "english": "Do not worry. We will arrive on time.",
+      "translation": "لا تقلق. سنصل في الوقت المناسب."
+    },
+    {
+      "id": "d16-line-8",
+      "speaker": "Driver",
+      "english": "Thank you. How much is the trip?",
+      "translation": "شكرًا. كم أجرة الرحلة؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "ND",
+    "speakerEmoji": "🧔",
+    "emoji": "🚖",
+    "topicIndex": 4,
+    "topic": "Transport",
+    "sourceData": [
+      "d16",
+      "Taking a Taxi",
+      "🚖",
+      "A2",
+      "Driver",
+      "🧔",
+      [
+        [
+          "Hello! Where do you want to go?",
+          "مرحبًا! إلى أين تريد الذهاب؟"
+        ],
+        [
+          "To the airport, please.",
+          "إلى المطار من فضلك."
+        ],
+        [
+          "No problem. Do you have any bags?",
+          "لا مشكلة. هل لديك حقائب؟"
+        ],
+        [
+          "Yes, I have two big bags.",
+          "نعم، لدي حقيبتان كبيرتان."
+        ],
+        [
+          "It takes about thirty minutes. Is that OK?",
+          "يستغرق نحو ثلاثين دقيقة. هل هذا مناسب؟"
+        ],
+        [
+          "Yes, but I am in a hurry.",
+          "نعم، لكنني مستعجل."
+        ],
+        [
+          "Do not worry. We will arrive on time.",
+          "لا تقلق. سنصل في الوقت المناسب."
+        ],
+        [
+          "Thank you. How much is the trip?",
+          "شكرًا. كم أجرة الرحلة؟"
+        ]
+      ]
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p46",
+  "title": "Handling a Complaint",
+  "level": "C1",
+  "order": 96,
+  "lines": [
+    {
+      "id": "p46-line-1",
+      "speaker": "Customer",
+      "english": "This is the third time I have had to call.",
+      "translation": "هذه ثالث مرة أضطر فيها للاتصال."
+    },
+    {
+      "id": "p46-line-2",
+      "speaker": "Customer",
+      "english": "I completely understand how frustrating that must be.",
+      "translation": "أتفهم تمامًا مدى الإحباط."
+    },
+    {
+      "id": "p46-line-3",
+      "speaker": "Customer",
+      "english": "Frankly, I am considering cancelling.",
+      "translation": "بصراحة، أفكر في الإلغاء."
+    },
+    {
+      "id": "p46-line-4",
+      "speaker": "Customer",
+      "english": "Before you do, allow me to put things right.",
+      "translation": "قبل ذلك، اسمح لي بتصحيح الأمر."
+    },
+    {
+      "id": "p46-line-5",
+      "speaker": "Customer",
+      "english": "What exactly do you have in mind?",
+      "translation": "ماذا تقترح بالضبط؟"
+    },
+    {
+      "id": "p46-line-6",
+      "speaker": "Customer",
+      "english": "A full refund for this month and a direct contact.",
+      "translation": "استرداد كامل لهذا الشهر وجهة اتصال مباشرة."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "😤",
+    "emoji": "🎧",
+    "arabicTitle": "معالجة شكوى معقدة",
+    "topicIndex": 1,
+    "topic": "Workplace Interactions",
+    "sourceData": "p46|Handling a Complaint|معالجة شكوى معقدة|🎧|C1|1|Customer|😤|This is the third time I have had to call.=هذه ثالث مرة أضطر فيها للاتصال.|I completely understand how frustrating that must be.=أتفهم تمامًا مدى الإحباط.|Frankly, I am considering cancelling.=بصراحة، أفكر في الإلغاء.|Before you do, allow me to put things right.=قبل ذلك، اسمح لي بتصحيح الأمر.|What exactly do you have in mind?=ماذا تقترح بالضبط؟|A full refund for this month and a direct contact.=استرداد كامل لهذا الشهر وجهة اتصال مباشرة."
+  }
+}

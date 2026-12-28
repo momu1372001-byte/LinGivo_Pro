@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "id": "v51-lesson-11",
+  "title": "Unit 11: Shopping",
+  "description": "الوحدة 11: التسوّق",
+  "unitId": "v51-basic",
+  "level": "A1",
+  "order": 11,
+  "steps": [
+    {
+      "id": "v51-lesson-11-vocabulary",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "v51-lesson-11-word-1",
+          "english": "buy",
+          "translation": "يشتري",
+          "emoji": "🛍️",
+          "pronunciation": {
+            "ipa": "/baɪ/"
+          },
+          "metadata": {
+            "sourceKey": "buy"
+          }
+        },
+        {
+          "id": "v51-lesson-11-word-2",
+          "english": "price",
+          "translation": "سعر",
+          "emoji": "💲",
+          "pronunciation": {
+            "ipa": "/praɪs/"
+          },
+          "metadata": {
+            "sourceKey": "price"
+          }
+        },
+        {
+          "id": "v51-lesson-11-word-3",
+          "english": "shirt",
+          "translation": "قميص",
+          "emoji": "👕",
+          "pronunciation": {
+            "ipa": "/ʃɜːrt/"
+          },
+          "metadata": {
+            "sourceKey": "shirt"
+          }
+        },
+        {
+          "id": "v51-lesson-11-word-4",
+          "english": "shoes",
+          "translation": "أحذية",
+          "emoji": "👟",
+          "pronunciation": {
+            "ipa": "/ʃuːz/"
+          },
+          "metadata": {
+            "sourceKey": "shoes"
+          }
+        },
+        {
+          "id": "v51-lesson-11-word-5",
+          "english": "money",
+          "translation": "مال",
+          "emoji": "💵",
+          "pronunciation": {
+            "ipa": "/ˈmʌni/"
+          },
+          "metadata": {
+            "sourceKey": "money"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-11-sentences",
+      "type": "sentences",
+      "items": [
+        {
+          "id": "v51-lesson-11-sentence-1",
+          "english": "How much is this shirt?",
+          "translation": "بكم هذا القميص؟",
+          "metadata": {
+            "sourceWordTokens": [
+              "How",
+              "much",
+              "is",
+              "this",
+              "shirt"
+            ],
+            "sourceDistractors": [
+              "price",
+              "buy"
+            ]
+          }
+        },
+        {
+          "id": "v51-lesson-11-sentence-2",
+          "english": "I want to buy new shoes.",
+          "translation": "أريد شراء أحذية جديدة.",
+          "metadata": {
+            "sourceWordTokens": [
+              "I",
+              "want",
+              "to",
+              "buy",
+              "new",
+              "shoes"
+            ],
+            "sourceDistractors": [
+              "shirt",
+              "money"
+            ]
+          }
+        },
+        {
+          "id": "v51-lesson-11-sentence-3",
+          "english": "The price is too high for me.",
+          "translation": "السعر مرتفع جدًا بالنسبة لي.",
+          "metadata": {
+            "sourceWordTokens": [
+              "The",
+              "price",
+              "is",
+              "too",
+              "high",
+              "for",
+              "me"
+            ],
+            "sourceDistractors": [
+              "cheap",
+              "my"
+            ]
+          }
+        },
+        {
+          "id": "v51-lesson-11-sentence-4",
+          "english": "I do not have enough money.",
+          "translation": "ليس لدي مال كافٍ.",
+          "metadata": {
+            "sourceWordTokens": [
+              "I",
+              "do",
+              "not",
+              "have",
+              "enough",
+              "money"
+            ],
+            "sourceDistractors": [
+              "buy",
+              "want"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-11-exercises",
+      "type": "exercises",
+      "items": [
+        {
+          "id": "v51-lesson-11-question-1",
+          "type": "reading",
+          "prompt": "How much is the shirt?",
+          "answer": "twenty dollars",
+          "options": [
+            "twenty dollars",
+            "ten dollars",
+            "five dollars"
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reading",
+            "rawRow": "I want to buy a shirt. The price is twenty dollars. I have money, so I buy it.|أريد شراء قميص. السعر عشرون دولارًا. معي مال فأشتريه.|How much is the shirt?|twenty dollars;ten dollars;five dollars|0",
+            "passage": "I want to buy a shirt. The price is twenty dollars. I have money, so I buy it.",
+            "passageTranslation": "أريد شراء قميص. السعر عشرون دولارًا. معي مال فأشتريه."
+          }
+        },
+        {
+          "id": "v51-lesson-11-question-2",
+          "type": "fill-blank",
+          "prompt": "How ___ is this shirt?",
+          "answer": "much",
+          "options": [
+            "much",
+            "many",
+            "old"
+          ],
+          "correctIndex": 0,
+          "hint": "much نسأل بها عن السعر.",
+          "metadata": {
+            "sourceKind": "fill",
+            "rawRow": "How ___ is this shirt?|much;many;old|0|much نسأل بها عن السعر."
+          }
+        },
+        {
+          "id": "v51-lesson-11-question-3",
+          "type": "multiple-choice",
+          "prompt": "How much is this?",
+          "answer": "It is ten dollars.",
+          "options": [
+            "It is ten dollars.",
+            "I am happy.",
+            "Yes, I do."
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reply",
+            "rawRow": "How much is this?|It is ten dollars.;I am happy.;Yes, I do.|0"
+          }
+        },
+        {
+          "id": "v51-lesson-11-question-4",
+          "type": "multiple-choice",
+          "prompt": "I pay with ___.",
+          "answer": "money",
+          "options": [
+            "money",
+            "rain",
+            "head"
+          ],
+          "correctIndex": 0,
+          "hint": "money = مال.",
+          "metadata": {
+            "sourceKind": "vocabulary",
+            "rawRow": "I pay with ___.|money;rain;head|0|money = مال."
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceSection": "L",
+    "sourceIndex": 10,
+    "sourceData": {
+      "t": "Unit 11: Shopping",
+      "a": "الوحدة 11: التسوّق",
+      "w": [
+        "buy",
+        "price",
+        "shirt",
+        "shoes",
+        "money"
+      ],
+      "s": [
+        [
+          "How much is this shirt?",
+          "بكم هذا القميص؟",
+          [
+            "How",
+            "much",
+            "is",
+            "this",
+            "shirt"
+          ],
+          [
+            "price",
+            "buy"
+          ]
+        ],
+        [
+          "I want to buy new shoes.",
+          "أريد شراء أحذية جديدة.",
+          [
+            "I",
+            "want",
+            "to",
+            "buy",
+            "new",
+            "shoes"
+          ],
+          [
+            "shirt",
+            "money"
+          ]
+        ],
+        [
+          "The price is too high for me.",
+          "السعر مرتفع جدًا بالنسبة لي.",
+          [
+            "The",
+            "price",
+            "is",
+            "too",
+            "high",
+            "for",
+            "me"
+          ],
+          [
+            "cheap",
+            "my"
+          ]
+        ],
+        [
+          "I do not have enough money.",
+          "ليس لدي مال كافٍ.",
+          [
+            "I",
+            "do",
+            "not",
+            "have",
+            "enough",
+            "money"
+          ],
+          [
+            "buy",
+            "want"
+          ]
+        ]
+      ]
+    },
+    "sourceExerciseRows": [
+      "I want to buy a shirt. The price is twenty dollars. I have money, so I buy it.|أريد شراء قميص. السعر عشرون دولارًا. معي مال فأشتريه.|How much is the shirt?|twenty dollars;ten dollars;five dollars|0",
+      "How ___ is this shirt?|much;many;old|0|much نسأل بها عن السعر.",
+      "How much is this?|It is ten dollars.;I am happy.;Yes, I do.|0",
+      "I pay with ___.|money;rain;head|0|money = مال."
+    ]
+  }
+}

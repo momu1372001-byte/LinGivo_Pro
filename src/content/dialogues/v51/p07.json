@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p07",
+  "title": "Days and Time",
+  "level": "A1",
+  "order": 57,
+  "lines": [
+    {
+      "id": "p07-line-1",
+      "speaker": "Teacher",
+      "english": "What day is it today?",
+      "translation": "أي يوم اليوم؟"
+    },
+    {
+      "id": "p07-line-2",
+      "speaker": "Teacher",
+      "english": "Today is Monday.",
+      "translation": "اليوم الإثنين."
+    },
+    {
+      "id": "p07-line-3",
+      "speaker": "Teacher",
+      "english": "What time is it now?",
+      "translation": "كم الساعة الآن؟"
+    },
+    {
+      "id": "p07-line-4",
+      "speaker": "Teacher",
+      "english": "It is half past three.",
+      "translation": "الساعة الثالثة والنصف."
+    },
+    {
+      "id": "p07-line-5",
+      "speaker": "Teacher",
+      "english": "When is the English class?",
+      "translation": "متى حصة الإنجليزية؟"
+    },
+    {
+      "id": "p07-line-6",
+      "speaker": "Teacher",
+      "english": "It is on Tuesday at five o'clock.",
+      "translation": "يوم الثلاثاء في الخامسة."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🧑‍🏫",
+    "emoji": "🕒",
+    "arabicTitle": "الأيام والوقت",
+    "topicIndex": 10,
+    "sourceData": "p07|Days and Time|الأيام والوقت|🕒|A1|10|Teacher|🧑‍🏫|What day is it today?=أي يوم اليوم؟|Today is Monday.=اليوم الإثنين.|What time is it now?=كم الساعة الآن؟|It is half past three.=الساعة الثالثة والنصف.|When is the English class?=متى حصة الإنجليزية؟|It is on Tuesday at five o'clock.=يوم الثلاثاء في الخامسة."
+  }
+}

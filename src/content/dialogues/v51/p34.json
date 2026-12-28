@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p34",
+  "title": "Giving Feedback",
+  "level": "B2",
+  "order": 84,
+  "lines": [
+    {
+      "id": "p34-line-1",
+      "speaker": "Team Leader",
+      "english": "Could I have your feedback on my presentation?",
+      "translation": "هل يمكنني الحصول على ملاحظاتك على عرضي؟"
+    },
+    {
+      "id": "p34-line-2",
+      "speaker": "Team Leader",
+      "english": "Certainly. Overall it was clear and well organized.",
+      "translation": "بالتأكيد. كان عمومًا واضحًا ومنظمًا."
+    },
+    {
+      "id": "p34-line-3",
+      "speaker": "Team Leader",
+      "english": "Was there anything I should improve?",
+      "translation": "هل هناك ما يجب أن أحسّنه؟"
+    },
+    {
+      "id": "p34-line-4",
+      "speaker": "Team Leader",
+      "english": "The slides were a bit crowded, so I would suggest using fewer words.",
+      "translation": "الشرائح كانت مزدحمة قليلًا، لذا أقترح كلمات أقل."
+    },
+    {
+      "id": "p34-line-5",
+      "speaker": "Team Leader",
+      "english": "That makes sense. I will simplify them.",
+      "translation": "هذا منطقي. سأبسّطها."
+    },
+    {
+      "id": "p34-line-6",
+      "speaker": "Team Leader",
+      "english": "Also, try to make more eye contact with the audience.",
+      "translation": "وحاول أيضًا أن تنظر إلى الجمهور أكثر."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🧑‍💼",
+    "emoji": "📝",
+    "arabicTitle": "إعطاء ملاحظات",
+    "topicIndex": 1,
+    "topic": "Workplace Interactions",
+    "sourceData": "p34|Giving Feedback|إعطاء ملاحظات|📝|B2|1|Team Leader|🧑‍💼|Could I have your feedback on my presentation?=هل يمكنني الحصول على ملاحظاتك على عرضي؟|Certainly. Overall it was clear and well organized.=بالتأكيد. كان عمومًا واضحًا ومنظمًا.|Was there anything I should improve?=هل هناك ما يجب أن أحسّنه؟|The slides were a bit crowded, so I would suggest using fewer words.=الشرائح كانت مزدحمة قليلًا، لذا أقترح كلمات أقل.|That makes sense. I will simplify them.=هذا منطقي. سأبسّطها.|Also, try to make more eye contact with the audience.=وحاول أيضًا أن تنظر إلى الجمهور أكثر."
+  }
+}

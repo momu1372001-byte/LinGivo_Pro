@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p25",
+  "title": "Renting an Apartment",
+  "level": "B1",
+  "order": 75,
+  "lines": [
+    {
+      "id": "p25-line-1",
+      "speaker": "Landlord",
+      "english": "I am interested in the apartment you advertised.",
+      "translation": "أنا مهتم بالشقة التي أعلنت عنها."
+    },
+    {
+      "id": "p25-line-2",
+      "speaker": "Landlord",
+      "english": "Great. It is available from next month.",
+      "translation": "رائع. هي متاحة من الشهر القادم."
+    },
+    {
+      "id": "p25-line-3",
+      "speaker": "Landlord",
+      "english": "How much is the rent, and are bills included?",
+      "translation": "كم الإيجار وهل الفواتير مشمولة؟"
+    },
+    {
+      "id": "p25-line-4",
+      "speaker": "Landlord",
+      "english": "It is six hundred a month, and water is included.",
+      "translation": "ستمئة شهريًا والماء مشمول."
+    },
+    {
+      "id": "p25-line-5",
+      "speaker": "Landlord",
+      "english": "Can I see it this weekend?",
+      "translation": "هل يمكنني رؤيتها هذا الأسبوع؟"
+    },
+    {
+      "id": "p25-line-6",
+      "speaker": "Landlord",
+      "english": "Certainly. I can show you around on Saturday morning.",
+      "translation": "بالتأكيد. يمكنني أن أريك المكان صباح السبت."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🧑‍💼",
+    "emoji": "🏢",
+    "arabicTitle": "استئجار شقة",
+    "topicIndex": 7,
+    "topic": "Home Life",
+    "sourceData": "p25|Renting an Apartment|استئجار شقة|🏢|B1|7|Landlord|🧑‍💼|I am interested in the apartment you advertised.=أنا مهتم بالشقة التي أعلنت عنها.|Great. It is available from next month.=رائع. هي متاحة من الشهر القادم.|How much is the rent, and are bills included?=كم الإيجار وهل الفواتير مشمولة؟|It is six hundred a month, and water is included.=ستمئة شهريًا والماء مشمول.|Can I see it this weekend?=هل يمكنني رؤيتها هذا الأسبوع؟|Certainly. I can show you around on Saturday morning.=بالتأكيد. يمكنني أن أريك المكان صباح السبت."
+  }
+}

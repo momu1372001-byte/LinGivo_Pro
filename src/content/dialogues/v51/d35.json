@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d35",
+  "title": "My Morning",
+  "level": "A1",
+  "order": 35,
+  "lines": [
+    {
+      "id": "d35-line-1",
+      "speaker": "Friend",
+      "english": "What time do you wake up?",
+      "translation": "ما الوقت الذي تستيقظ فيه؟"
+    },
+    {
+      "id": "d35-line-2",
+      "speaker": "Friend",
+      "english": "I wake up at seven.",
+      "translation": "أستيقظ في السابعة."
+    },
+    {
+      "id": "d35-line-3",
+      "speaker": "Friend",
+      "english": "What do you eat for breakfast?",
+      "translation": "ماذا تأكل في الفطور؟"
+    },
+    {
+      "id": "d35-line-4",
+      "speaker": "Friend",
+      "english": "I eat bread and eggs.",
+      "translation": "آكل الخبز والبيض."
+    },
+    {
+      "id": "d35-line-5",
+      "speaker": "Friend",
+      "english": "Do you drink tea or coffee?",
+      "translation": "هل تشرب الشاي أم القهوة؟"
+    },
+    {
+      "id": "d35-line-6",
+      "speaker": "Friend",
+      "english": "I drink tea with milk.",
+      "translation": "أشرب الشاي بالحليب."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-daily",
+    "speakerEmoji": "🙂",
+    "emoji": "☀️",
+    "sourceData": "d35|My Morning|☀️|A1|Friend|🙂|What time do you wake up?=ما الوقت الذي تستيقظ فيه؟|I wake up at seven.=أستيقظ في السابعة.|What do you eat for breakfast?=ماذا تأكل في الفطور؟|I eat bread and eggs.=آكل الخبز والبيض.|Do you drink tea or coffee?=هل تشرب الشاي أم القهوة؟|I drink tea with milk.=أشرب الشاي بالحليب."
+  }
+}

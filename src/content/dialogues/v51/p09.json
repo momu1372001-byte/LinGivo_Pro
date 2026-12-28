@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p09",
+  "title": "Things I Like",
+  "level": "A1",
+  "order": 59,
+  "lines": [
+    {
+      "id": "p09-line-1",
+      "speaker": "Friend",
+      "english": "Do you like pizza?",
+      "translation": "هل تحب البيتزا؟"
+    },
+    {
+      "id": "p09-line-2",
+      "speaker": "Friend",
+      "english": "Yes, I like it very much.",
+      "translation": "نعم، أحبها كثيرًا."
+    },
+    {
+      "id": "p09-line-3",
+      "speaker": "Friend",
+      "english": "Do you like fish?",
+      "translation": "هل تحب السمك؟"
+    },
+    {
+      "id": "p09-line-4",
+      "speaker": "Friend",
+      "english": "No, I do not like fish.",
+      "translation": "لا، لا أحب السمك."
+    },
+    {
+      "id": "p09-line-5",
+      "speaker": "Friend",
+      "english": "What is your favorite drink?",
+      "translation": "ما مشروبك المفضل؟"
+    },
+    {
+      "id": "p09-line-6",
+      "speaker": "Friend",
+      "english": "My favorite drink is orange juice.",
+      "translation": "مشروبي المفضل عصير البرتقال."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🙂",
+    "emoji": "🍎",
+    "arabicTitle": "أشياء أحبها",
+    "topicIndex": 3,
+    "topic": "Ordering Food",
+    "sourceData": "p09|Things I Like|أشياء أحبها|🍎|A1|3|Friend|🙂|Do you like pizza?=هل تحب البيتزا؟|Yes, I like it very much.=نعم، أحبها كثيرًا.|Do you like fish?=هل تحب السمك؟|No, I do not like fish.=لا، لا أحب السمك.|What is your favorite drink?=ما مشروبك المفضل؟|My favorite drink is orange juice.=مشروبي المفضل عصير البرتقال."
+  }
+}

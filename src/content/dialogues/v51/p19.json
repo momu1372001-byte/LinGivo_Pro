@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p19",
+  "title": "Making Plans",
+  "level": "A2",
+  "order": 69,
+  "lines": [
+    {
+      "id": "p19-line-1",
+      "speaker": "Friend",
+      "english": "Are you free on Saturday?",
+      "translation": "هل أنت متفرغ يوم السبت؟"
+    },
+    {
+      "id": "p19-line-2",
+      "speaker": "Friend",
+      "english": "Yes, why? What are you going to do?",
+      "translation": "نعم، لماذا؟ ماذا ستفعل؟"
+    },
+    {
+      "id": "p19-line-3",
+      "speaker": "Friend",
+      "english": "I am going to watch a movie. Do you want to come?",
+      "translation": "سأشاهد فيلمًا. هل تريد أن تأتي؟"
+    },
+    {
+      "id": "p19-line-4",
+      "speaker": "Friend",
+      "english": "Sure! What time does it start?",
+      "translation": "بالطبع! متى يبدأ؟"
+    },
+    {
+      "id": "p19-line-5",
+      "speaker": "Friend",
+      "english": "It starts at seven. Let us meet at six.",
+      "translation": "يبدأ في السابعة. لنلتقِ في السادسة."
+    },
+    {
+      "id": "p19-line-6",
+      "speaker": "Friend",
+      "english": "Perfect. I will be there.",
+      "translation": "ممتاز. سأكون هناك."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🙂",
+    "emoji": "📆",
+    "arabicTitle": "وضع الخطط",
+    "topicIndex": 10,
+    "sourceData": "p19|Making Plans|وضع الخطط|📆|A2|10|Friend|🙂|Are you free on Saturday?=هل أنت متفرغ يوم السبت؟|Yes, why? What are you going to do?=نعم، لماذا؟ ماذا ستفعل؟|I am going to watch a movie. Do you want to come?=سأشاهد فيلمًا. هل تريد أن تأتي؟|Sure! What time does it start?=بالطبع! متى يبدأ؟|It starts at seven. Let us meet at six.=يبدأ في السابعة. لنلتقِ في السادسة.|Perfect. I will be there.=ممتاز. سأكون هناك."
+  }
+}

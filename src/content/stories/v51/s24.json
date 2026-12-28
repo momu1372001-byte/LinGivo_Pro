@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s24",
+  "title": "The City That Learned to Breathe",
+  "level": "B2",
+  "order": 24,
+  "premium": false,
+  "pages": [
+    {
+      "id": "s24-page-1",
+      "text": "A few years ago, the air in our city was so polluted that people avoided going outside.",
+      "translation": "قبل بضع سنوات، كان الهواء في مدينتنا ملوثًا لدرجة أن الناس تجنبوا الخروج."
+    },
+    {
+      "id": "s24-page-2",
+      "text": "Traffic jams were a daily nightmare, and the noise never stopped.",
+      "translation": "كانت الازدحامات المرورية كابوسًا يوميًا، ولم يتوقف الضجيج."
+    },
+    {
+      "id": "s24-page-3",
+      "text": "Then the local government introduced an ambitious plan to transform the center.",
+      "translation": "ثم قدمت الحكومة المحلية خطة طموحة لتحويل وسط المدينة."
+    },
+    {
+      "id": "s24-page-4",
+      "text": "Several streets were closed to cars and replaced with wide bicycle lanes.",
+      "translation": "أُغلقت عدة شوارع أمام السيارات وحلّت محلها مسارات واسعة للدراجات."
+    },
+    {
+      "id": "s24-page-5",
+      "text": "At first, many shop owners complained that they would lose customers.",
+      "translation": "في البداية، اشتكى كثير من أصحاب المتاجر من أنهم سيفقدون الزبائن."
+    },
+    {
+      "id": "s24-page-6",
+      "text": "Surprisingly, the opposite happened, because people stayed longer and spent more.",
+      "translation": "المدهش أن العكس حدث، لأن الناس بقوا لفترة أطول وأنفقوا أكثر."
+    },
+    {
+      "id": "s24-page-7",
+      "text": "New trees were planted, and small parks appeared between the buildings.",
+      "translation": "زُرعت أشجار جديدة وظهرت حدائق صغيرة بين المباني."
+    },
+    {
+      "id": "s24-page-8",
+      "text": "Within three years, air pollution dropped by almost a third.",
+      "translation": "في غضون ثلاث سنوات، انخفض تلوث الهواء بنحو الثلث."
+    },
+    {
+      "id": "s24-page-9",
+      "text": "Children now play safely in places where cars once ruled the road.",
+      "translation": "يلعب الأطفال الآن بأمان في أماكن كانت السيارات تحكم فيها الطريق."
+    },
+    {
+      "id": "s24-page-10",
+      "text": "The project shows that bold decisions can improve the quality of life for everyone.",
+      "translation": "يُظهر المشروع أن القرارات الجريئة يمكن أن تحسّن جودة الحياة للجميع."
+    },
+    {
+      "id": "s24-page-11",
+      "text": "Of course, it required patience, cooperation, and a willingness to change old habits.",
+      "translation": "بالطبع، تطلب ذلك صبرًا وتعاونًا واستعدادًا لتغيير العادات القديمة."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "🚲",
+    "category": "Society",
+    "color": "#d7f3e6",
+    "sourceData": {
+      "id": "s24",
+      "t": "The City That Learned to Breathe",
+      "l": "B2",
+      "g": "Society",
+      "e": "🚲",
+      "c": "#d7f3e6",
+      "p": [
+        [
+          "A few years ago, the air in our city was so polluted that people avoided going outside.",
+          "قبل بضع سنوات، كان الهواء في مدينتنا ملوثًا لدرجة أن الناس تجنبوا الخروج."
+        ],
+        [
+          "Traffic jams were a daily nightmare, and the noise never stopped.",
+          "كانت الازدحامات المرورية كابوسًا يوميًا، ولم يتوقف الضجيج."
+        ],
+        [
+          "Then the local government introduced an ambitious plan to transform the center.",
+          "ثم قدمت الحكومة المحلية خطة طموحة لتحويل وسط المدينة."
+        ],
+        [
+          "Several streets were closed to cars and replaced with wide bicycle lanes.",
+          "أُغلقت عدة شوارع أمام السيارات وحلّت محلها مسارات واسعة للدراجات."
+        ],
+        [
+          "At first, many shop owners complained that they would lose customers.",
+          "في البداية، اشتكى كثير من أصحاب المتاجر من أنهم سيفقدون الزبائن."
+        ],
+        [
+          "Surprisingly, the opposite happened, because people stayed longer and spent more.",
+          "المدهش أن العكس حدث، لأن الناس بقوا لفترة أطول وأنفقوا أكثر."
+        ],
+        [
+          "New trees were planted, and small parks appeared between the buildings.",
+          "زُرعت أشجار جديدة وظهرت حدائق صغيرة بين المباني."
+        ],
+        [
+          "Within three years, air pollution dropped by almost a third.",
+          "في غضون ثلاث سنوات، انخفض تلوث الهواء بنحو الثلث."
+        ],
+        [
+          "Children now play safely in places where cars once ruled the road.",
+          "يلعب الأطفال الآن بأمان في أماكن كانت السيارات تحكم فيها الطريق."
+        ],
+        [
+          "The project shows that bold decisions can improve the quality of life for everyone.",
+          "يُظهر المشروع أن القرارات الجريئة يمكن أن تحسّن جودة الحياة للجميع."
+        ],
+        [
+          "Of course, it required patience, cooperation, and a willingness to change old habits.",
+          "بالطبع، تطلب ذلك صبرًا وتعاونًا واستعدادًا لتغيير العادات القديمة."
+        ]
+      ]
+    }
+  }
+}

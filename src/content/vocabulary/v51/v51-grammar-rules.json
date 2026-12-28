@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "type": "vocabulary-pack",
+  "id": "v51-grammar-rules",
+  "title": "قواعد سريعة",
+  "level": "A1",
+  "order": 2,
+  "words": [],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "kind": "grammar",
+    "rules": [
+      {
+        "id": "grammar-1",
+        "title": "am / is / are",
+        "body": "am مع I، is مع He/She/It، are مع You/We/They.",
+        "example": "I am a student. She is happy."
+      },
+      {
+        "id": "grammar-2",
+        "title": "Present Simple",
+        "body": "نضيف s/es للفعل مع He/She/It.",
+        "example": "He works every day."
+      },
+      {
+        "id": "grammar-3",
+        "title": "النفي do not",
+        "body": "نستخدم don't / doesn't قبل الفعل الأساسي.",
+        "example": "She doesn't like tea."
+      },
+      {
+        "id": "grammar-4",
+        "title": "السؤال",
+        "body": "نبدأ السؤال بـ Do / Does ثم الفاعل.",
+        "example": "Do you speak English?"
+      },
+      {
+        "id": "grammar-5",
+        "title": "a / an",
+        "body": "an قبل صوت متحرك (a,e,i,o,u).",
+        "example": "an apple, a book"
+      },
+      {
+        "id": "grammar-6",
+        "title": "الجمع",
+        "body": "غالبًا نضيف s. وبعضها شاذ.",
+        "example": "book→books, child→children"
+      },
+      {
+        "id": "grammar-7",
+        "title": "Past Simple",
+        "body": "نضيف ed للأفعال المنتظمة.",
+        "example": "I played football yesterday."
+      },
+      {
+        "id": "grammar-8",
+        "title": "Can",
+        "body": "can + فعل للتعبير عن القدرة.",
+        "example": "I can swim."
+      },
+      {
+        "id": "grammar-9",
+        "title": "this / that",
+        "body": "this للقريب، that للبعيد.",
+        "example": "This is my pen. That is your bag."
+      },
+      {
+        "id": "grammar-10",
+        "title": "there is / are",
+        "body": "للمفرد is وللجمع are.",
+        "example": "There are two books."
+      }
+    ],
+    "sourceData": [
+      [
+        "am / is / are",
+        "am مع I، is مع He/She/It، are مع You/We/They.",
+        "I am a student. She is happy."
+      ],
+      [
+        "Present Simple",
+        "نضيف s/es للفعل مع He/She/It.",
+        "He works every day."
+      ],
+      [
+        "النفي do not",
+        "نستخدم don't / doesn't قبل الفعل الأساسي.",
+        "She doesn't like tea."
+      ],
+      [
+        "السؤال",
+        "نبدأ السؤال بـ Do / Does ثم الفاعل.",
+        "Do you speak English?"
+      ],
+      [
+        "a / an",
+        "an قبل صوت متحرك (a,e,i,o,u).",
+        "an apple, a book"
+      ],
+      [
+        "الجمع",
+        "غالبًا نضيف s. وبعضها شاذ.",
+        "book→books, child→children"
+      ],
+      [
+        "Past Simple",
+        "نضيف ed للأفعال المنتظمة.",
+        "I played football yesterday."
+      ],
+      [
+        "Can",
+        "can + فعل للتعبير عن القدرة.",
+        "I can swim."
+      ],
+      [
+        "this / that",
+        "this للقريب، that للبعيد.",
+        "This is my pen. That is your bag."
+      ],
+      [
+        "there is / are",
+        "للمفرد is وللجمع are.",
+        "There are two books."
+      ]
+    ]
+  }
+}

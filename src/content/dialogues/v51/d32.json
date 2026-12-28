@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d32",
+  "title": "Resolving a Misunderstanding",
+  "level": "B2",
+  "order": 32,
+  "lines": [
+    {
+      "id": "d32-line-1",
+      "speaker": "Friend",
+      "english": "I am sorry about yesterday. I think I misunderstood your message.",
+      "translation": "أنا آسف بشأن أمس. أظن أنني أسأت فهم رسالتك."
+    },
+    {
+      "id": "d32-line-2",
+      "speaker": "Friend",
+      "english": "It is fine, but I felt a little ignored when you did not reply.",
+      "translation": "لا بأس، لكنني شعرت بتجاهل حين لم تردّ."
+    },
+    {
+      "id": "d32-line-3",
+      "speaker": "Friend",
+      "english": "I should have explained that my phone was broken.",
+      "translation": "كان عليّ أن أوضح أن هاتفي معطّل."
+    },
+    {
+      "id": "d32-line-4",
+      "speaker": "Friend",
+      "english": "Next time, just let me know so I do not worry.",
+      "translation": "في المرة القادمة أخبرني فقط كي لا أقلق."
+    },
+    {
+      "id": "d32-line-5",
+      "speaker": "Friend",
+      "english": "I promise. I value our friendship more than any argument.",
+      "translation": "أعدك. أقدّر صداقتنا أكثر من أي جدال."
+    },
+    {
+      "id": "d32-line-6",
+      "speaker": "Friend",
+      "english": "Me too. Let us forget it and have lunch together.",
+      "translation": "وأنا كذلك. لننسَ الأمر ولنتناول الغداء معًا."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "N",
+    "speakerEmoji": "🧑",
+    "emoji": "🤝",
+    "topicIndex": 0,
+    "topic": "Everyday Interactions",
+    "sourceData": [
+      "d32",
+      "Resolving a Misunderstanding",
+      "🤝",
+      "B2",
+      0,
+      "Friend",
+      "🧑",
+      [
+        [
+          "I am sorry about yesterday. I think I misunderstood your message.",
+          "أنا آسف بشأن أمس. أظن أنني أسأت فهم رسالتك."
+        ],
+        [
+          "It is fine, but I felt a little ignored when you did not reply.",
+          "لا بأس، لكنني شعرت بتجاهل حين لم تردّ."
+        ],
+        [
+          "I should have explained that my phone was broken.",
+          "كان عليّ أن أوضح أن هاتفي معطّل."
+        ],
+        [
+          "Next time, just let me know so I do not worry.",
+          "في المرة القادمة أخبرني فقط كي لا أقلق."
+        ],
+        [
+          "I promise. I value our friendship more than any argument.",
+          "أعدك. أقدّر صداقتنا أكثر من أي جدال."
+        ],
+        [
+          "Me too. Let us forget it and have lunch together.",
+          "وأنا كذلك. لننسَ الأمر ولنتناول الغداء معًا."
+        ]
+      ]
+    ]
+  }
+}

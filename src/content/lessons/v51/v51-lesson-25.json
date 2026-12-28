@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "id": "v51-lesson-25",
+  "title": "Advanced 6: Debate",
+  "description": "متقدم 6: النقاش والحجج",
+  "unitId": "v51-advanced",
+  "level": "B1",
+  "order": 25,
+  "steps": [
+    {
+      "id": "v51-lesson-25-vocabulary",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "v51-lesson-25-word-1",
+          "english": "however",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "however"
+          }
+        },
+        {
+          "id": "v51-lesson-25-word-2",
+          "english": "therefore",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "therefore"
+          }
+        },
+        {
+          "id": "v51-lesson-25-word-3",
+          "english": "although",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "although"
+          }
+        },
+        {
+          "id": "v51-lesson-25-word-4",
+          "english": "suggest",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "suggest"
+          }
+        },
+        {
+          "id": "v51-lesson-25-word-5",
+          "english": "consequence",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "consequence"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-25-sentences",
+      "type": "sentences",
+      "items": [
+        {
+          "id": "v51-lesson-25-sentence-1",
+          "english": "Although the plan is risky, I suggest we try it.",
+          "translation": "على الرغم من أن الخطة محفوفة بالمخاطر، أقترح أن نجرّبها.",
+          "metadata": {}
+        },
+        {
+          "id": "v51-lesson-25-sentence-2",
+          "english": "He studied hard, therefore he passed the exam.",
+          "translation": "درس بجدّ، لذلك نجح في الامتحان.",
+          "metadata": {}
+        },
+        {
+          "id": "v51-lesson-25-sentence-3",
+          "english": "However, every decision has a consequence.",
+          "translation": "ومع ذلك، لكل قرار عاقبة.",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-25-exercises",
+      "type": "exercises",
+      "items": [
+        {
+          "id": "v51-lesson-25-question-1",
+          "type": "reading",
+          "prompt": "Why do many citizens support the idea?",
+          "answer": "it may reduce pollution",
+          "options": [
+            "it may reduce pollution",
+            "cars are cheap",
+            "the center is small"
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reading",
+            "rawRow": "The city plans to ban cars from the center. Although some drivers disagree, experts suggest it will reduce pollution. Therefore, many citizens support the idea. However, every decision has a consequence.|تخطط المدينة لمنع السيارات من المركز. وعلى الرغم من اعتراض بعض السائقين يقترح الخبراء أن ذلك سيقلل التلوث. لذلك يدعم كثير من المواطنين الفكرة. ومع ذلك لكل قرار عاقبة.|Why do many citizens support the idea?|it may reduce pollution;cars are cheap;the center is small|0",
+            "passage": "The city plans to ban cars from the center. Although some drivers disagree, experts suggest it will reduce pollution. Therefore, many citizens support the idea. However, every decision has a consequence.",
+            "passageTranslation": "تخطط المدينة لمنع السيارات من المركز. وعلى الرغم من اعتراض بعض السائقين يقترح الخبراء أن ذلك سيقلل التلوث. لذلك يدعم كثير من المواطنين الفكرة. ومع ذلك لكل قرار عاقبة."
+          }
+        },
+        {
+          "id": "v51-lesson-25-question-2",
+          "type": "fill-blank",
+          "prompt": "___ it was raining, we went out.",
+          "answer": "Although",
+          "options": [
+            "Although",
+            "Therefore",
+            "Suggest"
+          ],
+          "correctIndex": 0,
+          "hint": "Although بمعنى على الرغم من.",
+          "metadata": {
+            "sourceKind": "fill",
+            "rawRow": "___ it was raining, we went out.|Although;Therefore;Suggest|0|Although بمعنى على الرغم من."
+          }
+        },
+        {
+          "id": "v51-lesson-25-question-3",
+          "type": "multiple-choice",
+          "prompt": "Do you think this plan will work?",
+          "answer": "I suggest we try it first.",
+          "options": [
+            "I suggest we try it first.",
+            "It is a yellow chair.",
+            "I am five years old."
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reply",
+            "rawRow": "Do you think this plan will work?|I suggest we try it first.;It is a yellow chair.;I am five years old.|0"
+          }
+        },
+        {
+          "id": "v51-lesson-25-question-4",
+          "type": "multiple-choice",
+          "prompt": "He did not study; ___, he failed.",
+          "answer": "therefore",
+          "options": [
+            "therefore",
+            "although",
+            "however"
+          ],
+          "correctIndex": 0,
+          "hint": "therefore = لذلك (نتيجة).",
+          "metadata": {
+            "sourceKind": "vocabulary",
+            "rawRow": "He did not study; ___, he failed.|therefore;although;however|0|therefore = لذلك (نتيجة)."
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceSection": "NU",
+    "sourceIndex": 11,
+    "sourceData": [
+      "Advanced 6: Debate",
+      "متقدم 6: النقاش والحجج",
+      [
+        "however|ومع ذلك|↔️|/haʊˈɛvər/",
+        "therefore|لذلك|➡️|/ˈðɛrfɔːr/",
+        "although|على الرغم من|🔀|/ɔːlˈðoʊ/",
+        "suggest|يقترح|💡|/səˈdʒɛst/",
+        "consequence|عاقبة|⚠️|/ˈkɑːnsɪkwɛns/"
+      ],
+      [
+        [
+          "Although the plan is risky, I suggest we try it.",
+          "على الرغم من أن الخطة محفوفة بالمخاطر، أقترح أن نجرّبها."
+        ],
+        [
+          "He studied hard, therefore he passed the exam.",
+          "درس بجدّ، لذلك نجح في الامتحان."
+        ],
+        [
+          "However, every decision has a consequence.",
+          "ومع ذلك، لكل قرار عاقبة."
+        ]
+      ]
+    ],
+    "sourceExerciseRows": [
+      "The city plans to ban cars from the center. Although some drivers disagree, experts suggest it will reduce pollution. Therefore, many citizens support the idea. However, every decision has a consequence.|تخطط المدينة لمنع السيارات من المركز. وعلى الرغم من اعتراض بعض السائقين يقترح الخبراء أن ذلك سيقلل التلوث. لذلك يدعم كثير من المواطنين الفكرة. ومع ذلك لكل قرار عاقبة.|Why do many citizens support the idea?|it may reduce pollution;cars are cheap;the center is small|0",
+      "___ it was raining, we went out.|Although;Therefore;Suggest|0|Although بمعنى على الرغم من.",
+      "Do you think this plan will work?|I suggest we try it first.;It is a yellow chair.;I am five years old.|0",
+      "He did not study; ___, he failed.|therefore;although;however|0|therefore = لذلك (نتيجة)."
+    ]
+  }
+}

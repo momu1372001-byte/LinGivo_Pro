@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d30",
+  "title": "Presenting a Project",
+  "level": "B2",
+  "order": 30,
+  "lines": [
+    {
+      "id": "d30-line-1",
+      "speaker": "Manager",
+      "english": "So, tell us about the main goal of your project.",
+      "translation": "حسنًا، حدّثنا عن الهدف الرئيسي لمشروعك."
+    },
+    {
+      "id": "d30-line-2",
+      "speaker": "Manager",
+      "english": "Our aim is to reduce delivery times by thirty percent within a year.",
+      "translation": "هدفنا خفض أوقات التسليم بنسبة ثلاثين بالمئة خلال عام."
+    },
+    {
+      "id": "d30-line-3",
+      "speaker": "Manager",
+      "english": "That sounds ambitious. What are the main risks?",
+      "translation": "يبدو طموحًا. ما أبرز المخاطر؟"
+    },
+    {
+      "id": "d30-line-4",
+      "speaker": "Manager",
+      "english": "The biggest risk is the budget, so we have prepared a backup plan.",
+      "translation": "أكبر خطر هو الميزانية، ولذلك أعددنا خطة بديلة."
+    },
+    {
+      "id": "d30-line-5",
+      "speaker": "Manager",
+      "english": "How will you measure whether the project is succeeding?",
+      "translation": "كيف ستقيس نجاح المشروع؟"
+    },
+    {
+      "id": "d30-line-6",
+      "speaker": "Manager",
+      "english": "We will track customer satisfaction and the number of late orders every month.",
+      "translation": "سنتتبع رضا العملاء وعدد الطلبات المتأخرة كل شهر."
+    },
+    {
+      "id": "d30-line-7",
+      "speaker": "Manager",
+      "english": "Convincing. Can you send us a detailed report by Friday?",
+      "translation": "مقنع. هل يمكنك إرسال تقرير مفصّل قبل الجمعة؟"
+    },
+    {
+      "id": "d30-line-8",
+      "speaker": "Manager",
+      "english": "Of course. I will make sure it includes all the figures.",
+      "translation": "بالتأكيد. سأحرص على أن يتضمن كل الأرقام."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "N",
+    "speakerEmoji": "👔",
+    "emoji": "📊",
+    "topicIndex": 1,
+    "topic": "Workplace Interactions",
+    "sourceData": [
+      "d30",
+      "Presenting a Project",
+      "📊",
+      "B2",
+      1,
+      "Manager",
+      "👔",
+      [
+        [
+          "So, tell us about the main goal of your project.",
+          "حسنًا، حدّثنا عن الهدف الرئيسي لمشروعك."
+        ],
+        [
+          "Our aim is to reduce delivery times by thirty percent within a year.",
+          "هدفنا خفض أوقات التسليم بنسبة ثلاثين بالمئة خلال عام."
+        ],
+        [
+          "That sounds ambitious. What are the main risks?",
+          "يبدو طموحًا. ما أبرز المخاطر؟"
+        ],
+        [
+          "The biggest risk is the budget, so we have prepared a backup plan.",
+          "أكبر خطر هو الميزانية، ولذلك أعددنا خطة بديلة."
+        ],
+        [
+          "How will you measure whether the project is succeeding?",
+          "كيف ستقيس نجاح المشروع؟"
+        ],
+        [
+          "We will track customer satisfaction and the number of late orders every month.",
+          "سنتتبع رضا العملاء وعدد الطلبات المتأخرة كل شهر."
+        ],
+        [
+          "Convincing. Can you send us a detailed report by Friday?",
+          "مقنع. هل يمكنك إرسال تقرير مفصّل قبل الجمعة؟"
+        ],
+        [
+          "Of course. I will make sure it includes all the figures.",
+          "بالتأكيد. سأحرص على أن يتضمن كل الأرقام."
+        ]
+      ]
+    ]
+  }
+}

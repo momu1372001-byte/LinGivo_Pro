@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p27",
+  "title": "Predictions and Promises",
+  "level": "B1",
+  "order": 77,
+  "lines": [
+    {
+      "id": "p27-line-1",
+      "speaker": "Colleague",
+      "english": "Do you think the project will finish on time?",
+      "translation": "هل تظن أن المشروع سينتهي في وقته؟"
+    },
+    {
+      "id": "p27-line-2",
+      "speaker": "Colleague",
+      "english": "It might, if everyone works hard.",
+      "translation": "ربما، إذا اجتهد الجميع."
+    },
+    {
+      "id": "p27-line-3",
+      "speaker": "Colleague",
+      "english": "What will you do if we are late?",
+      "translation": "ماذا ستفعل إذا تأخرنا؟"
+    },
+    {
+      "id": "p27-line-4",
+      "speaker": "Colleague",
+      "english": "I will talk to the manager and ask for more time.",
+      "translation": "سأتحدث مع المدير وأطلب مهلة أكثر."
+    },
+    {
+      "id": "p27-line-5",
+      "speaker": "Colleague",
+      "english": "I promise I will help you with the report.",
+      "translation": "أعدك أنني سأساعدك في التقرير."
+    },
+    {
+      "id": "p27-line-6",
+      "speaker": "Colleague",
+      "english": "Thank you. I will not forget that.",
+      "translation": "شكرًا. لن أنسى ذلك."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🧑‍💼",
+    "emoji": "🔮",
+    "arabicTitle": "التوقعات والوعود",
+    "topicIndex": 10,
+    "sourceData": "p27|Predictions and Promises|التوقعات والوعود|🔮|B1|10|Colleague|🧑‍💼|Do you think the project will finish on time?=هل تظن أن المشروع سينتهي في وقته؟|It might, if everyone works hard.=ربما، إذا اجتهد الجميع.|What will you do if we are late?=ماذا ستفعل إذا تأخرنا؟|I will talk to the manager and ask for more time.=سأتحدث مع المدير وأطلب مهلة أكثر.|I promise I will help you with the report.=أعدك أنني سأساعدك في التقرير.|Thank you. I will not forget that.=شكرًا. لن أنسى ذلك."
+  }
+}

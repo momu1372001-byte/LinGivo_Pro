@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "id": "v51-lesson-14",
+  "title": "Intermediate 1: Work",
+  "description": "متوسط 1: العمل والمهن",
+  "unitId": "v51-intermediate",
+  "level": "A2",
+  "order": 14,
+  "steps": [
+    {
+      "id": "v51-lesson-14-vocabulary",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "v51-lesson-14-word-1",
+          "english": "job",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "job"
+          }
+        },
+        {
+          "id": "v51-lesson-14-word-2",
+          "english": "office",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "office"
+          }
+        },
+        {
+          "id": "v51-lesson-14-word-3",
+          "english": "meeting",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "meeting"
+          }
+        },
+        {
+          "id": "v51-lesson-14-word-4",
+          "english": "boss",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "boss"
+          }
+        },
+        {
+          "id": "v51-lesson-14-word-5",
+          "english": "salary",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "salary"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-14-sentences",
+      "type": "sentences",
+      "items": [
+        {
+          "id": "v51-lesson-14-sentence-1",
+          "english": "I have a new job in the big office.",
+          "translation": "لدي وظيفة جديدة في المكتب الكبير.",
+          "metadata": {}
+        },
+        {
+          "id": "v51-lesson-14-sentence-2",
+          "english": "My boss has a meeting every morning.",
+          "translation": "مديري لديه اجتماع كل صباح.",
+          "metadata": {}
+        },
+        {
+          "id": "v51-lesson-14-sentence-3",
+          "english": "The salary is good but my work feels hard.",
+          "translation": "الراتب جيد لكن عملي يبدو صعبًا.",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-14-exercises",
+      "type": "exercises",
+      "items": [
+        {
+          "id": "v51-lesson-14-question-1",
+          "type": "reading",
+          "prompt": "When do they have a meeting?",
+          "answer": "every Monday",
+          "options": [
+            "every Monday",
+            "every Friday",
+            "every night"
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reading",
+            "rawRow": "Tom has a new job. He works in an office with ten people. His boss is kind, and the salary is good. Every Monday they have a meeting.|توم لديه وظيفة جديدة. يعمل في مكتب مع عشرة أشخاص. مديره لطيف والراتب جيد. كل اثنين لديهم اجتماع.|When do they have a meeting?|every Monday;every Friday;every night|0",
+            "passage": "Tom has a new job. He works in an office with ten people. His boss is kind, and the salary is good. Every Monday they have a meeting.",
+            "passageTranslation": "توم لديه وظيفة جديدة. يعمل في مكتب مع عشرة أشخاص. مديره لطيف والراتب جيد. كل اثنين لديهم اجتماع."
+          }
+        },
+        {
+          "id": "v51-lesson-14-question-2",
+          "type": "fill-blank",
+          "prompt": "He ___ in an office.",
+          "answer": "works",
+          "options": [
+            "works",
+            "work",
+            "working"
+          ],
+          "correctIndex": 0,
+          "hint": "مع He نضيف s للفعل.",
+          "metadata": {
+            "sourceKind": "fill",
+            "rawRow": "He ___ in an office.|works;work;working|0|مع He نضيف s للفعل."
+          }
+        },
+        {
+          "id": "v51-lesson-14-question-3",
+          "type": "multiple-choice",
+          "prompt": "What do you do for a living?",
+          "answer": "I work as a teacher.",
+          "options": [
+            "I work as a teacher.",
+            "I am fine, thanks.",
+            "It is on Monday."
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reply",
+            "rawRow": "What do you do for a living?|I work as a teacher.;I am fine, thanks.;It is on Monday.|0"
+          }
+        },
+        {
+          "id": "v51-lesson-14-question-4",
+          "type": "multiple-choice",
+          "prompt": "My ___ gives me my salary.",
+          "answer": "boss",
+          "options": [
+            "boss",
+            "phone",
+            "menu"
+          ],
+          "correctIndex": 0,
+          "hint": "boss = مدير وهو من يدفع الراتب.",
+          "metadata": {
+            "sourceKind": "vocabulary",
+            "rawRow": "My ___ gives me my salary.|boss;phone;menu|0|boss = مدير وهو من يدفع الراتب."
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceSection": "NU",
+    "sourceIndex": 0,
+    "sourceData": [
+      "Intermediate 1: Work",
+      "متوسط 1: العمل والمهن",
+      [
+        "job|وظيفة|💼|/dʒɑːb/",
+        "office|مكتب|🏢|/ˈɔːfɪs/",
+        "meeting|اجتماع|👥|/ˈmiːtɪŋ/",
+        "boss|مدير|🧑‍💼|/bɔːs/",
+        "salary|راتب|💰|/ˈsæləri/"
+      ],
+      [
+        [
+          "I have a new job in the big office.",
+          "لدي وظيفة جديدة في المكتب الكبير."
+        ],
+        [
+          "My boss has a meeting every morning.",
+          "مديري لديه اجتماع كل صباح."
+        ],
+        [
+          "The salary is good but my work feels hard.",
+          "الراتب جيد لكن عملي يبدو صعبًا."
+        ]
+      ]
+    ],
+    "sourceExerciseRows": [
+      "Tom has a new job. He works in an office with ten people. His boss is kind, and the salary is good. Every Monday they have a meeting.|توم لديه وظيفة جديدة. يعمل في مكتب مع عشرة أشخاص. مديره لطيف والراتب جيد. كل اثنين لديهم اجتماع.|When do they have a meeting?|every Monday;every Friday;every night|0",
+      "He ___ in an office.|works;work;working|0|مع He نضيف s للفعل.",
+      "What do you do for a living?|I work as a teacher.;I am fine, thanks.;It is on Monday.|0",
+      "My ___ gives me my salary.|boss;phone;menu|0|boss = مدير وهو من يدفع الراتب."
+    ]
+  }
+}

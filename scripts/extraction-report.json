@@ -1,0 +1,46 @@
+{
+  "phase": 4,
+  "source": {
+    "file": "public/Lingivo-v51.html",
+    "gitBlobSha": "ba988599b094d9c22c65daeed22fd15316a1e312",
+    "bytes": 1118388
+  },
+  "counts": {
+    "words": 65,
+    "coreLessons": 13,
+    "extendedLessons": 12,
+    "lessons": 25,
+    "coreExerciseRows": 52,
+    "extendedExerciseRows": 48,
+    "storiesBase": 11,
+    "storiesAdded": 19,
+    "stories": 30,
+    "dialoguesIMM": 9,
+    "dialoguesND": 20,
+    "dialoguesN": 5,
+    "dialoguesDaily": 16,
+    "dialoguesImmersion": 50,
+    "dialogues": 100,
+    "immersionWorlds": 3,
+    "grammarRules": 10,
+    "phraseCategories": 4,
+    "irregularVerbs": 24,
+    "idioms": 5,
+    "alphabet": 26,
+    "numbers": 28,
+    "achievements": 13,
+    "placementQuestions": 10,
+    "vocabularyPacks": 13
+  },
+  "generatedFiles": 176,
+  "sourceStringCount": 4012,
+  "notes": [
+    "All static source arrays/objects are preserved in data/source/lingivo-v51/source-catalog.json.",
+    "Original story, dialogue, lesson, question, and vocabulary rows are also retained under metadata.sourceData or metadata.rawRow.",
+    "Exercise kinds are assigned by their fixed source row position (reading, fill, reply, vocabulary), not guessed from field count.",
+    "The three course bands are derived from the source lesson title prefixes: Basic, Intermediate, Advanced.",
+    "The first nine IMM dialogue records have no source level field; A1 is the schema-required fallback and is recorded in metadata by sourceKind.",
+    "Achievement predicate functions are runtime behavior, not static content; their static id/icon/title values are retained.",
+    "The source contains an empty STORY_PHOTOS map placeholder; no static story image URLs were supplied there."
+  ]
+}

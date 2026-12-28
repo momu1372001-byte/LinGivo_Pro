@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d10",
+  "title": "Introducing Yourself",
+  "level": "A1",
+  "order": 10,
+  "lines": [
+    {
+      "id": "d10-line-1",
+      "speaker": "Teacher",
+      "english": "Good morning. What is your name?",
+      "translation": "صباح الخير. ما اسمك؟"
+    },
+    {
+      "id": "d10-line-2",
+      "speaker": "Teacher",
+      "english": "My name is Omar.",
+      "translation": "اسمي عمر."
+    },
+    {
+      "id": "d10-line-3",
+      "speaker": "Teacher",
+      "english": "How old are you?",
+      "translation": "كم عمرك؟"
+    },
+    {
+      "id": "d10-line-4",
+      "speaker": "Teacher",
+      "english": "I am ten years old.",
+      "translation": "عمري عشر سنوات."
+    },
+    {
+      "id": "d10-line-5",
+      "speaker": "Teacher",
+      "english": "Where do you live?",
+      "translation": "أين تسكن؟"
+    },
+    {
+      "id": "d10-line-6",
+      "speaker": "Teacher",
+      "english": "I live in Cairo.",
+      "translation": "أسكن في القاهرة."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "ND",
+    "speakerEmoji": "👩‍🏫",
+    "emoji": "🏫",
+    "topicIndex": 0,
+    "topic": "Everyday Interactions",
+    "sourceData": [
+      "d10",
+      "Introducing Yourself",
+      "🏫",
+      "A1",
+      "Teacher",
+      "👩‍🏫",
+      [
+        [
+          "Good morning. What is your name?",
+          "صباح الخير. ما اسمك؟"
+        ],
+        [
+          "My name is Omar.",
+          "اسمي عمر."
+        ],
+        [
+          "How old are you?",
+          "كم عمرك؟"
+        ],
+        [
+          "I am ten years old.",
+          "عمري عشر سنوات."
+        ],
+        [
+          "Where do you live?",
+          "أين تسكن؟"
+        ],
+        [
+          "I live in Cairo.",
+          "أسكن في القاهرة."
+        ]
+      ]
+    ]
+  }
+}

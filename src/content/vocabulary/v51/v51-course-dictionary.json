@@ -1,0 +1,1251 @@
+{
+  "schemaVersion": 1,
+  "type": "vocabulary-pack",
+  "id": "v51-course-dictionary",
+  "title": "قاموس الكورس الأساسي",
+  "level": "A1",
+  "order": 1,
+  "words": [
+    {
+      "id": "v51-word-hello",
+      "english": "Hello",
+      "translation": "مرحبًا",
+      "emoji": "👋",
+      "pronunciation": {
+        "ipa": "/həˈloʊ/"
+      },
+      "metadata": {
+        "sourceKey": "hello",
+        "sourceOrder": 0
+      }
+    },
+    {
+      "id": "v51-word-i",
+      "english": "I",
+      "translation": "أنا",
+      "emoji": "🙋",
+      "pronunciation": {
+        "ipa": "/aɪ/"
+      },
+      "metadata": {
+        "sourceKey": "i",
+        "sourceOrder": 1
+      }
+    },
+    {
+      "id": "v51-word-name",
+      "english": "name",
+      "translation": "اسم",
+      "emoji": "🏷️",
+      "pronunciation": {
+        "ipa": "/neɪm/"
+      },
+      "metadata": {
+        "sourceKey": "name",
+        "sourceOrder": 2
+      }
+    },
+    {
+      "id": "v51-word-teacher",
+      "english": "teacher",
+      "translation": "معلّم، أستاذ",
+      "emoji": "👩‍🏫",
+      "pronunciation": {
+        "ipa": "/ˈtiːtʃər/"
+      },
+      "metadata": {
+        "sourceKey": "teacher",
+        "sourceOrder": 3
+      }
+    },
+    {
+      "id": "v51-word-egypt",
+      "english": "Egypt",
+      "translation": "مصر",
+      "emoji": "🇪🇬",
+      "pronunciation": {
+        "ipa": "/ˈiːdʒɪpt/"
+      },
+      "metadata": {
+        "sourceKey": "egypt",
+        "sourceOrder": 4
+      }
+    },
+    {
+      "id": "v51-word-you",
+      "english": "you",
+      "translation": "أنت",
+      "emoji": "🫵",
+      "pronunciation": {
+        "ipa": "/juː/"
+      },
+      "metadata": {
+        "sourceKey": "you",
+        "sourceOrder": 5
+      }
+    },
+    {
+      "id": "v51-word-from",
+      "english": "from",
+      "translation": "من",
+      "emoji": "📍",
+      "pronunciation": {
+        "ipa": "/frʌm/"
+      },
+      "metadata": {
+        "sourceKey": "from",
+        "sourceOrder": 6
+      }
+    },
+    {
+      "id": "v51-word-where",
+      "english": "where",
+      "translation": "أين",
+      "emoji": "🗺️",
+      "pronunciation": {
+        "ipa": "/wɛr/"
+      },
+      "metadata": {
+        "sourceKey": "where",
+        "sourceOrder": 7
+      }
+    },
+    {
+      "id": "v51-word-student",
+      "english": "student",
+      "translation": "طالب",
+      "emoji": "🧑‍🎓",
+      "pronunciation": {
+        "ipa": "/ˈstuːdənt/"
+      },
+      "metadata": {
+        "sourceKey": "student",
+        "sourceOrder": 8
+      }
+    },
+    {
+      "id": "v51-word-friend",
+      "english": "friend",
+      "translation": "صديق",
+      "emoji": "🤝",
+      "pronunciation": {
+        "ipa": "/frɛnd/"
+      },
+      "metadata": {
+        "sourceKey": "friend",
+        "sourceOrder": 9
+      }
+    },
+    {
+      "id": "v51-word-water",
+      "english": "water",
+      "translation": "ماء",
+      "emoji": "💧",
+      "pronunciation": {
+        "ipa": "/ˈwɔːtər/"
+      },
+      "metadata": {
+        "sourceKey": "water",
+        "sourceOrder": 10
+      }
+    },
+    {
+      "id": "v51-word-coffee",
+      "english": "coffee",
+      "translation": "قهوة",
+      "emoji": "☕",
+      "pronunciation": {
+        "ipa": "/ˈkɔːfi/"
+      },
+      "metadata": {
+        "sourceKey": "coffee",
+        "sourceOrder": 11
+      }
+    },
+    {
+      "id": "v51-word-apple",
+      "english": "apple",
+      "translation": "تفاحة",
+      "emoji": "🍎",
+      "pronunciation": {
+        "ipa": "/ˈæpəl/"
+      },
+      "metadata": {
+        "sourceKey": "apple",
+        "sourceOrder": 12
+      }
+    },
+    {
+      "id": "v51-word-bread",
+      "english": "bread",
+      "translation": "خبز",
+      "emoji": "🍞",
+      "pronunciation": {
+        "ipa": "/brɛd/"
+      },
+      "metadata": {
+        "sourceKey": "bread",
+        "sourceOrder": 13
+      }
+    },
+    {
+      "id": "v51-word-want",
+      "english": "want",
+      "translation": "يريد",
+      "emoji": "🙏",
+      "pronunciation": {
+        "ipa": "/wɑːnt/"
+      },
+      "metadata": {
+        "sourceKey": "want",
+        "sourceOrder": 14
+      }
+    },
+    {
+      "id": "v51-word-like",
+      "english": "like",
+      "translation": "يحب",
+      "emoji": "❤️",
+      "pronunciation": {
+        "ipa": "/laɪk/"
+      },
+      "metadata": {
+        "sourceKey": "like",
+        "sourceOrder": 15
+      }
+    },
+    {
+      "id": "v51-word-mother",
+      "english": "mother",
+      "translation": "أم",
+      "emoji": "👩",
+      "pronunciation": {
+        "ipa": "/ˈmʌðər/"
+      },
+      "metadata": {
+        "sourceKey": "mother",
+        "sourceOrder": 16
+      }
+    },
+    {
+      "id": "v51-word-father",
+      "english": "father",
+      "translation": "أب",
+      "emoji": "👨",
+      "pronunciation": {
+        "ipa": "/ˈfɑːðər/"
+      },
+      "metadata": {
+        "sourceKey": "father",
+        "sourceOrder": 17
+      }
+    },
+    {
+      "id": "v51-word-brother",
+      "english": "brother",
+      "translation": "أخ",
+      "emoji": "👦",
+      "pronunciation": {
+        "ipa": "/ˈbrʌðər/"
+      },
+      "metadata": {
+        "sourceKey": "brother",
+        "sourceOrder": 18
+      }
+    },
+    {
+      "id": "v51-word-sister",
+      "english": "sister",
+      "translation": "أخت",
+      "emoji": "👧",
+      "pronunciation": {
+        "ipa": "/ˈsɪstər/"
+      },
+      "metadata": {
+        "sourceKey": "sister",
+        "sourceOrder": 19
+      }
+    },
+    {
+      "id": "v51-word-family",
+      "english": "family",
+      "translation": "عائلة",
+      "emoji": "👨‍👩‍👧",
+      "pronunciation": {
+        "ipa": "/ˈfæməli/"
+      },
+      "metadata": {
+        "sourceKey": "family",
+        "sourceOrder": 20
+      }
+    },
+    {
+      "id": "v51-word-red",
+      "english": "red",
+      "translation": "أحمر",
+      "emoji": "🔴",
+      "pronunciation": {
+        "ipa": "/rɛd/"
+      },
+      "metadata": {
+        "sourceKey": "red",
+        "sourceOrder": 21
+      }
+    },
+    {
+      "id": "v51-word-blue",
+      "english": "blue",
+      "translation": "أزرق",
+      "emoji": "🔵",
+      "pronunciation": {
+        "ipa": "/bluː/"
+      },
+      "metadata": {
+        "sourceKey": "blue",
+        "sourceOrder": 22
+      }
+    },
+    {
+      "id": "v51-word-green",
+      "english": "green",
+      "translation": "أخضر",
+      "emoji": "🟢",
+      "pronunciation": {
+        "ipa": "/ɡriːn/"
+      },
+      "metadata": {
+        "sourceKey": "green",
+        "sourceOrder": 23
+      }
+    },
+    {
+      "id": "v51-word-yellow",
+      "english": "yellow",
+      "translation": "أصفر",
+      "emoji": "🟡",
+      "pronunciation": {
+        "ipa": "/ˈjɛloʊ/"
+      },
+      "metadata": {
+        "sourceKey": "yellow",
+        "sourceOrder": 24
+      }
+    },
+    {
+      "id": "v51-word-one",
+      "english": "one",
+      "translation": "واحد",
+      "emoji": "1️⃣",
+      "pronunciation": {
+        "ipa": "/wʌn/"
+      },
+      "metadata": {
+        "sourceKey": "one",
+        "sourceOrder": 25
+      }
+    },
+    {
+      "id": "v51-word-two",
+      "english": "two",
+      "translation": "اثنان",
+      "emoji": "2️⃣",
+      "pronunciation": {
+        "ipa": "/tuː/"
+      },
+      "metadata": {
+        "sourceKey": "two",
+        "sourceOrder": 26
+      }
+    },
+    {
+      "id": "v51-word-three",
+      "english": "three",
+      "translation": "ثلاثة",
+      "emoji": "3️⃣",
+      "pronunciation": {
+        "ipa": "/θriː/"
+      },
+      "metadata": {
+        "sourceKey": "three",
+        "sourceOrder": 27
+      }
+    },
+    {
+      "id": "v51-word-four",
+      "english": "four",
+      "translation": "أربعة",
+      "emoji": "4️⃣",
+      "pronunciation": {
+        "ipa": "/fɔːr/"
+      },
+      "metadata": {
+        "sourceKey": "four",
+        "sourceOrder": 28
+      }
+    },
+    {
+      "id": "v51-word-five",
+      "english": "five",
+      "translation": "خمسة",
+      "emoji": "5️⃣",
+      "pronunciation": {
+        "ipa": "/faɪv/"
+      },
+      "metadata": {
+        "sourceKey": "five",
+        "sourceOrder": 29
+      }
+    },
+    {
+      "id": "v51-word-home",
+      "english": "home",
+      "translation": "منزل",
+      "emoji": "🏠",
+      "pronunciation": {
+        "ipa": "/hoʊm/"
+      },
+      "metadata": {
+        "sourceKey": "home",
+        "sourceOrder": 30
+      }
+    },
+    {
+      "id": "v51-word-school",
+      "english": "school",
+      "translation": "مدرسة",
+      "emoji": "🏫",
+      "pronunciation": {
+        "ipa": "/skuːl/"
+      },
+      "metadata": {
+        "sourceKey": "school",
+        "sourceOrder": 31
+      }
+    },
+    {
+      "id": "v51-word-market",
+      "english": "market",
+      "translation": "سوق",
+      "emoji": "🛒",
+      "pronunciation": {
+        "ipa": "/ˈmɑːrkɪt/"
+      },
+      "metadata": {
+        "sourceKey": "market",
+        "sourceOrder": 32
+      }
+    },
+    {
+      "id": "v51-word-city",
+      "english": "city",
+      "translation": "مدينة",
+      "emoji": "🏙️",
+      "pronunciation": {
+        "ipa": "/ˈsɪti/"
+      },
+      "metadata": {
+        "sourceKey": "city",
+        "sourceOrder": 33
+      }
+    },
+    {
+      "id": "v51-word-go",
+      "english": "go",
+      "translation": "يذهب",
+      "emoji": "🚶",
+      "pronunciation": {
+        "ipa": "/ɡoʊ/"
+      },
+      "metadata": {
+        "sourceKey": "go",
+        "sourceOrder": 34
+      }
+    },
+    {
+      "id": "v51-word-eat",
+      "english": "eat",
+      "translation": "يأكل",
+      "emoji": "🍽️",
+      "pronunciation": {
+        "ipa": "/iːt/"
+      },
+      "metadata": {
+        "sourceKey": "eat",
+        "sourceOrder": 35
+      }
+    },
+    {
+      "id": "v51-word-read",
+      "english": "read",
+      "translation": "يقرأ",
+      "emoji": "📖",
+      "pronunciation": {
+        "ipa": "/riːd/"
+      },
+      "metadata": {
+        "sourceKey": "read",
+        "sourceOrder": 36
+      }
+    },
+    {
+      "id": "v51-word-sleep",
+      "english": "sleep",
+      "translation": "ينام",
+      "emoji": "😴",
+      "pronunciation": {
+        "ipa": "/sliːp/"
+      },
+      "metadata": {
+        "sourceKey": "sleep",
+        "sourceOrder": 37
+      }
+    },
+    {
+      "id": "v51-word-work",
+      "english": "work",
+      "translation": "يعمل",
+      "emoji": "💼",
+      "pronunciation": {
+        "ipa": "/wɜːrk/"
+      },
+      "metadata": {
+        "sourceKey": "work",
+        "sourceOrder": 38
+      }
+    },
+    {
+      "id": "v51-word-play",
+      "english": "play",
+      "translation": "يلعب",
+      "emoji": "⚽",
+      "pronunciation": {
+        "ipa": "/pleɪ/"
+      },
+      "metadata": {
+        "sourceKey": "play",
+        "sourceOrder": 39
+      }
+    },
+    {
+      "id": "v51-word-sun",
+      "english": "sun",
+      "translation": "شمس",
+      "emoji": "☀️",
+      "pronunciation": {
+        "ipa": "/sʌn/"
+      },
+      "metadata": {
+        "sourceKey": "sun",
+        "sourceOrder": 40
+      }
+    },
+    {
+      "id": "v51-word-rain",
+      "english": "rain",
+      "translation": "مطر",
+      "emoji": "🌧️",
+      "pronunciation": {
+        "ipa": "/reɪn/"
+      },
+      "metadata": {
+        "sourceKey": "rain",
+        "sourceOrder": 41
+      }
+    },
+    {
+      "id": "v51-word-hot",
+      "english": "hot",
+      "translation": "حار",
+      "emoji": "🥵",
+      "pronunciation": {
+        "ipa": "/hɑːt/"
+      },
+      "metadata": {
+        "sourceKey": "hot",
+        "sourceOrder": 42
+      }
+    },
+    {
+      "id": "v51-word-cold",
+      "english": "cold",
+      "translation": "بارد",
+      "emoji": "🥶",
+      "pronunciation": {
+        "ipa": "/koʊld/"
+      },
+      "metadata": {
+        "sourceKey": "cold",
+        "sourceOrder": 43
+      }
+    },
+    {
+      "id": "v51-word-today",
+      "english": "today",
+      "translation": "اليوم",
+      "emoji": "📅",
+      "pronunciation": {
+        "ipa": "/təˈdeɪ/"
+      },
+      "metadata": {
+        "sourceKey": "today",
+        "sourceOrder": 44
+      }
+    },
+    {
+      "id": "v51-word-head",
+      "english": "head",
+      "translation": "رأس",
+      "emoji": "🙆",
+      "pronunciation": {
+        "ipa": "/hɛd/"
+      },
+      "metadata": {
+        "sourceKey": "head",
+        "sourceOrder": 45
+      }
+    },
+    {
+      "id": "v51-word-hand",
+      "english": "hand",
+      "translation": "يد",
+      "emoji": "✋",
+      "pronunciation": {
+        "ipa": "/hænd/"
+      },
+      "metadata": {
+        "sourceKey": "hand",
+        "sourceOrder": 46
+      }
+    },
+    {
+      "id": "v51-word-eye",
+      "english": "eye",
+      "translation": "عين",
+      "emoji": "👁️",
+      "pronunciation": {
+        "ipa": "/aɪ/"
+      },
+      "metadata": {
+        "sourceKey": "eye",
+        "sourceOrder": 47
+      }
+    },
+    {
+      "id": "v51-word-doctor",
+      "english": "doctor",
+      "translation": "طبيب",
+      "emoji": "👨‍⚕️",
+      "pronunciation": {
+        "ipa": "/ˈdɑːktər/"
+      },
+      "metadata": {
+        "sourceKey": "doctor",
+        "sourceOrder": 48
+      }
+    },
+    {
+      "id": "v51-word-help",
+      "english": "help",
+      "translation": "مساعدة",
+      "emoji": "🆘",
+      "pronunciation": {
+        "ipa": "/hɛlp/"
+      },
+      "metadata": {
+        "sourceKey": "help",
+        "sourceOrder": 49
+      }
+    },
+    {
+      "id": "v51-word-buy",
+      "english": "buy",
+      "translation": "يشتري",
+      "emoji": "🛍️",
+      "pronunciation": {
+        "ipa": "/baɪ/"
+      },
+      "metadata": {
+        "sourceKey": "buy",
+        "sourceOrder": 50
+      }
+    },
+    {
+      "id": "v51-word-price",
+      "english": "price",
+      "translation": "سعر",
+      "emoji": "💲",
+      "pronunciation": {
+        "ipa": "/praɪs/"
+      },
+      "metadata": {
+        "sourceKey": "price",
+        "sourceOrder": 51
+      }
+    },
+    {
+      "id": "v51-word-shirt",
+      "english": "shirt",
+      "translation": "قميص",
+      "emoji": "👕",
+      "pronunciation": {
+        "ipa": "/ʃɜːrt/"
+      },
+      "metadata": {
+        "sourceKey": "shirt",
+        "sourceOrder": 52
+      }
+    },
+    {
+      "id": "v51-word-shoes",
+      "english": "shoes",
+      "translation": "أحذية",
+      "emoji": "👟",
+      "pronunciation": {
+        "ipa": "/ʃuːz/"
+      },
+      "metadata": {
+        "sourceKey": "shoes",
+        "sourceOrder": 53
+      }
+    },
+    {
+      "id": "v51-word-money",
+      "english": "money",
+      "translation": "مال",
+      "emoji": "💵",
+      "pronunciation": {
+        "ipa": "/ˈmʌni/"
+      },
+      "metadata": {
+        "sourceKey": "money",
+        "sourceOrder": 54
+      }
+    },
+    {
+      "id": "v51-word-train",
+      "english": "train",
+      "translation": "قطار",
+      "emoji": "🚆",
+      "pronunciation": {
+        "ipa": "/treɪn/"
+      },
+      "metadata": {
+        "sourceKey": "train",
+        "sourceOrder": 55
+      }
+    },
+    {
+      "id": "v51-word-ticket",
+      "english": "ticket",
+      "translation": "تذكرة",
+      "emoji": "🎫",
+      "pronunciation": {
+        "ipa": "/ˈtɪkɪt/"
+      },
+      "metadata": {
+        "sourceKey": "ticket",
+        "sourceOrder": 56
+      }
+    },
+    {
+      "id": "v51-word-airport",
+      "english": "airport",
+      "translation": "مطار",
+      "emoji": "✈️",
+      "pronunciation": {
+        "ipa": "/ˈɛrpɔːrt/"
+      },
+      "metadata": {
+        "sourceKey": "airport",
+        "sourceOrder": 57
+      }
+    },
+    {
+      "id": "v51-word-hotel",
+      "english": "hotel",
+      "translation": "فندق",
+      "emoji": "🏨",
+      "pronunciation": {
+        "ipa": "/hoʊˈtɛl/"
+      },
+      "metadata": {
+        "sourceKey": "hotel",
+        "sourceOrder": 58
+      }
+    },
+    {
+      "id": "v51-word-trip",
+      "english": "trip",
+      "translation": "رحلة",
+      "emoji": "🧳",
+      "pronunciation": {
+        "ipa": "/trɪp/"
+      },
+      "metadata": {
+        "sourceKey": "trip",
+        "sourceOrder": 59
+      }
+    },
+    {
+      "id": "v51-word-happy",
+      "english": "happy",
+      "translation": "سعيد",
+      "emoji": "😊",
+      "pronunciation": {
+        "ipa": "/ˈhæpi/"
+      },
+      "metadata": {
+        "sourceKey": "happy",
+        "sourceOrder": 60
+      }
+    },
+    {
+      "id": "v51-word-sad",
+      "english": "sad",
+      "translation": "حزين",
+      "emoji": "😢",
+      "pronunciation": {
+        "ipa": "/sæd/"
+      },
+      "metadata": {
+        "sourceKey": "sad",
+        "sourceOrder": 61
+      }
+    },
+    {
+      "id": "v51-word-tired",
+      "english": "tired",
+      "translation": "متعب",
+      "emoji": "🥱",
+      "pronunciation": {
+        "ipa": "/ˈtaɪərd/"
+      },
+      "metadata": {
+        "sourceKey": "tired",
+        "sourceOrder": 62
+      }
+    },
+    {
+      "id": "v51-word-music",
+      "english": "music",
+      "translation": "موسيقى",
+      "emoji": "🎵",
+      "pronunciation": {
+        "ipa": "/ˈmjuːzɪk/"
+      },
+      "metadata": {
+        "sourceKey": "music",
+        "sourceOrder": 63
+      }
+    },
+    {
+      "id": "v51-word-movie",
+      "english": "movie",
+      "translation": "فيلم",
+      "emoji": "🎬",
+      "pronunciation": {
+        "ipa": "/ˈmuːvi/"
+      },
+      "metadata": {
+        "sourceKey": "movie",
+        "sourceOrder": 64
+      }
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceSection": "W",
+    "sourceData": {
+      "hello": [
+        "Hello",
+        "مرحبًا",
+        "👋",
+        "/həˈloʊ/"
+      ],
+      "i": [
+        "I",
+        "أنا",
+        "🙋",
+        "/aɪ/"
+      ],
+      "name": [
+        "name",
+        "اسم",
+        "🏷️",
+        "/neɪm/"
+      ],
+      "teacher": [
+        "teacher",
+        "معلّم، أستاذ",
+        "👩‍🏫",
+        "/ˈtiːtʃər/"
+      ],
+      "egypt": [
+        "Egypt",
+        "مصر",
+        "🇪🇬",
+        "/ˈiːdʒɪpt/"
+      ],
+      "you": [
+        "you",
+        "أنت",
+        "🫵",
+        "/juː/"
+      ],
+      "from": [
+        "from",
+        "من",
+        "📍",
+        "/frʌm/"
+      ],
+      "where": [
+        "where",
+        "أين",
+        "🗺️",
+        "/wɛr/"
+      ],
+      "student": [
+        "student",
+        "طالب",
+        "🧑‍🎓",
+        "/ˈstuːdənt/"
+      ],
+      "friend": [
+        "friend",
+        "صديق",
+        "🤝",
+        "/frɛnd/"
+      ],
+      "water": [
+        "water",
+        "ماء",
+        "💧",
+        "/ˈwɔːtər/"
+      ],
+      "coffee": [
+        "coffee",
+        "قهوة",
+        "☕",
+        "/ˈkɔːfi/"
+      ],
+      "apple": [
+        "apple",
+        "تفاحة",
+        "🍎",
+        "/ˈæpəl/"
+      ],
+      "bread": [
+        "bread",
+        "خبز",
+        "🍞",
+        "/brɛd/"
+      ],
+      "want": [
+        "want",
+        "يريد",
+        "🙏",
+        "/wɑːnt/"
+      ],
+      "like": [
+        "like",
+        "يحب",
+        "❤️",
+        "/laɪk/"
+      ],
+      "mother": [
+        "mother",
+        "أم",
+        "👩",
+        "/ˈmʌðər/"
+      ],
+      "father": [
+        "father",
+        "أب",
+        "👨",
+        "/ˈfɑːðər/"
+      ],
+      "brother": [
+        "brother",
+        "أخ",
+        "👦",
+        "/ˈbrʌðər/"
+      ],
+      "sister": [
+        "sister",
+        "أخت",
+        "👧",
+        "/ˈsɪstər/"
+      ],
+      "family": [
+        "family",
+        "عائلة",
+        "👨‍👩‍👧",
+        "/ˈfæməli/"
+      ],
+      "red": [
+        "red",
+        "أحمر",
+        "🔴",
+        "/rɛd/"
+      ],
+      "blue": [
+        "blue",
+        "أزرق",
+        "🔵",
+        "/bluː/"
+      ],
+      "green": [
+        "green",
+        "أخضر",
+        "🟢",
+        "/ɡriːn/"
+      ],
+      "yellow": [
+        "yellow",
+        "أصفر",
+        "🟡",
+        "/ˈjɛloʊ/"
+      ],
+      "one": [
+        "one",
+        "واحد",
+        "1️⃣",
+        "/wʌn/"
+      ],
+      "two": [
+        "two",
+        "اثنان",
+        "2️⃣",
+        "/tuː/"
+      ],
+      "three": [
+        "three",
+        "ثلاثة",
+        "3️⃣",
+        "/θriː/"
+      ],
+      "four": [
+        "four",
+        "أربعة",
+        "4️⃣",
+        "/fɔːr/"
+      ],
+      "five": [
+        "five",
+        "خمسة",
+        "5️⃣",
+        "/faɪv/"
+      ],
+      "home": [
+        "home",
+        "منزل",
+        "🏠",
+        "/hoʊm/"
+      ],
+      "school": [
+        "school",
+        "مدرسة",
+        "🏫",
+        "/skuːl/"
+      ],
+      "market": [
+        "market",
+        "سوق",
+        "🛒",
+        "/ˈmɑːrkɪt/"
+      ],
+      "city": [
+        "city",
+        "مدينة",
+        "🏙️",
+        "/ˈsɪti/"
+      ],
+      "go": [
+        "go",
+        "يذهب",
+        "🚶",
+        "/ɡoʊ/"
+      ],
+      "eat": [
+        "eat",
+        "يأكل",
+        "🍽️",
+        "/iːt/"
+      ],
+      "read": [
+        "read",
+        "يقرأ",
+        "📖",
+        "/riːd/"
+      ],
+      "sleep": [
+        "sleep",
+        "ينام",
+        "😴",
+        "/sliːp/"
+      ],
+      "work": [
+        "work",
+        "يعمل",
+        "💼",
+        "/wɜːrk/"
+      ],
+      "play": [
+        "play",
+        "يلعب",
+        "⚽",
+        "/pleɪ/"
+      ],
+      "sun": [
+        "sun",
+        "شمس",
+        "☀️",
+        "/sʌn/"
+      ],
+      "rain": [
+        "rain",
+        "مطر",
+        "🌧️",
+        "/reɪn/"
+      ],
+      "hot": [
+        "hot",
+        "حار",
+        "🥵",
+        "/hɑːt/"
+      ],
+      "cold": [
+        "cold",
+        "بارد",
+        "🥶",
+        "/koʊld/"
+      ],
+      "today": [
+        "today",
+        "اليوم",
+        "📅",
+        "/təˈdeɪ/"
+      ],
+      "head": [
+        "head",
+        "رأس",
+        "🙆",
+        "/hɛd/"
+      ],
+      "hand": [
+        "hand",
+        "يد",
+        "✋",
+        "/hænd/"
+      ],
+      "eye": [
+        "eye",
+        "عين",
+        "👁️",
+        "/aɪ/"
+      ],
+      "doctor": [
+        "doctor",
+        "طبيب",
+        "👨‍⚕️",
+        "/ˈdɑːktər/"
+      ],
+      "help": [
+        "help",
+        "مساعدة",
+        "🆘",
+        "/hɛlp/"
+      ],
+      "buy": [
+        "buy",
+        "يشتري",
+        "🛍️",
+        "/baɪ/"
+      ],
+      "price": [
+        "price",
+        "سعر",
+        "💲",
+        "/praɪs/"
+      ],
+      "shirt": [
+        "shirt",
+        "قميص",
+        "👕",
+        "/ʃɜːrt/"
+      ],
+      "shoes": [
+        "shoes",
+        "أحذية",
+        "👟",
+        "/ʃuːz/"
+      ],
+      "money": [
+        "money",
+        "مال",
+        "💵",
+        "/ˈmʌni/"
+      ],
+      "train": [
+        "train",
+        "قطار",
+        "🚆",
+        "/treɪn/"
+      ],
+      "ticket": [
+        "ticket",
+        "تذكرة",
+        "🎫",
+        "/ˈtɪkɪt/"
+      ],
+      "airport": [
+        "airport",
+        "مطار",
+        "✈️",
+        "/ˈɛrpɔːrt/"
+      ],
+      "hotel": [
+        "hotel",
+        "فندق",
+        "🏨",
+        "/hoʊˈtɛl/"
+      ],
+      "trip": [
+        "trip",
+        "رحلة",
+        "🧳",
+        "/trɪp/"
+      ],
+      "happy": [
+        "happy",
+        "سعيد",
+        "😊",
+        "/ˈhæpi/"
+      ],
+      "sad": [
+        "sad",
+        "حزين",
+        "😢",
+        "/sæd/"
+      ],
+      "tired": [
+        "tired",
+        "متعب",
+        "🥱",
+        "/ˈtaɪərd/"
+      ],
+      "music": [
+        "music",
+        "موسيقى",
+        "🎵",
+        "/ˈmjuːzɪk/"
+      ],
+      "movie": [
+        "movie",
+        "فيلم",
+        "🎬",
+        "/ˈmuːvi/"
+      ]
+    }
+  }
+}

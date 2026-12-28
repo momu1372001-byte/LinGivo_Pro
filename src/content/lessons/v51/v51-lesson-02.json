@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "id": "v51-lesson-02",
+  "title": "Basic 2: Where are you from?",
+  "description": "أساسي 2: من أين أنت؟",
+  "unitId": "v51-basic",
+  "level": "A1",
+  "order": 2,
+  "steps": [
+    {
+      "id": "v51-lesson-02-vocabulary",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "v51-lesson-02-word-1",
+          "english": "you",
+          "translation": "أنت",
+          "emoji": "🫵",
+          "pronunciation": {
+            "ipa": "/juː/"
+          },
+          "metadata": {
+            "sourceKey": "you"
+          }
+        },
+        {
+          "id": "v51-lesson-02-word-2",
+          "english": "from",
+          "translation": "من",
+          "emoji": "📍",
+          "pronunciation": {
+            "ipa": "/frʌm/"
+          },
+          "metadata": {
+            "sourceKey": "from"
+          }
+        },
+        {
+          "id": "v51-lesson-02-word-3",
+          "english": "where",
+          "translation": "أين",
+          "emoji": "🗺️",
+          "pronunciation": {
+            "ipa": "/wɛr/"
+          },
+          "metadata": {
+            "sourceKey": "where"
+          }
+        },
+        {
+          "id": "v51-lesson-02-word-4",
+          "english": "student",
+          "translation": "طالب",
+          "emoji": "🧑‍🎓",
+          "pronunciation": {
+            "ipa": "/ˈstuːdənt/"
+          },
+          "metadata": {
+            "sourceKey": "student"
+          }
+        },
+        {
+          "id": "v51-lesson-02-word-5",
+          "english": "friend",
+          "translation": "صديق",
+          "emoji": "🤝",
+          "pronunciation": {
+            "ipa": "/frɛnd/"
+          },
+          "metadata": {
+            "sourceKey": "friend"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-02-sentences",
+      "type": "sentences",
+      "items": [
+        {
+          "id": "v51-lesson-02-sentence-1",
+          "english": "Where are you from?",
+          "translation": "من أين أنت؟",
+          "metadata": {
+            "sourceWordTokens": [
+              "Where",
+              "are",
+              "you",
+              "from"
+            ],
+            "sourceDistractors": [
+              "Egypt",
+              "name"
+            ]
+          }
+        },
+        {
+          "id": "v51-lesson-02-sentence-2",
+          "english": "I am from Egypt.",
+          "translation": "أنا من مصر.",
+          "metadata": {
+            "sourceWordTokens": [
+              "I",
+              "am",
+              "from",
+              "Egypt"
+            ],
+            "sourceDistractors": [
+              "you",
+              "where"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-02-exercises",
+      "type": "exercises",
+      "items": [
+        {
+          "id": "v51-lesson-02-question-1",
+          "type": "reading",
+          "prompt": "Where is Ben from?",
+          "answer": "London",
+          "options": [
+            "London",
+            "Cairo",
+            "Egypt"
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reading",
+            "rawRow": "Ali is a student. He is from Cairo. His friend Ben is from London.|علي طالب. هو من القاهرة. صديقه بن من لندن.|Where is Ben from?|London;Cairo;Egypt|0",
+            "passage": "Ali is a student. He is from Cairo. His friend Ben is from London.",
+            "passageTranslation": "علي طالب. هو من القاهرة. صديقه بن من لندن."
+          }
+        },
+        {
+          "id": "v51-lesson-02-question-2",
+          "type": "fill-blank",
+          "prompt": "Where ___ you from?",
+          "answer": "are",
+          "options": [
+            "are",
+            "is",
+            "am"
+          ],
+          "correctIndex": 0,
+          "hint": "مع you نستخدم are.",
+          "metadata": {
+            "sourceKind": "fill",
+            "rawRow": "Where ___ you from?|are;is;am|0|مع you نستخدم are."
+          }
+        },
+        {
+          "id": "v51-lesson-02-question-3",
+          "type": "multiple-choice",
+          "prompt": "Where are you from?",
+          "answer": "I am from Egypt.",
+          "options": [
+            "I am from Egypt.",
+            "I am a teacher.",
+            "I want water."
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reply",
+            "rawRow": "Where are you from?|I am from Egypt.;I am a teacher.;I want water.|0"
+          }
+        },
+        {
+          "id": "v51-lesson-02-question-4",
+          "type": "multiple-choice",
+          "prompt": "I am ___ Egypt.",
+          "answer": "from",
+          "options": [
+            "from",
+            "at",
+            "is"
+          ],
+          "correctIndex": 0,
+          "hint": "نقول from مع اسم البلد.",
+          "metadata": {
+            "sourceKind": "vocabulary",
+            "rawRow": "I am ___ Egypt.|from;at;is|0|نقول from مع اسم البلد."
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceSection": "L",
+    "sourceIndex": 1,
+    "sourceData": {
+      "t": "Basic 2: Where are you from?",
+      "a": "أساسي 2: من أين أنت؟",
+      "w": [
+        "you",
+        "from",
+        "where",
+        "student",
+        "friend"
+      ],
+      "s": [
+        [
+          "Where are you from?",
+          "من أين أنت؟",
+          [
+            "Where",
+            "are",
+            "you",
+            "from"
+          ],
+          [
+            "Egypt",
+            "name"
+          ]
+        ],
+        [
+          "I am from Egypt.",
+          "أنا من مصر.",
+          [
+            "I",
+            "am",
+            "from",
+            "Egypt"
+          ],
+          [
+            "you",
+            "where"
+          ]
+        ]
+      ]
+    },
+    "sourceExerciseRows": [
+      "Ali is a student. He is from Cairo. His friend Ben is from London.|علي طالب. هو من القاهرة. صديقه بن من لندن.|Where is Ben from?|London;Cairo;Egypt|0",
+      "Where ___ you from?|are;is;am|0|مع you نستخدم are.",
+      "Where are you from?|I am from Egypt.;I am a teacher.;I want water.|0",
+      "I am ___ Egypt.|from;at;is|0|نقول from مع اسم البلد."
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d6",
+  "title": "At the restaurant",
+  "level": "A1",
+  "order": 6,
+  "lines": [
+    {
+      "id": "d6-line-1",
+      "speaker": "Waiter",
+      "english": "Welcome! Table for two?",
+      "translation": "أهلًا! طاولة لشخصين؟"
+    },
+    {
+      "id": "d6-line-2",
+      "speaker": "Waiter",
+      "english": "Yes, please.",
+      "translation": "نعم من فضلك."
+    },
+    {
+      "id": "d6-line-3",
+      "speaker": "Waiter",
+      "english": "Here is the menu.",
+      "translation": "تفضل القائمة."
+    },
+    {
+      "id": "d6-line-4",
+      "speaker": "Waiter",
+      "english": "I want chicken and rice, please.",
+      "translation": "أريد دجاجًا وأرزًا من فضلك."
+    },
+    {
+      "id": "d6-line-5",
+      "speaker": "Waiter",
+      "english": "Would you like something to drink?",
+      "translation": "هل تريد شيئًا للشرب؟"
+    },
+    {
+      "id": "d6-line-6",
+      "speaker": "Waiter",
+      "english": "Just water, thank you.",
+      "translation": "ماء فقط، شكرًا."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "IMM",
+    "speakerEmoji": "🍽️",
+    "emoji": "🍽️",
+    "topicIndex": 3,
+    "topic": "Ordering Food",
+    "sourceData": {
+      "id": "d6",
+      "t": "At the restaurant",
+      "e": "🍽️",
+      "l": "A1",
+      "d": [
+        [
+          "Welcome! Table for two?",
+          "أهلًا! طاولة لشخصين؟"
+        ],
+        [
+          "Yes, please.",
+          "نعم من فضلك."
+        ],
+        [
+          "Here is the menu.",
+          "تفضل القائمة."
+        ],
+        [
+          "I want chicken and rice, please.",
+          "أريد دجاجًا وأرزًا من فضلك."
+        ],
+        [
+          "Would you like something to drink?",
+          "هل تريد شيئًا للشرب؟"
+        ],
+        [
+          "Just water, thank you.",
+          "ماء فقط، شكرًا."
+        ]
+      ]
+    }
+  }
+}

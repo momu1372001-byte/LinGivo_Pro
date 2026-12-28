@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p49",
+  "title": "Discussing Ethics",
+  "level": "C1",
+  "order": 99,
+  "lines": [
+    {
+      "id": "p49-line-1",
+      "speaker": "Friend",
+      "english": "Would you ever report a close friend?",
+      "translation": "هل تبلغ عن صديق مقرب؟"
+    },
+    {
+      "id": "p49-line-2",
+      "speaker": "Friend",
+      "english": "It would depend on how serious the harm was.",
+      "translation": "يعتمد على خطورة الضرر."
+    },
+    {
+      "id": "p49-line-3",
+      "speaker": "Friend",
+      "english": "Surely loyalty counts for something.",
+      "translation": "لا شك أن للوفاء قيمة."
+    },
+    {
+      "id": "p49-line-4",
+      "speaker": "Friend",
+      "english": "Of course, but not at the expense of others.",
+      "translation": "طبعًا، لكن ليس على حساب الآخرين."
+    },
+    {
+      "id": "p49-line-5",
+      "speaker": "Friend",
+      "english": "That is easier said than done.",
+      "translation": "الكلام أسهل من الفعل."
+    },
+    {
+      "id": "p49-line-6",
+      "speaker": "Friend",
+      "english": "I grant you that.",
+      "translation": "أسلم لك بذلك."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🙂",
+    "emoji": "⚖️",
+    "arabicTitle": "مناقشة الأخلاقيات",
+    "topicIndex": 1,
+    "topic": "Workplace Interactions",
+    "sourceData": "p49|Discussing Ethics|مناقشة الأخلاقيات|⚖️|C1|1|Friend|🙂|Would you ever report a close friend?=هل تبلغ عن صديق مقرب؟|It would depend on how serious the harm was.=يعتمد على خطورة الضرر.|Surely loyalty counts for something.=لا شك أن للوفاء قيمة.|Of course, but not at the expense of others.=طبعًا، لكن ليس على حساب الآخرين.|That is easier said than done.=الكلام أسهل من الفعل.|I grant you that.=أسلم لك بذلك."
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d26",
+  "title": "Talking About a Movie",
+  "level": "B1",
+  "order": 26,
+  "lines": [
+    {
+      "id": "d26-line-1",
+      "speaker": "Friend",
+      "english": "Did you watch the new movie last night?",
+      "translation": "هل شاهدت الفيلم الجديد البارحة؟"
+    },
+    {
+      "id": "d26-line-2",
+      "speaker": "Friend",
+      "english": "Yes, I did. It was amazing.",
+      "translation": "نعم. كان مذهلًا."
+    },
+    {
+      "id": "d26-line-3",
+      "speaker": "Friend",
+      "english": "What was it about?",
+      "translation": "عمّ كان يدور؟"
+    },
+    {
+      "id": "d26-line-4",
+      "speaker": "Friend",
+      "english": "It was about a family who moves to a new country.",
+      "translation": "كان عن عائلة تنتقل إلى بلد جديد."
+    },
+    {
+      "id": "d26-line-5",
+      "speaker": "Friend",
+      "english": "Did you like the ending?",
+      "translation": "هل أعجبتك النهاية؟"
+    },
+    {
+      "id": "d26-line-6",
+      "speaker": "Friend",
+      "english": "Honestly, I did not expect it at all.",
+      "translation": "بصراحة، لم أتوقعها إطلاقًا."
+    },
+    {
+      "id": "d26-line-7",
+      "speaker": "Friend",
+      "english": "I must watch it this weekend.",
+      "translation": "يجب أن أشاهده في نهاية الأسبوع."
+    },
+    {
+      "id": "d26-line-8",
+      "speaker": "Friend",
+      "english": "You will not regret it. I highly recommend it.",
+      "translation": "لن تندم. أنصحك به بشدة."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "ND",
+    "speakerEmoji": "🧑",
+    "emoji": "🎬",
+    "topicIndex": 8,
+    "topic": "Leisure & Entertainment",
+    "sourceData": [
+      "d26",
+      "Talking About a Movie",
+      "🎬",
+      "B1",
+      "Friend",
+      "🧑",
+      [
+        [
+          "Did you watch the new movie last night?",
+          "هل شاهدت الفيلم الجديد البارحة؟"
+        ],
+        [
+          "Yes, I did. It was amazing.",
+          "نعم. كان مذهلًا."
+        ],
+        [
+          "What was it about?",
+          "عمّ كان يدور؟"
+        ],
+        [
+          "It was about a family who moves to a new country.",
+          "كان عن عائلة تنتقل إلى بلد جديد."
+        ],
+        [
+          "Did you like the ending?",
+          "هل أعجبتك النهاية؟"
+        ],
+        [
+          "Honestly, I did not expect it at all.",
+          "بصراحة، لم أتوقعها إطلاقًا."
+        ],
+        [
+          "I must watch it this weekend.",
+          "يجب أن أشاهده في نهاية الأسبوع."
+        ],
+        [
+          "You will not regret it. I highly recommend it.",
+          "لن تندم. أنصحك به بشدة."
+        ]
+      ]
+    ]
+  }
+}

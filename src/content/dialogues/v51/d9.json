@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d9",
+  "title": "A call with a friend",
+  "level": "A1",
+  "order": 9,
+  "lines": [
+    {
+      "id": "d9-line-1",
+      "speaker": "Your Friend",
+      "english": "Hi Sara! Are you free this weekend?",
+      "translation": "مرحبًا سارة! هل أنتِ متفرغة في نهاية هذا الأسبوع؟"
+    },
+    {
+      "id": "d9-line-2",
+      "speaker": "Your Friend",
+      "english": "I think so. What do you have in mind?",
+      "translation": "أظن ذلك. ماذا يدور في بالك؟"
+    },
+    {
+      "id": "d9-line-3",
+      "speaker": "Your Friend",
+      "english": "We could watch a movie and have dinner.",
+      "translation": "يمكننا مشاهدة فيلم وتناول العشاء."
+    },
+    {
+      "id": "d9-line-4",
+      "speaker": "Your Friend",
+      "english": "That sounds great, but I am a little tired.",
+      "translation": "يبدو رائعًا، لكنني متعبة قليلًا."
+    },
+    {
+      "id": "d9-line-5",
+      "speaker": "Your Friend",
+      "english": "No problem. We can stay at home instead.",
+      "translation": "لا مشكلة. يمكننا البقاء في المنزل بدلًا من ذلك."
+    },
+    {
+      "id": "d9-line-6",
+      "speaker": "Your Friend",
+      "english": "Perfect! I will bring some snacks.",
+      "translation": "ممتاز! سأحضر بعض الوجبات الخفيفة."
+    },
+    {
+      "id": "d9-line-7",
+      "speaker": "Your Friend",
+      "english": "Then I will choose the movie.",
+      "translation": "إذن سأختار أنا الفيلم."
+    },
+    {
+      "id": "d9-line-8",
+      "speaker": "Your Friend",
+      "english": "Deal! See you on Saturday evening.",
+      "translation": "اتفقنا! أراك مساء السبت."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "IMM",
+    "speakerEmoji": "📱",
+    "emoji": "📞",
+    "topicIndex": 9,
+    "topic": "Phone Calls",
+    "sourceData": {
+      "id": "d9",
+      "t": "A call with a friend",
+      "e": "📞",
+      "l": "B1",
+      "d": [
+        [
+          "Hi Sara! Are you free this weekend?",
+          "مرحبًا سارة! هل أنتِ متفرغة في نهاية هذا الأسبوع؟"
+        ],
+        [
+          "I think so. What do you have in mind?",
+          "أظن ذلك. ماذا يدور في بالك؟"
+        ],
+        [
+          "We could watch a movie and have dinner.",
+          "يمكننا مشاهدة فيلم وتناول العشاء."
+        ],
+        [
+          "That sounds great, but I am a little tired.",
+          "يبدو رائعًا، لكنني متعبة قليلًا."
+        ],
+        [
+          "No problem. We can stay at home instead.",
+          "لا مشكلة. يمكننا البقاء في المنزل بدلًا من ذلك."
+        ],
+        [
+          "Perfect! I will bring some snacks.",
+          "ممتاز! سأحضر بعض الوجبات الخفيفة."
+        ],
+        [
+          "Then I will choose the movie.",
+          "إذن سأختار أنا الفيلم."
+        ],
+        [
+          "Deal! See you on Saturday evening.",
+          "اتفقنا! أراك مساء السبت."
+        ]
+      ]
+    }
+  }
+}

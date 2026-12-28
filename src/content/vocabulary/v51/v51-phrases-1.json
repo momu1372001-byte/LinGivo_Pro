@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "type": "vocabulary-pack",
+  "id": "v51-phrases-1",
+  "title": "عبارات: ✈️ السفر",
+  "level": "A1",
+  "order": 3,
+  "words": [
+    {
+      "id": "v51-phrases-1-1",
+      "english": "Where is the airport?",
+      "translation": "أين المطار؟"
+    },
+    {
+      "id": "v51-phrases-1-2",
+      "english": "One ticket, please.",
+      "translation": "تذكرة واحدة من فضلك."
+    },
+    {
+      "id": "v51-phrases-1-3",
+      "english": "How much is the hotel?",
+      "translation": "كم سعر الفندق؟"
+    },
+    {
+      "id": "v51-phrases-1-4",
+      "english": "I am lost.",
+      "translation": "أنا تائه."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "kind": "phrases",
+    "category": "✈️ السفر",
+    "sourceData": [
+      [
+        "Where is the airport?",
+        "أين المطار؟"
+      ],
+      [
+        "One ticket, please.",
+        "تذكرة واحدة من فضلك."
+      ],
+      [
+        "How much is the hotel?",
+        "كم سعر الفندق؟"
+      ],
+      [
+        "I am lost.",
+        "أنا تائه."
+      ]
+    ]
+  }
+}

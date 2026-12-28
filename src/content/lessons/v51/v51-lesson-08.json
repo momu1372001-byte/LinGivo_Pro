@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "id": "v51-lesson-08",
+  "title": "Unit 8: Daily routine",
+  "description": "الوحدة 8: الروتين اليومي",
+  "unitId": "v51-basic",
+  "level": "A1",
+  "order": 8,
+  "steps": [
+    {
+      "id": "v51-lesson-08-vocabulary",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "v51-lesson-08-word-1",
+          "english": "eat",
+          "translation": "يأكل",
+          "emoji": "🍽️",
+          "pronunciation": {
+            "ipa": "/iːt/"
+          },
+          "metadata": {
+            "sourceKey": "eat"
+          }
+        },
+        {
+          "id": "v51-lesson-08-word-2",
+          "english": "read",
+          "translation": "يقرأ",
+          "emoji": "📖",
+          "pronunciation": {
+            "ipa": "/riːd/"
+          },
+          "metadata": {
+            "sourceKey": "read"
+          }
+        },
+        {
+          "id": "v51-lesson-08-word-3",
+          "english": "sleep",
+          "translation": "ينام",
+          "emoji": "😴",
+          "pronunciation": {
+            "ipa": "/sliːp/"
+          },
+          "metadata": {
+            "sourceKey": "sleep"
+          }
+        },
+        {
+          "id": "v51-lesson-08-word-4",
+          "english": "work",
+          "translation": "يعمل",
+          "emoji": "💼",
+          "pronunciation": {
+            "ipa": "/wɜːrk/"
+          },
+          "metadata": {
+            "sourceKey": "work"
+          }
+        },
+        {
+          "id": "v51-lesson-08-word-5",
+          "english": "play",
+          "translation": "يلعب",
+          "emoji": "⚽",
+          "pronunciation": {
+            "ipa": "/pleɪ/"
+          },
+          "metadata": {
+            "sourceKey": "play"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-08-sentences",
+      "type": "sentences",
+      "items": [
+        {
+          "id": "v51-lesson-08-sentence-1",
+          "english": "I eat bread every day.",
+          "translation": "آكل الخبز كل يوم.",
+          "metadata": {
+            "sourceWordTokens": [
+              "I",
+              "eat",
+              "bread",
+              "every",
+              "day"
+            ],
+            "sourceDistractors": [
+              "read",
+              "sleep"
+            ]
+          }
+        },
+        {
+          "id": "v51-lesson-08-sentence-2",
+          "english": "She reads a book.",
+          "translation": "هي تقرأ كتابًا.",
+          "metadata": {
+            "sourceWordTokens": [
+              "She",
+              "reads",
+              "a",
+              "book"
+            ],
+            "sourceDistractors": [
+              "plays",
+              "sleeps"
+            ]
+          }
+        },
+        {
+          "id": "v51-lesson-08-sentence-3",
+          "english": "He works at home every day.",
+          "translation": "هو يعمل في المنزل كل يوم.",
+          "metadata": {
+            "sourceWordTokens": [
+              "He",
+              "works",
+              "at",
+              "home",
+              "every",
+              "day"
+            ],
+            "sourceDistractors": [
+              "sleeps",
+              "plays"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-08-exercises",
+      "type": "exercises",
+      "items": [
+        {
+          "id": "v51-lesson-08-question-1",
+          "type": "reading",
+          "prompt": "When does he read?",
+          "answer": "in the evening",
+          "options": [
+            "in the evening",
+            "in the morning",
+            "at ten"
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reading",
+            "rawRow": "I work in the morning. I read a book in the evening. I sleep at ten.|أعمل في الصباح. أقرأ كتابًا في المساء. أنام في العاشرة.|When does he read?|in the evening;in the morning;at ten|0",
+            "passage": "I work in the morning. I read a book in the evening. I sleep at ten.",
+            "passageTranslation": "أعمل في الصباح. أقرأ كتابًا في المساء. أنام في العاشرة."
+          }
+        },
+        {
+          "id": "v51-lesson-08-question-2",
+          "type": "fill-blank",
+          "prompt": "She ___ every day.",
+          "answer": "works",
+          "options": [
+            "works",
+            "work",
+            "working"
+          ],
+          "correctIndex": 0,
+          "hint": "مع She نضيف s للفعل.",
+          "metadata": {
+            "sourceKind": "fill",
+            "rawRow": "She ___ every day.|works;work;working|0|مع She نضيف s للفعل."
+          }
+        },
+        {
+          "id": "v51-lesson-08-question-3",
+          "type": "multiple-choice",
+          "prompt": "What do you do?",
+          "answer": "I am a teacher.",
+          "options": [
+            "I am a teacher.",
+            "I am from Egypt.",
+            "Yes, I am."
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reply",
+            "rawRow": "What do you do?|I am a teacher.;I am from Egypt.;Yes, I am.|0"
+          }
+        },
+        {
+          "id": "v51-lesson-08-question-4",
+          "type": "multiple-choice",
+          "prompt": "I ___ at night.",
+          "answer": "sleep",
+          "options": [
+            "sleep",
+            "read",
+            "play"
+          ],
+          "correctIndex": 0,
+          "hint": "sleep = أنام.",
+          "metadata": {
+            "sourceKind": "vocabulary",
+            "rawRow": "I ___ at night.|sleep;read;play|0|sleep = أنام."
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceSection": "L",
+    "sourceIndex": 7,
+    "sourceData": {
+      "t": "Unit 8: Daily routine",
+      "a": "الوحدة 8: الروتين اليومي",
+      "w": [
+        "eat",
+        "read",
+        "sleep",
+        "work",
+        "play"
+      ],
+      "s": [
+        [
+          "I eat bread every day.",
+          "آكل الخبز كل يوم.",
+          [
+            "I",
+            "eat",
+            "bread",
+            "every",
+            "day"
+          ],
+          [
+            "read",
+            "sleep"
+          ]
+        ],
+        [
+          "She reads a book.",
+          "هي تقرأ كتابًا.",
+          [
+            "She",
+            "reads",
+            "a",
+            "book"
+          ],
+          [
+            "plays",
+            "sleeps"
+          ]
+        ],
+        [
+          "He works at home every day.",
+          "هو يعمل في المنزل كل يوم.",
+          [
+            "He",
+            "works",
+            "at",
+            "home",
+            "every",
+            "day"
+          ],
+          [
+            "sleeps",
+            "plays"
+          ]
+        ]
+      ]
+    },
+    "sourceExerciseRows": [
+      "I work in the morning. I read a book in the evening. I sleep at ten.|أعمل في الصباح. أقرأ كتابًا في المساء. أنام في العاشرة.|When does he read?|in the evening;in the morning;at ten|0",
+      "She ___ every day.|works;work;working|0|مع She نضيف s للفعل.",
+      "What do you do?|I am a teacher.;I am from Egypt.;Yes, I am.|0",
+      "I ___ at night.|sleep;read;play|0|sleep = أنام."
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p43",
+  "title": "Chairing a Meeting",
+  "level": "C1",
+  "order": 93,
+  "lines": [
+    {
+      "id": "p43-line-1",
+      "speaker": "Team Member",
+      "english": "Shall we get the ball rolling?",
+      "translation": "هل نبدأ؟"
+    },
+    {
+      "id": "p43-line-2",
+      "speaker": "Team Member",
+      "english": "Certainly. The main item today is next year's budget.",
+      "translation": "بالتأكيد. البند الرئيسي ميزانية العام القادم."
+    },
+    {
+      "id": "p43-line-3",
+      "speaker": "Team Member",
+      "english": "May I raise a related issue?",
+      "translation": "هل أطرح مسألة ذات صلة؟"
+    },
+    {
+      "id": "p43-line-4",
+      "speaker": "Team Member",
+      "english": "Could we park that and come back to it later?",
+      "translation": "هل نؤجلها ونعود إليها لاحقًا؟"
+    },
+    {
+      "id": "p43-line-5",
+      "speaker": "Team Member",
+      "english": "Fine by me.",
+      "translation": "لا مانع لدي."
+    },
+    {
+      "id": "p43-line-6",
+      "speaker": "Team Member",
+      "english": "Then let us move on to the figures.",
+      "translation": "إذن لننتقل إلى الأرقام."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🧑",
+    "emoji": "🗂️",
+    "arabicTitle": "إدارة اجتماع",
+    "topicIndex": 1,
+    "topic": "Workplace Interactions",
+    "sourceData": "p43|Chairing a Meeting|إدارة اجتماع|🗂️|C1|1|Team Member|🧑|Shall we get the ball rolling?=هل نبدأ؟|Certainly. The main item today is next year's budget.=بالتأكيد. البند الرئيسي ميزانية العام القادم.|May I raise a related issue?=هل أطرح مسألة ذات صلة؟|Could we park that and come back to it later?=هل نؤجلها ونعود إليها لاحقًا؟|Fine by me.=لا مانع لدي.|Then let us move on to the figures.=إذن لننتقل إلى الأرقام."
+  }
+}

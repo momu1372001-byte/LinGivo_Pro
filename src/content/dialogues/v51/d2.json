@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d2",
+  "title": "A call from your driver",
+  "level": "A1",
+  "order": 2,
+  "lines": [
+    {
+      "id": "d2-line-1",
+      "speaker": "Driver",
+      "english": "Hello, I am your driver.",
+      "translation": "مرحبًا، أنا سائقك."
+    },
+    {
+      "id": "d2-line-2",
+      "speaker": "Driver",
+      "english": "Where are you?",
+      "translation": "أين أنت؟"
+    },
+    {
+      "id": "d2-line-3",
+      "speaker": "Driver",
+      "english": "I am next to the door.",
+      "translation": "أنا بجانب الباب."
+    },
+    {
+      "id": "d2-line-4",
+      "speaker": "Driver",
+      "english": "OK, I am coming.",
+      "translation": "حسنًا، أنا قادم."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "IMM",
+    "speakerEmoji": "🚕",
+    "emoji": "🚕",
+    "topicIndex": 9,
+    "topic": "Phone Calls",
+    "sourceData": {
+      "id": "d2",
+      "t": "A call from your driver",
+      "e": "🚕",
+      "d": [
+        [
+          "Hello, I am your driver.",
+          "مرحبًا، أنا سائقك."
+        ],
+        [
+          "Where are you?",
+          "أين أنت؟"
+        ],
+        [
+          "I am next to the door.",
+          "أنا بجانب الباب."
+        ],
+        [
+          "OK, I am coming.",
+          "حسنًا، أنا قادم."
+        ]
+      ]
+    }
+  }
+}

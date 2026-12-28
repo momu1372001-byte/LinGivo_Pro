@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "type": "vocabulary-pack",
+  "id": "v51-phrases-4",
+  "title": "عبارات: 👋 التعارف",
+  "level": "A1",
+  "order": 6,
+  "words": [
+    {
+      "id": "v51-phrases-4-1",
+      "english": "Nice to meet you.",
+      "translation": "تشرفت بمعرفتك."
+    },
+    {
+      "id": "v51-phrases-4-2",
+      "english": "How are you?",
+      "translation": "كيف حالك؟"
+    },
+    {
+      "id": "v51-phrases-4-3",
+      "english": "What do you do?",
+      "translation": "ماذا تعمل؟"
+    },
+    {
+      "id": "v51-phrases-4-4",
+      "english": "See you later!",
+      "translation": "أراك لاحقًا!"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "kind": "phrases",
+    "category": "👋 التعارف",
+    "sourceData": [
+      [
+        "Nice to meet you.",
+        "تشرفت بمعرفتك."
+      ],
+      [
+        "How are you?",
+        "كيف حالك؟"
+      ],
+      [
+        "What do you do?",
+        "ماذا تعمل؟"
+      ],
+      [
+        "See you later!",
+        "أراك لاحقًا!"
+      ]
+    ]
+  }
+}

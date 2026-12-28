@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d34",
+  "title": "At the Supermarket",
+  "level": "A1",
+  "order": 34,
+  "lines": [
+    {
+      "id": "d34-line-1",
+      "speaker": "Cashier",
+      "english": "Hello! Do you need a bag?",
+      "translation": "مرحبًا! هل تحتاج إلى كيس؟"
+    },
+    {
+      "id": "d34-line-2",
+      "speaker": "Cashier",
+      "english": "Yes, please.",
+      "translation": "نعم من فضلك."
+    },
+    {
+      "id": "d34-line-3",
+      "speaker": "Cashier",
+      "english": "That is five pounds.",
+      "translation": "المجموع خمسة جنيهات."
+    },
+    {
+      "id": "d34-line-4",
+      "speaker": "Cashier",
+      "english": "Here you are.",
+      "translation": "تفضل."
+    },
+    {
+      "id": "d34-line-5",
+      "speaker": "Cashier",
+      "english": "Thank you. Have a nice day!",
+      "translation": "شكرًا. يومًا سعيدًا!"
+    },
+    {
+      "id": "d34-line-6",
+      "speaker": "Cashier",
+      "english": "You too!",
+      "translation": "وأنت أيضًا!"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "N",
+    "speakerEmoji": "🧑‍💼",
+    "emoji": "🛒",
+    "topicIndex": 2,
+    "topic": "Shopping",
+    "sourceData": [
+      "d34",
+      "At the Supermarket",
+      "🛒",
+      "A1",
+      2,
+      "Cashier",
+      "🧑‍💼",
+      [
+        [
+          "Hello! Do you need a bag?",
+          "مرحبًا! هل تحتاج إلى كيس؟"
+        ],
+        [
+          "Yes, please.",
+          "نعم من فضلك."
+        ],
+        [
+          "That is five pounds.",
+          "المجموع خمسة جنيهات."
+        ],
+        [
+          "Here you are.",
+          "تفضل."
+        ],
+        [
+          "Thank you. Have a nice day!",
+          "شكرًا. يومًا سعيدًا!"
+        ],
+        [
+          "You too!",
+          "وأنت أيضًا!"
+        ]
+      ]
+    ]
+  }
+}

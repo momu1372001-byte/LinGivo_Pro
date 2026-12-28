@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p41",
+  "title": "Negotiating a Contract",
+  "level": "C1",
+  "order": 91,
+  "lines": [
+    {
+      "id": "p41-line-1",
+      "speaker": "Client",
+      "english": "We find the terms somewhat restrictive.",
+      "translation": "نرى الشروط مقيدة نوعًا ما."
+    },
+    {
+      "id": "p41-line-2",
+      "speaker": "Client",
+      "english": "Which clause is causing you the most concern?",
+      "translation": "أي بند يقلقكم أكثر؟"
+    },
+    {
+      "id": "p41-line-3",
+      "speaker": "Client",
+      "english": "The penalty for late delivery seems disproportionate.",
+      "translation": "غرامة التأخير تبدو غير متناسبة."
+    },
+    {
+      "id": "p41-line-4",
+      "speaker": "Client",
+      "english": "We could cap it, provided that you extend the agreement.",
+      "translation": "يمكننا وضع سقف لها بشرط تمديد الاتفاقية."
+    },
+    {
+      "id": "p41-line-5",
+      "speaker": "Client",
+      "english": "That is a compromise we could live with.",
+      "translation": "هذه تسوية يمكننا قبولها."
+    },
+    {
+      "id": "p41-line-6",
+      "speaker": "Client",
+      "english": "Excellent, I will have the draft revised.",
+      "translation": "ممتاز، سأطلب تعديل المسودة."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🧑‍💼",
+    "emoji": "🤝",
+    "arabicTitle": "التفاوض على عقد",
+    "topicIndex": 1,
+    "topic": "Workplace Interactions",
+    "sourceData": "p41|Negotiating a Contract|التفاوض على عقد|🤝|C1|1|Client|🧑‍💼|We find the terms somewhat restrictive.=نرى الشروط مقيدة نوعًا ما.|Which clause is causing you the most concern?=أي بند يقلقكم أكثر؟|The penalty for late delivery seems disproportionate.=غرامة التأخير تبدو غير متناسبة.|We could cap it, provided that you extend the agreement.=يمكننا وضع سقف لها بشرط تمديد الاتفاقية.|That is a compromise we could live with.=هذه تسوية يمكننا قبولها.|Excellent, I will have the draft revised.=ممتاز، سأطلب تعديل المسودة."
+  }
+}

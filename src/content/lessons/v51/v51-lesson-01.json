@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "id": "v51-lesson-01",
+  "title": "Basic 1: Hello",
+  "description": "أساسي 1: التحية",
+  "unitId": "v51-basic",
+  "level": "A1",
+  "order": 1,
+  "steps": [
+    {
+      "id": "v51-lesson-01-vocabulary",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "v51-lesson-01-word-1",
+          "english": "Hello",
+          "translation": "مرحبًا",
+          "emoji": "👋",
+          "pronunciation": {
+            "ipa": "/həˈloʊ/"
+          },
+          "metadata": {
+            "sourceKey": "hello"
+          }
+        },
+        {
+          "id": "v51-lesson-01-word-2",
+          "english": "I",
+          "translation": "أنا",
+          "emoji": "🙋",
+          "pronunciation": {
+            "ipa": "/aɪ/"
+          },
+          "metadata": {
+            "sourceKey": "i"
+          }
+        },
+        {
+          "id": "v51-lesson-01-word-3",
+          "english": "name",
+          "translation": "اسم",
+          "emoji": "🏷️",
+          "pronunciation": {
+            "ipa": "/neɪm/"
+          },
+          "metadata": {
+            "sourceKey": "name"
+          }
+        },
+        {
+          "id": "v51-lesson-01-word-4",
+          "english": "teacher",
+          "translation": "معلّم، أستاذ",
+          "emoji": "👩‍🏫",
+          "pronunciation": {
+            "ipa": "/ˈtiːtʃər/"
+          },
+          "metadata": {
+            "sourceKey": "teacher"
+          }
+        },
+        {
+          "id": "v51-lesson-01-word-5",
+          "english": "Egypt",
+          "translation": "مصر",
+          "emoji": "🇪🇬",
+          "pronunciation": {
+            "ipa": "/ˈiːdʒɪpt/"
+          },
+          "metadata": {
+            "sourceKey": "egypt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-01-sentences",
+      "type": "sentences",
+      "items": [
+        {
+          "id": "v51-lesson-01-sentence-1",
+          "english": "Hello, my name is Ali.",
+          "translation": "مرحبًا، اسمي علي.",
+          "metadata": {
+            "sourceWordTokens": [
+              "Hello",
+              "my",
+              "name",
+              "is",
+              "Ali"
+            ],
+            "sourceDistractors": [
+              "Egypt",
+              "you"
+            ]
+          }
+        },
+        {
+          "id": "v51-lesson-01-sentence-2",
+          "english": "I am a teacher.",
+          "translation": "أنا معلّم.",
+          "metadata": {
+            "sourceWordTokens": [
+              "I",
+              "am",
+              "a",
+              "teacher"
+            ],
+            "sourceDistractors": [
+              "name",
+              "from"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-01-exercises",
+      "type": "exercises",
+      "items": [
+        {
+          "id": "v51-lesson-01-question-1",
+          "type": "reading",
+          "prompt": "What is Sara’s job?",
+          "answer": "teacher",
+          "options": [
+            "teacher",
+            "student",
+            "doctor"
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reading",
+            "rawRow": "Hi! My name is Sara. I am a teacher. I am from Egypt.|مرحبًا! اسمي سارة. أنا معلمة. أنا من مصر.|What is Sara’s job?|teacher;student;doctor|0",
+            "passage": "Hi! My name is Sara. I am a teacher. I am from Egypt.",
+            "passageTranslation": "مرحبًا! اسمي سارة. أنا معلمة. أنا من مصر."
+          }
+        },
+        {
+          "id": "v51-lesson-01-question-2",
+          "type": "fill-blank",
+          "prompt": "I ___ a student.",
+          "answer": "am",
+          "options": [
+            "am",
+            "is",
+            "are"
+          ],
+          "correctIndex": 0,
+          "hint": "مع الضمير I نستخدم am.",
+          "metadata": {
+            "sourceKind": "fill",
+            "rawRow": "I ___ a student.|am;is;are|0|مع الضمير I نستخدم am."
+          }
+        },
+        {
+          "id": "v51-lesson-01-question-3",
+          "type": "multiple-choice",
+          "prompt": "Hello! What is your name?",
+          "answer": "My name is Omar.",
+          "options": [
+            "My name is Omar.",
+            "I am from Egypt.",
+            "Thank you."
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reply",
+            "rawRow": "Hello! What is your name?|My name is Omar.;I am from Egypt.;Thank you.|0"
+          }
+        },
+        {
+          "id": "v51-lesson-01-question-4",
+          "type": "multiple-choice",
+          "prompt": "Choose the greeting: ___!",
+          "answer": "Hello",
+          "options": [
+            "Hello",
+            "Water",
+            "Train"
+          ],
+          "correctIndex": 0,
+          "hint": "Hello تعني مرحبًا.",
+          "metadata": {
+            "sourceKind": "vocabulary",
+            "rawRow": "Choose the greeting: ___!|Hello;Water;Train|0|Hello تعني مرحبًا."
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceSection": "L",
+    "sourceIndex": 0,
+    "sourceData": {
+      "t": "Basic 1: Hello",
+      "a": "أساسي 1: التحية",
+      "w": [
+        "hello",
+        "i",
+        "name",
+        "teacher",
+        "egypt"
+      ],
+      "s": [
+        [
+          "Hello, my name is Ali.",
+          "مرحبًا، اسمي علي.",
+          [
+            "Hello",
+            "my",
+            "name",
+            "is",
+            "Ali"
+          ],
+          [
+            "Egypt",
+            "you"
+          ]
+        ],
+        [
+          "I am a teacher.",
+          "أنا معلّم.",
+          [
+            "I",
+            "am",
+            "a",
+            "teacher"
+          ],
+          [
+            "name",
+            "from"
+          ]
+        ]
+      ]
+    },
+    "sourceExerciseRows": [
+      "Hi! My name is Sara. I am a teacher. I am from Egypt.|مرحبًا! اسمي سارة. أنا معلمة. أنا من مصر.|What is Sara’s job?|teacher;student;doctor|0",
+      "I ___ a student.|am;is;are|0|مع الضمير I نستخدم am.",
+      "Hello! What is your name?|My name is Omar.;I am from Egypt.;Thank you.|0",
+      "Choose the greeting: ___!|Hello;Water;Train|0|Hello تعني مرحبًا."
+    ]
+  }
+}

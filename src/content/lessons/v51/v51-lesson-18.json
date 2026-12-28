@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "id": "v51-lesson-18",
+  "title": "Intermediate 5: Plans",
+  "description": "متوسط 5: الخطط والمستقبل",
+  "unitId": "v51-intermediate",
+  "level": "A2",
+  "order": 18,
+  "steps": [
+    {
+      "id": "v51-lesson-18-vocabulary",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "v51-lesson-18-word-1",
+          "english": "plan",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "plan"
+          }
+        },
+        {
+          "id": "v51-lesson-18-word-2",
+          "english": "tomorrow",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "tomorrow"
+          }
+        },
+        {
+          "id": "v51-lesson-18-word-3",
+          "english": "weekend",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "weekend"
+          }
+        },
+        {
+          "id": "v51-lesson-18-word-4",
+          "english": "study",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "study"
+          }
+        },
+        {
+          "id": "v51-lesson-18-word-5",
+          "english": "future",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "future"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-18-sentences",
+      "type": "sentences",
+      "items": [
+        {
+          "id": "v51-lesson-18-sentence-1",
+          "english": "I have a plan for the weekend.",
+          "translation": "لدي خطة لعطلة نهاية الأسبوع.",
+          "metadata": {}
+        },
+        {
+          "id": "v51-lesson-18-sentence-2",
+          "english": "Tomorrow we will study together.",
+          "translation": "غدًا سندرس معًا.",
+          "metadata": {}
+        },
+        {
+          "id": "v51-lesson-18-sentence-3",
+          "english": "The future looks bright for us.",
+          "translation": "المستقبل يبدو مشرقًا لنا.",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-18-exercises",
+      "type": "exercises",
+      "items": [
+        {
+          "id": "v51-lesson-18-question-1",
+          "type": "reading",
+          "prompt": "What will they do on Saturday?",
+          "answer": "go to the cinema",
+          "options": [
+            "go to the cinema",
+            "study English",
+            "visit a doctor"
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reading",
+            "rawRow": "This weekend I have a plan. Tomorrow I will study English with my friend. On Saturday we will go to the cinema. I think my future is bright.|في عطلة الأسبوع لدي خطة. غدًا سأدرس الإنجليزية مع صديقي. يوم السبت سنذهب إلى السينما. أعتقد أن مستقبلي مشرق.|What will they do on Saturday?|go to the cinema;study English;visit a doctor|0",
+            "passage": "This weekend I have a plan. Tomorrow I will study English with my friend. On Saturday we will go to the cinema. I think my future is bright.",
+            "passageTranslation": "في عطلة الأسبوع لدي خطة. غدًا سأدرس الإنجليزية مع صديقي. يوم السبت سنذهب إلى السينما. أعتقد أن مستقبلي مشرق."
+          }
+        },
+        {
+          "id": "v51-lesson-18-question-2",
+          "type": "fill-blank",
+          "prompt": "Tomorrow I ___ study.",
+          "answer": "will",
+          "options": [
+            "will",
+            "did",
+            "am"
+          ],
+          "correctIndex": 0,
+          "hint": "will تعبّر عن المستقبل.",
+          "metadata": {
+            "sourceKind": "fill",
+            "rawRow": "Tomorrow I ___ study.|will;did;am|0|will تعبّر عن المستقبل."
+          }
+        },
+        {
+          "id": "v51-lesson-18-question-3",
+          "type": "multiple-choice",
+          "prompt": "What are your plans for the weekend?",
+          "answer": "I will visit my family.",
+          "options": [
+            "I will visit my family.",
+            "I visited my family.",
+            "I am a student."
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reply",
+            "rawRow": "What are your plans for the weekend?|I will visit my family.;I visited my family.;I am a student.|0"
+          }
+        },
+        {
+          "id": "v51-lesson-18-question-4",
+          "type": "multiple-choice",
+          "prompt": "I ___ travel next year.",
+          "answer": "will",
+          "options": [
+            "will",
+            "was",
+            "did"
+          ],
+          "correctIndex": 0,
+          "hint": "will + فعل = مستقبل.",
+          "metadata": {
+            "sourceKind": "vocabulary",
+            "rawRow": "I ___ travel next year.|will;was;did|0|will + فعل = مستقبل."
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceSection": "NU",
+    "sourceIndex": 4,
+    "sourceData": [
+      "Intermediate 5: Plans",
+      "متوسط 5: الخطط والمستقبل",
+      [
+        "plan|خطة|📝|/plæn/",
+        "tomorrow|غدًا|🌅|/təˈmɑːroʊ/",
+        "weekend|عطلة الأسبوع|🎉|/ˈwiːkɛnd/",
+        "study|يدرس|📚|/ˈstʌdi/",
+        "future|المستقبل|🔮|/ˈfjuːtʃər/"
+      ],
+      [
+        [
+          "I have a plan for the weekend.",
+          "لدي خطة لعطلة نهاية الأسبوع."
+        ],
+        [
+          "Tomorrow we will study together.",
+          "غدًا سندرس معًا."
+        ],
+        [
+          "The future looks bright for us.",
+          "المستقبل يبدو مشرقًا لنا."
+        ]
+      ]
+    ],
+    "sourceExerciseRows": [
+      "This weekend I have a plan. Tomorrow I will study English with my friend. On Saturday we will go to the cinema. I think my future is bright.|في عطلة الأسبوع لدي خطة. غدًا سأدرس الإنجليزية مع صديقي. يوم السبت سنذهب إلى السينما. أعتقد أن مستقبلي مشرق.|What will they do on Saturday?|go to the cinema;study English;visit a doctor|0",
+      "Tomorrow I ___ study.|will;did;am|0|will تعبّر عن المستقبل.",
+      "What are your plans for the weekend?|I will visit my family.;I visited my family.;I am a student.|0",
+      "I ___ travel next year.|will;was;did|0|will + فعل = مستقبل."
+    ]
+  }
+}

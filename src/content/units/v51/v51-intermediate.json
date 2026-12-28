@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "type": "unit",
+  "id": "v51-intermediate",
+  "title": "Intermediate lessons",
+  "level": "A2",
+  "order": 2,
+  "lessons": [
+    "v51-lesson-14",
+    "v51-lesson-15",
+    "v51-lesson-16",
+    "v51-lesson-17",
+    "v51-lesson-18",
+    "v51-lesson-19"
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "grouping": "derived from source lesson title prefixes"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p50",
+  "title": "Crisis Communication",
+  "level": "C1",
+  "order": 100,
+  "lines": [
+    {
+      "id": "p50-line-1",
+      "speaker": "Journalist",
+      "english": "Can you confirm that customer data was exposed?",
+      "translation": "هل تؤكد تسرب بيانات العملاء؟"
+    },
+    {
+      "id": "p50-line-2",
+      "speaker": "Journalist",
+      "english": "We are investigating and will share verified facts.",
+      "translation": "نحقق وسنشارك الحقائق المؤكدة."
+    },
+    {
+      "id": "p50-line-3",
+      "speaker": "Journalist",
+      "english": "Why were users not informed sooner?",
+      "translation": "لماذا لم يبلغ المستخدمون أبكر؟"
+    },
+    {
+      "id": "p50-line-4",
+      "speaker": "Journalist",
+      "english": "In hindsight, we should have acted more swiftly.",
+      "translation": "بأثر رجعي، كان علينا التحرك أسرع."
+    },
+    {
+      "id": "p50-line-5",
+      "speaker": "Journalist",
+      "english": "What assurances can you offer?",
+      "translation": "ما الضمانات التي تقدمونها؟"
+    },
+    {
+      "id": "p50-line-6",
+      "speaker": "Journalist",
+      "english": "An independent audit is already under way.",
+      "translation": "بدأ بالفعل تدقيق مستقل."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🎙️",
+    "emoji": "🚨",
+    "arabicTitle": "التواصل وقت الأزمات",
+    "topicIndex": 1,
+    "topic": "Workplace Interactions",
+    "sourceData": "p50|Crisis Communication|التواصل وقت الأزمات|🚨|C1|1|Journalist|🎙️|Can you confirm that customer data was exposed?=هل تؤكد تسرب بيانات العملاء؟|We are investigating and will share verified facts.=نحقق وسنشارك الحقائق المؤكدة.|Why were users not informed sooner?=لماذا لم يبلغ المستخدمون أبكر؟|In hindsight, we should have acted more swiftly.=بأثر رجعي، كان علينا التحرك أسرع.|What assurances can you offer?=ما الضمانات التي تقدمونها؟|An independent audit is already under way.=بدأ بالفعل تدقيق مستقل."
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d47",
+  "title": "Reflecting on My Day",
+  "level": "B2",
+  "order": 47,
+  "lines": [
+    {
+      "id": "d47-line-1",
+      "speaker": "Coach",
+      "english": "Looking back on today, what are you most proud of?",
+      "translation": "عند النظر إلى اليوم، بماذا تفخر أكثر؟"
+    },
+    {
+      "id": "d47-line-2",
+      "speaker": "Coach",
+      "english": "I stayed calm during a difficult meeting, which is something I have been working on.",
+      "translation": "حافظت على هدوئي في اجتماع صعب، وهو ما أعمل عليه."
+    },
+    {
+      "id": "d47-line-3",
+      "speaker": "Coach",
+      "english": "How did you manage that?",
+      "translation": "كيف نجحت في ذلك؟"
+    },
+    {
+      "id": "d47-line-4",
+      "speaker": "Coach",
+      "english": "I took a deep breath and listened carefully before responding.",
+      "translation": "أخذت نفسًا عميقًا واستمعت جيدًا قبل أن أرد."
+    },
+    {
+      "id": "d47-line-5",
+      "speaker": "Coach",
+      "english": "Was there anything you would do differently?",
+      "translation": "هل هناك شيء كنت ستفعله بشكل مختلف؟"
+    },
+    {
+      "id": "d47-line-6",
+      "speaker": "Coach",
+      "english": "I would prepare more thoroughly, since I felt unready when they asked about the budget.",
+      "translation": "كنت سأستعد بشكل أدق، فقد شعرت بعدم الجاهزية حين سألوا عن الميزانية."
+    },
+    {
+      "id": "d47-line-7",
+      "speaker": "Coach",
+      "english": "That is a valuable insight. What will you change tomorrow?",
+      "translation": "ملاحظة قيّمة. ماذا ستغيّر غدًا؟"
+    },
+    {
+      "id": "d47-line-8",
+      "speaker": "Coach",
+      "english": "I plan to review the figures tonight so I can answer with confidence.",
+      "translation": "أخطط لمراجعة الأرقام الليلة لأجيب بثقة."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-daily",
+    "speakerEmoji": "🧑‍🏫",
+    "emoji": "🪞",
+    "sourceData": "d47|Reflecting on My Day|🪞|B2|Coach|🧑‍🏫|Looking back on today, what are you most proud of?=عند النظر إلى اليوم، بماذا تفخر أكثر؟|I stayed calm during a difficult meeting, which is something I have been working on.=حافظت على هدوئي في اجتماع صعب، وهو ما أعمل عليه.|How did you manage that?=كيف نجحت في ذلك؟|I took a deep breath and listened carefully before responding.=أخذت نفسًا عميقًا واستمعت جيدًا قبل أن أرد.|Was there anything you would do differently?=هل هناك شيء كنت ستفعله بشكل مختلف؟|I would prepare more thoroughly, since I felt unready when they asked about the budget.=كنت سأستعد بشكل أدق، فقد شعرت بعدم الجاهزية حين سألوا عن الميزانية.|That is a valuable insight. What will you change tomorrow?=ملاحظة قيّمة. ماذا ستغيّر غدًا؟|I plan to review the figures tonight so I can answer with confidence.=أخطط لمراجعة الأرقام الليلة لأجيب بثقة."
+  }
+}

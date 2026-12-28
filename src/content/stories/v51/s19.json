@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s19",
+  "title": "The Job Interview",
+  "level": "B1",
+  "order": 19,
+  "premium": false,
+  "pages": [
+    {
+      "id": "s19-page-1",
+      "text": "Last Monday, I had an important job interview at a big company.",
+      "translation": "يوم الإثنين الماضي، كانت لدي مقابلة عمل مهمة في شركة كبيرة."
+    },
+    {
+      "id": "s19-page-2",
+      "text": "I woke up early because I wanted to arrive on time.",
+      "translation": "استيقظت مبكرًا لأنني أردت الوصول في الوقت المناسب."
+    },
+    {
+      "id": "s19-page-3",
+      "text": "I wore a clean shirt and checked my documents twice.",
+      "translation": "ارتديت قميصًا نظيفًا وراجعت أوراقي مرتين."
+    },
+    {
+      "id": "s19-page-4",
+      "text": "When I arrived, I felt nervous, but I took a deep breath.",
+      "translation": "عندما وصلت، شعرت بالتوتر، لكنني أخذت نفسًا عميقًا."
+    },
+    {
+      "id": "s19-page-5",
+      "text": "The manager asked me about my experience and my skills.",
+      "translation": "سألني المدير عن خبرتي ومهاراتي."
+    },
+    {
+      "id": "s19-page-6",
+      "text": "I answered every question slowly and clearly.",
+      "translation": "أجبت عن كل سؤال ببطء ووضوح."
+    },
+    {
+      "id": "s19-page-7",
+      "text": "At the end, she smiled and said that she was impressed.",
+      "translation": "في النهاية، ابتسمت وقالت إنها معجبة بي."
+    },
+    {
+      "id": "s19-page-8",
+      "text": "Two days later, they called me and offered me the job.",
+      "translation": "بعد يومين، اتصلوا بي وعرضوا عليّ الوظيفة."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "👔",
+    "category": "Work",
+    "color": "#ffe7c9",
+    "sourceData": {
+      "id": "s19",
+      "t": "The Job Interview",
+      "l": "B1",
+      "g": "Work",
+      "e": "👔",
+      "c": "#ffe7c9",
+      "p": [
+        [
+          "Last Monday, I had an important job interview at a big company.",
+          "يوم الإثنين الماضي، كانت لدي مقابلة عمل مهمة في شركة كبيرة."
+        ],
+        [
+          "I woke up early because I wanted to arrive on time.",
+          "استيقظت مبكرًا لأنني أردت الوصول في الوقت المناسب."
+        ],
+        [
+          "I wore a clean shirt and checked my documents twice.",
+          "ارتديت قميصًا نظيفًا وراجعت أوراقي مرتين."
+        ],
+        [
+          "When I arrived, I felt nervous, but I took a deep breath.",
+          "عندما وصلت، شعرت بالتوتر، لكنني أخذت نفسًا عميقًا."
+        ],
+        [
+          "The manager asked me about my experience and my skills.",
+          "سألني المدير عن خبرتي ومهاراتي."
+        ],
+        [
+          "I answered every question slowly and clearly.",
+          "أجبت عن كل سؤال ببطء ووضوح."
+        ],
+        [
+          "At the end, she smiled and said that she was impressed.",
+          "في النهاية، ابتسمت وقالت إنها معجبة بي."
+        ],
+        [
+          "Two days later, they called me and offered me the job.",
+          "بعد يومين، اتصلوا بي وعرضوا عليّ الوظيفة."
+        ]
+      ]
+    }
+  }
+}

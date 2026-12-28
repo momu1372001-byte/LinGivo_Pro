@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p22",
+  "title": "Talking About Experience",
+  "level": "B1",
+  "order": 72,
+  "lines": [
+    {
+      "id": "p22-line-1",
+      "speaker": "Interviewer",
+      "english": "Have you ever worked with an international team?",
+      "translation": "هل سبق أن عملت مع فريق دولي؟"
+    },
+    {
+      "id": "p22-line-2",
+      "speaker": "Interviewer",
+      "english": "Yes, I have worked with colleagues from five countries.",
+      "translation": "نعم، عملت مع زملاء من خمس دول."
+    },
+    {
+      "id": "p22-line-3",
+      "speaker": "Interviewer",
+      "english": "What was the biggest challenge?",
+      "translation": "ما أكبر تحدٍّ؟"
+    },
+    {
+      "id": "p22-line-4",
+      "speaker": "Interviewer",
+      "english": "Communication, because we had different time zones.",
+      "translation": "التواصل، لأن لدينا مناطق زمنية مختلفة."
+    },
+    {
+      "id": "p22-line-5",
+      "speaker": "Interviewer",
+      "english": "How did you deal with it?",
+      "translation": "كيف تعاملت معه؟"
+    },
+    {
+      "id": "p22-line-6",
+      "speaker": "Interviewer",
+      "english": "We agreed on fixed meeting times and shared notes every day.",
+      "translation": "اتفقنا على مواعيد ثابتة للاجتماعات وتبادلنا الملاحظات يوميًا."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🧑‍💼",
+    "emoji": "🧳",
+    "arabicTitle": "الحديث عن الخبرة",
+    "topicIndex": 1,
+    "topic": "Workplace Interactions",
+    "sourceData": "p22|Talking About Experience|الحديث عن الخبرة|🧳|B1|1|Interviewer|🧑‍💼|Have you ever worked with an international team?=هل سبق أن عملت مع فريق دولي؟|Yes, I have worked with colleagues from five countries.=نعم، عملت مع زملاء من خمس دول.|What was the biggest challenge?=ما أكبر تحدٍّ؟|Communication, because we had different time zones.=التواصل، لأن لدينا مناطق زمنية مختلفة.|How did you deal with it?=كيف تعاملت معه؟|We agreed on fixed meeting times and shared notes every day.=اتفقنا على مواعيد ثابتة للاجتماعات وتبادلنا الملاحظات يوميًا."
+  }
+}

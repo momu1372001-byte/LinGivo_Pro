@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p02",
+  "title": "Introducing Yourself",
+  "level": "A1",
+  "order": 52,
+  "lines": [
+    {
+      "id": "p02-line-1",
+      "speaker": "Sara",
+      "english": "Hello! What is your name?",
+      "translation": "مرحبًا! ما اسمك؟"
+    },
+    {
+      "id": "p02-line-2",
+      "speaker": "Sara",
+      "english": "My name is Sara. What is your name?",
+      "translation": "اسمي سارة. ما اسمك؟"
+    },
+    {
+      "id": "p02-line-3",
+      "speaker": "Sara",
+      "english": "My name is Ali. Nice to meet you.",
+      "translation": "اسمي علي. تشرفت بمعرفتك."
+    },
+    {
+      "id": "p02-line-4",
+      "speaker": "Sara",
+      "english": "Nice to meet you too.",
+      "translation": "وأنا تشرفت بمعرفتك أيضًا."
+    },
+    {
+      "id": "p02-line-5",
+      "speaker": "Sara",
+      "english": "How old are you?",
+      "translation": "كم عمرك؟"
+    },
+    {
+      "id": "p02-line-6",
+      "speaker": "Sara",
+      "english": "I am twenty-five years old.",
+      "translation": "عمري خمسة وعشرون عامًا."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🧕",
+    "emoji": "🪪",
+    "arabicTitle": "التعريف بنفسك",
+    "topicIndex": 0,
+    "topic": "Everyday Interactions",
+    "sourceData": "p02|Introducing Yourself|التعريف بنفسك|🪪|A1|0|Sara|🧕|Hello! What is your name?=مرحبًا! ما اسمك؟|My name is Sara. What is your name?=اسمي سارة. ما اسمك؟|My name is Ali. Nice to meet you.=اسمي علي. تشرفت بمعرفتك.|Nice to meet you too.=وأنا تشرفت بمعرفتك أيضًا.|How old are you?=كم عمرك؟|I am twenty-five years old.=عمري خمسة وعشرون عامًا."
+  }
+}
