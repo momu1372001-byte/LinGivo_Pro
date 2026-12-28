@@ -14,6 +14,7 @@
     "verify-lesson-engine": "node --experimental-strip-types scripts/verify-lesson-engine.ts",
     "verify-audio-services": "node --experimental-strip-types scripts/verify-audio-services.ts",
     "verify-auth": "node scripts/verify-auth.mjs",
+    "verify-ai": "node scripts/verify-ai.mjs",
     "cap:add:android": "cap add android",
     "cap:add:ios": "cap add ios",
     "cap:sync": "cap sync",
