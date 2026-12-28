@@ -6,6 +6,7 @@
 - Session restoration and auth-state subscription.
 - Email/password sign-up and sign-in, sign-out, and password-reset email flow.
 - Display-name metadata on sign-up.
+- Signed-in lesson progress is merged with the local record by latest completion timestamp and synchronized through an owner-scoped upsert; guest progress remains local.
 - Arabic account screen with explicit unconfigured state; local guest use remains available without Supabase credentials.
 - PostgreSQL migration for profiles, lesson progress, preferences and vocabulary favorites.
 - Row Level Security (RLS) restricts each authenticated user to rows whose `user_id` (or profile `id`) matches `auth.uid()`.
