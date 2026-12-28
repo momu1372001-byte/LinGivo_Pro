@@ -6,12 +6,14 @@ on:
       - main
       - phase-2/architecture-foundation
       - phase-3/dynamic-json-content
+      - phase-4/v51-content-extraction
   push:
     branches:
       - main
       - "phase-2/**"
       - "phase-3/**"
       - "phase-4/**"
+      - "phase-5/**"
 
 permissions:
   contents: write
