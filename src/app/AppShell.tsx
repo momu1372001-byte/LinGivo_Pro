@@ -14,9 +14,9 @@ import { saveLessonProgress, syncLessonProgress } from '@/services/supabase/lear
 const PROGRESS_KEY = 'lingivo.lesson-progress.v1';
 type LessonProgress = Record<string, { percentage: number; completedAt: string }>;
 
-function readProgress(): LessonProgress {
+function readProgress(storageKey = PROGRESS_KEY): LessonProgress {
   try {
-    const stored = localStorage.getItem(PROGRESS_KEY);
+    const stored = localStorage.getItem(storageKey);
     return stored ? JSON.parse(stored) as LessonProgress : {};
   } catch {
     return {};
@@ -26,15 +26,20 @@ function readProgress(): LessonProgress {
 function ContentBrowser() {
   const { status, units, result } = useContent();
   const { location, navigate } = useRouter();
-  const [progress, setProgress] = useState<LessonProgress>(readProgress);
   const { user } = useAuth();
   const userId = user?.id;
+  const progressKey = userId ? `${PROGRESS_KEY}.user.${userId}` : PROGRESS_KEY;
+  const [progressState, setProgressState] = useState<{ storageKey: string; value: LessonProgress }>(() => ({ storageKey: PROGRESS_KEY, value: readProgress() }));
+  const progress = progressState.storageKey === progressKey ? progressState.value : readProgress(progressKey);
   const [syncedUserId, setSyncedUserId] = useState<string | null>(null);
+  const updateProgress = (updater: (previous: LessonProgress) => LessonProgress) => {
+    setProgressState({ storageKey: progressKey, value: updater(progress) });
+  };
 
   useEffect(() => {
-    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress)); }
+    try { localStorage.setItem(progressKey, JSON.stringify(progress)); }
     catch { /* Progress remains available for the current session if storage is blocked. */ }
-  }, [progress]);
+  }, [progress, progressKey]);
 
   useEffect(() => {
     if (!userId) {
@@ -43,15 +48,15 @@ function ContentBrowser() {
     }
     let active = true;
     setSyncedUserId(null);
-    void syncLessonProgress(userId, readProgress()).then((merged) => {
+    void syncLessonProgress(userId, readProgress(progressKey)).then((merged) => {
       if (!active) return;
-      setProgress(merged);
+      setProgressState({ storageKey: progressKey, value: merged });
       setSyncedUserId(userId);
     }).catch((error: unknown) => {
       console.error('Could not synchronize lesson progress:', error);
     });
     return () => { active = false; };
-  }, [userId]);
+  }, [userId, progressKey]);
 
   useEffect(() => {
     if (userId && syncedUserId === userId) {
@@ -59,7 +64,7 @@ function ContentBrowser() {
         console.error('Could not save lesson progress:', error);
       });
     }
-  }, [progress, userId, syncedUserId]);
+  }, [progress, progressKey, userId, syncedUserId]);
 
   const registry = result?.registry;
   const dictionary = useMemo(() => {
@@ -87,7 +92,7 @@ function ContentBrowser() {
         lesson={lesson}
         dictionary={dictionary}
         onBack={() => navigate('lessons', { unitId: lesson.unitId })}
-        onComplete={(id, percentage) => setProgress((previous) => ({
+        onComplete={(id, percentage) => updateProgress((previous) => ({
           ...previous,
           [id]: { percentage, completedAt: new Date().toISOString() },
         }))}
