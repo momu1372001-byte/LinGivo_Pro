@@ -1,815 +1,600 @@
 /**
- * Phase 4 extractor: parses educational data constants out of
- * public/Lingivo-v51.html (text-level parsing, no eval of app code) and
- * writes JSON files into src/content/{units,lessons,stories,dialogues,vocabulary}.
+ * Phase 4 — deterministic extraction of the approved Lingivo v51 source.
  *
- * Fidelity rules: original strings, ids and ordering are preserved verbatim.
- * Everything the extractor cannot represent is reported, never silently dropped.
+ * Only explicitly located data literals are read. The application code is
+ * never evaluated. Node's VM is used only to parse isolated literal
+ * expressions in an empty context; no extracted function is invoked.
  *
- * Usage: node scripts/extract-content.mjs
+ * Outputs:
+ * - data/source/lingivo-v51/source-catalog.json (lossless static source data)
+ * - src/content/{units,lessons,stories,dialogues,vocabulary}/v51/*.json
+ * - scripts/extraction-report.json
  */
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = join(ROOT, 'public', 'Lingivo-v51.html');
-const OUT = {
-  units: join(ROOT, 'src', 'content', 'units'),
-  lessons: join(ROOT, 'src', 'content', 'lessons'),
-  stories: join(ROOT, 'src', 'content', 'stories'),
-  dialogues: join(ROOT, 'src', 'content', 'dialogues'),
-  vocabulary: join(ROOT, 'src', 'content', 'vocabulary'),
-};
+const SOURCE = join(ROOT, 'public', 'Lingivo-v51.html');
+const EXPECTED_GIT_BLOB = 'ba988599b094d9c22c65daeed22fd15316a1e312';
+const html = readFileSync(SOURCE, 'utf8');
+const blobSha = createHash('sha1')
+  .update(Buffer.from(\`blob \${Buffer.byteLength(html)}\0\`))
+  .update(html)
+  .digest('hex');
 
-const html = readFileSync(SRC, 'utf8');
-const lines = html.split('\n');
-const report = {
-  extracted: {}, warnings: [], unrepresented: [], counts: {},
-};
-
-function lineOf(pattern) {
-  const i = lines.findIndex((l) => l.includes(pattern));
-  if (i < 0) throw new Error(`pattern not found: ${pattern}`);
-  return i;
+if (blobSha !== EXPECTED_GIT_BLOB) {
+  throw new Error(\`Approved v51 source mismatch: expected \${EXPECTED_GIT_BLOB}, received \${blobSha}\`);
 }
 
-/** Extract a JS array/object literal starting at line index start (0-based),
- * col offset, by bracket matching while respecting strings. */
-function extractLiteral(startLine, startCol) {
-  let depth = 0, inStr = null, esc = false, end = -1, endCol = -1;
-  outer: for (let li = startLine; li < lines.length; li++) {
-    const line = lines[li];
-    for (let ci = li === startLine ? startCol : 0; ci < line.length; ci++) {
-      const ch = line[ci];
-      if (inStr) {
-        if (esc) esc = false;
-        else if (ch === '\\') esc = true;
-        else if (ch === inStr) inStr = null;
-      } else if (ch === "'" || ch === '"' || ch === '`') {
-        inStr = ch;
-      } else if (ch === '[' || ch === '{' || ch === '(') {
-        depth++;
-      } else if (ch === ']' || ch === '}' || ch === ')') {
-        depth--;
-        if (depth === 0) { end = li; endCol = ci; break outer; }
-      }
-    }
-  }
-  if (end < 0) throw new Error(`literal starting at line ${startLine + 1} never closes`);
-  let text = lines[startLine].slice(startCol) ;
-  if (end === startLine) text = lines[startLine].slice(startCol, endCol + 1);
-  else text = lines[startLine].slice(startCol) + '\n' + lines.slice(startLine + 1, end).join('\n') + '\n' + lines[end].slice(0, endCol + 1);
-  return text;
+function skipSpace(index) {
+  while (index < html.length && /\s/.test(html[index])) index++;
+  return index;
 }
 
-/** Locate `const NAME=` and return the full literal text starting at the
- * first [ or { after the equals sign. */
-function constLiteral(name) {
-  const li = lineOf(`const ${name}=`);
-  const line = lines[li];
-  const eq = line.indexOf(`const ${name}=`) + `const ${name}=`.length;
-  // skip to first bracket
-  let col = eq;
-  while (col < line.length && !'[{'.includes(line[col])) col++;
-  if (col >= line.length) throw new Error(`const ${name}: literal does not start on its declaration line`);
-  return extractLiteral(li, col);
-}
+/** Read one JS expression without crossing its balanced closing delimiter. */
+function readExpression(start, mode = 'literal') {
+  let i = skipSpace(start);
+  const first = html[i];
+  if (!first) throw new Error('Unexpected end of source while reading expression');
+  const stack = [];
+  let quote = null;
+  let escaped = false;
+  let lineComment = false;
+  let blockComment = false;
+  const matching = { ')': '(', ']': '[', '}': '{' };
 
-/** Evaluate a literal that is pure JSON-ish data. We convert unquoted keys,
- * single quotes and trailing commas to strict JSON, then JSON.parse.
- * Returns the parsed value. Throws with context on failure. */
-function parseDataLiteral(literalText, label) {
-  const json = toStrictJson(literalText, label);
-  try {
-    return JSON.parse(json);
-  } catch (e) {
-    throw new Error(`failed to parse ${label}: ${e.message}\n--- snippet ---\n${json.slice(0, 600)}`);
-  }
-}
+  for (; i < html.length; i++) {
+    const ch = html[i];
+    const next = html[i + 1];
 
-/** Convert a JS data literal to strict JSON. Handles: single-quoted strings,
- * unquoted property keys, trailing commas, template literals without ${}. */
-function toStrictJson(src, label) {
-  let out = '';
-  let i = 0;
-  const n = src.length;
-  let inS = null; // ' " `
-  while (i < n) {
-    const ch = src[i];
-    if (inS) {
-      if (ch === '\\') { out += src[i] + src[i + 1]; i += 2; continue; }
-      if (ch === inS) {
-        if (inS === '`') { out += '"'; inS = null; i++; continue; }
-        out += '"'; inS = null; i++; continue;
-      }
-      if (inS === "'" && ch === '"') { out += '\\"'; i++; continue; }
-      if (inS === '"' && ch === "'") { out += "'"; i++; continue; }
-      if (inS === '`' && ch === "'") { out += "'"; i++; continue; }
-      if (inS === '`' && ch === '"') { out += '\\"'; i++; continue; }
-      out += ch; i++; continue;
-    }
-    if (ch === "'" || ch === '"') { inS = ch; out += '"'; i++; continue; }
-    if (ch === '`') { inS = '`'; out += '"'; i++; continue; }
-    if (ch === '/' && src[i + 1] === '/') { // line comment
-      while (i < n && src[i] !== '\n') i++;
+    if (lineComment) {
+      if (ch === '\n') lineComment = false;
       continue;
     }
-    if (ch === '/' && src[i + 1] === '*') {
-      i += 2;
-      while (i < n && !(src[i] === '*' && src[i + 1] === '/')) i++;
-      i += 2; continue;
+    if (blockComment) {
+      if (ch === '*' && next === '/') { blockComment = false; i++; }
+      continue;
     }
-    // unquoted key: [start,":"]
-    if (ch === ',' || ch === '{' || ch === '[' || ch === '\n' || ch === ' ' || ch === '\t' || ch === ':') {
-      // lookahead for identifier followed by ':'
-      if (ch !== ':') {
-        let j = i;
-        while (j < n && (src[j] === ',' || src[j] === '{' || src[j] === '[' || src[j] === '\n' || src[j] === ' ' || src[j] === '\t')) j++;
-        let k = j;
-        while (k < n && /[A-Za-z_$][A-Za-z0-9_$]*/.test(src[k] + (/[A-Za-z0-9_$]/.test(src[k + 1] || '') ? '' : ''))) {
-          if (!/[A-Za-z_$]/.test(src[k])) break;
-          let m = k;
-          while (m < n && /[A-Za-z0-9_$]/.test(src[m])) m++;
-          // word matched src[k..m)
-          const word = src.slice(k, m);
-          let q = m;
-          while (q < n && (src[q] === ' ' || src[q] === '\n' || src[q] === '\t')) q++;
-          if (word && /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(word) && src[q] === ':' && !/^(true|false|null|undefined)$/.test(word)) {
-            out += src.slice(i, k) + '"' + word + '"';
-            i = k; continue;
-          }
-          k = m;
-          if (k === j) break;
-          while (k < n && /[A-Za-z0-9_$]/.test(src[k])) k++;
-          if (k <= j) break;
-        }
+    if (quote) {
+      if (escaped) { escaped = false; continue; }
+      if (ch === '\\') { escaped = true; continue; }
+      if (ch === quote) {
+        quote = null;
+        if (mode === 'string') return html.slice(skipSpace(start), i + 1);
       }
-      out += ch; i++; continue;
+      continue;
     }
-    out += ch; i++;
+    if (ch === '/' && next === '/') { lineComment = true; i++; continue; }
+    if (ch === '/' && next === '*') { blockComment = true; i++; continue; }
+    if (ch === "'" || ch === '"' || ch === '\`') {
+      quote = ch;
+      if (mode === 'string' && stack.length === 0 && i === skipSpace(start)) {
+        // A complete string may be followed by methods, so string mode is
+        // used only when the marker is known to point at a bare string.
+      }
+      continue;
+    }
+    if (ch === '(' || ch === '[' || ch === '{') {
+      stack.push(ch);
+      continue;
+    }
+    if (ch === ')' || ch === ']' || ch === '}') {
+      if (!stack.length || stack[stack.length - 1] !== matching[ch]) {
+        throw new Error(\`Unbalanced delimiter near source offset \${i}\`);
+      }
+      stack.pop();
+      if (stack.length === 0) return html.slice(skipSpace(start), i + 1);
+      continue;
+    }
+    if (mode === 'statement' && ch === ';' && stack.length === 0) {
+      return html.slice(skipSpace(start), i).trim();
+    }
   }
-  // trailing commas
-  out = out.replace(/,(\s*[}\]])/g, '$1');
+  if (quote || stack.length) throw new Error(\`Unclosed expression beginning at offset \${start}\`);
+  if (mode === 'statement') return html.slice(skipSpace(start), i).trim();
+  throw new Error(\`Could not determine expression boundary at offset \${start}\`);
+}
+
+function expressionAfter(marker, occurrence = 0, mode = 'literal') {
+  let from = 0;
+  let at = -1;
+  for (let n = 0; n <= occurrence; n++) {
+    at = html.indexOf(marker, from);
+    if (at < 0) throw new Error(\`Source marker not found: \${marker} (occurrence \${occurrence})\`);
+    from = at + marker.length;
+  }
+  return readExpression(at + marker.length, mode);
+}
+
+function parseData(marker, occurrence = 0, mode = 'literal') {
+  const expression = expressionAfter(marker, occurrence, mode);
+  try {
+    return vm.runInNewContext(\`(\${expression})\`, Object.create(null), {
+      timeout: 1000,
+      contextCodeGeneration: { strings: false, wasm: false },
+    });
+  } catch (error) {
+    throw new Error(\`Unable to parse source data at "\${marker}": \${error.message}\`);
+  }
+}
+
+function allTemplateData(marker) {
+  const values = [];
+  let from = 0;
+  while (true) {
+    const at = html.indexOf(marker, from);
+    if (at < 0) break;
+    values.push(vm.runInNewContext(\`(\${readExpression(at + marker.length, 'string')})\`, Object.create(null), {
+      timeout: 1000,
+      contextCodeGeneration: { strings: false, wasm: false },
+    }));
+    from = at + marker.length + 1;
+  }
+  return values;
+}
+
+function callArguments(marker) {
+  const at = html.indexOf(marker);
+  if (at < 0) throw new Error(\`Source call not found: \${marker}\`);
+  const open = at + marker.length - 1;
+  const expression = readExpression(open, 'literal');
+  return vm.runInNewContext(\`([\${expression.slice(1, -1)}])\`, Object.create(null), {
+    timeout: 1000,
+    contextCodeGeneration: { strings: false, wasm: false },
+  });
+}
+
+function stringsIn(value, out = []) {
+  if (typeof value === 'string') out.push(value);
+  else if (Array.isArray(value)) value.forEach((item) => stringsIn(item, out));
+  else if (value && typeof value === 'object') Object.values(value).forEach((item) => stringsIn(item, out));
   return out;
 }
 
-// ---------------------------------------------------------------------------
-// 1. W — core word dictionary (used by lessons L)
-// ---------------------------------------------------------------------------
-const wLiteral = constLiteral('W');
-const W = parseDataLiteral(wLiteral, 'W');
-const wordEntries = Object.entries(W); // [key, [en, ar, emoji, ipa]]
-report.counts.words = wordEntries.length;
-
-// ---------------------------------------------------------------------------
-// 2. L — 13 core lessons + NU — 12 extended lessons (concatenated at runtime)
-// ---------------------------------------------------------------------------
-const L = parseDataLiteral(constLiteral('L'), 'L');
-report.counts.coreLessons = L.length;
-
-const nuLiteral = constLiteral('NU');
-const NU = parseDataLiteral(nuLiteral, 'NU');
-report.counts.extendedLessons = NU.length;
-
-// The appended alternate sentences (line 330): literal after L's close.
-// It is an IIFE-free array literal `.forEach(([i,s])=>L[i].s.push(s))`.
-const extraSentMatch = lines[lineOf('.forEach(([i,s])=>L[i].s.push(s))')] || '';
-const EXTRA_S = [];
-{
-  const li = lineOf('.forEach(([i,s])=>L[i].s.push(s))');
-  const line = lines[li];
-  const arrStart = line.indexOf('[[2,[');
-  if (arrStart >= 0) {
-    let depth = 0, inStr = null, esc = false, end = -1, endCol = -1;
-    for (let ci = arrStart; ci < line.length; ci++) {
-      const ch = line[ci];
-      if (inStr) {
-        if (esc) esc = false; else if (ch === '\\') esc = true; else if (ch === inStr) inStr = null;
-      } else if (ch === "'" || ch === '"') { inStr = ch; }
-      else if (ch === '[') depth++;
-      else if (ch === ']') { depth--; if (depth === 0) { end = ci; break; } }
-    }
-    if (end > 0) {
-      const arrText = line.slice(arrStart, end + 1);
-      const arr = parseDataLiteral(arrText, 'extra sentences');
-      for (const [idx, sentence] of arr) {
-        EXTRA_S.push({ lessonIndex: idx, sentence });
-        const target = L[idx];
-        if (target) target.s.push(sentence);
-        else report.unrepresented.push(`extra sentence for lesson index ${idx} — no such lesson`);
-      }
-    } else {
-      report.warnings.push('extra-sentence array bracket matching failed');
-    }
-  } else {
-    report.warnings.push('extra-sentence array not found');
-  }
+function writeJson(path, value) {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, JSON.stringify(value, null, 2) + '\n', 'utf8');
 }
-report.counts.extraSentences = EXTRA_S.length;
 
-// NU lessons have word strings 'key|ar|emoji|ipa' and sentence pages; convert
-// them to the same shape as L. Words were injected into W at runtime with the
-// same keys; we register them into W so lessons reference real entries.
-for (const u of NU) {
-  u.w = u[2].map((x) => {
-    const [k, ar, em, ip] = x.split('|');
-    if (!W[k]) W[k] = [k, ar, em, ip];
-    return k;
+function resetOutput(path) {
+  rmSync(path, { recursive: true, force: true });
+  mkdirSync(path, { recursive: true });
+}
+
+const W = parseData('const W=');
+const Lbase = parseData('const L=', 2);
+const NU = parseData('const NU=');
+const UX = parseData('const UX=');
+const NX = parseData('const NX=');
+const STORIESbase = parseData('const STORIES=');
+const storyAdditions = callArguments('STORIES.push(');
+const IMM = parseData('const IMM=');
+const ND = parseData('const ND=');
+const N = parseData('const N=', 2);
+const LR = parseData('const LR=');
+const TP = parseData('const TP=');
+const TPM = parseData('TPM={');
+const LVN = parseData('LVN={');
+const CHATS = parseData('const CHATS=');
+const GEN = parseData('const GEN=');
+const GR = parseData('const GR=');
+const PH = parseData('const PH=');
+const VB = parseData('const VB=', 0, 'statement');
+const ID = parseData('const ID=');
+const AL = parseData('const AL=', 1, 'statement');
+const NM = parseData('const NM=', 0, 'statement');
+const QT = parseData('const QT=');
+const SU = parseData('const SU=');
+const ACHraw = parseData('const ACH=');
+const placementQuestions = parseData('const Q=', 3);
+
+const extraSentences = parseData("[[2,['I want a cup of coffee.'");
+const L = structuredClone(Lbase);
+for (const [lessonIndex, sentence] of extraSentences) {
+  if (!L[lessonIndex]) throw new Error(\`Extra sentence references missing lesson index \${lessonIndex}\`);
+  L[lessonIndex].s.push(sentence);
+}
+
+const storyRows = [...STORIESbase, ...storyAdditions];
+const dBlocks = allTemplateData('const D=\`');
+if (dBlocks.length !== 2) throw new Error(\`Expected two dialogue data blocks, found \${dBlocks.length}\`);
+
+function splitPair(value) {
+  const at = value.indexOf('=');
+  return at < 0 ? [value, ''] : [value.slice(0, at), value.slice(at + 1)];
+}
+
+function parseDBlock(block, layout) {
+  return block.split('\n').filter(Boolean).map((row, index) => {
+    const fields = row.split('|');
+    if (layout === 'day') {
+      if (fields.length < 7) throw new Error(\`Malformed daily dialogue row \${fields[0]}\`);
+      return {
+        id: fields[0], title: fields[1], emoji: fields[2], level: fields[3],
+        speaker: fields[4], speakerEmoji: fields[5],
+        lines: fields.slice(6).map(splitPair), sourceRow: row, sourceIndex: index,
+      };
+    }
+    if (fields.length < 9) throw new Error(\`Malformed immersion dialogue row \${fields[0]}\`);
+    return {
+      id: fields[0], title: fields[1], arabicTitle: fields[2], emoji: fields[3],
+      level: fields[4], topicIndex: Number(fields[5]), speaker: fields[6],
+      speakerEmoji: fields[7], lines: fields.slice(8).map(splitPair),
+      sourceRow: row, sourceIndex: index,
+    };
   });
-  u.s = u[3].map((p) => [p[0], p[1], p[0].replace(/[.,!?;:"]/g, '').split(' ').filter(Boolean), []]);
-  u.t = u[0]; u.a = u[1];
-}
-// Recompute distractors for NU lessons exactly as the source does:
-{
-  const tk = (e) => e.replace(/[.,!?;:"]/g, '').split(' ').filter(Boolean);
-  for (const u of NU) {
-    const ss = u.s;
-    ss.forEach((s, i) => {
-      const o = new Set(s[2]);
-      s[3] = [...new Set(ss.filter((_, j) => j !== i).flatMap((y) => y[2]))]
-        .filter((w) => !o.has(w) && w[0] === w[0].toLowerCase())
-        .slice(0, 2);
-    });
-  }
 }
 
-const ALL_LESSONS = [...L, ...NU];
-report.counts.lessonsTotal = ALL_LESSONS.length;
+const dailyRows = parseDBlock(dBlocks[0], 'day');
+const immersionRows = parseDBlock(dBlocks[1], 'immersion');
 
-// Levels by index (matching source level-picker breakpoints 0/4/13/19):
-// 0–12 A1 (core), 13–18 A2 (Intermediate), 19–24 B1 (Advanced).
-const lessonLevel = (i) => (i < 13 ? 'A1' : i < 19 ? 'A2' : 'B1');
+const rawSource = {
+  source: { file: 'public/Lingivo-v51.html', gitBlobSha: blobSha, bytes: Buffer.byteLength(html) },
+  dictionary: W,
+  lessons: { core: Lbase, appendedSentences: extraSentences, extended: NU, coreExercises: UX, extendedExercises: NX },
+  stories: storyRows,
+  dialogues: { core: IMM, extended: ND, intermediate: N, daily: dailyRows, immersion: immersionRows },
+  dialogueLookups: { speakers: LR, topics: TP, topicByDialogue: TPM, levelNames: LVN },
+  immersionWorlds: CHATS,
+  vocabulary: {
+    grammar: GR, phrases: PH, irregularVerbs: VB, idioms: ID, alphabet: AL,
+    numbers: NM, quotes: QT, encouragement: SU, generalReplies: GEN,
+    achievements: ACHraw.map((row) => row.slice(0, 3)),
+  },
+  placementQuestions,
+};
 
-// ---------------------------------------------------------------------------
-// 3. UX + NX — per-lesson exercise question rows (pipe format)
-// ---------------------------------------------------------------------------
-const UX = parseDataLiteral(constLiteral('UX'), 'UX');
-const NX = parseDataLiteral(constLiteral('NX'), 'NX');
-report.counts.uxCore = UX.length;
-report.counts.uxExtended = NX.length;
+const directories = {
+  units: join(ROOT, 'src/content/units/v51'),
+  lessons: join(ROOT, 'src/content/lessons/v51'),
+  stories: join(ROOT, 'src/content/stories/v51'),
+  dialogues: join(ROOT, 'src/content/dialogues/v51'),
+  vocabulary: join(ROOT, 'src/content/vocabulary/v51'),
+};
+Object.values(directories).forEach(resetOutput);
 
-// UX question row formats (4 kinds, one row per kind, in fixed order):
-//  A reading:  'passage|translation|question|opt1;opt2;opt3|correctIndex'
-//  B fill:     'sentence with ___|opt1;opt2;opt3|correctIndex|hint'
-//  C reply:    'question|opt1;opt2;opt3|correctIndex'
-//  D vocab:    'sentence or word ___|opt1;opt2;opt3|correctIndex|hint'
-// We classify per row: if it has exactly 5 fields and field 3 has ';' → reading.
-function parseUxRow(row, lessonIdx, rowIdx) {
-  const parts = row.split('|');
-  const kind = parts.length === 5 && !parts[4].includes(';') && /^\d+$/.test(parts[4].trim()) && parts[3].includes(';') && parts[0].length > 60 ? 'reading'
-    : parts.length === 5 ? 'fill'
-    : parts.length === 4 ? 'reply'
-    : parts.length === 3 ? 'vocab' : `unknown(${parts.length})`;
-  if (kind.startsWith('unknown')) {
-    report.unrepresented.push(`UX lesson ${lessonIdx} row ${rowIdx}: unrecognized format with ${parts.length} fields: ${row.slice(0, 80)}`);
-    return null;
-  }
-  let prompt, translation, question, options, correct, hint;
-  if (kind === 'reading') {
-    [prompt, translation, question, options, correct] = parts;
-  } else if (kind === 'fill' || kind === 'vocab') {
-    [prompt, options, correct, hint] = parts;
+const levelOf = (title) => title.startsWith('Advanced ') ? 'B1' : title.startsWith('Intermediate ') ? 'A2' : 'A1';
+const unitForLevel = { A1: 'v51-basic', A2: 'v51-intermediate', B1: 'v51-advanced' };
+const unitTitles = {
+  A1: { title: 'Basic lessons', order: 1 },
+  A2: { title: 'Intermediate lessons', order: 2 },
+  B1: { title: 'Advanced lessons', order: 3 },
+};
+const lessons = [...L, ...NU];
+const exerciseRows = [...UX, ...NX];
+const unitLessonIds = { A1: [], A2: [], B1: [] };
+const lessonFiles = [];
+
+function parseExercise(row, rowIndex, lessonId, questionIndex) {
+  const fields = row.split('|');
+  const kind = ['reading', 'fill', 'reply', 'vocabulary'][rowIndex];
+  let prompt = '';
+  let optionsText = '';
+  let answerIndex = -1;
+  let hint;
+  let passage;
+  let passageTranslation;
+  if (kind === 'reading' && fields.length === 5) {
+    [passage, passageTranslation, prompt, optionsText] = fields;
+    answerIndex = Number(fields[4]);
+  } else if ((kind === 'fill' || kind === 'vocabulary') && fields.length === 4) {
+    [prompt, optionsText] = fields;
+    answerIndex = Number(fields[2]);
+    hint = fields[3];
+  } else if (kind === 'reply' && fields.length === 3) {
+    [prompt, optionsText] = fields;
+    answerIndex = Number(fields[2]);
   } else {
-    [prompt, options, correct] = parts;
+    return {
+      id: \`\${lessonId}-question-\${questionIndex + 1}\`,
+      type: 'custom',
+      prompt: row,
+      answer: '',
+      metadata: { sourceKind: kind, rawRow: row, parseStatus: 'unrecognized-format' },
+    };
   }
-  const opts = options.split(';');
-  const ansIdx = parseInt(correct, 10);
+  const options = optionsText.split(';');
+  if (!Number.isInteger(answerIndex) || answerIndex < 0 || answerIndex >= options.length) {
+    return {
+      id: \`\${lessonId}-question-\${questionIndex + 1}\`,
+      type: 'custom',
+      prompt: row,
+      answer: '',
+      metadata: { sourceKind: kind, rawRow: row, parseStatus: 'invalid-answer-index' },
+    };
+  }
   return {
-    kind, prompt, translation, question,
-    options: opts,
-    correctIndex: ansIdx,
-    correctAnswer: opts[ansIdx],
-    hint,
+    id: \`\${lessonId}-question-\${questionIndex + 1}\`,
+    type: kind === 'reading' ? 'reading' : kind === 'fill' ? 'fill-blank' : 'multiple-choice',
+    prompt,
+    answer: options[answerIndex],
+    options,
+    correctIndex: answerIndex,
+    ...(hint ? { hint } : {}),
+    metadata: {
+      sourceKind: kind,
+      rawRow: row,
+      ...(passage !== undefined ? { passage, passageTranslation } : {}),
+    },
   };
 }
 
-const uxParsed = [...UX, ...NX].map((rows, li) => ({
-  lessonIndex: li,
-  questions: rows.map((r, ri) => parseUxRow(r, li, ri)),
-}));
+lessons.forEach((lesson, index) => {
+  const title = lesson.t ?? lesson[0];
+  const arabicTitle = lesson.a ?? lesson[1];
+  const level = levelOf(title);
+  const unitId = unitForLevel[level];
+  const id = \`v51-lesson-\${String(index + 1).padStart(2, '0')}\`;
+  unitLessonIds[level].push(id);
 
-// ---------------------------------------------------------------------------
-// 4. Stories
-// ---------------------------------------------------------------------------
-const STORIES = parseDataLiteral(constLiteral('STORIES'), 'STORIES');
-report.counts.stories = STORIES.length;
-for (const s of STORIES) {
-  if (s.pr) report.counts.premiumStories = (report.counts.premiumStories || 0) + 1;
-}
-
-// ---------------------------------------------------------------------------
-// 5. Dialogues: IMM (9) + ND (20) + N (3) + D line-blocks (~18)
-// ---------------------------------------------------------------------------
-const IMM = parseDataLiteral(constLiteral('IMM'), 'IMM');
-const NDrows = parseDataLiteral(constLiteral('ND'), 'ND');
-const Nrows = parseDataLiteral(constLiteral('N'), 'N');
-report.counts.dialoguesIMM = IMM.length;
-report.counts.dialoguesND = NDrows.length;
-report.counts.dialoguesN = Nrows.length;
-
-// ND rows: [id, t, e, l, speaker, speakerEmoji, d: [[en,ar],...]]
-for (const r of NDrows) {
-  IMM.push({ id: r[0], t: r[1], e: r[2], l: r[3], d: r[6] });
-}
-// N rows: [id, t, e, l, tpm, speaker, emoji, d]
-for (const r of Nrows) {
-  if (IMM.some((d) => d.id === r[0])) continue;
-  IMM.push({ id: r[0], t: r[1], e: r[2], l: r[3], d: r[7] });
-}
-
-// D block (line 4902 & 4968): parse rows and append. Two D template literals
-// exist in the file; both are processed the same way. Detect them by looking
-// for `D.split('\n')` consumers and matching backtick literals above them.
-function extractBacktickBlocks(consumerPattern) {
-  const blocks = [];
-  for (let i = 0; i < lines.length; i++) {
-    if (!lines[i].includes(consumerPattern)) continue;
-    // search upward for the nearest `const D=\`...` declaration
-    for (let j = i; j >= 0; j--) {
-      const dl = lines[j].indexOf('const D=`');
-      if (dl >= 0) {
-        const startCol = dl + 'const D=`'.length;
-        let endCol = -1;
-        for (let c = startCol; c < lines[j].length; c++) {
-          if (lines[j][c] === '\\') { c++; continue; }
-          if (lines[j][c] === '`') { endCol = c; break; }
-        }
-        if (endCol > 0) blocks.push(lines[j].slice(startCol, endCol));
-        break;
-      }
-    }
-  }
-  return [...new Set(blocks)];
-}
-
-const dBlocks = extractBacktickBlocks("D.split('\\n')");
-report.counts.dBlocks = dBlocks.length;
-// Only dialogs referenced from the D blocks are appended when not already in IMM.
-const dRowsAll = [];
-for (const block of dBlocks) {
-  for (const row of block.split('\n')) {
-    const a = row.split('|');
-    if (!a[0] || !/^d\d+/.test(a[0])) continue;
-    dRowsAll.push(a);
-  }
-}
-report.counts.dRows = dRowsAll.length;
-// Deduplicate by id, keeping first occurrence (runtime: later rows skipped).
-const seenDialogIds = new Set(IMM.map((d) => d.id));
-let dAdded = 0;
-for (const a of dRowsAll) {
-  if (seenDialogIds.has(a[0])) continue;
-  seenDialogIds.add(a[0]);
-  // two row layouts:
-  //  block 1 (4902): id|t|e|l|speaker|emoji|line=en|ar|...
-  //  block 2 (4968): id|t|ar|e|l|order|speaker|emoji|line=en|ar|...
-  let id, t, e, l, d, o;
-  if (a.length >= 7 && a[5].includes('=')) {
-    id = a[0]; t = a[1]; e = a[2]; l = a[3]; d = a.slice(6).map((s) => s.split('='));
-  } else if (a.length >= 9 && a[8] !== undefined && a[8].includes('=')) {
-    id = a[0]; t = a[1]; e = a[3]; l = a[4]; o = +a[5]; d = a.slice(8).map((s) => s.split('=')); 
-  } else {
-    report.unrepresented.push(`dialogue row ${a[0]}: unrecognized layout (${a.length} fields)`);
-    continue;
-  }
-  IMM.push({ id, t, e, l, d, o });
-  dAdded++;
-}
-report.counts.dialoguesFromD = dAdded;
-report.counts.dialoguesTotal = IMM.length;
-
-// LR — dialogue speakers
-const LR = parseDataLiteral(constLiteral('LR'), 'LR');
-// TPM — dialogue → topic mapping
-const TPM = parseDataLiteral(constLiteral('TPM'), 'TPM');
-// TP — topics
-const TP = parseDataLiteral(constLiteral('TP'), 'TP');
-// LVN — level display names
-const LVN = parseDataLiteral(constLiteral('LVN'), 'LVN');
-// CHATS — immersion chat worlds
-const CHATS = parseDataLiteral(constLiteral('CHATS'), 'CHATS');
-report.counts.chatWorlds = Object.keys(CHATS).length;
-// GR, PH, VB, ID, AL, NM, QT, SU, GEN, ACH
-const GR = parseDataLiteral(constLiteral('GR'), 'GR');
-const PH = parseDataLiteral(constLiteral('PH'), 'PH');
-const VB = parseDataLiteral(constLiteral('VB'), 'VB');
-const ID = parseDataLiteral(constLiteral('ID'), 'ID');
-const AL = parseDataLiteral(constLiteral('AL'), 'AL');
-const NM = parseDataLiteral(constLiteral('NM'), 'NM');
-const QT = parseDataLiteral(constLiteral('QT'), 'QT');
-const SU = parseDataLiteral(constLiteral('SU'), 'SU');
-const GEN = parseDataLiteral(constLiteral('GEN'), 'GEN');
-const ACH = parseDataLiteral(constLiteral('ACH'), 'ACH').map((a) => ({ id: a[0], icon: a[1], title: a[2] }));
-
-// Placement test questions (X2 module, line 5001)
-const placementLine = lines.findIndex((l) => l.trim().startsWith('const Q=[["I ___ from Egypt.'));
-if (placementLine >= 0) {
-  const start = lines[placementLine].indexOf('[');
-  let depth = 0, end = -1;
-  for (let c = start; c < lines[placementLine].length; c++) {
-    const ch = lines[placementLine][c];
-    if (ch === '[') depth++;
-    else if (ch === ']') { depth--; if (depth === 0) { end = c; break; } }
-  }
-  const Q = parseDataLiteral(lines[placementLine].slice(start, end + 1), 'Q');
-  report.counts.placementQuestions = Q.length;
-  writeJson(join(OUT.vocabulary, 'placement-test.json'), {
-    schemaVersion: 1,
-    type: 'vocabulary-pack',
-    id: 'placement-test',
-    title: 'اختبار تحديد المستوى',
-    level: 'A1',
-    order: 0,
-    words: [],
-    metadata: {
-      kind: 'placement-test',
-      source: 'Lingivo-v51.html#placement-Q',
-      questions: Q.map(([prompt, opts, correct], i) => ({
-        id: `pt-${String(i + 1).padStart(2, '0')}`,
-        prompt,
-        options: opts.split('|'),
-        correctIndex: correct,
-        correctAnswer: opts.split('|')[correct],
-      })),
-    },
-  });
-} else {
-  report.warnings.push('placement test Q not found');
-}
-
-// ---------------------------------------------------------------------------
-// Emit JSON files
-// ---------------------------------------------------------------------------
-
-function writeJson(path, data) {
-  mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, JSON.stringify(data, null, 2, undefined) + '\n', 'utf8');
-}
-
-// 5a. Units: 5 level groups as units, one per level segment of the course.
-// The course's own "units" (Unit 4..13, Intermediate 1..6, Advanced 1..6) are
-// the lessons themselves in L; the level bands are the natural unit grouping.
-const levelBands = [
-  { level: 'A1', order: 1, title: 'Beginner units', ar: 'وحدات المبتدئ' },
-  { level: 'A2', order: 2, title: 'Intermediate units', ar: 'وحدات المتوسط' },
-  { level: 'B1', order: 3, title: 'Advanced units', ar: 'وحدات المتقدم' },
-];
-for (const band of levelBands) {
-  writeJson(join(OUT.units, `unit-${band.level.toLowerCase()}.json`), {
-    schemaVersion: 1,
-    type: 'unit',
-    id: `unit-${band.level.toLowerCase()}`,
-    title: band.title,
-    description: band.ar,
-    level: band.level,
-    order: band.order,
-    icon: { type: 'emoji', value: '🎓' },
-    metadata: { source: 'Lingivo-v51.html', arabicTitle: band.ar },
-  });
-}
-
-// 5b. Lessons: one lesson JSON per L/NU entry with steps:
-//   vocabulary (from L.w + W), sentences (L.s), exercises (UX rows).
-const UX_BY_LESSON = new Map(uxParsed.map((u) => [u.lessonIndex, u.questions.filter(Boolean)]));
-function slug(s) {
-  return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-}
-ALL_LESSONS.forEach((les, i) => {
-  const level = lessonLevel(i);
-  const lessonId = `lesson-${String(i + 1).padStart(2, '0')}`;
-  const steps = [];
-  // vocabulary step
-  const words = les.w.map((k, wi) => {
-    const entry = W[k] || [k, '', '', ''];
-    if (!W[k]) report.unrepresented.push(`lesson ${i}: word key "${k}" not found in W`);
+  const sourceWords = lesson.w ?? lesson[2].map((entry) => entry.split('|')[0]);
+  const words = sourceWords.map((key, wordIndex) => {
+    const value = W[key] ?? [key, '', '', ''];
     return {
-      id: `${lessonId}-w${String(wi + 1).padStart(2, '0')}`,
-      english: entry[0],
-      translation: entry[1],
-      pronunciation: entry[3] ? { ipa: entry[3] } : undefined,
-      emoji: entry[2] || undefined,
+      id: \`\${id}-word-\${wordIndex + 1}\`,
+      english: value[0],
+      translation: value[1],
+      ...(value[2] ? { emoji: value[2] } : {}),
+      ...(value[3] ? { pronunciation: { ipa: value[3] } } : {}),
+      metadata: { sourceKey: key },
     };
   });
-  if (words.length) steps.push({ id: `${lessonId}-vocab`, type: 'vocabulary', items: words });
-  // sentences step
-  const sentences = les.s.map((s, si) => ({
-    id: `${lessonId}-s${String(si + 1).padStart(2, '0')}`,
-    english: s[0],
-    translation: s[1],
-    metadata: { buildWords: s[2], distractors: s[3] },
-  }));
-  if (sentences.length) steps.push({ id: `${lessonId}-sentences`, type: 'sentences', items: sentences });
-  // exercises step from UX rows
-  const ux = UX_BY_LESSON.get(i) || [];
-  const exercises = ux.map((q, qi) => ({
-    id: `${lessonId}-ex${String(qi + 1).padStart(2, '0')}`,
-    type: 'multiple-choice',
-    prompt: q.kind === 'reading' ? q.question : q.prompt,
-    answer: q.correctAnswer,
-    options: q.options,
-    hint: q.hint,
+
+  const sentenceRows = lesson.s ?? lesson[3].map((entry) => [entry[0], entry[1]]);
+  const sentences = sentenceRows.map((sentence, sentenceIndex) => ({
+    id: \`\${id}-sentence-\${sentenceIndex + 1}\`,
+    english: sentence[0],
+    translation: sentence[1],
     metadata: {
-      uxKind: q.kind,
-      passage: q.kind === 'reading' ? q.prompt : undefined,
-      passageTranslation: q.kind === 'reading' ? q.translation : undefined,
+      ...(sentence[2] ? { sourceWordTokens: sentence[2] } : {}),
+      ...(sentence[3] ? { sourceDistractors: sentence[3] } : {}),
     },
   }));
-  if (exercises.length) steps.push({ id: `${lessonId}-exercises`, type: 'exercises', items: exercises });
 
-  writeJson(join(OUT.lessons, `${lessonId}.json`), {
-    schemaVersion: 1,
-    type: 'lesson',
-    id: lessonId,
-    title: les.t,
-    description: les.a,
-    unitId: `unit-${level.toLowerCase()}`,
-    level,
-    order: i + 1,
-    steps,
+  const rows = exerciseRows[index] ?? [];
+  const exercises = rows.map((row, rowIndex) => parseExercise(row, rowIndex, id, rowIndex));
+  const steps = [];
+  if (words.length) steps.push({ id: \`\${id}-vocabulary\`, type: 'vocabulary', items: words });
+  if (sentences.length) steps.push({ id: \`\${id}-sentences\`, type: 'sentences', items: sentences });
+  if (exercises.length) steps.push({ id: \`\${id}-exercises\`, type: 'exercises', items: exercises });
+
+  lessonFiles.push({
+    schemaVersion: 1, type: 'lesson', id, title, description: arabicTitle,
+    unitId, level, order: index + 1, steps,
     metadata: {
       source: 'Lingivo-v51.html',
-      arabicTitle: les.a,
-      lessonIndex: i,
+      sourceSection: index < L.length ? 'L' : 'NU',
+      sourceIndex: index < L.length ? index : index - L.length,
+      sourceData: lesson,
+      sourceExerciseRows: rows,
     },
   });
 });
 
-// 5c. Stories: one file per story (30 stories).
-STORIES.forEach((s, i) => {
-  writeJson(join(OUT.stories, `${s.id}.json`), {
-    schemaVersion: 1,
-    type: 'story',
-    id: s.id,
-    title: s.t,
-    level: s.l,
-    order: i + 1,
-    premium: s.pr === 1 || s.pr === true,
-    pages: s.p.map((p, pi) => ({
-      id: `${s.id}-p${String(pi + 1).padStart(2, '0')}`,
-      text: p[0],
-      translation: p[1],
+for (const [level, unit] of Object.entries(unitTitles)) {
+  writeJson(join(directories.units, \`\${unitForLevel[level]}.json\`), {
+    schemaVersion: 1, type: 'unit', id: unitForLevel[level],
+    title: unit.title, level, order: unit.order,
+    lessons: unitLessonIds[level],
+    metadata: { source: 'Lingivo-v51.html', grouping: 'derived from source lesson title prefixes' },
+  });
+}
+lessonFiles.forEach((item) => writeJson(join(directories.lessons, \`\${item.id}.json\`), item));
+
+storyRows.forEach((story, index) => {
+  writeJson(join(directories.stories, \`\${story.id}.json\`), {
+    schemaVersion: 1, type: 'story', id: story.id,
+    title: story.t, level: story.l, order: index + 1,
+    premium: story.pr === 1 || story.pr === true,
+    pages: story.p.map((page, pageIndex) => ({
+      id: \`\${story.id}-page-\${pageIndex + 1}\`,
+      text: page[0], translation: page[1],
     })),
     metadata: {
       source: 'Lingivo-v51.html',
-      emoji: s.e,
-      color: s.c,
-      category: s.g,
+      emoji: story.e,
+      ...(story.g !== undefined ? { category: story.g } : {}),
+      ...(story.c !== undefined ? { color: story.c } : {}),
+      sourceData: story,
     },
   });
 });
 
-// 5d. Dialogues: one file per dialogue (IMM after merging ND/N/D).
-IMM.forEach((d, i) => {
-  const speaker = LR[d.id] || ['Partner', '🙂'];
-  writeJson(join(OUT.dialogues, `${d.id}.json`), {
-    schemaVersion: 1,
-    type: 'dialogue',
-    id: d.id,
-    title: d.t,
-    level: d.l || 'A1',
-    order: d.o ?? i + 1,
-    lines: d.d.map((ln, li) => ({
-      id: `${d.id}-l${String(li + 1).padStart(2, '0')}`,
-      speaker: speaker[0],
-      english: ln[0],
-      translation: ln[1],
+const dialogueRows = [];
+for (const [index, item] of IMM.entries()) {
+  dialogueRows.push({
+    id: item.id, title: item.t, level: 'A1', speaker: LR[item.id]?.[0] ?? 'Partner',
+    speakerEmoji: LR[item.id]?.[1], emoji: item.e, lines: item.d,
+    sourceData: item, sourceKind: 'IMM', sourceIndex: index,
+  });
+}
+for (const [index, item] of ND.entries()) {
+  dialogueRows.push({
+    id: item[0], title: item[1], level: item[3], speaker: item[4],
+    speakerEmoji: item[5], emoji: item[2], lines: item[6],
+    sourceData: item, sourceKind: 'ND', sourceIndex: index,
+  });
+}
+for (const [index, item] of N.entries()) {
+  dialogueRows.push({
+    id: item[0], title: item[1], level: item[3], topicIndex: item[4],
+    speaker: item[5], speakerEmoji: item[6], emoji: item[2], lines: item[7],
+    sourceData: item, sourceKind: 'N', sourceIndex: index,
+  });
+}
+for (const item of dailyRows) dialogueRows.push({ ...item, sourceKind: 'D-daily' });
+for (const item of immersionRows) dialogueRows.push({ ...item, sourceKind: 'D-immersion' });
+
+const seenDialogueIds = new Set();
+dialogueRows.forEach((dialogue, index) => {
+  if (seenDialogueIds.has(dialogue.id)) throw new Error(\`Duplicate source dialogue id: \${dialogue.id}\`);
+  seenDialogueIds.add(dialogue.id);
+  const topicIndex = dialogue.topicIndex ?? TPM[dialogue.id];
+  writeJson(join(directories.dialogues, \`\${dialogue.id}.json\`), {
+    schemaVersion: 1, type: 'dialogue', id: dialogue.id,
+    title: dialogue.title, level: dialogue.level || 'A1', order: index + 1,
+    lines: dialogue.lines.map((line, lineIndex) => ({
+      id: \`\${dialogue.id}-line-\${lineIndex + 1}\`,
+      speaker: dialogue.speaker,
+      english: line[0],
+      translation: line[1],
     })),
     metadata: {
       source: 'Lingivo-v51.html',
-      emoji: d.e,
-      speakerEmoji: speaker[1],
-      topic: TPM[d.id] !== undefined ? TP[TPM[d.id]]?.[0] : undefined,
-      arabicTitle: d.ar,
-      displayOrder: d.o,
+      sourceKind: dialogue.sourceKind,
+      speakerEmoji: dialogue.speakerEmoji,
+      emoji: dialogue.emoji,
+      ...(dialogue.arabicTitle ? { arabicTitle: dialogue.arabicTitle } : {}),
+      ...(topicIndex !== undefined ? { topicIndex, topic: TP[topicIndex]?.[0] } : {}),
+      sourceData: dialogue.sourceData ?? dialogue.sourceRow,
     },
   });
 });
 
-// 5e. Vocabulary packs: course dictionary, grammar, phrases, verbs, idioms,
-// alphabet, numbers, achievements, quotes, encouragement, general replies.
-writeJson(join(OUT.vocabulary, 'course-dictionary.json'), {
-  schemaVersion: 1,
-  type: 'vocabulary-pack',
-  id: 'course-dictionary',
-  title: 'قاموس الكورس الأساسي',
-  level: 'A1',
-  order: 1,
-  words: wordEntries.map(([key, v], i) => ({
-    id: `w-${key}`,
-    english: v[0],
-    translation: v[1],
-    pronunciation: v[3] ? { ipa: v[3] } : undefined,
-    emoji: v[2] || undefined,
-    metadata: { key, order: i },
+Object.entries(CHATS).forEach(([key, world], index) => {
+  const level = String(world.d || '').match(/\b(A1|A2|B1|B2|C1|C2)\b/)?.[1] ?? 'A1';
+  writeJson(join(directories.dialogues, \`immersion-\${key}.json\`), {
+    schemaVersion: 1, type: 'dialogue', id: \`immersion-\${key}\`,
+    title: world.t, level, order: 1000 + index,
+    lines: world.T.map((turn, turnIndex) => ({
+      id: \`\${key}-turn-\${turnIndex + 1}\`,
+      speaker: world.n, english: turn[0], translation: turn[1],
+    })),
+    metadata: { source: 'Lingivo-v51.html#CHATS', kind: 'interactive-roleplay', sourceData: world },
+  });
+});
+
+function vocabularyPack(id, title, level, order, words = [], metadata = {}) {
+  return { schemaVersion: 1, type: 'vocabulary-pack', id, title, level, order, words, metadata: { source: 'Lingivo-v51.html', ...metadata } };
+}
+
+const vocabFiles = [];
+vocabFiles.push(vocabularyPack('v51-course-dictionary', 'قاموس الكورس الأساسي', 'A1', 1,
+  Object.entries(W).map(([key, value], index) => ({
+    id: \`v51-word-\${key}\`, english: value[0], translation: value[1],
+    ...(value[2] ? { emoji: value[2] } : {}),
+    ...(value[3] ? { pronunciation: { ipa: value[3] } } : {}),
+    metadata: { sourceKey: key, sourceOrder: index },
   })),
-  metadata: { source: 'Lingivo-v51.html#W' },
-});
+  { sourceSection: 'W', sourceData: W }));
 
-writeJson(join(OUT.vocabulary, 'grammar-rules.json'), {
-  schemaVersion: 1, type: 'vocabulary-pack', id: 'grammar-rules',
-  title: 'قواعد سريعة', level: 'A1', order: 2, words: [],
-  metadata: {
-    source: 'Lingivo-v51.html#GR',
-    kind: 'grammar',
-    rules: GR.map((g, i) => ({ id: `gr-${i + 1}`, title: g[0], body: g[1], examples: g[2] })),
-  },
-});
+vocabFiles.push(vocabularyPack('v51-grammar-rules', 'قواعد سريعة', 'A1', 2, [], {
+  kind: 'grammar', rules: GR.map((rule, index) => ({ id: \`grammar-\${index + 1}\`, title: rule[0], body: rule[1], example: rule[2] })),
+  sourceData: GR,
+}));
 
-for (const [title, list] of Object.entries(PH)) {
-  // one pack per phrase category, id from a stable slug
-  const phId = `phrases-${slug(title).replace(/[^a-z0-9-]/g, '')}`;
-  writeJson(join(OUT.vocabulary, `${phId}.json`), {
-    schemaVersion: 1, type: 'vocabulary-pack', id: phId,
-    title: `عبارات: ${title}`, level: 'A1', order: 3,
-    words: list.map(([en, ar], i) => ({
-      id: `${phId}-${i + 1}`,
-      english: en,
-      translation: ar,
+Object.entries(PH).forEach(([category, entries], index) => {
+  const id = \`v51-phrases-\${index + 1}\`;
+  vocabFiles.push(vocabularyPack(id, \`عبارات: \${category}\`, 'A1', 3 + index,
+    entries.map(([english, translation], itemIndex) => ({
+      id: \`\${id}-\${itemIndex + 1}\`, english, translation,
     })),
-    metadata: { source: 'Lingivo-v51.html#PH', category: title },
-  });
-}
-
-writeJson(join(OUT.vocabulary, 'irregular-verbs.json'), {
-  schemaVersion: 1, type: 'vocabulary-pack', id: 'irregular-verbs',
-  title: 'أفعال شاذة', level: 'A2', order: 4, words: [],
-  metadata: {
-    source: 'Lingivo-v51.html#VB',
-    kind: 'irregular-verbs',
-    verbs: VB.split(';').map((v, i) => {
-      const [base, past, pp, ar] = v.split('|');
-      return { id: `vb-${i + 1}`, base, past, pastParticiple: pp, translation: ar };
-    }),
-  },
+    { kind: 'phrases', category, sourceData: entries }));
 });
 
-writeJson(join(OUT.vocabulary, 'idioms.json'), {
-  schemaVersion: 1, type: 'vocabulary-pack', id: 'idioms',
-  title: 'تعابير يومية', level: 'B1', order: 5, words: [],
-  metadata: {
-    source: 'Lingivo-v51.html#ID',
-    kind: 'idioms',
-    idioms: ID.map(([en, ar], i) => ({ id: `id-${i + 1}`, english: en, translation: ar })),
-  },
-});
-
-writeJson(join(OUT.vocabulary, 'alphabet.json'), {
-  schemaVersion: 1, type: 'vocabulary-pack', id: 'alphabet',
-  title: 'الأبجدية', level: 'A1', order: 6, words: AL.map(([letter, word], i) => ({
-    id: `al-${letter}`, english: word, translation: letter,
-    metadata: { letter, order: i },
+vocabFiles.push(vocabularyPack('v51-irregular-verbs', 'أفعال شاذة', 'A2', 8, [], {
+  kind: 'irregular-verbs',
+  verbs: VB.split(';').map((row, index) => {
+    const [base, past, participle, translation] = row.split('|');
+    return { id: \`verb-\${index + 1}\`, base, past, pastParticiple: participle, translation };
+  }),
+  sourceData: VB,
+}));
+vocabFiles.push(vocabularyPack('v51-idioms', 'تعابير يومية', 'B1', 9, [], {
+  kind: 'idioms', idioms: ID.map(([english, translation], index) => ({ id: \`idiom-\${index + 1}\`, english, translation })),
+  sourceData: ID,
+}));
+vocabFiles.push(vocabularyPack('v51-alphabet', 'الأبجدية', 'A1', 10,
+  AL.map(([letter, english], index) => ({ id: \`letter-\${letter}\`, english, translation: letter, metadata: { sourceOrder: index } })),
+  { sourceData: AL }));
+vocabFiles.push(vocabularyPack('v51-numbers', 'الأرقام', 'A1', 11, [], {
+  kind: 'numbers', numbers: NM, sourceData: NM,
+}));
+vocabFiles.push(vocabularyPack('v51-achievements', 'الإنجازات', 'A1', 12, [], {
+  kind: 'achievements', achievements: ACHraw.map(([id, icon, title]) => ({ id, icon, title })),
+  note: 'Runtime predicate functions are intentionally excluded; only static achievement content is extracted.',
+  sourceData: ACHraw.map((row) => row.slice(0, 3)),
+}));
+vocabFiles.push(vocabularyPack('v51-motivation', 'اقتباسات التحفيز', 'A1', 13, [], {
+  kind: 'motivation', quotes: QT, encouragement: SU, generalReplies: GEN,
+  sourceData: { quotes: QT, encouragement: SU, generalReplies: GEN },
+}));
+vocabFiles.push(vocabularyPack('v51-placement-test', 'اختبار تحديد المستوى', 'A1', 14, [], {
+  kind: 'placement-test',
+  questions: placementQuestions.map(([prompt, options, correctIndex], index) => ({
+    id: \`placement-\${index + 1}\`, prompt, options: options.split('|'), correctIndex,
+    correctAnswer: options.split('|')[correctIndex],
   })),
-  metadata: { source: 'Lingivo-v51.html#AL' },
-});
+  sourceData: placementQuestions,
+}));
 
-writeJson(join(OUT.vocabulary, 'numbers.json'), {
-  schemaVersion: 1, type: 'vocabulary-pack', id: 'numbers',
-  title: 'الأرقام', level: 'A1', order: 7,
-  words: NM.map((n, i) => ({ id: `nm-${i + 1}`, english: n, translation: String(i + 1) })),
-  metadata: { source: 'Lingivo-v51.html#NM' },
-});
+vocabFiles.forEach((item) => writeJson(join(directories.vocabulary, \`\${item.id}.json\`), item));
 
-writeJson(join(OUT.vocabulary, 'achievements-catalog.json'), {
-  schemaVersion: 1, type: 'vocabulary-pack', id: 'achievements-catalog',
-  title: 'الإنجازات', level: 'A1', order: 8, words: [],
-  metadata: {
-    source: 'Lingivo-v51.html#ACH',
-    kind: 'achievements',
-    achievements: ACH,
-  },
-});
+const catalogPath = join(ROOT, 'data/source/lingivo-v51/source-catalog.json');
+writeJson(catalogPath, rawSource);
 
-writeJson(join(OUT.vocabulary, 'motivation.json'), {
-  schemaVersion: 1, type: 'vocabulary-pack', id: 'motivation',
-  title: 'اقتباسات التحفيز', level: 'A1', order: 9, words: [],
-  metadata: {
-    source: 'Lingivo-v51.html#QT,SU,GEN',
-    kind: 'motivation',
-    quotes: QT,
-    encouragement: SU,
-    generalReplies: GEN,
-  },
-});
-
-// 5f. CHATS (immersion worlds) — these are runtime interaction scripts rather
-// than static content; the extractor reports them so the Phase 5 lesson engine
-// can adopt them without distorting their role-play logic.
-writeJson(join(OUT.dialogues, 'immersion-worlds.json'), {
-  schemaVersion: 1,
-  type: 'dialogue',
-  id: 'immersion-worlds',
-  title: 'عوالم الانغماس (بيانات تفاعلية)',
-  level: 'A1',
-  order: 0,
-  lines: Object.entries(CHATS).flatMap(([key, c]) =>
-    c.T.map((turn, ti) => ({
-      id: `${key}-t${String(ti + 1).padStart(2, '0')}`,
-      speaker: c.n,
-      english: turn[0],
-      translation: turn[1],
-    }))
-  ),
-  metadata: {
-    source: 'Lingivo-v51.html#CHATS',
-    kind: 'immersion-worlds',
-    worlds: Object.fromEntries(
-      Object.entries(CHATS).map(([key, c]) => [
-        key,
-        {
-          id: key,
-          name: c.n,
-          emoji: c.e,
-          premium: c.p,
-          title: c.t,
-          description: c.d,
-          color: c.c,
-          end: c.end,
-          turns: c.T.map((t, i) => ({
-            id: `${key}-t${i + 1}`,
-            question: t[0],
-            questionTranslation: t[1],
-            choices: t[2],
-            keywordReplies: t[3],
-          })),
-        },
-      ])
-    ),
-  },
-});
-
-// ---------------------------------------------------------------------------
-// Audit: re-read written files and compare against extracted source values.
-// ---------------------------------------------------------------------------
-import { readdirSync } from 'node:fs';
-
-function collectStrings(node, acc = []) {
-  if (typeof node === 'string') acc.push(node);
-  else if (Array.isArray(node)) node.forEach((x) => collectStrings(x, acc));
-  else if (node && typeof node === 'object') Object.values(node).forEach((x) => collectStrings(x, acc));
-  return acc;
-}
-
-const audit = { missing: [], duplicateIds: [], checkedFiles: 0, stringChecks: 0 };
-
-// Every source sentence/text string should appear in the emitted JSON corpus.
-const allEmitted = [];
-for (const dir of Object.values(OUT)) {
-  for (const f of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
-    audit.checkedFiles++;
-    const data = JSON.parse(readFileSync(join(dir, f), 'utf8'));
-    collectStrings(data, allEmitted);
-  }
-}
-const emittedBlob = allEmitted.join('\u0000');
-
-const sourceStrings = [
-  ...wordEntries.map(([, v]) => v[0]),
-  ...wordEntries.map(([, v]) => v[1]),
-  ...ALL_LESSONS.flatMap((l) => l.s.map((s) => s[0])),
-  ...ALL_LESSONS.flatMap((l) => l.s.map((s) => s[1])),
-  ...STORIES.flatMap((s) => s.p.map((p) => p[0])),
-  ...STORIES.flatMap((s) => s.p.map((p) => p[1])),
-  ...IMM.flatMap((d) => d.d.map((ln) => ln[0])),
-  ...IMM.flatMap((d) => d.d.map((ln) => ln[1])),
-  ...[...UX, ...NX].flat(),
-  ...GR.flatMap((g) => [g[0], g[1], g[2]]),
-  ...Object.values(PH).flat().map((p) => p[0]),
-  ...Object.values(PH).flat().map((p) => p[1]),
-  ...ID.map((x) => x[0]),
-  ...ID.map((x) => x[1]),
-  ...VB.split(';').map((v) => v.split('|')[0]),
-  ...QT, ...SU, ...GEN,
-  ...NM,
-  ...AL.map((x) => x[0]),
-];
-for (const s of sourceStrings) {
-  audit.stringChecks++;
-  if (!emittedBlob.includes(s)) audit.missing.push(s);
-}
-
-// duplicate ids across emitted entity files
-const idReg = /^(lesson|story|unit)-/;
-const seen = new Map();
-for (const [key, dir] of Object.entries(OUT)) {
-  for (const f of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
-    const data = JSON.parse(readFileSync(join(dir, f), 'utf8'));
-    const id = data.id;
-    const k = `${key}:${id}`;
-    if (seen.has(k)) audit.duplicateIds.push(`${k} also in ${seen.get(k)}/${f}`);
-    else seen.set(k, `${dir}/${f}`);
-  }
-}
-
-report.audit = {
-  checkedFiles: audit.checkedFiles,
-  stringChecks: audit.stringChecks,
-  missingStrings: audit.missing,
-  missingCount: audit.missing.length,
-  duplicateIds: audit.duplicateIds,
+const counts = {
+  words: Object.keys(W).length,
+  coreLessons: L.length,
+  extendedLessons: NU.length,
+  lessons: lessons.length,
+  coreExerciseRows: UX.reduce((sum, rows) => sum + rows.length, 0),
+  extendedExerciseRows: NX.reduce((sum, rows) => sum + rows.length, 0),
+  storiesBase: STORIESbase.length,
+  storiesAdded: storyAdditions.length,
+  stories: storyRows.length,
+  dialoguesIMM: IMM.length,
+  dialoguesND: ND.length,
+  dialoguesN: N.length,
+  dialoguesDaily: dailyRows.length,
+  dialoguesImmersion: immersionRows.length,
+  dialogues: dialogueRows.length,
+  immersionWorlds: Object.keys(CHATS).length,
+  grammarRules: GR.length,
+  phraseCategories: Object.keys(PH).length,
+  irregularVerbs: VB.split(';').length,
+  idioms: ID.length,
+  alphabet: AL.length,
+  numbers: NM.length,
+  achievements: ACHraw.length,
+  placementQuestions: placementQuestions.length,
+  vocabularyPacks: vocabFiles.length,
 };
+const expected = {
+  words: 65, coreLessons: 13, extendedLessons: 12, lessons: 25,
+  storiesBase: 11, storiesAdded: 19, stories: 30,
+  dialoguesIMM: 9, dialoguesND: 20, dialoguesN: 5,
+  dialoguesDaily: 16, dialoguesImmersion: 50, dialogues: 100,
+  immersionWorlds: 3, grammarRules: 10, phraseCategories: 4,
+  irregularVerbs: 24, idioms: 5, alphabet: 26, achievements: 13,
+};
+for (const [key, value] of Object.entries(expected)) {
+  if (counts[key] !== value) throw new Error(\`Source inventory mismatch for \${key}: expected \${value}, found \${counts[key]}\`);
+}
 
-writeFileSync(join(ROOT, 'scripts', 'extraction-report.json'), JSON.stringify(report, null, 2) + '\n', 'utf8');
-console.log(JSON.stringify(report.counts, null, 2));
-console.log(`audit: ${report.audit.stringChecks} strings checked, ${report.audit.missingCount} missing`);
-if (report.unrepresented.length) console.log(`unrepresented: ${report.unrepresented.length}`);
+const outputFiles = Object.values(directories).reduce((sum, dir) => {
+  const { readdirSync } = require('node:fs');
+  return sum + readdirSync(dir).filter((name) => name.endsWith('.json')).length;
+}, 0);
+
+const report = {
+  phase: 4,
+  source: { file: 'public/Lingivo-v51.html', gitBlobSha: blobSha, bytes: Buffer.byteLength(html) },
+  counts,
+  generatedFiles: outputFiles + 2,
+  sourceStringCount: stringsIn(rawSource).length,
+  notes: [
+    'All static source arrays/objects are preserved in data/source/lingivo-v51/source-catalog.json.',
+    'Original story, dialogue, lesson, question, and vocabulary rows are also retained under metadata.sourceData or metadata.rawRow.',
+    'Exercise kinds are assigned by their fixed source row position (reading, fill, reply, vocabulary), not guessed from field count.',
+    'The three course bands are derived from the source lesson title prefixes: Basic, Intermediate, Advanced.',
+    'The first nine IMM dialogue records have no source level field; A1 is the schema-required fallback and is recorded in metadata by sourceKind.',
+    'Achievement predicate functions are runtime behavior, not static content; their static id/icon/title values are retained.',
+    'The source contains an empty STORY_PHOTOS map placeholder; no static story image URLs were supplied there.',
+  ],
+};
+writeJson(join(ROOT, 'scripts/extraction-report.json'), report);
+console.log(JSON.stringify(report, null, 2));
