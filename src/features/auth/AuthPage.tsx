@@ -14,11 +14,12 @@ function friendlyError(error: unknown) {
 }
 
 export function AuthPage({ onBack }: { onBack: () => void }) {
-  const { configured, loading, user, signIn, signUp, signOut, sendPasswordReset } = useAuth();
+  const { configured, loading, user, passwordRecovery, signIn, signUp, signOut, sendPasswordReset, updatePassword } = useAuth();
   const [mode, setMode] = useState<AuthMode>('signin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
+  const [newPassword, setNewPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
@@ -29,7 +30,12 @@ export function AuthPage({ onBack }: { onBack: () => void }) {
     setMessage('');
     setError('');
     try {
-      if (mode === 'signin') {
+      if (user && passwordRecovery) {
+        if (newPassword.length < 6) throw new Error('يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.');
+        await updatePassword(newPassword);
+        setNewPassword('');
+        setMessage('تم تحديث كلمة المرور بنجاح.');
+      } else if (mode === 'signin') {
         await signIn(email, password);
         setMessage('تم تسجيل الدخول بنجاح.');
       } else if (mode === 'signup') {
@@ -80,6 +86,12 @@ export function AuthPage({ onBack }: { onBack: () => void }) {
           <p className="py-8 text-center text-sm text-slate-500">جارٍ التحقق من الجلسة…</p>
         ) : user ? (
           <div className="space-y-4">
+            {passwordRecovery ? <form onSubmit={(event) => void submit(event)} className="space-y-4">
+              <label className="block text-sm font-semibold text-slate-700">كلمة المرور الجديدة<input required type="password" minLength={6} value={newPassword} onChange={(event) => setNewPassword(event.target.value)} autoComplete="new-password" className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-left" dir="ltr" /></label>
+              {error && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
+              {message && <p role="status" className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800">{message}</p>}
+              <button type="submit" disabled={busy} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white disabled:opacity-50">{busy ? 'جارٍ التحديث…' : 'تحديث كلمة المرور'}</button>
+            </form> : null}
             <div className="rounded-2xl bg-indigo-50 p-4">
               <p className="text-xs text-indigo-600">تم تسجيل الدخول</p>
               <p className="mt-1 break-all font-bold text-slate-900">{user.email}</p>
