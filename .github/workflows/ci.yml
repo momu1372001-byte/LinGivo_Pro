@@ -10,6 +10,7 @@ on:
       - phase-5/lesson-exercise-engine
       - phase-6/feature-reconstruction
       - phase-7/cross-platform-audio
+      - phase-8/authentication-supabase
   push:
     branches:
       - main
@@ -19,6 +20,7 @@ on:
       - "phase-5/**"
       - "phase-6/**"
       - "phase-7/**"
+      - "phase-8/**"
 
 permissions:
   contents: write
@@ -70,6 +72,9 @@ jobs:
 
       - name: Verify audio services
         run: npm run verify-audio-services
+
+      - name: Verify authentication integration
+        run: npm run verify-auth
 
       - name: TypeScript
         run: npm run typecheck
