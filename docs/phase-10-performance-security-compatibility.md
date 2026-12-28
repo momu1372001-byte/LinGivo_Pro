@@ -14,6 +14,7 @@
 - AI Edge Function CORS is restricted to configured `APP_ORIGIN` values plus the documented local development and Capacitor origins. Configure comma-separated exact origins when more than one production origin is required.
 - AI request bodies are bounded, JSON content type is required, output calls have a 25-second timeout, and responses are marked `no-store`.
 - The AI endpoint continues to validate Supabase sessions and enforce the per-user daily quota. Server-side keys remain outside the client.
+- The vulnerable transitive `ws` dependency is pinned through npm overrides to the patched `8.23.0` release.
 - CI audits production dependencies for high and critical advisories.
 
 ### Compatibility
