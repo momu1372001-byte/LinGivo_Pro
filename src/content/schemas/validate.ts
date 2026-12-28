@@ -5,8 +5,8 @@ import {
   type ContentFile,
   type LessonContent,
   type UnitContent,
-} from './types';
-import { ContentValidationError, type ValidationIssue } from './errors';
+} from './types.ts';
+import { ContentValidationError, type ValidationIssue } from './errors.ts';
 
 type JsonRecord = Record<string, unknown>;
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
