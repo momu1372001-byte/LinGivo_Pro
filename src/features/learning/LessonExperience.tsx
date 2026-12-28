@@ -1,0 +1,323 @@
+import { useMemo, useState } from 'react';
+import type { ExerciseItem, LessonContent, LessonStep, UnitContent, WordItem } from '@/content/schemas/types';
+import type { UnitNode } from '@/content/manifest/registry';
+import {
+  calculateLessonScore,
+  collectLessonExercises,
+  getLessonProgress,
+  getLessonStepLabel,
+  isExerciseCorrect,
+} from './lessonEngine';
+
+interface LessonBrowserProps {
+  unit: UnitNode;
+  completedLessonIds: Set<string>;
+  onSelectLesson: (lessonId: string) => void;
+  onBack: () => void;
+}
+
+export function LessonBrowser({ unit, completedLessonIds, onSelectLesson, onBack }: LessonBrowserProps) {
+  const completedCount = unit.lessons.filter((lesson) => completedLessonIds.has(lesson.id)).length;
+  return (
+    <section className="space-y-5" dir="rtl">
+      <button type="button" onClick={onBack} className="text-sm font-semibold text-indigo-700">← العودة إلى الوحدات</button>
+      <header className="rounded-2xl border border-slate-200 bg-white p-5">
+        <p className="text-sm text-slate-500">{unit.unit.level}</p>
+        <h2 className="mt-1 text-xl font-bold">{unit.unit.title}</h2>
+        <p className="mt-2 text-sm text-slate-500">{completedCount} من {unit.lessons.length} دروس مكتملة</p>
+        <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100">
+          <div className="h-full rounded-full bg-emerald-500" style={{ width: `${unit.lessons.length ? completedCount / unit.lessons.length * 100 : 0}%` }} />
+        </div>
+      </header>
+      <div className="space-y-3">
+        {unit.lessons.map((lesson, index) => {
+          const completed = completedLessonIds.has(lesson.id);
+          return (
+            <button
+              key={lesson.id}
+              type="button"
+              onClick={() => onSelectLesson(lesson.id)}
+              className="flex w-full items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-right transition hover:border-indigo-300 hover:bg-indigo-50"
+            >
+              <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-bold ${completed ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'}`}>
+                {completed ? '✓' : index + 1}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold text-slate-900">{lesson.title}</span>
+                {lesson.description && <span className="mt-1 block text-sm text-slate-500">{lesson.description}</span>}
+              </span>
+              <span className="text-slate-400">‹</span>
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+interface LessonPlayerProps {
+  lesson: LessonContent;
+  dictionary: ReadonlyMap<string, WordItem>;
+  onBack: () => void;
+  onComplete: (lessonId: string, percentage: number) => void;
+}
+
+function resolveWord(word: WordItem, dictionary: ReadonlyMap<string, WordItem>): WordItem {
+  const sourceKey = typeof word.metadata?.sourceKey === 'string' ? word.metadata.sourceKey : '';
+  const sourceWord = sourceKey ? dictionary.get(sourceKey) : undefined;
+  return {
+    ...word,
+    translation: word.translation || sourceWord?.translation || '',
+    emoji: word.emoji || sourceWord?.emoji,
+    pronunciation: word.pronunciation?.ipa ? word.pronunciation : sourceWord?.pronunciation ?? word.pronunciation,
+  };
+}
+
+function ExercisePanel({
+  exercise,
+  index,
+  total,
+  response,
+  checked,
+  onResponse,
+  onCheck,
+  onContinue,
+  isLast,
+}: {
+  exercise: ExerciseItem;
+  index: number;
+  total: number;
+  response: string;
+  checked: boolean;
+  onResponse: (value: string) => void;
+  onCheck: () => void;
+  onContinue: () => void;
+  isLast: boolean;
+}) {
+  const correct = checked && isExerciseCorrect(exercise, response);
+  const metadata = exercise.metadata as Record<string, unknown> | undefined;
+  const passage = typeof metadata?.passage === 'string' ? metadata.passage : '';
+  const passageTranslation = typeof metadata?.passageTranslation === 'string' ? metadata.passageTranslation : '';
+  const usesChoices = Array.isArray(exercise.options) && exercise.options.length > 0;
+
+  return (
+    <div className="space-y-5" dir="rtl">
+      <div className="flex items-center justify-between text-sm text-slate-500">
+        <span>السؤال {index + 1} من {total}</span>
+        <span>{exercise.type === 'reading' ? 'فهم المقروء' : exercise.type === 'fill-blank' ? 'أكمل الفراغ' : 'اختر الإجابة'}</span>
+      </div>
+      {passage && (
+        <article className="rounded-2xl bg-indigo-50 p-4">
+          <p dir="ltr" className="text-left leading-7 text-slate-800">{passage}</p>
+          {passageTranslation && <p className="mt-3 border-t border-indigo-100 pt-3 text-sm leading-7 text-slate-600">{passageTranslation}</p>}
+        </article>
+      )}
+      <h3 className="text-xl font-bold leading-relaxed text-slate-900">{exercise.prompt}</h3>
+      {usesChoices && (
+        <div className="grid gap-2">
+          {exercise.options?.map((option, optionIndex) => {
+            const selected = response === option;
+            const isAnswer = checked && isExerciseCorrect(exercise, option);
+            return (
+              <button
+                key={`${exercise.id}-option-${optionIndex}`}
+                type="button"
+                disabled={checked}
+                onClick={() => onResponse(option)}
+                className={`rounded-xl border p-3 text-right transition ${isAnswer ? 'border-emerald-500 bg-emerald-50 text-emerald-800' : selected ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200 bg-white hover:border-indigo-300'} ${checked && !isAnswer && selected ? 'border-rose-300 bg-rose-50' : ''}`}
+              >
+                <span className="ml-2 text-xs text-slate-400">{String.fromCharCode(65 + optionIndex)}</span>
+                {option}
+              </button>
+            );
+          })}
+        </div>
+      )}
+      {exercise.type === 'fill-blank' && (
+        <label className="block space-y-2 text-sm font-medium text-slate-600">
+          أو اكتب إجابتك
+          <input
+            value={response}
+            disabled={checked}
+            onChange={(event) => onResponse(event.target.value)}
+            className="w-full rounded-xl border border-slate-300 bg-white p-3 text-left text-base text-slate-900 outline-none focus:border-indigo-500"
+            dir="auto"
+            placeholder="Type your answer"
+          />
+        </label>
+      )}
+      {checked && (
+        <div className={`rounded-xl p-4 ${correct ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'}`}>
+          <p className="font-bold">{correct ? 'إجابة صحيحة! أحسنت' : 'ليست الإجابة الصحيحة'}</p>
+          {!correct && <p className="mt-1 text-sm">الإجابة الصحيحة: <strong dir="auto">{exercise.answer}</strong></p>}
+          {!correct && exercise.hint && <p className="mt-2 text-sm">{exercise.hint}</p>}
+        </div>
+      )}
+      {!checked ? (
+        <button type="button" disabled={!response.trim()} onClick={onCheck} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white disabled:cursor-not-allowed disabled:bg-slate-300">
+          تحقق من الإجابة
+        </button>
+      ) : (
+        <button type="button" onClick={onContinue} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">
+          {isLast ? 'إنهاء التدريبات' : 'السؤال التالي'}
+        </button>
+      )}
+    </div>
+  );
+}
+
+export function LessonPlayer({ lesson, dictionary, onBack, onComplete }: LessonPlayerProps) {
+  const [stepIndex, setStepIndex] = useState(0);
+  const [exerciseIndex, setExerciseIndex] = useState(0);
+  const [response, setResponse] = useState('');
+  const [checked, setChecked] = useState(false);
+  const [responses, setResponses] = useState<Record<string, string>>({});
+  const [finished, setFinished] = useState(false);
+  const exercises = useMemo(() => collectLessonExercises(lesson), [lesson]);
+  const step = lesson.steps[stepIndex];
+  const stepExercises = step && (step.type === 'exercises' || step.type === 'review')
+    ? step.items as ExerciseItem[]
+    : [];
+  const currentExercise = stepExercises[exerciseIndex];
+  const progress = getLessonProgress(stepIndex, lesson.steps.length);
+
+  const updateResponse = (value: string) => {
+    setResponse(value);
+    if (currentExercise) setResponses((previous) => ({ ...previous, [currentExercise.id]: value }));
+  };
+
+  const advance = () => {
+    if (stepIndex < lesson.steps.length - 1) {
+      setStepIndex((value) => value + 1);
+      setExerciseIndex(0);
+      setResponse('');
+      setChecked(false);
+      return;
+    }
+    const score = calculateLessonScore(exercises, responses);
+    setFinished(true);
+    onComplete(lesson.id, score.percentage);
+  };
+
+  const continueExercise = () => {
+    if (exerciseIndex < stepExercises.length - 1) {
+      setExerciseIndex((value) => value + 1);
+      setResponse('');
+      setChecked(false);
+    } else {
+      advance();
+    }
+  };
+
+  if (finished) {
+    const score = calculateLessonScore(exercises, responses);
+    return (
+      <section className="mx-auto max-w-xl space-y-5 rounded-3xl border border-slate-200 bg-white p-6 text-center" dir="rtl">
+        <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-100 text-3xl text-emerald-700">✓</div>
+        <p className="text-sm font-semibold text-emerald-700">اكتمل الدرس</p>
+        <h2 className="text-2xl font-bold">{lesson.title}</h2>
+        <p className="text-slate-500">نتيجتك في التدريبات</p>
+        <p className="text-4xl font-black text-indigo-700">{score.percentage}%</p>
+        <p className="text-sm text-slate-600">{score.correct} إجابات صحيحة من {score.total}</p>
+        <button type="button" onClick={onBack} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">العودة إلى قائمة الدروس</button>
+      </section>
+    );
+  }
+
+  if (!step) return <p className="p-6 text-rose-700">تعذر تحميل خطوات هذا الدرس.</p>;
+
+  return (
+    <section className="mx-auto max-w-2xl space-y-5" dir="rtl">
+      <div className="flex items-center justify-between gap-3">
+        <button type="button" onClick={onBack} className="text-sm font-semibold text-indigo-700">← خروج من الدرس</button>
+        <span className="text-xs text-slate-500">{lesson.level} · {lesson.title}</span>
+      </div>
+      <header className="rounded-2xl border border-slate-200 bg-white p-4">
+        <div className="mb-2 flex items-center justify-between text-sm">
+          <span className="font-bold text-slate-800">{getLessonStepLabel(step)}</span>
+          <span className="text-slate-500">المرحلة {stepIndex + 1} من {lesson.steps.length}</span>
+        </div>
+        <div className="h-2 overflow-hidden rounded-full bg-slate-100">
+          <div className="h-full rounded-full bg-indigo-600 transition-all" style={{ width: `${progress}%` }} />
+        </div>
+      </header>
+      <div className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-7">
+        {step.type === 'vocabulary' && (
+          <div className="space-y-4">
+            <h2 className="text-xl font-bold">تعلم الكلمات</h2>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {(step.items as WordItem[]).map((rawWord) => {
+                const word = resolveWord(rawWord, dictionary);
+                return (
+                  <article key={word.id} className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                    <div className="flex items-center gap-3">
+                      <span className="text-2xl">{word.emoji ?? '📘'}</span>
+                      <div className="min-w-0">
+                        <p dir="ltr" className="text-left text-lg font-bold text-slate-900">{word.english}</p>
+                        {word.pronunciation?.ipa && <p dir="ltr" className="text-left text-xs text-slate-500">{word.pronunciation.ipa}</p>}
+                      </div>
+                    </div>
+                    {word.translation && <p className="mt-3 text-sm text-slate-600">{word.translation}</p>}
+                  </article>
+                );
+              })}
+            </div>
+            <button type="button" onClick={advance} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">متابعة</button>
+          </div>
+        )}
+        {step.type === 'sentences' && (
+          <div className="space-y-4">
+            <h2 className="text-xl font-bold">تدرب على الجمل</h2>
+            {(step.items as Array<{ id: string; english: string; translation: string }>).map((sentence, index) => (
+              <article key={sentence.id} className="rounded-2xl bg-slate-50 p-4">
+                <p className="mb-2 text-xs text-slate-400">الجملة {index + 1}</p>
+                <p dir="ltr" className="text-left text-lg font-semibold text-slate-900">{sentence.english}</p>
+                {sentence.translation && <p className="mt-2 text-sm text-slate-600">{sentence.translation}</p>}
+              </article>
+            ))}
+            <button type="button" onClick={advance} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">متابعة</button>
+          </div>
+        )}
+        {(step.type === 'exercises' || step.type === 'review') && currentExercise && (
+          <ExercisePanel
+            exercise={currentExercise}
+            index={exerciseIndex}
+            total={stepExercises.length}
+            response={response}
+            checked={checked}
+            onResponse={updateResponse}
+            onCheck={() => setChecked(true)}
+            onContinue={continueExercise}
+            isLast={exerciseIndex === stepExercises.length - 1}
+          />
+        )}
+        {step.type === 'grammar' && (
+          <div className="space-y-4">
+            {(step.items as Array<{ id: string; title: string; body: string; examples?: Array<{ english: string; translation: string }> }>).map((item) => (
+              <article key={item.id} className="space-y-2">
+                <h2 className="text-xl font-bold">{item.title}</h2>
+                <p className="leading-7 text-slate-700">{item.body}</p>
+                {item.examples?.map((example, index) => <p key={index} className="rounded-lg bg-slate-50 p-3"><span dir="ltr" className="block text-left">{example.english}</span><span className="mt-1 block text-sm text-slate-500">{example.translation}</span></p>)}
+              </article>
+            ))}
+            <button type="button" onClick={advance} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">متابعة</button>
+          </div>
+        )}
+        {!['vocabulary', 'sentences', 'exercises', 'review', 'grammar'].includes(step.type) && (
+          <div className="space-y-4">
+            <h2 className="text-xl font-bold">{step.title ?? getLessonStepLabel(step)}</h2>
+            <p className="text-sm leading-7 text-slate-600">هذا النوع من الأنشطة محفوظ في بيانات المصدر، وسيتم توصيل عارضه عند إضافة دعمه.</p>
+            <button type="button" onClick={advance} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">متابعة</button>
+          </div>
+        )}
+        {(step.type === 'exercises' || step.type === 'review') && !currentExercise && (
+          <button type="button" onClick={advance} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">متابعة</button>
+        )}
+      </div>
+    </section>
+  );
+}
+
+export function getUnitTitle(unit: UnitContent): string {
+  return unit.title;
+}
