@@ -1,17 +1,14 @@
 import { RouterProvider } from './router/RouterProvider';
 import { useRouter } from './router/useRouter';
+import { appConfig } from '@/app/configuration/appConfig';
 import { ContentProvider, useContent } from '@/content/manifest/ContentProvider';
 
 function ContentBrowser() {
   const { status, unitsGroupedByLevel, result } = useContent();
   const { navigate } = useRouter();
 
-  if (status === 'loading') {
-    return <p className="p-6 text-gray-500">جارٍ تحميل المحتوى…</p>;
-  }
-  if (status === 'error') {
-    return <p className="p-6 text-red-600">تعذّر تحميل المحتوى.</p>;
-  }
+  if (status === 'loading') return <p className="p-6 text-gray-500">جارٍ تحميل المحتوى…</p>;
+  if (status === 'error') return <p className="p-6 text-red-600">تعذّر تحميل المحتوى.</p>;
 
   const issues = result?.registry.issues ?? [];
   const levels = Object.keys(unitsGroupedByLevel).sort();
@@ -25,11 +22,7 @@ function ContentBrowser() {
           <ul className="space-y-2">
             {unitsGroupedByLevel[level].map(({ unit, lessons }) => (
               <li key={unit.id} className="rounded-card border p-3">
-                <button
-                  type="button"
-                  onClick={() => navigate('lessons', { unitId: unit.id })}
-                  className="w-full text-right"
-                >
+                <button type="button" onClick={() => navigate('lessons', { unitId: unit.id })} className="w-full text-right">
                   <span className="mr-2">{unit.icon?.type === 'emoji' ? unit.icon.value : '📘'}</span>
                   <span className="font-semibold">{unit.title}</span>
                   <span className="block text-sm text-gray-500">{lessons.length} دروس</span>
@@ -43,9 +36,7 @@ function ContentBrowser() {
         <section className="mt-6 rounded-card border border-amber-300 bg-amber-50 p-3 text-sm">
           <h3 className="font-semibold">تنبيهات المحتوى ({issues.length})</h3>
           <ul className="mt-1 list-inside list-disc">
-            {issues.map((iss, i) => (
-              <li key={i}>{iss.message}</li>
-            ))}
+            {issues.map((item, index) => <li key={`${item.sourceRef ?? 'content'}-${index}`}>{item.message}</li>)}
           </ul>
         </section>
       )}
@@ -67,9 +58,12 @@ function CurrentScreen() {
 }
 
 export default function AppShell() {
+  const remote = appConfig.content.remoteBaseUrl
+    ? { baseUrl: appConfig.content.remoteBaseUrl }
+    : undefined;
   return (
     <RouterProvider>
-      <ContentProvider>
+      <ContentProvider remote={remote}>
         <CurrentScreen />
       </ContentProvider>
     </RouterProvider>
