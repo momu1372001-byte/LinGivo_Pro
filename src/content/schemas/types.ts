@@ -2,7 +2,7 @@
 export const CONTENT_SCHEMA_VERSION = 1 as const;
 export type ContentLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
 
-export interface MediaReference {
+export type MediaReference = string | {
   type: 'url' | 'bundled' | 'emoji';
   value: string;
   mimeType?: string;
@@ -11,7 +11,7 @@ export interface MediaReference {
   durationMs?: number;
   alt?: string;
   poster?: string;
-}
+};
 
 export interface ContentMetadata {
   [key: string]: unknown;
