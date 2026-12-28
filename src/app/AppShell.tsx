@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { RouterProvider } from './router/RouterProvider';
 import { useRouter } from './router/useRouter';
 import { appConfig } from '@/app/configuration/appConfig';
 import { ContentProvider, useContent } from '@/content/manifest/ContentProvider';
@@ -19,7 +20,7 @@ function readProgress(): LessonProgress {
 
 function ContentBrowser() {
   const { status, units, result } = useContent();
-  const { location, navigate, back } = useRouter();
+  const { location, navigate } = useRouter();
   const [progress, setProgress] = useState<LessonProgress>(readProgress);
 
   useEffect(() => {
