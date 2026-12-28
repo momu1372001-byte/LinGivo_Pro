@@ -57,6 +57,7 @@ jobs:
           git add src/content/units/v51 src/content/lessons/v51
           git add src/content/stories/v51 src/content/dialogues/v51
           git add src/content/vocabulary/v51 scripts/extraction-report.json
+          git add package-lock.json
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
