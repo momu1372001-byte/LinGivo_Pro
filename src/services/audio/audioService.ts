@@ -1,6 +1,6 @@
 import type { AudioAdapter, AudioCapabilities, AudioOptions } from './types';
 import { mediaUri } from './types';
-import { getAudioPlatform, getNativeBridge } from './nativeBridge';
+import { getAudioPlatform } from './nativeBridge';
 import { NativeAudioAdapter } from './adapters/nativeAudioAdapter';
 import { WebAudioAdapter } from './adapters/webAudioAdapter';
 function createAdapter(): AudioAdapter {
