@@ -11,9 +11,9 @@ import { migrateContent } from '@/content/schemas/migrations';
 import { createRegistry, registerFile, resolveRegistry, type ContentRegistry, type OrphanUnitInfo } from '@/content/manifest/registry';
 import { parseContentManifest, type ContentManifestEntry } from '@/content/manifest/manifest';
 import type { ContentFile } from '@/content/schemas/types';
+import type { ValidationIssue } from '@/content/schemas/errors';
 
 type LocalModule = { default: unknown };
-type LocalModuleLoader = () => Promise<LocalModule>;
 
 export interface RemoteContentConfig {
   /** Base URL containing manifest.json and its relative content files. */
@@ -52,7 +52,7 @@ function refFromPath(path: string): string {
   return path.replace('/src/content/', '');
 }
 
-function pushIssues(result: LoadResult, ref: string, issues: Array<{ code: any; message: string; entityRef?: string; field?: string }>): void {
+function pushIssues(result: LoadResult, ref: string, issues: ValidationIssue[]): void {
   for (const item of issues) result.registry.issues.push({ ...item, sourceRef: ref });
 }
 
