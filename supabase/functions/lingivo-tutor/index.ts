@@ -42,7 +42,7 @@ Deno.serve(async (request) => {
   }
 
   const authorization = request.headers.get('Authorization') ?? '';
-  const token = authorization.replace(/^Bearer\\s+/i, '');
+  const token = authorization.replace(/^Bearer\s+/i, '');
   if (!token) return json({ error: 'Authentication required.' }, 401, origin);
   const authClient = createClient(supabaseUrl, anonKey, { global: { headers: { Authorization: `Bearer ${token}` } } });
   const { data: { user }, error: authError } = await authClient.auth.getUser(token);
