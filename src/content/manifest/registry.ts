@@ -6,7 +6,7 @@ import {
   type ContentLevel,
   type LessonContent,
   type UnitContent,
-} from '../schemas/types';
+} from '../schemas/types.ts';
 import type { ValidationIssue } from '../schemas/errors';
 
 export interface ContentIssue extends ValidationIssue { sourceRef?: string; }
