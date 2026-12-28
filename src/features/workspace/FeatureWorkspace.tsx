@@ -6,6 +6,7 @@ import type {
 } from '@/content/schemas/types';
 import type { ContentRegistry } from '@/content/manifest/registry';
 import { AudioActionButton } from '@/components/audio/AudioActionButton';
+import { audioService } from '@/services/audio/audioService';
 import { SpeechPracticePanel } from '@/features/speaking/SpeechPracticePanel';
 
 type FeatureRoute =
@@ -159,7 +160,7 @@ function ListeningView({ stories, dialogues }: { stories: StoryContent[]; dialog
 
 export function FeatureWorkspace({ route, params, registry, onNavigate }: FeatureWorkspaceProps) {
   const [profile, setProfile] = useState(() => readJson(PROFILE_KEY, { displayName: '', dailyGoal: '15' }));
-  const [settings, setSettings] = useState(() => readJson(SETTINGS_KEY, { fontScale: 'normal', reduceMotion: false, showTranslations: true }));
+  const [settings, setSettings] = useState(() => readJson(SETTINGS_KEY, { fontScale: 'normal', reduceMotion: false, showTranslations: true, playbackRate: 1, volume: 1 }));
   const stories = registry.stories.filter((item): item is StoryContent => item.type === 'story');
   const dialogues = registry.dialogues.filter((item): item is DialogueContent => item.type === 'dialogue');
   const vocabulary = registry.vocabulary.filter((item): item is VocabularyPackContent => item.type === 'vocabulary-pack');
@@ -205,6 +206,8 @@ export function FeatureWorkspace({ route, params, registry, onNavigate }: Featur
     </section>}
     {route === 'settings' && <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5" dir="rtl">
       <label className="block text-sm font-semibold">حجم النص<select value={settings.fontScale} onChange={(event) => setSettings((p) => ({ ...p, fontScale: event.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-3 py-3"><option value="small">صغير</option><option value="normal">متوسط</option><option value="large">كبير</option></select></label>
+      <label className="block border-t border-slate-100 pt-4 text-sm font-semibold">سرعة النطق: {Number(settings.playbackRate).toFixed(1)}×<input type="range" min="0.5" max="1.5" step="0.1" value={settings.playbackRate} onChange={(event) => { const value = Number(event.target.value); setSettings((p) => ({ ...p, playbackRate: value })); audioService.setRate(value); }} className="mt-3 w-full" /></label>
+      <label className="block border-t border-slate-100 pt-4 text-sm font-semibold">مستوى الصوت: {Math.round(Number(settings.volume) * 100)}%<input type="range" min="0" max="1" step="0.05" value={settings.volume} onChange={(event) => { const value = Number(event.target.value); setSettings((p) => ({ ...p, volume: value })); audioService.setVolume(value); }} className="mt-3 w-full" /></label>
       <label className="flex items-center justify-between gap-3 border-t border-slate-100 pt-4 text-sm"><span>إظهار الترجمات</span><input type="checkbox" checked={settings.showTranslations} onChange={(event) => setSettings((p) => ({ ...p, showTranslations: event.target.checked }))} /></label>
       <label className="flex items-center justify-between gap-3 border-t border-slate-100 pt-4 text-sm"><span>تقليل الحركة</span><input type="checkbox" checked={settings.reduceMotion} onChange={(event) => setSettings((p) => ({ ...p, reduceMotion: event.target.checked }))} /></label>
       <button type="button" onClick={() => { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* local preference */ } }} className="rounded-xl bg-indigo-600 px-5 py-3 font-bold text-white">حفظ التفضيلات</button>
