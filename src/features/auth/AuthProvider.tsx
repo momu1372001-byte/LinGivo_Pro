@@ -8,10 +8,12 @@ interface AuthContextValue {
   loading: boolean;
   session: Session | null;
   user: User | null;
+  passwordRecovery: boolean;
   signIn: (email: string, password: string) => Promise<void>;
   signUp: (email: string, password: string, displayName: string) => Promise<{ confirmationRequired: boolean }>;
   signOut: () => Promise<void>;
   sendPasswordReset: (email: string) => Promise<void>;
+  updatePassword: (password: string) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -25,6 +27,7 @@ function requireClient() {
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
+  const [passwordRecovery, setPasswordRecovery] = useState(false);
 
   useEffect(() => {
     const client = getSupabaseClient();
@@ -39,8 +42,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setSession(data.session);
       setLoading(false);
     });
-    const { data: listener } = client.auth.onAuthStateChange((_event, nextSession) => {
+    const { data: listener } = client.auth.onAuthStateChange((event, nextSession) => {
       if (active) {
+        if (event === 'PASSWORD_RECOVERY') setPasswordRecovery(true);
+        if (event === 'SIGNED_OUT') setPasswordRecovery(false);
         setSession(nextSession);
         setLoading(false);
       }
@@ -56,6 +61,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     loading,
     session,
     user: session?.user ?? null,
+    passwordRecovery,
     async signIn(email, password) {
       const { error } = await requireClient().auth.signInWithPassword({ email: email.trim(), password });
       if (error) throw error;
@@ -79,7 +85,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       });
       if (error) throw error;
     },
-  }), [loading, session]);
+    async updatePassword(password) {
+      const { error } = await requireClient().auth.updateUser({ password });
+      if (error) throw error;
+      setPasswordRecovery(false);
+    },
+  }), [loading, passwordRecovery, session]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
