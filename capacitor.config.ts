@@ -4,7 +4,6 @@ const config: CapacitorConfig = {
   appId: 'com.lingivo.app',
   appName: 'Lingivo',
   webDir: 'dist',
-  bundledWebRuntime: false,
   server: {
     androidScheme: 'https',
   },
