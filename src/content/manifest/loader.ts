@@ -61,7 +61,7 @@ function addSourceError(result: LoadResult, message: string): void {
   result.registry.issues.push({ code: 'SOURCE_UNAVAILABLE', message, sourceRef: 'content-source' });
 }
 
-function normalizeContent(raw: unknown, ref: string): { entity?: ContentFile; issues: Array<{ code: any; message: string; entityRef?: string; field?: string }> } {
+function normalizeContent(raw: unknown, ref: string): { entity?: ContentFile; issues: ValidationIssue[] } {
   const migrated = migrateContent(raw);
   if (migrated.error) {
     return { issues: [{ code: 'SCHEMA_VERSION_UNSUPPORTED', message: `${ref}: ${migrated.error}`, entityRef: ref }] };
