@@ -160,6 +160,11 @@ const featureRoutes: FeatureRoute[] = [
 function CurrentScreen() {
   const { location, navigate } = useRouter();
   const { result } = useContent();
+  const { passwordRecovery } = useAuth();
+
+  useEffect(() => {
+    if (passwordRecovery && location.name !== 'account') navigate('account');
+  }, [passwordRecovery, location.name, navigate]);
   const isFeatureRoute = featureRoutes.some((route) => route === location.name);
   const title = location.name === 'account' ? 'الحساب'
     : location.name === 'learning' ? 'الدرس'
