@@ -1,8 +1,11 @@
 import type { SpeechAdapter, SpeechCapabilities, SpeechRecognitionOptions, RecordingResult } from './types';
-import { getNativeBridge } from '../audio/nativeBridge';
+import { getAudioPlatform } from '../audio/nativeBridge';
 import { NativeSpeechAdapter } from './adapters/nativeSpeechAdapter';
 import { WebSpeechAdapter } from './adapters/webSpeechAdapter';
-function createAdapter(): SpeechAdapter { return getNativeBridge() ? new NativeSpeechAdapter() : new WebSpeechAdapter(); }
+function createAdapter(): SpeechAdapter {
+  const platform = getAudioPlatform();
+  return platform === 'android' || platform === 'ios' ? new NativeSpeechAdapter() : new WebSpeechAdapter();
+}
 export class SpeechService {
   private adapter: SpeechAdapter;
   constructor(adapter: SpeechAdapter = createAdapter()) { this.adapter = adapter; }
