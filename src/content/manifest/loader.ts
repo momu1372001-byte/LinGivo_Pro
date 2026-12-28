@@ -119,7 +119,7 @@ async function mapWithConcurrency<T>(items: T[], concurrency: number, task: (ite
 }
 
 async function loadRemote(result: LoadResult, config: RemoteContentConfig, signal?: AbortSignal): Promise<void> {
-  const base = config.baseUrl.replace(/\\/$/, '');
+  const base = config.baseUrl.replace(/\/$/, '');
   let rawManifest: unknown;
   try {
     rawManifest = await fetchJson(`${base}/manifest.json`, config, signal);
