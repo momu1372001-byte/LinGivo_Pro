@@ -1,45 +1,114 @@
-import { RouterProvider } from './router/RouterProvider';
+import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from './router/useRouter';
 import { appConfig } from '@/app/configuration/appConfig';
 import { ContentProvider, useContent } from '@/content/manifest/ContentProvider';
+import type { WordItem } from '@/content/schemas/types';
+import { LessonBrowser, LessonPlayer } from '@/features/learning/LessonExperience';
+
+const PROGRESS_KEY = 'lingivo.lesson-progress.v1';
+type LessonProgress = Record<string, { percentage: number; completedAt: string }>;
+
+function readProgress(): LessonProgress {
+  try {
+    const stored = localStorage.getItem(PROGRESS_KEY);
+    return stored ? JSON.parse(stored) as LessonProgress : {};
+  } catch {
+    return {};
+  }
+}
 
 function ContentBrowser() {
-  const { status, unitsGroupedByLevel, result } = useContent();
-  const { navigate } = useRouter();
+  const { status, units, result } = useContent();
+  const { location, navigate, back } = useRouter();
+  const [progress, setProgress] = useState<LessonProgress>(readProgress);
+
+  useEffect(() => {
+    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress)); }
+    catch { /* Progress remains available for the current session if storage is blocked. */ }
+  }, [progress]);
+
+  const registry = result?.registry;
+  const dictionary = useMemo(() => {
+    const words = new Map<string, WordItem>();
+    for (const pack of registry?.vocabulary ?? []) {
+      if (pack.type !== 'vocabulary-pack') continue;
+      for (const word of pack.words) {
+        const key = typeof word.metadata?.sourceKey === 'string' ? word.metadata.sourceKey : word.english.toLocaleLowerCase();
+        words.set(key, word);
+      }
+    }
+    return words;
+  }, [registry?.vocabulary]);
 
   if (status === 'loading') return <p className="p-6 text-gray-500">جارٍ تحميل المحتوى…</p>;
-  if (status === 'error') return <p className="p-6 text-red-600">تعذّر تحميل المحتوى.</p>;
+  if (status === 'error' || !registry) return <p className="p-6 text-red-600">تعذّر تحميل المحتوى. حاول إعادة تحميل الصفحة.</p>;
 
-  const issues = result?.registry.issues ?? [];
-  const levels = Object.keys(unitsGroupedByLevel).sort();
+  const completedLessonIds = new Set(Object.keys(progress));
+  const lessonId = location.params.lessonId;
+  if (location.name === 'learning' && lessonId) {
+    const lesson = registry.lessons.find((item) => item.id === lessonId);
+    if (!lesson) return <p className="p-6 text-rose-700">لم يتم العثور على هذا الدرس.</p>;
+    return (
+      <LessonPlayer
+        lesson={lesson}
+        dictionary={dictionary}
+        onBack={() => navigate('lessons', { unitId: lesson.unitId })}
+        onComplete={(id, percentage) => setProgress((previous) => ({
+          ...previous,
+          [id]: { percentage, completedAt: new Date().toISOString() },
+        }))}
+      />
+    );
+  }
 
+  const selectedUnitId = location.params.unitId;
+  if (location.name === 'lessons' && selectedUnitId) {
+    const unit = units.find((node) => node.unit.id === selectedUnitId);
+    if (!unit) return <p className="p-6 text-rose-700">لم يتم العثور على هذه الوحدة.</p>;
+    return (
+      <LessonBrowser
+        unit={unit}
+        completedLessonIds={completedLessonIds}
+        onSelectLesson={(id) => navigate('learning', { lessonId: id })}
+        onBack={() => navigate('home')}
+      />
+    );
+  }
+
+  const totalLessons = units.reduce((sum, node) => sum + node.lessons.length, 0);
+  const completedCount = completedLessonIds.size;
   return (
-    <div className="p-4">
-      {levels.length === 0 && <p className="text-gray-500">لا يوجد محتوى مسجل بعد.</p>}
-      {levels.map((level) => (
-        <section key={level} className="mb-6">
-          <h2 className="mb-2 text-lg font-bold">{level}</h2>
-          <ul className="space-y-2">
-            {unitsGroupedByLevel[level].map(({ unit, lessons }) => (
-              <li key={unit.id} className="rounded-card border p-3">
-                <button type="button" onClick={() => navigate('lessons', { unitId: unit.id })} className="w-full text-right">
-                  <span className="mr-2">{typeof unit.icon === 'object' && unit.icon?.type === 'emoji' ? unit.icon.value : '📘'}</span>
-                  <span className="font-semibold">{unit.title}</span>
-                  <span className="block text-sm text-gray-500">{lessons.length} دروس</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-      {issues.length > 0 && (
-        <section className="mt-6 rounded-card border border-amber-300 bg-amber-50 p-3 text-sm">
-          <h3 className="font-semibold">تنبيهات المحتوى ({issues.length})</h3>
-          <ul className="mt-1 list-inside list-disc">
-            {issues.map((item, index) => <li key={`${item.sourceRef ?? 'content'}-${index}`}>{item.message}</li>)}
-          </ul>
-        </section>
-      )}
+    <div className="space-y-6" dir="rtl">
+      <header className="rounded-3xl bg-gradient-to-br from-indigo-700 to-violet-700 p-6 text-white">
+        <p className="text-sm text-indigo-100">مسارك لتعلم الإنجليزية</p>
+        <h2 className="mt-2 text-2xl font-black">ابدأ التعلم خطوة بخطوة</h2>
+        <p className="mt-2 text-sm text-indigo-100">اختر وحدتك، تعلم الكلمات والجمل، ثم اختبر فهمك.</p>
+        <div className="mt-5 flex items-center justify-between text-sm">
+          <span>تقدمك في الكورس</span>
+          <strong>{completedCount} / {totalLessons} درس</strong>
+        </div>
+        <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/20">
+          <div className="h-full rounded-full bg-white" style={{ width: `${totalLessons ? completedCount / totalLessons * 100 : 0}%` }} />
+        </div>
+      </header>
+      <div className="grid gap-3">
+        {units.map((node) => {
+          const complete = node.lessons.filter((lesson) => completedLessonIds.has(lesson.id)).length;
+          return (
+            <button key={node.unit.id} type="button" onClick={() => navigate('lessons', { unitId: node.unit.id })} className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 text-right transition hover:border-indigo-300 hover:bg-indigo-50">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-indigo-50 text-2xl">
+                {typeof node.unit.icon === 'object' && node.unit.icon?.type === 'emoji' ? node.unit.icon.value : '📘'}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-bold text-slate-900">{node.unit.title}</span>
+                <span className="mt-1 block text-sm text-slate-500">{node.unit.level} · {node.lessons.length} دروس</span>
+                <span className="mt-2 block text-xs text-slate-500">{complete} مكتمل</span>
+              </span>
+              <span className="text-xl text-slate-400">‹</span>
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -47,10 +116,15 @@ function ContentBrowser() {
 function CurrentScreen() {
   const { location } = useRouter();
   return (
-    <div dir="rtl" className="font-app min-h-screen bg-white text-gray-900">
-      <main className="mx-auto max-w-3xl p-6">
-        <p className="text-sm text-gray-500">Lingivo</p>
-        <h1 className="mt-2 mb-4 text-2xl font-bold">{location.name}</h1>
+    <div dir="rtl" className="min-h-screen bg-slate-50 font-app text-slate-900">
+      <main className="mx-auto max-w-3xl space-y-5 p-4 sm:p-6">
+        <div className="flex items-center justify-between">
+          <div>
+            <p className="text-sm font-semibold text-indigo-700">Lingivo</p>
+            <h1 className="mt-1 text-2xl font-black">{location.name === 'learning' ? 'الدرس' : location.name === 'lessons' ? 'دروس الوحدة' : 'التعلم'}</h1>
+          </div>
+          {location.name !== 'home' && <span className="rounded-full bg-white px-3 py-1 text-xs text-slate-500">v51 course</span>}
+        </div>
         <ContentBrowser />
       </main>
     </div>
@@ -62,10 +136,10 @@ export default function AppShell() {
     ? { baseUrl: appConfig.content.remoteBaseUrl }
     : undefined;
   return (
-    <RouterProvider>
-      <ContentProvider remote={remote}>
+    <ContentProvider remote={remote}>
+      <RouterProvider>
         <CurrentScreen />
-      </ContentProvider>
-    </RouterProvider>
+      </RouterProvider>
+    </ContentProvider>
   );
 }
