@@ -21,12 +21,12 @@ const SOURCE = join(ROOT, 'public', 'Lingivo-v51.html');
 const EXPECTED_GIT_BLOB = 'ba988599b094d9c22c65daeed22fd15316a1e312';
 const html = readFileSync(SOURCE, 'utf8');
 const blobSha = createHash('sha1')
-  .update(Buffer.from(\`blob \${Buffer.byteLength(html)}\0\`))
+  .update(Buffer.from(`blob ${Buffer.byteLength(html)}\0`))
   .update(html)
   .digest('hex');
 
 if (blobSha !== EXPECTED_GIT_BLOB) {
-  throw new Error(\`Approved v51 source mismatch: expected \${EXPECTED_GIT_BLOB}, received \${blobSha}\`);
+  throw new Error(`Approved v51 source mismatch: expected ${EXPECTED_GIT_BLOB}, received ${blobSha}`);
 }
 
 function skipSpace(index) {
@@ -69,7 +69,7 @@ function readExpression(start, mode = 'literal') {
     }
     if (ch === '/' && next === '/') { lineComment = true; i++; continue; }
     if (ch === '/' && next === '*') { blockComment = true; i++; continue; }
-    if (ch === "'" || ch === '"' || ch === '\`') {
+    if (ch === "'" || ch === '"' || ch === '`') {
       quote = ch;
       if (mode === 'string' && stack.length === 0 && i === skipSpace(start)) {
         // A complete string may be followed by methods, so string mode is
@@ -83,7 +83,7 @@ function readExpression(start, mode = 'literal') {
     }
     if (ch === ')' || ch === ']' || ch === '}') {
       if (!stack.length || stack[stack.length - 1] !== matching[ch]) {
-        throw new Error(\`Unbalanced delimiter near source offset \${i}\`);
+        throw new Error(`Unbalanced delimiter near source offset ${i}`);
       }
       stack.pop();
       if (stack.length === 0) return html.slice(skipSpace(start), i + 1);
@@ -93,9 +93,9 @@ function readExpression(start, mode = 'literal') {
       return html.slice(skipSpace(start), i).trim();
     }
   }
-  if (quote || stack.length) throw new Error(\`Unclosed expression beginning at offset \${start}\`);
+  if (quote || stack.length) throw new Error(`Unclosed expression beginning at offset ${start}`);
   if (mode === 'statement') return html.slice(skipSpace(start), i).trim();
-  throw new Error(\`Could not determine expression boundary at offset \${start}\`);
+  throw new Error(`Could not determine expression boundary at offset ${start}`);
 }
 
 function expressionAfter(marker, occurrence = 0, mode = 'literal') {
@@ -103,7 +103,7 @@ function expressionAfter(marker, occurrence = 0, mode = 'literal') {
   let at = -1;
   for (let n = 0; n <= occurrence; n++) {
     at = html.indexOf(marker, from);
-    if (at < 0) throw new Error(\`Source marker not found: \${marker} (occurrence \${occurrence})\`);
+    if (at < 0) throw new Error(`Source marker not found: ${marker} (occurrence ${occurrence})`);
     from = at + marker.length;
   }
   return readExpression(at + marker.length, mode);
@@ -112,12 +112,12 @@ function expressionAfter(marker, occurrence = 0, mode = 'literal') {
 function parseData(marker, occurrence = 0, mode = 'literal') {
   const expression = expressionAfter(marker, occurrence, mode);
   try {
-    return vm.runInNewContext(\`(\${expression})\`, Object.create(null), {
+    return vm.runInNewContext(`(${expression})`, Object.create(null), {
       timeout: 1000,
       contextCodeGeneration: { strings: false, wasm: false },
     });
   } catch (error) {
-    throw new Error(\`Unable to parse source data at "\${marker}": \${error.message}\`);
+    throw new Error(`Unable to parse source data at "${marker}": ${error.message}`);
   }
 }
 
@@ -127,21 +127,29 @@ function allTemplateData(marker) {
   while (true) {
     const at = html.indexOf(marker, from);
     if (at < 0) break;
-    values.push(vm.runInNewContext(\`(\${readExpression(at + marker.length, 'string')})\`, Object.create(null), {
+    const start = skipSpace(at + marker.length);
+    from = start + 1;
+    if (html[start] !== '`') continue;
+    let end = start + 1;
+    for (; end < html.length; end++) {
+      if (html[end] === '\\') { end++; continue; }
+      if (html[end] === '`') break;
+    }
+    if (end >= html.length) throw new Error('Unclosed template data after ' + marker);
+    const expression = html.slice(start, end + 1);
+    values.push(vm.runInNewContext('(' + expression + ')', Object.create(null), {
       timeout: 1000,
       contextCodeGeneration: { strings: false, wasm: false },
     }));
-    from = at + marker.length + 1;
   }
   return values;
 }
-
 function callArguments(marker) {
   const at = html.indexOf(marker);
-  if (at < 0) throw new Error(\`Source call not found: \${marker}\`);
+  if (at < 0) throw new Error(`Source call not found: ${marker}`);
   const open = at + marker.length - 1;
   const expression = readExpression(open, 'literal');
-  return vm.runInNewContext(\`([\${expression.slice(1, -1)}])\`, Object.create(null), {
+  return vm.runInNewContext(`([${expression.slice(1, -1)}])`, Object.create(null), {
     timeout: 1000,
     contextCodeGeneration: { strings: false, wasm: false },
   });
@@ -194,13 +202,13 @@ const placementQuestions = parseData('const Q=', 3);
 const extraSentences = parseData('[[2,');
 const L = structuredClone(Lbase);
 for (const [lessonIndex, sentence] of extraSentences) {
-  if (!L[lessonIndex]) throw new Error(\`Extra sentence references missing lesson index \${lessonIndex}\`);
+  if (!L[lessonIndex]) throw new Error(`Extra sentence references missing lesson index ${lessonIndex}`);
   L[lessonIndex].s.push(sentence);
 }
 
 const storyRows = [...STORIESbase, ...storyAdditions];
 const dBlocks = allTemplateData('const D=');
-if (dBlocks.length !== 2) throw new Error(\`Expected two dialogue data blocks, found \${dBlocks.length}\`);
+if (dBlocks.length !== 2) throw new Error(`Expected two dialogue data blocks, found ${dBlocks.length}`);
 
 function splitPair(value) {
   const at = value.indexOf('=');
@@ -211,14 +219,14 @@ function parseDBlock(block, layout) {
   return block.split('\n').filter(Boolean).map((row, index) => {
     const fields = row.split('|');
     if (layout === 'day') {
-      if (fields.length < 7) throw new Error(\`Malformed daily dialogue row \${fields[0]}\`);
+      if (fields.length < 7) throw new Error(`Malformed daily dialogue row ${fields[0]}`);
       return {
         id: fields[0], title: fields[1], emoji: fields[2], level: fields[3],
         speaker: fields[4], speakerEmoji: fields[5],
         lines: fields.slice(6).map(splitPair), sourceRow: row, sourceIndex: index,
       };
     }
-    if (fields.length < 9) throw new Error(\`Malformed immersion dialogue row \${fields[0]}\`);
+    if (fields.length < 9) throw new Error(`Malformed immersion dialogue row ${fields[0]}`);
     return {
       id: fields[0], title: fields[1], arabicTitle: fields[2], emoji: fields[3],
       level: fields[4], topicIndex: Number(fields[5]), speaker: fields[6],
@@ -289,7 +297,7 @@ function parseExercise(row, rowIndex, lessonId, questionIndex) {
     answerIndex = Number(fields[2]);
   } else {
     return {
-      id: \`\${lessonId}-question-\${questionIndex + 1}\`,
+      id: `${lessonId}-question-${questionIndex + 1}`,
       type: 'custom',
       prompt: row,
       answer: '',
@@ -299,7 +307,7 @@ function parseExercise(row, rowIndex, lessonId, questionIndex) {
   const options = optionsText.split(';');
   if (!Number.isInteger(answerIndex) || answerIndex < 0 || answerIndex >= options.length) {
     return {
-      id: \`\${lessonId}-question-\${questionIndex + 1}\`,
+      id: `${lessonId}-question-${questionIndex + 1}`,
       type: 'custom',
       prompt: row,
       answer: '',
@@ -307,7 +315,7 @@ function parseExercise(row, rowIndex, lessonId, questionIndex) {
     };
   }
   return {
-    id: \`\${lessonId}-question-\${questionIndex + 1}\`,
+    id: `${lessonId}-question-${questionIndex + 1}`,
     type: kind === 'reading' ? 'reading' : kind === 'fill' ? 'fill-blank' : 'multiple-choice',
     prompt,
     answer: options[answerIndex],
@@ -327,14 +335,14 @@ lessons.forEach((lesson, index) => {
   const arabicTitle = lesson.a ?? lesson[1];
   const level = levelOf(title);
   const unitId = unitForLevel[level];
-  const id = \`v51-lesson-\${String(index + 1).padStart(2, '0')}\`;
+  const id = `v51-lesson-${String(index + 1).padStart(2, '0')}`;
   unitLessonIds[level].push(id);
 
   const sourceWords = lesson.w ?? lesson[2].map((entry) => entry.split('|')[0]);
   const words = sourceWords.map((key, wordIndex) => {
     const value = W[key] ?? [key, '', '', ''];
     return {
-      id: \`\${id}-word-\${wordIndex + 1}\`,
+      id: `${id}-word-${wordIndex + 1}`,
       english: value[0],
       translation: value[1],
       ...(value[2] ? { emoji: value[2] } : {}),
@@ -345,7 +353,7 @@ lessons.forEach((lesson, index) => {
 
   const sentenceRows = lesson.s ?? lesson[3].map((entry) => [entry[0], entry[1]]);
   const sentences = sentenceRows.map((sentence, sentenceIndex) => ({
-    id: \`\${id}-sentence-\${sentenceIndex + 1}\`,
+    id: `${id}-sentence-${sentenceIndex + 1}`,
     english: sentence[0],
     translation: sentence[1],
     metadata: {
@@ -357,9 +365,9 @@ lessons.forEach((lesson, index) => {
   const rows = exerciseRows[index] ?? [];
   const exercises = rows.map((row, rowIndex) => parseExercise(row, rowIndex, id, rowIndex));
   const steps = [];
-  if (words.length) steps.push({ id: \`\${id}-vocabulary\`, type: 'vocabulary', items: words });
-  if (sentences.length) steps.push({ id: \`\${id}-sentences\`, type: 'sentences', items: sentences });
-  if (exercises.length) steps.push({ id: \`\${id}-exercises\`, type: 'exercises', items: exercises });
+  if (words.length) steps.push({ id: `${id}-vocabulary`, type: 'vocabulary', items: words });
+  if (sentences.length) steps.push({ id: `${id}-sentences`, type: 'sentences', items: sentences });
+  if (exercises.length) steps.push({ id: `${id}-exercises`, type: 'exercises', items: exercises });
 
   lessonFiles.push({
     schemaVersion: 1, type: 'lesson', id, title, description: arabicTitle,
@@ -375,22 +383,22 @@ lessons.forEach((lesson, index) => {
 });
 
 for (const [level, unit] of Object.entries(unitTitles)) {
-  writeJson(join(directories.units, \`\${unitForLevel[level]}.json\`), {
+  writeJson(join(directories.units, `${unitForLevel[level]}.json`), {
     schemaVersion: 1, type: 'unit', id: unitForLevel[level],
     title: unit.title, level, order: unit.order,
     lessons: unitLessonIds[level],
     metadata: { source: 'Lingivo-v51.html', grouping: 'derived from source lesson title prefixes' },
   });
 }
-lessonFiles.forEach((item) => writeJson(join(directories.lessons, \`\${item.id}.json\`), item));
+lessonFiles.forEach((item) => writeJson(join(directories.lessons, `${item.id}.json`), item));
 
 storyRows.forEach((story, index) => {
-  writeJson(join(directories.stories, \`\${story.id}.json\`), {
+  writeJson(join(directories.stories, `${story.id}.json`), {
     schemaVersion: 1, type: 'story', id: story.id,
     title: story.t, level: story.l, order: index + 1,
     premium: story.pr === 1 || story.pr === true,
     pages: story.p.map((page, pageIndex) => ({
-      id: \`\${story.id}-page-\${pageIndex + 1}\`,
+      id: `${story.id}-page-${pageIndex + 1}`,
       text: page[0], translation: page[1],
     })),
     metadata: {
@@ -430,14 +438,14 @@ for (const item of immersionRows) dialogueRows.push({ ...item, sourceKind: 'D-im
 
 const seenDialogueIds = new Set();
 dialogueRows.forEach((dialogue, index) => {
-  if (seenDialogueIds.has(dialogue.id)) throw new Error(\`Duplicate source dialogue id: \${dialogue.id}\`);
+  if (seenDialogueIds.has(dialogue.id)) throw new Error(`Duplicate source dialogue id: ${dialogue.id}`);
   seenDialogueIds.add(dialogue.id);
   const topicIndex = dialogue.topicIndex ?? TPM[dialogue.id];
-  writeJson(join(directories.dialogues, \`\${dialogue.id}.json\`), {
+  writeJson(join(directories.dialogues, `${dialogue.id}.json`), {
     schemaVersion: 1, type: 'dialogue', id: dialogue.id,
     title: dialogue.title, level: dialogue.level || 'A1', order: index + 1,
     lines: dialogue.lines.map((line, lineIndex) => ({
-      id: \`\${dialogue.id}-line-\${lineIndex + 1}\`,
+      id: `${dialogue.id}-line-${lineIndex + 1}`,
       speaker: dialogue.speaker,
       english: line[0],
       translation: line[1],
@@ -456,11 +464,11 @@ dialogueRows.forEach((dialogue, index) => {
 
 Object.entries(CHATS).forEach(([key, world], index) => {
   const level = String(world.d || '').match(/\b(A1|A2|B1|B2|C1|C2)\b/)?.[1] ?? 'A1';
-  writeJson(join(directories.dialogues, \`immersion-\${key}.json\`), {
-    schemaVersion: 1, type: 'dialogue', id: \`immersion-\${key}\`,
+  writeJson(join(directories.dialogues, `immersion-${key}.json`), {
+    schemaVersion: 1, type: 'dialogue', id: `immersion-${key}`,
     title: world.t, level, order: 1000 + index,
     lines: world.T.map((turn, turnIndex) => ({
-      id: \`\${key}-turn-\${turnIndex + 1}\`,
+      id: `${key}-turn-${turnIndex + 1}`,
       speaker: world.n, english: turn[0], translation: turn[1],
     })),
     metadata: { source: 'Lingivo-v51.html#CHATS', kind: 'interactive-roleplay', sourceData: world },
@@ -474,7 +482,7 @@ function vocabularyPack(id, title, level, order, words = [], metadata = {}) {
 const vocabFiles = [];
 vocabFiles.push(vocabularyPack('v51-course-dictionary', 'قاموس الكورس الأساسي', 'A1', 1,
   Object.entries(W).map(([key, value], index) => ({
-    id: \`v51-word-\${key}\`, english: value[0], translation: value[1],
+    id: `v51-word-${key}`, english: value[0], translation: value[1],
     ...(value[2] ? { emoji: value[2] } : {}),
     ...(value[3] ? { pronunciation: { ipa: value[3] } } : {}),
     metadata: { sourceKey: key, sourceOrder: index },
@@ -482,15 +490,15 @@ vocabFiles.push(vocabularyPack('v51-course-dictionary', 'قاموس الكورس
   { sourceSection: 'W', sourceData: W }));
 
 vocabFiles.push(vocabularyPack('v51-grammar-rules', 'قواعد سريعة', 'A1', 2, [], {
-  kind: 'grammar', rules: GR.map((rule, index) => ({ id: \`grammar-\${index + 1}\`, title: rule[0], body: rule[1], example: rule[2] })),
+  kind: 'grammar', rules: GR.map((rule, index) => ({ id: `grammar-${index + 1}`, title: rule[0], body: rule[1], example: rule[2] })),
   sourceData: GR,
 }));
 
 Object.entries(PH).forEach(([category, entries], index) => {
-  const id = \`v51-phrases-\${index + 1}\`;
-  vocabFiles.push(vocabularyPack(id, \`عبارات: \${category}\`, 'A1', 3 + index,
+  const id = `v51-phrases-${index + 1}`;
+  vocabFiles.push(vocabularyPack(id, `عبارات: ${category}`, 'A1', 3 + index,
     entries.map(([english, translation], itemIndex) => ({
-      id: \`\${id}-\${itemIndex + 1}\`, english, translation,
+      id: `${id}-${itemIndex + 1}`, english, translation,
     })),
     { kind: 'phrases', category, sourceData: entries }));
 });
@@ -499,16 +507,16 @@ vocabFiles.push(vocabularyPack('v51-irregular-verbs', 'أفعال شاذة', 'A2
   kind: 'irregular-verbs',
   verbs: VB.split(';').map((row, index) => {
     const [base, past, participle, translation] = row.split('|');
-    return { id: \`verb-\${index + 1}\`, base, past, pastParticiple: participle, translation };
+    return { id: `verb-${index + 1}`, base, past, pastParticiple: participle, translation };
   }),
   sourceData: VB,
 }));
 vocabFiles.push(vocabularyPack('v51-idioms', 'تعابير يومية', 'B1', 9, [], {
-  kind: 'idioms', idioms: ID.map(([english, translation], index) => ({ id: \`idiom-\${index + 1}\`, english, translation })),
+  kind: 'idioms', idioms: ID.map(([english, translation], index) => ({ id: `idiom-${index + 1}`, english, translation })),
   sourceData: ID,
 }));
 vocabFiles.push(vocabularyPack('v51-alphabet', 'الأبجدية', 'A1', 10,
-  AL.map(([letter, english], index) => ({ id: \`letter-\${letter}\`, english, translation: letter, metadata: { sourceOrder: index } })),
+  AL.map(([letter, english], index) => ({ id: `letter-${letter}`, english, translation: letter, metadata: { sourceOrder: index } })),
   { sourceData: AL }));
 vocabFiles.push(vocabularyPack('v51-numbers', 'الأرقام', 'A1', 11, [], {
   kind: 'numbers', numbers: NM, sourceData: NM,
@@ -525,13 +533,13 @@ vocabFiles.push(vocabularyPack('v51-motivation', 'اقتباسات التحفي�
 vocabFiles.push(vocabularyPack('v51-placement-test', 'اختبار تحديد المستوى', 'A1', 14, [], {
   kind: 'placement-test',
   questions: placementQuestions.map(([prompt, options, correctIndex], index) => ({
-    id: \`placement-\${index + 1}\`, prompt, options: options.split('|'), correctIndex,
+    id: `placement-${index + 1}`, prompt, options: options.split('|'), correctIndex,
     correctAnswer: options.split('|')[correctIndex],
   })),
   sourceData: placementQuestions,
 }));
 
-vocabFiles.forEach((item) => writeJson(join(directories.vocabulary, \`\${item.id}.json\`), item));
+vocabFiles.forEach((item) => writeJson(join(directories.vocabulary, `${item.id}.json`), item));
 
 const catalogPath = join(ROOT, 'data/source/lingivo-v51/source-catalog.json');
 writeJson(catalogPath, rawSource);
@@ -572,7 +580,7 @@ const expected = {
   irregularVerbs: 24, idioms: 5, alphabet: 26, achievements: 13,
 };
 for (const [key, value] of Object.entries(expected)) {
-  if (counts[key] !== value) throw new Error(\`Source inventory mismatch for \${key}: expected \${value}, found \${counts[key]}\`);
+  if (counts[key] !== value) throw new Error(`Source inventory mismatch for ${key}: expected ${value}, found ${counts[key]}`);
 }
 
 const outputFiles = Object.values(directories).reduce((sum, dir) => {
