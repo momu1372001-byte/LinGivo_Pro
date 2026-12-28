@@ -5,18 +5,20 @@ on:
     branches:
       - main
       - phase-2/architecture-foundation
+      - phase-3/dynamic-json-content
   push:
     branches:
       - main
       - "phase-2/**"
       - "phase-3/**"
+      - "phase-4/**"
 
 permissions:
   contents: read
 
 jobs:
   verify:
-    name: Typecheck, content tests, lint and build
+    name: Extract, verify, typecheck, lint and build
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -30,6 +32,12 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Extract approved v51 content
+        run: npm run extract-content
+
+      - name: Verify generated content is committed and deterministic
+        run: git diff --exit-code -- data/source/lingivo-v51 src/content scripts/extraction-report.json
 
       - name: TypeScript
         run: npm run typecheck
