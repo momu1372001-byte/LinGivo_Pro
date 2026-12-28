@@ -122,7 +122,7 @@ const featureRoutes: FeatureRoute[] = [
 
 function CurrentScreen() {
   const { location, navigate } = useRouter();
-  const { status, result } = useContent();
+  const { result } = useContent();
   const isFeatureRoute = featureRoutes.some((route) => route === location.name);
   const title = location.name === 'learning' ? 'الدرس'
     : location.name === 'lessons' ? 'دروس الوحدة'
