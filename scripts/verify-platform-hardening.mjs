@@ -30,5 +30,7 @@ for (const token of ['X-Content-Type-Options: nosniff', 'X-Frame-Options: DENY',
 }
 assert.ok(workflow.includes('phase-10/performance-security-compatibility'), 'Phase 10 pull request trigger is missing');
 assert.ok(workflow.includes('npm audit --omit=dev --audit-level=high'), 'Production dependency audit is missing');
-assert.equal(JSON.parse(packageJson).scripts['verify-platform-hardening'], 'node scripts/verify-platform-hardening.mjs');
+const parsedPackage = JSON.parse(packageJson);
+assert.equal(parsedPackage.scripts['verify-platform-hardening'], 'node scripts/verify-platform-hardening.mjs');
+assert.equal(parsedPackage.overrides?.ws, '8.23.0', 'Known vulnerable ws range must be overridden to a patched version');
 console.log('Phase 10 performance, security and compatibility checks passed.');
