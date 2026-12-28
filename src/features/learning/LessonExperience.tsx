@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import type { ExerciseItem, LessonContent, LessonStep, UnitContent, WordItem } from '@/content/schemas/types';
+import type { ExerciseItem, LessonContent, WordItem } from '@/content/schemas/types';
 import type { UnitNode } from '@/content/manifest/registry';
 import {
   calculateLessonScore,
@@ -318,6 +318,3 @@ export function LessonPlayer({ lesson, dictionary, onBack, onComplete }: LessonP
   );
 }
 
-export function getUnitTitle(unit: UnitContent): string {
-  return unit.title;
-}
