@@ -7,6 +7,7 @@
 import assert from 'node:assert/strict';
 import { parseAndValidate, validateEntity } from '../src/content/schemas/validate.ts';
 import { createRegistry, registerFile, resolveRegistry, unitsByLevel } from '../src/content/manifest/registry.ts';
+import { parseContentManifest, isSafeManifestPath } from '../src/content/manifest/manifest.ts';
 import type { ContentFile, LessonContent } from '../src/content/schemas/types.ts';
 import unitFamily from '../src/content/units/__test__/unit-family.json' with { type: 'json' };
 import unitSchool from '../src/content/units/__test__/unit-school.json' with { type: 'json' };
@@ -72,12 +73,13 @@ ok('unsupported schemaVersion is reported and blocks acceptance', () => {
   assert.equal(entity, undefined);
 });
 
-ok('exercise with unknown type is flagged', () => {
+ok('future exercise type is retained for forward compatibility', () => {
   const bad = { ...lessonFamily01, steps: lessonFamily01.steps.map((s: LessonContent['steps'][number]) =>
     s.type === 'exercises' ? { ...s, items: [{ ...s.items[0], type: 'telepathy' }] } : s
   ) };
-  const { issues } = validateEntity(bad, 'lesson.json');
-  assert.ok(issues.some((i) => i.code === 'INVALID_FIELD' && i.field === 'type'));
+  const { entity, issues } = validateEntity(bad, 'lesson.json');
+  assert.equal(issues.length, 0);
+  assert.equal((entity as LessonContent).steps.find((s) => s.type === 'exercises')?.items[0].type, 'telepathy');
 });
 
 ok('bad media reference shape is flagged', () => {
@@ -173,6 +175,57 @@ ok('future content extension via metadata bag survives validation', () => {
   const { entity, issues } = validateEntity(extended, 'ext.json');
   assert.equal(issues.length, 0);
   assert.equal((entity as LessonContent).metadata?.aiHints?.focus, 'listening');
+});
+
+
+
+ok('versioned manifest accepts legacy string paths and rich entries', () => {
+  const { manifest, errors } = parseContentManifest({
+    schemaVersion: 1,
+    files: ['units/family.json', { path: 'lessons/family-01.json', id: 'lesson-family-01', type: 'lesson', order: 1 }],
+  });
+  assert.equal(errors.length, 0);
+  assert.equal(manifest?.files.length, 2);
+  assert.equal(manifest?.files[1].id, 'lesson-family-01');
+});
+
+ok('manifest rejects absolute and traversal paths', () => {
+  assert.equal(isSafeManifestPath('../private.json'), false);
+  assert.equal(isSafeManifestPath('/private.json'), false);
+  assert.equal(isSafeManifestPath('https://example.com/file.json'), false);
+  assert.equal(isSafeManifestPath('lessons/valid.json'), true);
+});
+
+ok('lesson metadata.unit automatically creates a missing unit', () => {
+  const lesson = {
+    ...lessonOrphanInvalid,
+    metadata: { unit: { title: 'Generated Unit', level: 'A1', order: 7, description: 'Created from lesson metadata' } },
+  } as ContentFile;
+  const registry = createRegistry();
+  registerFile(registry, { file: lesson, sourceRef: 'metadata-unit-test' });
+  resolveRegistry(registry);
+  assert.equal(registry.units.length, 1);
+  assert.equal(registry.units[0].unit.title, 'Generated Unit');
+  assert.equal(registry.units[0].lessons[0].id, lesson.id);
+});
+
+ok('global duplicate IDs across entity types are rejected', () => {
+  const registry = createRegistry();
+  registerFile(registry, { file: unitFamily as ContentFile, sourceRef: 'unit' });
+  const duplicateLesson = { ...lessonFamily01, id: unitFamily.id } as ContentFile;
+  registerFile(registry, { file: duplicateLesson, sourceRef: 'lesson' });
+  assert.equal(registry.lessons.length, 0);
+  assert.ok(registry.issues.some((item) => item.code === 'DUPLICATE_ID'));
+});
+
+ok('media lesson steps and empty vocabulary collections validate', () => {
+  const videoLesson = {
+    ...lessonFamily01,
+    steps: [{ id: 'watch', type: 'video', title: 'Watch', media: { type: 'url', value: '/media/lesson.mp4', mimeType: 'video/mp4' } }],
+  };
+  assert.equal(validateEntity(videoLesson, 'video-lesson.json').issues.length, 0);
+  const emptyPack = { ...vocabPack, words: [] };
+  assert.equal(validateEntity(emptyPack, 'empty-pack.json').issues.length, 0);
 });
 
 console.log(`\n${passed} checks passed`);
