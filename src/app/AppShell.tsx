@@ -6,6 +6,8 @@ import { ContentProvider, useContent } from '@/content/manifest/ContentProvider'
 import type { WordItem } from '@/content/schemas/types';
 import { LessonBrowser, LessonPlayer } from '@/features/learning/LessonExperience';
 import { FeatureWorkspace, type FeatureRoute } from '@/features/workspace/FeatureWorkspace';
+import { AuthProvider } from '@/features/auth/AuthProvider';
+import { AuthPage } from '@/features/auth/AuthPage';
 
 const PROGRESS_KEY = 'lingivo.lesson-progress.v1';
 type LessonProgress = Record<string, { percentage: number; completedAt: string }>;
@@ -124,7 +126,8 @@ function CurrentScreen() {
   const { location, navigate } = useRouter();
   const { result } = useContent();
   const isFeatureRoute = featureRoutes.some((route) => route === location.name);
-  const title = location.name === 'learning' ? 'الدرس'
+  const title = location.name === 'account' ? 'الحساب'
+    : location.name === 'learning' ? 'الدرس'
     : location.name === 'lessons' ? 'دروس الوحدة'
     : location.name === 'home' ? 'الرئيسية' : 'Lingivo';
 
@@ -143,7 +146,7 @@ function CurrentScreen() {
             ['home', 'الرئيسية'], ['vocabulary', 'المفردات'], ['stories', 'القصص'],
             ['dialogues', 'الحوارات'], ['listening', 'الاستماع'], ['speaking', 'التحدث'], ['pronunciation', 'النطق'], ['practice', 'التدريب'], ['review', 'المراجعة'],
             ['progress', 'التقدم'], ['achievements', 'الإنجازات'], ['profile', 'الملف الشخصي'],
-            ['settings', 'الإعدادات'], ['rewards', 'المكافآت'], ['premium', 'Plus'],
+            ['settings', 'الإعدادات'], ['rewards', 'المكافآت'], ['premium', 'Plus'], ['account', 'الحساب'],
           ].map(([route, label]) => (
             <button key={route} type="button" onClick={() => navigate(route as FeatureRoute | 'home')}
               aria-current={location.name === route ? 'page' : undefined}
@@ -152,7 +155,7 @@ function CurrentScreen() {
             </button>
           ))}
         </nav>
-        {isFeatureRoute && result ? (
+        {location.name === 'account' ? <AuthPage onBack={() => navigate('home')} /> : isFeatureRoute && result ? (
           <FeatureWorkspace route={location.name as FeatureRoute} params={location.params} registry={result.registry}
             onNavigate={(route, params) => navigate(route, params)} />
         ) : <ContentBrowser />}
@@ -167,9 +170,11 @@ export default function AppShell() {
     : undefined;
   return (
     <ContentProvider remote={remote}>
-      <RouterProvider>
-        <CurrentScreen />
-      </RouterProvider>
+      <AuthProvider>
+        <RouterProvider>
+          <CurrentScreen />
+        </RouterProvider>
+      </AuthProvider>
     </ContentProvider>
   );
 }
