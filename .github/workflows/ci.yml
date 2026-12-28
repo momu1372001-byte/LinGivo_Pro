@@ -56,6 +56,9 @@ jobs:
             git push origin "HEAD:${{ github.head_ref || github.ref_name }}"
           fi
 
+      - name: Verify lesson engine
+        run: npm run verify-lesson-engine
+
       - name: TypeScript
         run: npm run typecheck
 
