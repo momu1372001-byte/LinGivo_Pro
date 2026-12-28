@@ -141,9 +141,9 @@ function CurrentScreen() {
         <nav aria-label="التنقل الرئيسي" className="flex flex-wrap gap-2 rounded-2xl border border-slate-200 bg-white p-3">
           {[
             ['home', 'الرئيسية'], ['vocabulary', 'المفردات'], ['stories', 'القصص'],
-            ['dialogues', 'الحوارات'], ['practice', 'التدريب'], ['review', 'المراجعة'],
+            ['dialogues', 'الحوارات'], ['listening', 'الاستماع'], ['speaking', 'التحدث'], ['pronunciation', 'النطق'], ['practice', 'التدريب'], ['review', 'المراجعة'],
             ['progress', 'التقدم'], ['achievements', 'الإنجازات'], ['profile', 'الملف الشخصي'],
-            ['settings', 'الإعدادات'],
+            ['settings', 'الإعدادات'], ['rewards', 'المكافآت'], ['premium', 'Plus'],
           ].map(([route, label]) => (
             <button key={route} type="button" onClick={() => navigate(route as FeatureRoute | 'home')}
               aria-current={location.name === route ? 'page' : undefined}
