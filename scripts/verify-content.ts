@@ -5,6 +5,9 @@
  * schema-version handling, and full registry resolution.
  */
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parseAndValidate, validateEntity } from '../src/content/schemas/validate.ts';
 import { createRegistry, registerFile, resolveRegistry, unitsByLevel } from '../src/content/manifest/registry.ts';
 import { parseContentManifest, isSafeManifestPath } from '../src/content/manifest/manifest.ts';
@@ -231,6 +234,41 @@ ok('media lesson steps and empty vocabulary collections validate', () => {
   assert.equal(validateEntity(stringImageLesson, 'string-media.json').issues.length, 0);
   const emptyPack = { ...vocabPack, words: [] };
   assert.equal(validateEntity(emptyPack, 'empty-pack.json').issues.length, 0);
+});
+
+ok('all v51-generated JSON entities validate and have globally unique IDs', () => {
+  const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+  const collections = ['units', 'lessons', 'stories', 'dialogues', 'vocabulary'];
+  const counts: Record<string, number> = {};
+  const ids = new Set<string>();
+  let total = 0;
+
+  for (const collection of collections) {
+    const directory = join(root, 'src', 'content', collection, 'v51');
+    const files = readdirSync(directory).filter((name) => name.endsWith('.json')).sort();
+    counts[collection] = files.length;
+    for (const fileName of files) {
+      const ref = join(directory, fileName);
+      const raw = JSON.parse(readFileSync(ref, 'utf8')) as unknown;
+      const { entity, issues } = validateEntity(raw, ref);
+      assert.equal(issues.length, 0, `${collection}/${fileName}: ${JSON.stringify(issues)}`);
+      assert.ok(entity, `${collection}/${fileName} did not produce an entity`);
+      assert.ok(!ids.has(entity.id), `duplicate generated content id: ${entity.id}`);
+      ids.add(entity.id);
+      total++;
+    }
+  }
+
+  assert.deepEqual(counts, {
+    units: 3, lessons: 25, stories: 30, dialogues: 103, vocabulary: 13,
+  });
+  assert.equal(total, 174);
+
+  const catalogPath = join(root, 'data', 'source', 'lingivo-v51', 'source-catalog.json');
+  const catalog = JSON.parse(readFileSync(catalogPath, 'utf8')) as {
+    source?: { gitBlobSha?: string };
+  };
+  assert.equal(catalog.source?.gitBlobSha, 'ba988599b094d9c22c65daeed22fd15316a1e312');
 });
 
 console.log(`\n${passed} checks passed`);
