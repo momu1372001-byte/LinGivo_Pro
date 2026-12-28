@@ -57,6 +57,8 @@ jobs:
         run: npm run build
       - name: Generate iOS project
         run: npx cap add ios
+      - name: Configure iOS microphone and speech privacy descriptions
+        run: npm run cap:configure:ios
       - name: Sync native plugins
         run: npx cap sync ios
       - name: Compile iOS simulator app
