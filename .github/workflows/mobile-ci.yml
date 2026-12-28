@@ -1,0 +1,63 @@
+name: Lingivo Native Mobile CI
+
+on:
+  pull_request:
+    branches:
+      - phase-7/cross-platform-audio
+  push:
+    branches:
+      - "phase-7/**"
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    name: Android native shell and plugin build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - name: Resolve Capacitor lockfile
+        run: npm install --package-lock-only --ignore-scripts
+      - name: Install JavaScript dependencies
+        run: npm ci
+      - name: Build web assets
+        run: npm run build
+      - name: Generate Android project
+        run: npx cap add android
+      - name: Sync native plugins
+        run: npx cap sync android
+      - name: Compile Android debug app
+        working-directory: android
+        run: ./gradlew assembleDebug
+
+  ios:
+    name: iOS native shell and plugin build
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Resolve Capacitor lockfile
+        run: npm install --package-lock-only --ignore-scripts
+      - name: Install JavaScript dependencies
+        run: npm ci
+      - name: Build web assets
+        run: npm run build
+      - name: Generate iOS project
+        run: npx cap add ios
+      - name: Sync native plugins
+        run: npx cap sync ios
+      - name: Compile iOS simulator app
+        run: xcodebuild -workspace ios/App/App.xcworkspace -scheme App -sdk iphonesimulator -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
