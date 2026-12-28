@@ -28,6 +28,7 @@ function ContentBrowser() {
   const { location, navigate } = useRouter();
   const [progress, setProgress] = useState<LessonProgress>(readProgress);
   const { user } = useAuth();
+  const userId = user?.id;
   const [syncedUserId, setSyncedUserId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -36,29 +37,29 @@ function ContentBrowser() {
   }, [progress]);
 
   useEffect(() => {
-    if (!user) {
+    if (!userId) {
       setSyncedUserId(null);
       return;
     }
     let active = true;
     setSyncedUserId(null);
-    void syncLessonProgress(user.id, readProgress()).then((merged) => {
+    void syncLessonProgress(userId, readProgress()).then((merged) => {
       if (!active) return;
       setProgress(merged);
-      setSyncedUserId(user.id);
+      setSyncedUserId(userId);
     }).catch((error: unknown) => {
       console.error('Could not synchronize lesson progress:', error);
     });
     return () => { active = false; };
-  }, [user?.id]);
+  }, [userId]);
 
   useEffect(() => {
-    if (user && syncedUserId === user.id) {
-      void saveLessonProgress(user.id, progress).catch((error: unknown) => {
+    if (userId && syncedUserId === userId) {
+      void saveLessonProgress(userId, progress).catch((error: unknown) => {
         console.error('Could not save lesson progress:', error);
       });
     }
-  }, [progress, user?.id, syncedUserId]);
+  }, [progress, userId, syncedUserId]);
 
   const registry = result?.registry;
   const dictionary = useMemo(() => {
