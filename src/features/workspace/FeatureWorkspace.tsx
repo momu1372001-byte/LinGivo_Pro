@@ -1,11 +1,10 @@
 import { useMemo, useState } from 'react';
 import type {
-  ContentRegistry,
   DialogueContent,
   StoryContent,
   VocabularyPackContent,
-  WordItem,
 } from '@/content/schemas/types';
+import type { ContentRegistry } from '@/content/manifest/registry';
 
 type FeatureRoute =
   | 'vocabulary' | 'stories' | 'dialogues' | 'speaking' | 'listening'
