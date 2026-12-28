@@ -31,9 +31,10 @@ export function calculateLessonScore(
   responses: Record<string, string>
 ): LessonScore {
   const total = exercises.length;
-  const correct = exercises.reduce((count, exercise) => (
-    count + (responses[exercise.id] && isExerciseCorrect(exercise, responses[exercise.id]) ? 1 : 0)
-  ), 0);
+  const correct = exercises.reduce((count, exercise) => {
+    const response = responses[exercise.id];
+    return count + (response !== undefined && isExerciseCorrect(exercise, response) ? 1 : 0);
+  }, 0);
   return { correct, total, percentage: total ? Math.round((correct / total) * 100) : 100 };
 }
 
