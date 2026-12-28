@@ -17,7 +17,8 @@
     "cap:add:ios": "cap add ios",
     "cap:sync": "cap sync",
     "cap:open:android": "cap open android",
-    "cap:open:ios": "cap open ios"
+    "cap:open:ios": "cap open ios",
+    "cap:configure:ios": "node scripts/configure-ios-permissions.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.4",
