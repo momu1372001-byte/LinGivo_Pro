@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "verify-content": "node --experimental-strip-types scripts/verify-content.ts",
-    "extract-content": "node scripts/extract-content.mjs"
+    "extract-content": "node scripts/extract-content.mjs",
+    "verify-lesson-engine": "node --experimental-strip-types scripts/verify-lesson-engine.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.4",
