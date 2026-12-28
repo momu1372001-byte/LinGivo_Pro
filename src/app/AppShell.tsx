@@ -1,24 +1,34 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { RouterProvider } from './router/RouterProvider';
 import { useRouter } from './router/useRouter';
 import { appConfig } from '@/app/configuration/appConfig';
 import { ContentProvider, useContent } from '@/content/manifest/ContentProvider';
 import type { WordItem } from '@/content/schemas/types';
-import { LessonBrowser, LessonPlayer } from '@/features/learning/LessonExperience';
-import { FeatureWorkspace, type FeatureRoute } from '@/features/workspace/FeatureWorkspace';
+import type { FeatureRoute } from '@/features/workspace/FeatureWorkspace';
 import { AuthProvider } from '@/features/auth/AuthProvider';
-import { AuthPage } from '@/features/auth/AuthPage';
-import { AiTutorPage } from '@/features/ai/AiTutorPage';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { saveLessonProgress, syncLessonProgress } from '@/services/supabase/learningData';
+
+const LessonBrowser = lazy(() => import('@/features/learning/LessonExperience').then((module) => ({ default: module.LessonBrowser })));
+const LessonPlayer = lazy(() => import('@/features/learning/LessonExperience').then((module) => ({ default: module.LessonPlayer })));
+const FeatureWorkspace = lazy(() => import('@/features/workspace/FeatureWorkspace').then((module) => ({ default: module.FeatureWorkspace })));
+const AuthPage = lazy(() => import('@/features/auth/AuthPage').then((module) => ({ default: module.AuthPage })));
+const AiTutorPage = lazy(() => import('@/features/ai/AiTutorPage').then((module) => ({ default: module.AiTutorPage })));
 
 const PROGRESS_KEY = 'lingivo.lesson-progress.v1';
 type LessonProgress = Record<string, { percentage: number; completedAt: string }>;
 
 function readProgress(storageKey = PROGRESS_KEY): LessonProgress {
   try {
-    const stored = localStorage.getItem(storageKey);
-    return stored ? JSON.parse(stored) as LessonProgress : {};
+    const stored: unknown = JSON.parse(localStorage.getItem(storageKey) ?? '{}');
+    if (!stored || typeof stored !== 'object' || Array.isArray(stored)) return {};
+    return Object.fromEntries(Object.entries(stored).filter((entry): entry is [string, { percentage: number; completedAt: string }] => {
+      const value = entry[1];
+      return !!value && typeof value === 'object'
+        && typeof value.percentage === 'number' && Number.isFinite(value.percentage)
+        && value.percentage >= 0 && value.percentage <= 100
+        && typeof value.completedAt === 'string' && !Number.isNaN(Date.parse(value.completedAt));
+    }));
   } catch {
     return {};
   }
@@ -197,12 +207,14 @@ function CurrentScreen() {
             </button>
           ))}
         </nav>
-        {location.name === 'account' ? <AuthPage onBack={() => navigate('home')} />
-          : location.name === 'tutor' ? <AiTutorPage onBack={() => navigate('home')} />
-          : isFeatureRoute && result ? (
-            <FeatureWorkspace route={location.name as FeatureRoute} params={location.params} registry={result.registry}
-              onNavigate={(route, params) => navigate(route, params)} />
-          ) : <ContentBrowser />}
+        <Suspense fallback={<p role="status" className="rounded-2xl bg-white p-6 text-center text-sm text-slate-500">جارٍ تحميل القسم…</p>}>
+          {location.name === 'account' ? <AuthPage onBack={() => navigate('home')} />
+            : location.name === 'tutor' ? <AiTutorPage onBack={() => navigate('home')} />
+            : isFeatureRoute && result ? (
+              <FeatureWorkspace route={location.name as FeatureRoute} params={location.params} registry={result.registry}
+                onNavigate={(route, params) => navigate(route, params)} />
+            ) : <ContentBrowser />}
+        </Suspense>
       </main>
     </div>
   );
