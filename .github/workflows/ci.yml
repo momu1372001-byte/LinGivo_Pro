@@ -1,0 +1,44 @@
+name: Lingivo CI
+
+on:
+  pull_request:
+    branches:
+      - main
+      - phase-2/architecture-foundation
+  push:
+    branches:
+      - main
+      - "phase-2/**"
+      - "phase-3/**"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Typecheck, content tests, lint and build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript
+        run: npm run typecheck
+
+      - name: Content verification
+        run: npm run verify-content
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Production build
+        run: npm run build
