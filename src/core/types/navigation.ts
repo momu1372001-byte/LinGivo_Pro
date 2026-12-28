@@ -15,6 +15,7 @@ export type RouteName =
   | 'rewards'
   | 'profile'
   | 'account'
+  | 'tutor'
   | 'settings'
   | 'premium';
 
