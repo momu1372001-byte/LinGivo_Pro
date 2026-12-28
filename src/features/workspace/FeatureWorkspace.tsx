@@ -5,6 +5,8 @@ import type {
   VocabularyPackContent,
 } from '@/content/schemas/types';
 import type { ContentRegistry } from '@/content/manifest/registry';
+import { AudioActionButton } from '@/components/audio/AudioActionButton';
+import { SpeechPracticePanel } from '@/features/speaking/SpeechPracticePanel';
 
 type FeatureRoute =
   | 'vocabulary' | 'stories' | 'dialogues' | 'speaking' | 'listening'
@@ -86,6 +88,7 @@ function VocabularyView({ packs, favoritesOnly = false }: { packs: VocabularyPac
                 <p dir="ltr" className="text-left text-lg font-bold text-slate-900">{word.english}</p>
                 <p className="mt-1 text-sm text-slate-600">{word.translation || 'لا توجد ترجمة في المصدر'}</p>
                 {word.pronunciation?.ipa && <p dir="ltr" className="mt-1 text-left text-xs text-slate-400">{word.pronunciation.ipa}</p>}
+                <div className="mt-3"><AudioActionButton text={word.english} audio={word.pronunciation?.audio} options={{ language: 'en', dialect: 'US' }} /></div>
                 <p className="mt-2 text-xs text-slate-400">{word.packTitle} · {word.packLevel}</p>
               </div>
               <button type="button" onClick={() => toggleFavorite(word.id)} aria-label={favorites.includes(word.id) ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة'} className="rounded-lg p-2 text-xl hover:bg-amber-50">{favorites.includes(word.id) ? '★' : '☆'}</button>
@@ -108,6 +111,7 @@ function StoryView({ stories, selectedId, onSelect }: { stories: StoryContent[];
       <p className="mb-3 text-xs text-slate-400">الصفحة {index + 1}</p>
       <p dir="ltr" className="text-left text-base leading-8 text-slate-800">{page.text}</p>
       {page.translation && <p className="mt-4 border-t border-slate-100 pt-3 text-sm leading-7 text-slate-600">{page.translation}</p>}
+      <div className="mt-3"><AudioActionButton text={page.text} audio={page.audio} options={{ language: 'en', dialect: 'US' }} /></div>
     </section>)}
     {selected.quiz?.length ? <p className="text-xs text-slate-500">تحتوي هذه القصة على {selected.quiz.length} أسئلة مرتبطة بالمصدر؛ سيتم توصيل اختبار القصص في تحسين لاحق لمحرك التمارين.</p> : null}
   </article>;
@@ -129,6 +133,7 @@ function DialogueView({ dialogues, selectedId, onSelect }: { dialogues: Dialogue
       <p className="mb-1 text-xs font-bold text-indigo-700">{line.speaker}</p>
       <p dir="ltr" className="text-left font-semibold text-slate-900">{line.english}</p>
       {line.translation && <p className="mt-2 text-sm text-slate-600">{line.translation}</p>}
+      <div className="mt-3"><AudioActionButton text={line.english} audio={line.audio} options={{ language: 'en', dialect: 'US' }} /></div>
     </article>)}
   </section>;
   return <div className="grid gap-3 sm:grid-cols-2" dir="rtl">
@@ -136,6 +141,20 @@ function DialogueView({ dialogues, selectedId, onSelect }: { dialogues: Dialogue
       <p className="text-xs text-indigo-600">{dialogue.level} · {dialogue.lines.length} جمل</p><h3 className="mt-2 font-bold">{dialogue.title}</h3>
     </button>)}
   </div>;
+}
+
+
+function ListeningView({ stories, dialogues }: { stories: StoryContent[]; dialogues: DialogueContent[] }) {
+  const storyItems = stories.flatMap((story) => story.pages.map((page) => ({ id: story.id + '-' + page.id, label: story.title, text: page.text, audio: page.audio })));
+  const dialogueItems = dialogues.flatMap((dialogue) => dialogue.lines.map((line) => ({ id: dialogue.id + '-' + line.id, label: dialogue.title, text: line.english, audio: line.audio })));
+  const items = [...storyItems, ...dialogueItems];
+  return <section className="space-y-3" dir="rtl">
+    <p className="text-sm leading-6 text-slate-500">استمع إلى المقاطع الصوتية المرتبطة بالمحتوى. عند عدم وجود ملف صوتي، يستخدم التطبيق نطق المتصفح المتاح، ولا يفترض وجود ملف صوتي أصلي.</p>
+    {items.length ? items.map((item) => <article key={item.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4">
+      <div className="min-w-0 flex-1"><p className="text-xs text-indigo-600">{item.label}</p><p dir="ltr" className="mt-1 text-left text-sm text-slate-800">{item.text}</p></div>
+      <AudioActionButton text={item.text} audio={item.audio} options={{ language: 'en', dialect: 'US' }} />
+    </article>) : <EmptyState title="لا توجد مقاطع للاستماع" description="لا يحتوي سجل المحتوى الحالي على نصوص قصص أو حوارات قابلة للتشغيل." />}
+  </section>;
 }
 
 export function FeatureWorkspace({ route, params, registry, onNavigate }: FeatureWorkspaceProps) {
@@ -172,6 +191,8 @@ export function FeatureWorkspace({ route, params, registry, onNavigate }: Featur
     {route === 'review' && <VocabularyView packs={vocabulary} favoritesOnly />}
     {route === 'stories' && <StoryView stories={stories} selectedId={params.storyId} onSelect={(id) => onNavigate('stories', id ? { storyId: id } : {})} />}
     {route === 'dialogues' && <DialogueView dialogues={dialogues} selectedId={params.dialogueId} onSelect={(id) => onNavigate('dialogues', id ? { dialogueId: id } : {})} />}
+    {route === 'listening' && <ListeningView stories={stories} dialogues={dialogues} />}
+    {(route === 'speaking' || route === 'pronunciation') && <SpeechPracticePanel />}
     {route === 'practice' && <PracticeView packs={vocabulary} />}
     {route === 'progress' && <ProgressView progress={progress} lessonCount={registry.lessons.length} />}
     {route === 'achievements' && <DataView data={achievements} emptyTitle="بيانات الإنجازات غير متاحة" emptyDescription="لم يتم العثور على ملف إنجازات صالح في سجل المحتوى." />}
@@ -188,7 +209,7 @@ export function FeatureWorkspace({ route, params, registry, onNavigate }: Featur
       <label className="flex items-center justify-between gap-3 border-t border-slate-100 pt-4 text-sm"><span>تقليل الحركة</span><input type="checkbox" checked={settings.reduceMotion} onChange={(event) => setSettings((p) => ({ ...p, reduceMotion: event.target.checked }))} /></label>
       <button type="button" onClick={() => { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* local preference */ } }} className="rounded-xl bg-indigo-600 px-5 py-3 font-bold text-white">حفظ التفضيلات</button>
     </section>}
-    {(['speaking', 'listening', 'pronunciation', 'premium'].includes(route)) && <EmptyState title="هذه الخدمة لم تُفعّل بعد" description={route === 'premium' ? 'لا يوجد مزود دفع أو حالة اشتراك موثقة في المشروع حتى الآن.' : 'لم يتم توصيل هذه الوظيفة بعد. ستُنفذ طبقة الصوت في المرحلة السابعة، ولن نعرض زرًا يوحي بأن التسجيل أو التشغيل يعمل قبل توصيله واختباره.'} />}
+    {route === 'premium' && <EmptyState title="خدمة الاشتراك غير مهيأة" description="لا يوجد مزود دفع أو حالة اشتراك موثقة في المشروع حتى الآن." />}
   </div>;
 }
 
