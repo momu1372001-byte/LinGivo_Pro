@@ -45,7 +45,18 @@ export class WebSpeechAdapter implements SpeechAdapter {
       try { recognition.start(); } catch (error) { this.recognition = undefined; reject(error instanceof Error ? error : new Error('تعذّر بدء التعرف على الكلام.')); }
     });
   }
-  stopRecognition(): void { this.recognition?.stop(); this.recognition = undefined; }
+  stopRecognition(): void {
+    const active = this.recognition;
+    this.recognition = undefined;
+    this.resolveRecognition = undefined;
+    this.rejectRecognition = undefined;
+    if (active) {
+      active.onresult = null;
+      active.onerror = null;
+      active.onend = null;
+      active.abort();
+    }
+  }
   async startRecording(): Promise<void> {
     if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') throw new Error('تسجيل الصوت غير مدعوم في هذا المتصفح.');
     if (this.recorder?.state === 'recording') await this.stopRecording(); else this.cleanupRecording();
