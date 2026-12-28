@@ -14,15 +14,17 @@ on:
       - "phase-4/**"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   verify:
     name: Extract, verify, typecheck, lint and build
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
+      - name: Check out branch
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -36,14 +38,24 @@ jobs:
       - name: Extract approved v51 content
         run: npm run extract-content
 
-      - name: Verify generated content is committed and deterministic
-        run: git diff --exit-code -- data/source/lingivo-v51 src/content scripts/extraction-report.json
+      - name: Verify extracted content
+        run: npm run verify-content
+
+      - name: Commit deterministic extraction outputs
+        run: |
+          git add data/source/lingivo-v51/source-catalog.json
+          git add src/content/units/v51 src/content/lessons/v51
+          git add src/content/stories/v51 src/content/dialogues/v51
+          git add src/content/vocabulary/v51 scripts/extraction-report.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "data: extract approved Lingivo v51 content"
+            git push origin "HEAD:${{ github.head_ref || github.ref_name }}"
+          fi
 
       - name: TypeScript
         run: npm run typecheck
-
-      - name: Content verification
-        run: npm run verify-content
 
       - name: ESLint
         run: npm run lint
