@@ -101,28 +101,178 @@ function VocabularyView({ packs, favoritesOnly = false }: { packs: VocabularyPac
 }
 
 function StoryView({ stories, selectedId, onSelect }: { stories: StoryContent[]; selectedId?: string; onSelect: (id: string) => void }) {
+  type V51StoryState = { fav: string[]; read: string[]; rd2: string[]; xp: number; today: number; coins: number; last: string; td: string };
+  const readState = (): V51StoryState => {
+    const fallback: V51StoryState = { fav: [], read: [], rd2: [], xp: 0, today: 0, coins: 0, last: '', td: '' };
+    try {
+      const raw: unknown = JSON.parse(localStorage.getItem('he1') ?? 'null');
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return fallback;
+      const value = raw as Record<string, unknown>;
+      return {
+        ...fallback,
+        fav: Array.isArray(value.fav) ? value.fav.filter((item): item is string => typeof item === 'string') : [],
+        read: Array.isArray(value.read) ? value.read.filter((item): item is string => typeof item === 'string') : [],
+        rd2: Array.isArray(value.rd2) ? value.rd2.filter((item): item is string => typeof item === 'string') : [],
+        xp: typeof value.xp === 'number' && Number.isFinite(value.xp) ? value.xp : 0,
+        today: typeof value.today === 'number' && Number.isFinite(value.today) ? value.today : 0,
+        coins: typeof value.coins === 'number' && Number.isFinite(value.coins) ? value.coins : 0,
+        last: typeof value.last === 'string' ? value.last : '',
+        td: typeof value.td === 'string' ? value.td : '',
+      };
+    } catch { return fallback; }
+  };
+  const [sourceState, setSourceState] = useState<V51StoryState>(readState);
+  const [section, setSection] = useState<'home' | 'mine'>('home');
+  const [level, setLevel] = useState('all');
+  const [reading, setReading] = useState(false);
+  const [showTranslation, setShowTranslation] = useState(false);
+  const [fontSize, setFontSize] = useState(24);
   const selected = stories.find((story) => story.id === selectedId);
-  if (selected) return <article className="space-y-4" dir="rtl">
-    <button type="button" onClick={() => onSelect('')} className="text-sm font-semibold text-indigo-700">← كل القصص</button>
-    <header className="rounded-2xl bg-white p-5">
-      <p className="text-xs text-indigo-600">{selected.level} · {selected.pages.length} صفحات</p>
-      <h3 className="mt-2 text-xl font-black">{selected.title}</h3>
-    </header>
-    {selected.pages.map((page, index) => <section key={page.id} className="rounded-2xl border border-slate-200 bg-white p-5">
-      <p className="mb-3 text-xs text-slate-400">الصفحة {index + 1}</p>
-      <p dir="ltr" className="text-left text-base leading-8 text-slate-800">{page.text}</p>
-      {page.translation && <p className="mt-4 border-t border-slate-100 pt-3 text-sm leading-7 text-slate-600">{page.translation}</p>}
-      <div className="mt-3"><AudioActionButton text={page.text} audio={page.audio} options={{ language: 'en', dialect: 'US' }} /></div>
-    </section>)}
-    {selected.quiz?.length ? <p className="text-xs text-slate-500">تحتوي هذه القصة على {selected.quiz.length} أسئلة مرتبطة بالمصدر؛ سيتم توصيل اختبار القصص في تحسين لاحق لمحرك التمارين.</p> : null}
-  </article>;
-  return <div className="grid gap-3 sm:grid-cols-2" dir="rtl">
-    {stories.map((story) => <button key={story.id} type="button" onClick={() => onSelect(story.id)} className="rounded-2xl border border-slate-200 bg-white p-5 text-right transition hover:border-indigo-300 hover:bg-indigo-50">
-      <p className="text-xs font-semibold text-indigo-600">{story.level} · {story.pages.length} صفحات</p>
-      <h3 className="mt-2 font-bold text-slate-900">{story.title}</h3>
-      <p className="mt-2 text-xs text-slate-500">{story.premium ? 'محتوى مميز' : 'قصة تعليمية'}</p>
-    </button>)}
-  </div>;
+  const storyEmoji = (story: StoryContent) => typeof story.metadata?.emoji === 'string' ? story.metadata.emoji : '📖';
+  const storyColor = (story: StoryContent) => typeof story.metadata?.color === 'string' ? story.metadata.color : '#d6e8ff';
+  const storyCategory = (story: StoryContent) => typeof story.metadata?.category === 'string' ? story.metadata.category : 'Daily Life';
+  const persist = (next: V51StoryState) => {
+    setSourceState(next);
+    try {
+      const raw: unknown = JSON.parse(localStorage.getItem('he1') ?? '{}');
+      const current = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw as Record<string, unknown> : {};
+      localStorage.setItem('he1', JSON.stringify({ ...current, fav: next.fav, read: next.read, rd2: next.rd2, xp: next.xp, today: next.today, coins: next.coins, last: next.last, td: next.td }));
+    } catch { /* Keep story navigation available for this session if storage is unavailable. */ }
+  };
+  const toggleFavorite = (story: StoryContent) => {
+    const key = 'st' + story.id;
+    const fav = sourceState.fav.includes(key) ? sourceState.fav.filter((item) => item !== key) : [...sourceState.fav, key];
+    persist({ ...sourceState, fav });
+  };
+  const openStory = (story: StoryContent) => {
+    if (story.premium) return;
+    const read = sourceState.read.includes(story.id) ? sourceState.read : [...sourceState.read, story.id];
+    persist({ ...sourceState, read });
+    setReading(false);
+    setShowTranslation(false);
+    setFontSize(24);
+    onSelect(story.id);
+  };
+  const finishReading = () => {
+    if (!selected) return;
+    if (!sourceState.rd2.includes(selected.id)) {
+      const today = new Date().toDateString();
+      const todayXp = sourceState.td === today ? sourceState.today : 0;
+      persist({
+        ...sourceState,
+        rd2: [...sourceState.rd2, selected.id],
+        xp: sourceState.xp + 15,
+        today: todayXp + 15,
+        td: today,
+        coins: sourceState.coins + 5,
+      });
+    }
+    setReading(false);
+  };
+  const visibleStories = stories.filter((story) => {
+    const matchesLevel = level === 'all' || story.level === level;
+    const matchesSection = section === 'home' || sourceState.fav.includes('st' + story.id) || sourceState.read.includes(story.id);
+    return matchesLevel && matchesSection;
+  });
+  const levels = ['A1', 'A2', 'B1', 'B2'];
+  const storyCard = (story: StoryContent) => {
+    const isRead = sourceState.rd2.includes(story.id);
+    const isFavorite = sourceState.fav.includes('st' + story.id);
+    return <button key={story.id} type="button" onClick={() => openStory(story)} className="overflow-hidden rounded-2xl border border-slate-200 bg-white text-right transition hover:border-blue-300 hover:shadow-sm" dir="rtl">
+      <div className="relative flex min-h-24 items-center justify-center" style={{ background: storyColor(story) }}>
+        <span className="text-5xl" aria-hidden="true">{storyEmoji(story)}</span>
+        {isFavorite && <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2 py-1 text-sm">🔖</span>}
+        {isRead && <span className="absolute right-3 top-3 rounded-full bg-white/90 px-2 py-1 text-xs">✓ تمت القراءة</span>}
+      </div>
+      <div className="space-y-2 p-4">
+        <p className="text-xs font-bold text-blue-700">{story.level} · {storyCategory(story)}{story.premium ? ' · 👑' : ''}</p>
+        <h3 className="font-bold text-slate-900">{story.title}</h3>
+        <p className="text-xs text-slate-500">{story.pages.length} فقرات · {isRead ? 'مقروءة' : 'قصة تعليمية'}</p>
+      </div>
+    </button>;
+  };
+
+  if (selected) {
+    const totalWords = selected.pages.reduce((sum, page) => sum + page.text.trim().split(/\s+/).filter(Boolean).length, 0);
+    const minutes = Math.max(1, Math.round(totalWords / 2.2 / 60));
+    const isRead = sourceState.rd2.includes(selected.id);
+    const isFavorite = sourceState.fav.includes('st' + selected.id);
+    if (!reading) return <article className="space-y-4" dir="rtl">
+      <button type="button" onClick={() => onSelect('')} className="text-sm font-semibold text-blue-700">‹ رجوع إلى القصص</button>
+      <header className="overflow-hidden rounded-3xl" style={{ background: storyColor(selected) }}>
+        <div className="flex items-center justify-between p-4">
+          <span className="rounded-full bg-white/80 px-3 py-1 text-xs font-bold">{selected.level}</span>
+          <button type="button" onClick={() => toggleFavorite(selected)} aria-label={isFavorite ? 'إزالة من المفضلة' : 'حفظ القصة'} className="rounded-full bg-white/90 px-3 py-2 text-lg">{isFavorite ? '🔖' : '📑'}</button>
+        </div>
+        <div className="px-6 pb-7 pt-2 text-center">
+          <div className="text-6xl">{storyEmoji(selected)}</div>
+          <h2 className="mt-3 text-2xl font-black text-slate-900" dir="ltr">{selected.title}</h2>
+        </div>
+      </header>
+      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+        <span className="rounded-full bg-slate-100 px-3 py-1">{selected.level}</span>
+        <span className="rounded-full bg-slate-100 px-3 py-1">{storyCategory(selected)}</span>
+        <span className="mr-auto">🎧 {minutes} دقيقة تقريبًا</span>
+      </div>
+      <button type="button" onClick={() => setReading(true)} className="flex w-full items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-right font-bold text-slate-800">
+        <span className="text-2xl">📄</span><span className="flex-1">اقرأ القصة</span><span>←</span>
+      </button>
+      <div className="flex items-start gap-3 rounded-2xl bg-blue-50 p-4 text-sm leading-6 text-blue-900">
+        <span className="text-xl">✏️</span>
+        <div><b>الاختبار القصير</b><p className="mt-1">{isRead ? 'تم فتح القصة بعد إتمام القراءة؛ ربط الاختبار بمحرك التمارين الأصلي ما زال ضمن الأعمال المتبقية.' : 'اقرأ القصة أولًا لفتح الاختبار.'}</p></div>
+        <span className="mr-auto">{isRead ? '🔒' : '🔒'}</span>
+      </div>
+    </article>;
+
+    return <article className="space-y-4" dir="rtl">
+      <div className="sticky top-0 z-10 flex items-center gap-2 rounded-2xl border border-slate-200 bg-white/95 p-3 backdrop-blur">
+        <button type="button" onClick={() => setReading(false)} className="rounded-xl px-2 py-2 text-sm font-bold text-blue-700">‹ رجوع</button>
+        <b className="min-w-0 flex-1 truncate text-sm" dir="ltr">{selected.title}</b>
+        <button type="button" onClick={() => setShowTranslation((value) => !value)} aria-pressed={showTranslation} className="rounded-xl bg-slate-100 px-3 py-2 text-sm font-bold">{showTranslation ? 'إخفاء الترجمة' : 'الترجمة'}</button>
+      </div>
+      <div className="flex items-center justify-between rounded-xl bg-slate-100 px-3 py-2">
+        <span className="text-xs text-slate-600">حجم النص</span>
+        <div className="flex gap-2">
+          <button type="button" onClick={() => setFontSize((value) => Math.max(20, value - 3))} aria-label="تصغير النص" className="rounded-lg bg-white px-3 py-1 font-bold">A−</button>
+          <button type="button" onClick={() => setFontSize((value) => Math.min(40, value + 3))} aria-label="تكبير النص" className="rounded-lg bg-white px-3 py-1 font-bold">A+</button>
+        </div>
+      </div>
+      <h2 className="text-center text-xl font-black" dir="ltr">{selected.title}</h2>
+      {selected.pages.map((page, index) => <section key={page.id} className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5">
+        <p className="text-xs text-slate-400">الفقرة {index + 1} / {selected.pages.length}</p>
+        <p dir="ltr" className="text-left font-medium leading-[1.9] text-slate-900" style={{ fontSize }}>{page.text}</p>
+        {showTranslation && page.translation && <p className="border-t border-slate-100 pt-3 text-right leading-8 text-slate-600">{page.translation}</p>}
+        <div className="flex justify-start"><AudioActionButton text={page.text} audio={page.audio} options={{ language: 'en', dialect: 'US' }} /></div>
+      </section>)}
+      <button type="button" onClick={finishReading} disabled={isRead} className="w-full rounded-2xl bg-blue-600 px-5 py-4 font-bold text-white disabled:bg-emerald-600">
+        {isRead ? '✓ تمت القراءة سابقًا' : 'أنهيت القراءة · +15 XP'}
+      </button>
+      <p className="text-center text-xs text-slate-500">{isRead ? 'تم تسجيل إكمال هذه القصة من قبل.' : 'تُمنح مكافأة القراءة مرة واحدة لكل قصة: 15 XP و5 عملات.'}</p>
+    </article>;
+  }
+
+  return <section className="space-y-4" dir="rtl">
+    <div className="grid grid-cols-2 gap-2 rounded-2xl bg-slate-100 p-1">
+      <button type="button" onClick={() => setSection('home')} className={section === 'home' ? 'rounded-xl bg-white px-3 py-3 text-sm font-bold text-blue-700 shadow-sm' : 'rounded-xl px-3 py-3 text-sm font-semibold text-slate-600'}>الرئيسية</button>
+      <button type="button" onClick={() => setSection('mine')} className={section === 'mine' ? 'rounded-xl bg-white px-3 py-3 text-sm font-bold text-blue-700 shadow-sm' : 'rounded-xl px-3 py-3 text-sm font-semibold text-slate-600'}>مساحتي</button>
+    </div>
+    {section === 'home' && <div className="flex flex-wrap gap-2">
+      {['all', ...levels].map((item) => <button key={item} type="button" onClick={() => setLevel(item)} className={level === item ? 'rounded-full bg-blue-600 px-4 py-2 text-sm font-bold text-white' : 'rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-600'}>{item === 'all' ? 'الكل' : item}</button>)}
+    </div>}
+    {section === 'home' && level === 'all' && <div className="grid gap-3 sm:grid-cols-3">{stories.slice(0, 3).map(storyCard)}</div>}
+    {levels.filter((item) => level === 'all' || level === item).map((item) => {
+      const group = visibleStories.filter((story) => story.level === item);
+      if (!group.length) return null;
+      const completed = group.filter((story) => sourceState.rd2.includes(story.id)).length;
+      return <section key={item} className="space-y-3">
+        <div><h3 className="text-lg font-black text-slate-900">مستوى {item}</h3><p className="text-xs text-slate-500">{item === 'A1' ? 'قصص قصيرة' : item === 'A2' ? 'قصص متوسطة' : item === 'B1' ? 'قصص أطول' : 'قصص متقدمة'} · {completed}/{group.length} مقروءة</p></div>
+        <div className="h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-blue-500" style={{ width: group.length ? completed / group.length * 100 + '%' : '0%' }} /></div>
+        <div className="grid gap-3 sm:grid-cols-2">{group.map(storyCard)}</div>
+      </section>;
+    })}
+    {visibleStories.length === 0 && <EmptyState title={section === 'mine' ? 'مساحتك فارغة' : 'لا توجد قصص في هذا المستوى'} description={section === 'mine' ? 'احفظ قصة في المفضلة أو أكمل قراءتها لتظهر هنا.' : 'اختر مستوى آخر لعرض القصص المتاحة.'} />}
+    <p className="text-xs leading-6 text-slate-500">المحتوى مأخوذ من ملفات القصص المستخرجة من Lingivo v51. لا تُنشأ أسئلة اختبار غير موجودة في المصدر.</p>
+  </section>;
 }
 
 function DialogueView({ dialogues, selectedId, onSelect }: { dialogues: DialogueContent[]; selectedId?: string; onSelect: (id: string) => void }) {
