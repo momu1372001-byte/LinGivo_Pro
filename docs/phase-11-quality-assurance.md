@@ -19,15 +19,16 @@ A passing CI run establishes that those automated checks passed for its exact co
 ## Latest verified implementation evidence
 
 - Latest inspected application implementation commit: `87ce82788e1326595be4fe4e740ee65e1d66ee6e`.
-- Latest branch documentation commit at this inspection: `15379a3755e439f0c918c421b770b5701952dba9`.
+- Latest branch QA documentation commit at this inspection: `c84910e3a2375f0742b93eaa2a07aae425c13cbd`.
+- Latest parity-matrix commit: `15379a3755e439f0c918c421b770b5701952dba9`.
 - Manual acceptance protocol update: `da648042de3b1c6d0ec7bc5c74dbb0312963f139`.
 - Approved reference SHA remains `ba988599b094d9c22c65daeed22fd15316a1e312`.
 - Web CI push run [52573246258](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52573246258) for code commit `16151094a997f8884cd08760dcaff71d74c3d27d`: **success**. Extraction, content verification, regression checks, dependency audit, TypeScript, ESLint and production build passed.
 - Web CI pull-request run [52573256100](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52573256100) for code commit `16151094a997f8884cd08760dcaff71d74c3d27d`: **success**. The same Web CI job passed.
-- Web CI push run [52581809469](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52581809469) and Web CI pull-request run [52581821209](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52581821209), both for implementation commit `87ce827`: **success**. Content extraction, regression validation, dependency audit, TypeScript, ESLint and production build passed.
+- Web CI push run [52582186266](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52582186266) and Web CI pull-request run [52582191133](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52582191133), both for current branch head `c84910e`: **success**. Content extraction, source-integrity regression, dependency audit, TypeScript, ESLint and production build all passed.
 - Extraction inventory at implementation commit `87ce827`: 56 interactive immersion worlds; 156 dialogue JSON files (100 standard + 56 interactive); 11 source topics; all 100 standard dialogues carry topic metadata; 227 generated content JSON files; 229 total generated JSON artifacts including source catalog and extraction report; 6,874 source strings.
-- Vercel deployment check for the latest documentation branch head `15379a3`: **success** (preview deployment completed).
-- Native Mobile CI push run [52581809500](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52581809500) and pull-request run [52581821175](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52581821175): both runs were still queued at the last inspection; no Android or iOS build result is claimed for this commit.
+- Vercel deployment check for current branch head `c84910e`: **success** (preview deployment completed).
+- Native Mobile CI push run [52582186412](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52582186412) and pull-request run [52582190938](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52582190938): Android compilation was **in progress** and iOS remained **queued** at the last inspection. No native build success is claimed for the current branch head.
 - Native CI results are simulator/debug build evidence only, not physical-device certification.
 
 ## Stories implementation update
