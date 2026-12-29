@@ -339,6 +339,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   const submitRef = useRef<(text: string, fromHint?: boolean) => void>(() => {});
   const micRef = useRef<() => void>(() => {});
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
+  const chatScrollRef = useRef<HTMLDivElement | null>(null);
   const update = (next: RoleplaySession) => { sessionRef.current = next; setSession(next); };
   const persist = (patch: Record<string, unknown>) => {
     try { localStorage.setItem('he1', JSON.stringify({ ...readHe1(), ...patch })); } catch { /* Local session remains available. */ }
@@ -479,6 +480,10 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   micRef.current = startMic;
   useEffect(() => { sessionRef.current = session; }, [session]);
   useEffect(() => {
+    const container = chatScrollRef.current;
+    if (container) container.scrollTop = container.scrollHeight;
+  }, [session.m, thinking]);
+  useEffect(() => {
     const initial = initialSpeechRef.current;
     const text = initial.text;
     if (!text) return;
@@ -497,6 +502,11 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     recognitionRef.current?.stop();
     try { window.speechSynthesis?.cancel(); } catch { /* optional */ }
   }, []);
+  const toggleCallMode = () => {
+    const enabled = !sessionRef.current.call;
+    const tip = enabled ? 'وضع المكالمة مفعّل: سيستمع لك تلقائيًا' : 'تم إيقاف وضع المكالمة';
+    update({ ...sessionRef.current, call: enabled, m: [...sessionRef.current.m, { tip, t: '' }] });
+  };
   const toggleSpeechSpeed = () => {
     const next = readHe1().sl !== true;
     persist({ sl: next });
@@ -505,62 +515,63 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   const pause = () => {
     if (thinking) return;
     const current = sessionRef.current, root = readHe1();
-    const old = root.chp && typeof root.chp === 'object' && !Array.isArray(root.chp) ? root.chp as Record<string, unknown> : {};
-    persist({ chp: { ...old, [dialogue.id]: { i: current.i, m: current.m, tr: current.tr, xp: current.xp, w: current.w, mine: current.mine, mood: current.mood, call: current.call } } });
-    recognitionRef.current?.stop(); try { window.speechSynthesis?.cancel(); } catch { /* optional */ } onBack();
-  };
-  const currentTurn = source.T[Math.min(session.i, source.T.length - 1)];
-  const stars = 1 + Number(session.tr >= 40) + Number(session.tr >= 75);
-  const mission = source.ms ?? source.t;
-  return <section className="overflow-hidden rounded-3xl border border-slate-200 shadow-sm" dir="rtl" style={{ background: source.g ?? source.c, color: source.dk ? "#fff" : "#222" }}>
-    <header className="flex items-center gap-3 border-b border-black/10 bg-white/70 p-4">
-      <button type="button" onClick={onBack} aria-label="إغلاق المحادثة" className="rounded-xl bg-white px-3 py-2 font-bold">✕</button>
-      <button type="button" onClick={toggleSpeechSpeed} aria-label={slowSpeech ? 'إلغاء إبطاء النطق' : 'إبطاء النطق'} className="rounded-xl bg-white px-3 py-2">{slowSpeech ? '🐢' : '🐇'}</button>
-      <span className="text-3xl">{source.e}</span>
-      <div className="min-w-0 flex-1"><b className="block">{source.n} {session.mood}</b><span className="text-xs text-slate-600">{thinking ? 'يكتب الرد…' : source.d} · سؤال {Math.min(session.i + 1, source.T.length)} / {source.T.length}</span></div>
-      {!session.done && <button type="button" onClick={pause} disabled={thinking} className="rounded-xl bg-white px-3 py-2 text-sm font-bold disabled:opacity-40">إيقاف مؤقت</button>}
+    const old = root.chp && typeof root.chp === 'object' && !Array.isArray(root.chp) ? root.chp as Record<string, unknown> :  return <section className={`chov ${source.dk ? 'dk' : 'chlt'}`} dir="rtl" style={{ background: source.g ?? source.c, color: source.dk ? '#fff' : '#222' }}>
+    <div className="chsc">{Array.from({ length: 5 }, (_, index) => <span key={index} style={{ left: (index * 22 + 4) + '%', animationDelay: (index * 1.6) + 's' }}>{source.sc[index % source.sc.length] ?? '✨'}</span>)}</div>
+    <header className="chhd">
+      <button type="button" onClick={onBack} aria-label="إغلاق المحادثة">&#x2715;</button>
+      <span className={`cav ${thinking ? 'tk' : ''}`}>{source.e}<i>{session.mood}</i></span>
+      <div><b>{source.n} {session.mood}</b><small>{thinking ? 'يكتب…' : 'متصل'} · سؤال {Math.min(session.i + 1, source.T.length)} / {source.T.length}</small></div>
+      {!session.done && <button type="button" onClick={pause} disabled={thinking} aria-label="إيقاف مؤقت" title="إيقاف مؤقت">&#x23F8;</button>}
+      <button type="button" onClick={toggleCallMode} aria-label="وضع المكالمة">{session.call ? '&#x1F4DE;&#x2705;' : '&#x1F4DE;'}</button>
+      <button type="button" onClick={toggleSpeechSpeed} aria-label={slowSpeech ? 'إلغاء إبطاء النطق' : 'إبطاء النطق'}>{slowSpeech ? '&#x1F422;' : '&#x1F407;'}</button>
     </header>
-    <div className="space-y-2 bg-white/60 px-4 py-3">
-      <p className="text-sm font-semibold text-slate-800">🎯 {mission}</p>
-      <div className="h-2 overflow-hidden rounded-full bg-black/10"><div className="h-full rounded-full bg-pink-500 transition-all" style={{ width: String(session.tr) + '%' }} /></div>
-      <div className="flex justify-between text-xs text-slate-600"><span>❤️ ثقة {source.n}: {session.tr}%</span><span>{session.mine.length} ردود · {session.w} كلمات</span></div>
+    <div className="chms">
+      &#x1F3AF; {mission}
+      <div className="ch-progress"><i style={{ width: String(session.tr) + '%' }} /></div>
+      <small>ثقة {source.n}: {session.tr}% · {session.mine.length} ردود · {session.w} كلمات</small>
     </div>
-    {resumed && <p className="bg-white/60 px-4 pt-2 text-xs text-slate-600">⏸ استكملنا المحادثة المحفوظة من حيث توقفت.</p>}
-    <div className="max-h-[52vh] space-y-3 overflow-y-auto bg-white/50 p-4">
+    <div ref={chatScrollRef} className="chm">
+      {resumed && <div className="cht">استكملنا المحادثة المحفوظة من حيث توقفت.</div>}
       {session.m.map((message, index) => message.tip
-        ? <p key={index} className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900">{message.tip}</p>
+        ? <div key={index} className="cht">{message.tip}</div>
         : message.u
-          ? <div key={index} className="mr-auto max-w-[88%] rounded-2xl rounded-br-sm bg-indigo-600 px-4 py-3 text-sm text-white" dir="ltr">{message.t}</div>
-          : <article key={index} className="ml-auto max-w-[92%] rounded-2xl rounded-bl-sm bg-white p-4 shadow-sm">
-            <p dir="ltr" className="text-left font-semibold text-slate-900">{message.t}</p>
-            <div className="mt-2 flex items-center gap-2"><AudioActionButton text={message.t} options={{ language: 'en', dialect: 'US' }} />
-              {message.ar && <button type="button" onClick={() => update({ ...sessionRef.current, m: sessionRef.current.m.map((item, itemIndex) => itemIndex === index ? { ...item, show: !item.show } : item) })} className="rounded-lg bg-slate-100 px-3 py-2 text-xs font-bold">ع · الترجمة</button>}
+          ? <div key={index} className="chb u">{message.t}</div>
+          : <article key={index} className="chb b">
+            <span>{message.t}</span>
+            <div className="cha">
+              <button type="button" onClick={() => speak(message.t, false)} aria-label="استمع إلى الجملة">&#x1F50A;</button>
+              {message.ar && <button type="button" onClick={() => update({ ...sessionRef.current, m: sessionRef.current.m.map((item, itemIndex) => itemIndex === index ? { ...item, show: !item.show } : item) })} aria-label="عرض الترجمة">ع</button>}
             </div>
-            {message.show && message.ar && <p className="mt-2 border-t border-slate-100 pt-2 text-sm text-slate-600">{message.ar}</p>}
+            {message.show && message.ar && <div className="chr">{message.ar}</div>}
           </article>)}
-      {thinking && <div className="ml-auto max-w-[92%] rounded-2xl bg-white px-4 py-3 text-sm text-slate-500 shadow-sm">• • •</div>}
-      {session.done && <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-center">
-        <div className="text-3xl">🎉</div><h3 className="mt-2 font-black text-emerald-900">أحسنت! اكتملت المهمة</h3>
-        <p className="my-2 text-3xl">{'⭐'.repeat(stars)}{'☆'.repeat(3 - stars)}</p>
-        <p className="text-sm text-emerald-900">XP +{session.xp} · {session.mine.length} ردود · {session.w} كلمة منطوقة</p>
-        <div className="mt-4 space-y-2 text-right">{session.mine.map((item, index) => <p key={index} className="rounded-xl bg-white/80 p-3 text-sm"><span dir="ltr" className="block text-left font-semibold">{item[0]}</span><span className="mt-1 block text-xs text-slate-500">✨ {item[1]}</span></p>)}</div>
+      {thinking && <div className="chb b">• • •</div>}
+      {session.done && <div className="chs">
+        <b>أحسنت! اكتملت المهمة</b>
+        <div className="ch-stars">{'⭐'.repeat(stars)}{'☆'.repeat(3 - stars)}</div>
+        <div>ثقة {source.n} بك: {session.tr}%</div>
+        <div>+{session.xp} XP · {session.mine.length} ردود · {session.w} كلمة قلتها</div>
+        <b>مراجعة جملك:</b>
+        {session.mine.map((item, index) => <div key={index} className="chq"><span dir="ltr">{item[0]}</span><br /><small>{item[1]}</small></div>)}
         <button type="button" onClick={() => {
           const root = readHe1(), saved = root.chp && typeof root.chp === 'object' && !Array.isArray(root.chp) ? { ...(root.chp as Record<string, unknown>) } : {};
-          delete saved[dialogue.id]; persist({ chp: saved });
-          update({ i: 0, m: [{ b: 1, t: source.T[0][0], ar: source.T[0][1] }], tr: 0, xp: 0, w: 0, mine: [], mood: '', call: false, done: false, hint: false });
-          speak(source.T[0][0]);
-        }} className="mt-4 w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">🔁 أعد المحادثة</button>
+          delete saved[dialogue.id]; persist({ chp: saved }); setDraft('');
+          deliverBotReply({ i: 0, m: [], tr: 0, xp: 0, w: 0, mine: [], mood: '', call: false, done: false, hint: false }, source.T[0][0], source.T[0][1]);
+        }} className="chx">&#x1F501; أعد المحادثة</button>
       </div>}
     </div>
-    {!session.done && <div className="space-y-3 border-t border-black/10 bg-white p-4">
-      {session.hint && <div className="grid gap-2 sm:grid-cols-3">{currentTurn[2].map((item, index) =>
-        <button key={index} type="button" onClick={() => submit(item[0], true)} className="rounded-xl border border-indigo-200 bg-indigo-50 p-3 text-right text-sm font-semibold text-indigo-900">
-          <span dir="ltr" className="block text-left">{item[0]}</span><span className="mt-1 block text-xs font-normal">{item[1]}</span>
+    {!session.done && <>
+      {session.hint && <div className="chh2">{currentTurn[2].map((item, index) =>
+        <button key={index} type="button" disabled={thinking} onClick={() => submit(item[0], true)}>
+          <span dir="ltr">{item[0]}</span><small>{item[1]}</small>
         </button>)}</div>}
-      <div className="flex gap-2">
-        <button type="button" disabled={thinking} onClick={() => update({ ...sessionRef.current, hint: !sessionRef.current.hint })} className="rounded-xl bg-amber-100 px-3 py-3 disabled:opacity-40" aria-label="عرض التلميحات">💡</button>
-        <input value={draft} disabled={thinking} onChange={(event) => setDraft(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter') submit(draft); }} placeholder="اكتب ردك بالإنجليزية…" dir="auto" className="min-w-0 flex-1 rounded-xl border border-slate-200 px-3 py-3 text-sm outline-none focus:border-indigo-400 disabled:opacity-50" />
-        <button type="button" onClick={startMic} disabled={thinking} className={listening ? 'rounded-xl bg-rose-100 px-3 py-3 text-rose-700' : 'rounded-xl bg-slate-100 px-3 py-3 disabled:opacity-40'} aria-label="التحدث بالميكروفون">{listening ? '🔴' : '🎤'}</button>
+      <div className="chi">
+        <button type="button" disabled={thinking} onClick={() => update({ ...sessionRef.current, hint: !sessionRef.current.hint })} aria-label="عرض التلميحات">&#x1F4A1;</button>
+        <input value={draft} disabled={thinking} onChange={(event) => setDraft(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter') submit(draft); }} placeholder="اكتب ردك بالإنجليزية…" dir="auto" />
+        <button type="button" onClick={startMic} disabled={thinking} aria-label="التحدث بالميكروفون">{listening ? '&#x1F534;' : '&#x1F3A4;'}</button>
+        <button type="button" onClick={() => submit(draft)} disabled={thinking || !draft.trim()} aria-label="إرسال الرد">&#x27A4;</button>
+      </div>
+    </>}
+  </section>;utton>
         <button type="button" onClick={() => submit(draft)} disabled={thinking || !draft.trim()} className="rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white disabled:opacity-40">➤</button>
       </div>
       <label className="flex items-center gap-2 text-xs text-slate-600"><input type="checkbox" checked={session.call} onChange={(event) => update({ ...sessionRef.current, call: event.target.checked })} /> وضع المكالمة: استمع تلقائيًا بعد رد الشخصية</label>
