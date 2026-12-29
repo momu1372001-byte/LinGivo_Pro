@@ -229,7 +229,7 @@ function CurrentScreen() {
           {location.name === 'account' ? <AuthPage onBack={() => navigate('home')} />
             : location.name === 'tutor' ? <AiTutorPage onBack={() => navigate('home')} />
             : isFeatureRoute && result ? (
-              <FeatureWorkspace route={location.name as FeatureRoute} params={location.params} registry={result.registry}
+              <FeatureWorkspace route={location.name as FeatureRoute} params={location.params} registry={result.registry} lessonProgress={progress}
                 onNavigate={(route, params) => navigate(route, params)} />
             ) : <ContentBrowser />}
         </Suspense>
