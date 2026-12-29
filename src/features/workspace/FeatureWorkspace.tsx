@@ -788,7 +788,7 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
 }
 
 function DialogueView({ dialogues, selectedId, onSelect }: { dialogues: DialogueContent[]; selectedId?: string; onSelect: (id: string) => void }) {
-  const [section, setSection] = useState<'dialogues' | 'worlds'>('dialogues');
+  const [section, setSection] = useState<'lessons' | 'topics' | 'worlds'>('lessons');
   const [topicIndex, setTopicIndex] = useState<number | null>(null);
   const selected = dialogues.find((dialogue) => dialogue.id === selectedId);
   if (selected) {
@@ -804,6 +804,7 @@ function DialogueView({ dialogues, selectedId, onSelect }: { dialogues: Dialogue
     return levelRank(a.level) - levelRank(b.level);
   });
   const regular = dialogues.filter((dialogue) => !roleplaySource(dialogue));
+  const orderedRegular = [...regular].sort((a, b) => a.level.localeCompare(b.level) || a.order - b.order);
   const topicGroups = new Map<number, { title: string; emoji: string; color: string; background: string; items: DialogueContent[] }>();
   regular.forEach((dialogue) => {
     const meta = dialogue.metadata ?? {};
@@ -825,16 +826,46 @@ function DialogueView({ dialogues, selectedId, onSelect }: { dialogues: Dialogue
   });
   const activeTopic = topicIndex === null ? undefined : topicGroups.get(topicIndex);
   const savedState = readHe1();
+  const lessonProgress = savedState.lp && typeof savedState.lp === 'object' && !Array.isArray(savedState.lp)
+    ? savedState.lp as Record<string, unknown> : {};
+  const continueLesson = orderedRegular.find((dialogue) => {
+    const value = typeof lessonProgress[dialogue.id] === 'number' ? lessonProgress[dialogue.id] as number : 0;
+    return value > 0 && value < 5;
+  });
   const pausedChats = savedState.chp && typeof savedState.chp === 'object' && !Array.isArray(savedState.chp)
     ? savedState.chp as Record<string, unknown> : {};
   const earnedStars = savedState.cs && typeof savedState.cs === 'object' && !Array.isArray(savedState.cs)
     ? savedState.cs as Record<string, unknown> : {};
   return <section className="space-y-4" dir="rtl">
-    <div className="grid grid-cols-2 gap-2 rounded-2xl bg-slate-100 p-1">
-      <button type="button" onClick={() => setSection('dialogues')} className={section === 'dialogues' ? 'rounded-xl bg-white px-3 py-3 text-sm font-bold text-indigo-700 shadow-sm' : 'rounded-xl px-3 py-3 text-sm font-semibold text-slate-600'}>الموضوعات</button>
-      <button type="button" onClick={() => setSection('worlds')} className={section === 'worlds' ? 'rounded-xl bg-white px-3 py-3 text-sm font-bold text-indigo-700 shadow-sm' : 'rounded-xl px-3 py-3 text-sm font-semibold text-slate-600'}>عوالم الانغماس</button>
+    <div className="grid grid-cols-3 gap-1 rounded-2xl bg-slate-100 p-1">
+      <button type="button" onClick={() => setSection('lessons')} className={section === 'lessons' ? 'rounded-xl bg-white px-2 py-3 text-xs font-bold text-indigo-700 shadow-sm' : 'rounded-xl px-2 py-3 text-xs font-semibold text-slate-600'}>الدروس</button>
+      <button type="button" onClick={() => setSection('topics')} className={section === 'topics' ? 'rounded-xl bg-white px-2 py-3 text-xs font-bold text-indigo-700 shadow-sm' : 'rounded-xl px-2 py-3 text-xs font-semibold text-slate-600'}>الموضوعات</button>
+      <button type="button" onClick={() => setSection('worlds')} className={section === 'worlds' ? 'rounded-xl bg-white px-2 py-3 text-xs font-bold text-indigo-700 shadow-sm' : 'rounded-xl px-2 py-3 text-xs font-semibold text-slate-600'}>عوالم الانغماس</button>
     </div>
-    {section === 'dialogues' ? <>
+    {section === 'lessons' ? <>
+      {continueLesson && <section className="space-y-2">
+        <h3 className="font-black text-slate-900">▶ تابع من حيث توقفت</h3>
+        <button type="button" onClick={() => onSelect(continueLesson.id)} className="flex w-full items-center gap-3 rounded-2xl border border-indigo-200 bg-indigo-50 p-4 text-right">
+          <span className="text-3xl">{typeof continueLesson.metadata?.emoji === 'string' ? continueLesson.metadata.emoji : '💬'}</span>
+          <span className="min-w-0 flex-1"><b className="block text-slate-900">{continueLesson.title}</b><span className="text-xs text-slate-600">{continueLesson.level} · {typeof lessonProgress[continueLesson.id] === 'number' ? lessonProgress[continueLesson.id] : 0}/5 خطوات</span></span>
+          <span className="font-bold text-indigo-700">متابعة ←</span>
+        </button>
+      </section>}
+      {orderedTopics.map(([index, group]) => {
+        const previews = [...group.items].sort((a, b) => a.level.localeCompare(b.level) || a.lines.length - b.lines.length).slice(0, 3);
+        return <section key={index} className="space-y-3">
+          <div className="flex items-center justify-between"><h3 className="font-black text-slate-900">{group.title}</h3><button type="button" onClick={() => { setTopicIndex(index); setSection('topics'); }} className="text-xs font-bold text-indigo-700">المزيد ‹</button></div>
+          <div className="grid gap-2 sm:grid-cols-2">{previews.map((dialogue) => {
+            const value = typeof lessonProgress[dialogue.id] === 'number' ? lessonProgress[dialogue.id] as number : 0;
+            return <button key={dialogue.id} type="button" onClick={() => onSelect(dialogue.id)} className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 text-right">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl text-2xl" style={{ background: group.background }}>{typeof dialogue.metadata?.emoji === 'string' ? dialogue.metadata.emoji : group.emoji}</span>
+              <span className="min-w-0 flex-1"><b className="block truncate text-sm text-slate-900">{dialogue.title}</b><span className="text-xs text-slate-500">{dialogue.level} · {value}/5</span></span>
+            </button>;
+          })}</div>
+        </section>;
+      })}
+      <button type="button" onClick={() => { setTopicIndex(null); setSection('topics'); }} className="w-full rounded-xl bg-slate-100 px-4 py-3 text-sm font-bold text-indigo-700">كل الموضوعات ←</button>
+    </> : section === 'topics' ? <>
       {topicIndex === null ? <>
         <p className="text-sm leading-6 text-slate-500">اختر موضوعًا لعرض الحوارات الأصلية المرتبطة به.</p>
         <div className="grid gap-3 sm:grid-cols-2">{orderedTopics.map(([index, group]) => <button key={index} type="button" onClick={() => setTopicIndex(index)} className="flex items-center gap-4 rounded-2xl border border-slate-200 p-4 text-right transition hover:border-indigo-300" style={{ background: group.background }}>
@@ -845,7 +876,7 @@ function DialogueView({ dialogues, selectedId, onSelect }: { dialogues: Dialogue
         <header className="flex items-center gap-3 rounded-2xl p-4" style={{ background: activeTopic?.background ?? '#eef2ff' }}>
           <span className="text-3xl">{activeTopic?.emoji}</span><div><h3 className="font-black text-slate-900">{activeTopic?.title ?? 'الموضوع'}</h3><p className="text-xs text-slate-600">{activeTopic?.items.length ?? 0} حوارًا</p></div>
         </header>
-        <div className="grid gap-3 sm:grid-cols-2">{(activeTopic?.items ?? []).map((dialogue) => <button key={dialogue.id} type="button" onClick={() => onSelect(dialogue.id)} className="rounded-2xl border border-slate-200 bg-white p-5 text-right transition hover:border-indigo-300">
+        <div className="grid gap-3 sm:grid-cols-2">{[...(activeTopic?.items ?? [])].sort((a, b) => a.level.localeCompare(b.level) || a.lines.length - b.lines.length).map((dialogue) => <button key={dialogue.id} type="button" onClick={() => onSelect(dialogue.id)} className="rounded-2xl border border-slate-200 bg-white p-5 text-right transition hover:border-indigo-300">
           <p className="text-xs text-indigo-600">{dialogue.level} · {dialogue.lines.length} جمل</p><h3 className="mt-2 font-bold">{dialogue.title}</h3>
         </button>)}</div>
       </>}
