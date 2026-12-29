@@ -22,7 +22,7 @@ export function readV51Profile(): V51Profile {
     return {
       name: typeof value.name === 'string' ? value.name.slice(0, 14) : '',
       goal: [30, 50, 100].includes(Number(value.goal)) ? Number(value.goal) : 50,
-      level: [0, 2, 4].includes(Number(value.p) / 3)) ? Number(value.p) / 3 : 0,
+      level: [0, 2, 4].includes(Number(value.p) / 3) ? Number(value.p) / 3 : 0,
       theme: typeof value.th === 'string' ? value.th : 'g',
     };
   } catch {
