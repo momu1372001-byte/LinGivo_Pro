@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type CSSProperties, type FormEvent } from 'react';
 
 export interface V51Profile {
   name: string;
@@ -22,7 +22,7 @@ export function readV51Profile(): V51Profile {
     return {
       name: typeof value.name === 'string' ? value.name.slice(0, 14) : '',
       goal: [30, 50, 100].includes(Number(value.goal)) ? Number(value.goal) : 50,
-      level: [0, 2, 4].includes(Number(value.p)) ? Number(value.p) : 0,
+      level: [0, 2, 4].includes(Number(value.p) / 3)) ? Number(value.p) / 3 : 0,
       theme: typeof value.th === 'string' ? value.th : 'g',
     };
   } catch {
@@ -124,7 +124,7 @@ export function V51BootScreen() {
       </div>
       <div className="v51-boot-owl"><V51Owl /></div>
       <h1 className="v51-wordmark" aria-label="Lingivo">
-        {'Lingivo'.split('').map((letter, index) => <span key={letter + index} style={{ '--letter-index': index } as React.CSSProperties}>{letter}</span>)}
+        {'Lingivo'.split('').map((letter, index) => <span key={letter + index} style={{ '--letter-index': index } as CSSProperties}>{letter}</span>)}
       </h1>
       <div className="v51-boot-progress" aria-hidden="true"><i /></div>
     </div>

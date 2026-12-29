@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { RouterProvider } from './router/RouterProvider';
 import { useRouter } from './router/useRouter';
 import { appConfig } from '@/app/configuration/appConfig';
@@ -254,7 +254,7 @@ function CurrentScreen() {
       <nav className="v51-nav" aria-label="التنقل الرئيسي">
         {tabs.map((tab) => (
           <button key={tab.id} type="button" className={activeTab === tab.id ? 'active' : ''}
-            style={{ '--tab-color': tab.color } as React.CSSProperties}
+            style={{ '--tab-color': tab.color } as CSSProperties}
             aria-current={activeTab === tab.id ? 'page' : undefined}
             onClick={() => selectTab(tab.id)}>
             <svg viewBox="0 0 24 24" aria-hidden="true">
