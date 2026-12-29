@@ -752,8 +752,11 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
       if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) throw new Error('Speech synthesis unavailable');
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(line.english);
+      const speechState = readHe1();
+      const paceRates = [0.65, 0.8, 0.9];
+      const paceIndex = typeof speechState.ps === 'number' ? Math.max(0, Math.min(2, Math.floor(speechState.ps))) : 0;
       utterance.lang = 'en-US';
-      utterance.rate = 0.92;
+      utterance.rate = speechState.sl === true ? 0.65 : paceRates[paceIndex];
       utterance.pitch = lineIndex % 2 ? 1.35 : 0.8;
       utterance.onend = advance;
       utterance.onerror = advance;
