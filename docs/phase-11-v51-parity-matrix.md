@@ -1,0 +1,166 @@
+# Phase 11 — v51-to-React Parity Matrix
+
+## Authority and non-negotiable acceptance rule
+
+- Sole approved behavioral and visual reference: `public/Lingivo-v51.html`.
+- Reference Git blob at the inspected Phase 11 head: `ba988599b094d9c22c65daeed22fd15316a1e312` (9,936,740? no: 993,674 UTF-8 characters; 5,024 lines).
+- Inspected Phase 11 head: `8e2408f7c56b2d5deade2f0ac305e51b2f699072`.
+- This document records a source/code inspection baseline. It is not a claim of pixel parity, browser acceptance, or completed implementation.
+- Do not modify the approved HTML reference to make the React implementation appear to pass.
+- Do not invent source content. In particular, extracted story records do not contain source-backed quiz arrays; story quizzes stay blocked until approved content is supplied.
+- Do not merge this PR or modify `main` as part of this work.
+
+## Status vocabulary
+
+| Status | Meaning |
+|---|---|
+| MISSING | No corresponding implementation was found in the inspected React source. |
+| PARTIAL | A related route/component/data subset exists, but its source behavior, layout, states, or coverage is incomplete or materially different. |
+| BLOCKED | The source behavior/data or required external configuration is unavailable; do not fabricate it. |
+| UNVERIFIED | Code exists, but behavior has not been exercised and evidenced in the target browser/device. |
+| EXACT | Only permitted after source-by-source comparison and evidence-backed acceptance. No item is marked EXACT in this baseline. |
+
+## Reference architecture inventory
+
+The v51 source is a mobile-first Arabic RTL application shell with a centered app surface (maximum width 480px), bottom navigation, scrollable screen region, full-screen overlays, bottom sheets, toast feedback, and a persistent local state model. Its primary tab contract is:
+
+| v51 tab key | Arabic label | Primary source renderer | React counterpart | Baseline |
+|---|---|---|---|---|
+| `learn` | تعلَّم | `learn()` | `ContentBrowser` / `LessonBrowser` | PARTIAL |
+| `immerse` | انغمس | `immerse()` | `dialogues`, `speaking` routes | PARTIAL / MISSING |
+| `stories` | القصص | `stories()` + `storyHTML()` | `StoryView` | PARTIAL |
+| `train` | تدرّب | `train()` + training engines | `PracticeView`, `SpeechPracticePanel` | PARTIAL |
+| `me` | أنا | `me()` + profile/settings sheets | `ProgressView`, profile/settings | PARTIAL |
+
+The original tab set is not equivalent to the React navigation list. Do not preserve the generic React navigation as a substitute for the v51 navigation.
+
+## Detailed parity matrix
+
+### A. Boot, identity, onboarding, and global shell
+
+| ID | v51 requirement / source evidence | React location inspected | Status | Required work / acceptance evidence |
+|---|---|---|---|---|
+| SHELL-01 | Arabic document, RTL, mobile-first app frame, 480px maximum surface, fixed bottom navigation; `#app`, `.scr`, `nav` | `src/app/AppShell.tsx`, `src/index.css` | MISSING | Rebuild shell geometry, viewport behavior, safe areas, overflow, bottom nav and screen transitions from reference. Compare matching screenshots at phone/tablet/desktop widths. |
+| SHELL-02 | Boot screen with animated owl, Lingivo wordmark, decorative background and animated progress indicator; `#hx-bt`, `HXOWL` | No matching boot implementation in inspected AppShell | MISSING | Recreate exact artwork, layout, timing, transitions and reduced-motion behavior. |
+| SHELL-03 | Unified owl SVG character with states: normal, happy, wave, talk, sad, headphones and laugh; `HXOWL`, `.hxo.*` | No equivalent source-backed character system found | MISSING | Port the original owl asset and all state classes/animation timing. Verify each state in its actual screen context. |
+| SHELL-04 | First-run onboarding and returning-user flow; `obHTML()`, `flowHTML()`, `obbar()`, `fbar()` | AppShell immediately renders content shell; no equivalent first-run flow found | MISSING | Recreate onboarding steps, choices, back/skip behavior, progress dots, persistence and return path. |
+| SHELL-05 | Five-tab navigation, selected states, tab-specific colors/icons and tab badges; `TABS`, `render()` | Generic 17-item navigation in `CurrentScreen` | MISSING | Replace the generic navigation contract with the five original tabs and their actual nested navigation/state. |
+| SHELL-06 | Full-screen overlays, sheets, modal stack, toast, back/close behavior; `sheetHTML()`, `sbar()`, `NB()` | Route-level pages and component-local controls | PARTIAL | Implement overlay stack and exact transitions, dismissal rules, focus/scroll restoration and browser back integration. |
+| SHELL-07 | Theme persistence, light/dark/system behavior and theme-specific tokens; `applyTh()`, CSS custom properties | Settings contain local fields; no demonstrated parity with v51 theme application | PARTIAL | Match original token values, system theme detection, explicit theme choice and persisted state. |
+| SHELL-08 | Responsive sizing, dynamic type scaling, safe-area and reduced-motion rules | Tailwind responsive layout exists, but differs from source layout | PARTIAL | Match all source breakpoints/scaling and safe-area behavior; verify screenshots and interaction at equivalent viewports. |
+
+### B. Learn tab and lesson engine
+
+| ID | v51 requirement / source evidence | React location inspected | Status | Required work / acceptance evidence |
+|---|---|---|---|---|
+| LEARN-01 | Home greeting, daily word, coin/streak/course summary and learning path; `learn()`, `greet()`, `wod()` | `ContentBrowser` | PARTIAL | Recreate original home composition, data values, actions, scroll position and progress visuals. |
+| LEARN-02 | Units with lock/current/completed states, stars, skip-to-node prompt and decorative lesson characters | `LessonBrowser` | PARTIAL | Match node positions, states, unlocking rules, stars, transitions and exact unit ordering. |
+| LEARN-03 | Lesson/practice/review node modes and lesson session lifecycle | `LessonExperience.tsx`, `lessonEngine.ts` | PARTIAL | Compare generated exercise sequence, scoring, hints, retries, skip, exit confirmation, completion and persistence against v51. |
+| LEARN-04 | Exercise types and source-specific renderers in `sessionHTML()`, generators `mkPic`, `mkTr`, `mkLis`, `mkTrw`, `mkType`, `mkFill`, `mkGap`, `mkBank`, `mkPairs`, `sentEx` | `LessonExperience.tsx`, `lessonEngine.ts` | PARTIAL | Inventory every original type and prove 1:1 implementation, answer validation, distractors, ordering, feedback, audio and keyboard/touch behavior. |
+| LEARN-05 | Feedback states, combo, hints, slow speech, auto-play, celebration, XP and coin updates | Lesson engine and audio components | PARTIAL | Port exact rules, timing, sounds, haptics where supported, visual effects and state updates. |
+| LEARN-06 | Resume, quit, progress persistence and daily rollover | AppShell local progress + Supabase service | PARTIAL | Match v51 persistence semantics and verify reload/resume, date rollover and account isolation. |
+
+### C. Immerse tab, dialogues, roleplay and AI
+
+| ID | v51 requirement / source evidence | React location inspected | Status | Required work / acceptance evidence |
+|---|---|---|---|---|
+| IMM-01 | Immersion home, tabs for lessons/paused/favorites/review, immersion worlds and daily challenge; `immerse()`, `chatCards()`, `imHero()` | Dialogue list only; no equivalent immersive home | MISSING | Build the original immersion landing screen and all four sub-tabs, including counters and card designs. |
+| IMM-02 | Situation-based interactive lesson catalog, topics, topic lists and lesson detail/sheets; `lessonsHome()`, `topicsHTML()`, `topicHTML()`, `lessonSheet()` | No equivalent catalog | MISSING | Implement source-backed topic/category mapping, lesson sequence, detail panels and navigation. |
+| IMM-03 | Conversation worlds with character identity, dialogue turns, voice, hints, typed replies, speech input, response handling and trust/score | `DialogueView` renders static dialogue lines | MISSING | Implement interactive conversation runtime and every supported source flow; do not substitute static dialogue display. |
+| IMM-04 | Pause/resume/delete conversation state; `pzHTML()`, `chatOpen()` | No equivalent pause/resume workflow found | MISSING | Match paused conversation persistence and resume at exact turn/state. |
+| IMM-05 | Roleplay with role selection, alternating turns, spoken prompts, choice selection, score, stars, XP and coins; `rpHTML()`, `rpStep()`, `rpPick()`, `rpEnd()` | No equivalent roleplay engine found | MISSING | Implement exact roleplay sequence and score/reward rules using source dialogue data. |
+| IMM-06 | Daily immersion challenge and once-per-day reward | No equivalent daily challenge in React workspace | MISSING | Implement source rules and date-boundary tests. |
+| IMM-07 | AI conversation tutor / AI speaking, live and correction screens | `AiTutorPage.tsx`, `SpeechPracticePanel.tsx` | PARTIAL / UNVERIFIED | Compare AI flows to source, then test configured Edge Function, quota, error states, microphone and authenticated use. |
+
+### D. Stories
+
+| ID | v51 requirement / source evidence | React location inspected | Status | Required work / acceptance evidence |
+|---|---|---|---|---|
+| STORY-01 | Story home and “My space” tabs, level filters A1–B2, featured carousel and read progress | `StoryView` | PARTIAL | Recreate exact filters, featured order, progress bars, saved/recent sections and visual card composition. |
+| STORY-02 | Story artwork/scenes, level/category/premium tags, detail hero and metadata | `StoryView` | PARTIAL | Match artwork generation/assets, hero, metadata and responsive layout. |
+| STORY-03 | Reading mode, pages, translation visibility, playback controls and reading settings | Story pages + AudioActionButton | PARTIAL | Match exact reading layout, page navigation, audio playback state, translation toggle, reading speed and settings sheet. |
+| STORY-04 | Story favorites and recently read state | No complete equivalent demonstrated | PARTIAL | Implement and persist both collections and verify all add/remove/reopen flows. |
+| STORY-05 | Short story quiz action | Extracted story JSON has no source-backed quiz records | BLOCKED | Do not invent quiz questions. Keep blocked until user supplies an approved quiz source/specification. |
+| STORY-06 | Completion, read progress, XP/rewards and story state | Current view has no full v51 reward lifecycle | PARTIAL | Port exact source-backed completion and reward rules, then verify persistence. |
+
+### E. Train tab and training tools
+
+| ID | v51 requirement / source evidence | React location inspected | Status | Required work / acceptance evidence |
+|---|---|---|---|---|
+| TRAIN-01 | Training home with specialized courses, alphabet course, listening companion, native-speaker videos, review cards and custom drills; `train()` | `PracticeView` | PARTIAL | Recreate complete training home and each item/action. External video behavior must use actual source configuration, not placeholders. |
+| TRAIN-02 | Training mode catalog, including speed challenge, dictation, memory cards, sentence building, shadowing, mistake practice and five-minute marathon; `PL`, `TM` | Flashcards only | MISSING | Implement each source mode as its own independently testable module, with source rules and states. |
+| TRAIN-03 | Listening companion and audio exercises | ListeningView displays story/dialogue text with audio button | PARTIAL | Implement source exercise flow, playback timing, answer checks and progress. |
+| TRAIN-04 | Flashcards and memory-card session lifecycle | Simple reveal/next flashcard | PARTIAL | Match card design, shuffle/order, response grading, session completion and rewards. |
+| TRAIN-05 | Favorites and learned-word custom drills | Favorites-only vocabulary view; simple word practice | PARTIAL | Implement exact source-specific drill types, counts and progression. |
+| TRAIN-06 | Review center, spaced repetition scheduling, due queue, review settings, stats and error handling; `rvHTML()`, `rvSched()`, `rvBuild()`, `rvRun()` | No equivalent spaced-repetition engine found | MISSING | Port scheduling algorithm and all review screens/settings; add deterministic tests for intervals and grading. |
+| TRAIN-07 | Mastery map and per-word mastery progression; `mstHTML()`, `mast()` | No equivalent mastery map | MISSING | Implement source-backed mastery state, visual growth states and progression rules. |
+| TRAIN-08 | Unit-specific training; `unitsHTML()` | No equivalent route | MISSING | Implement training by unit with original locks and exercise generation. |
+| TRAIN-09 | Audio/speech shadowing and speaking feedback | `SpeechPracticePanel` | PARTIAL / UNVERIFIED | Match original prompt, recording, playback, transcript/feedback, retry and permission/error states on browser and native devices. |
+
+### F. Me tab, profile, progression, rewards and settings
+
+| ID | v51 requirement / source evidence | React location inspected | Status | Required work / acceptance evidence |
+|---|---|---|---|---|
+| ME-01 | Profile card/avatar/name/rank/XP/coins and next-rank progress | Simple local profile fields | PARTIAL | Implement original profile display and rank thresholds, avatar flow and state persistence. |
+| ME-02 | Daily and weekly goal, streak, activity, study time and learning stats; `me()`, `meData()`, `weekRow()` | `ProgressView` shows three lesson-only metrics | PARTIAL | Match all original metrics, charts/rows, calculations, rollover and empty states. |
+| ME-03 | Skill breakdown and CEFR journey A1–B2 | No equivalent complete skills dashboard | MISSING | Implement source formulas and visual bars for conversation, reading, vocabulary and speaking. |
+| ME-04 | Badges and achievement conditions | `DataView` renders raw JSON fields | PARTIAL | Implement achievement definitions, unlock conditions, earned/locked visuals and celebration. |
+| ME-05 | XP, coins, streak, daily challenge, rewards, shop and daily chest; `chestHTML()`, reward functions | `DataView` only | MISSING | Implement actual source rules, inventory, chest cadence, reward tables and transactional state updates. |
+| ME-06 | Premium feature list, monthly/yearly/lifetime options and 7-day trial presentation; `premSheet()`, `PF()` | Premium route is an unconfigured empty state | PARTIAL | Reproduce v51 UI and clearly separate its demo-only purchase behavior from any real billing integration. No real payment may be claimed without a configured provider. |
+| ME-07 | Profile/settings sheets: name, goal, notifications, reading, speech rate, sound, theme, reset and other original controls | Basic local profile/settings forms | PARTIAL | Inventory each setting action from source and port exact defaults, effects, persistence and confirmation dialogs. |
+| ME-08 | Account actions and destructive confirmations where present in v51 | AuthPage provides account flows, not demonstrated parity with source profile/account sheets | PARTIAL / UNVERIFIED | Compare sign-in/up/recovery/logout/delete/backup flows; test Supabase configuration and user-data isolation. |
+
+### G. Content, audio, animation, and platform behavior
+
+| ID | Requirement | React location inspected | Status | Required work / acceptance evidence |
+|---|---|---|---|---|
+| DATA-01 | All v51 source datasets and their ordering/relationships | JSON content registry and extracted JSON | PARTIAL | Verify every original dataset and record count against extraction catalog; compare ordering and references, not just file totals. |
+| DATA-02 | Original stories/dialogues/lessons/vocabulary and source metadata | JSON files under `src/content/**/v51` | PARTIAL | Build automated source-to-JSON field/value equivalence checks and verify missing/optional media handling. |
+| AUDIO-01 | Original speech synthesis, playback speed, voice pitch, pause/stop, sequential playback and mute | AudioActionButton and audio service | PARTIAL / UNVERIFIED | Match per-screen behavior, source rate/pitch, interruption and completion callbacks. Test supported browsers and native adapters. |
+| AUDIO-02 | Microphone permission, speech recognition, recording states and failure paths | Speech service/adapters | PARTIAL / UNVERIFIED | Test permission denied/granted, unavailable API, interruption, no-speech, timeout, retry and native permissions. |
+| ANIM-01 | Original CSS animations, SVG owl animation, exercise effects, confetti, celebrations and transition timing | Tailwind transitions and selected component effects | MISSING / PARTIAL | Audit source keyframes/selectors and port each animation/state. Respect `prefers-reduced-motion`. |
+| PLATFORM-01 | RTL, keyboard/focus, touch targets, viewport/safe areas and mobile native behavior | React shell and Capacitor setup | PARTIAL / UNVERIFIED | Run browser E2E and physical Android/iPhone acceptance with evidence. Simulator compilation alone is insufficient. |
+
+## Known source-to-React discrepancies confirmed in code inspection
+
+1. v51 renders five primary tabs (`learn`, `immerse`, `stories`, `train`, `me`). React `CurrentScreen` renders a generic navigation with many independent routes. These are not the same information architecture.
+2. v51 gates the application through onboarding when `S.name` is absent and has a distinct flow screen. The inspected React shell does not reproduce this first-run experience.
+3. v51 has an original boot screen and a shared animated owl. No equivalent implementation was found in the inspected React shell.
+4. v51's learn screen is a visual learning path with nodes and state. React currently presents a generic course header and unit cards.
+5. v51's immersion tab contains interactive situation lessons, character/world conversations, pause/resume, roleplay and a daily challenge. React's DialogueView is a static dialogue reader; it is not equivalent.
+6. v51's story flow includes featured/level-filtered lists, “My space”, favorites, recently read, detail, reading mode and quiz entry. React's StoryView currently covers a subset of list/detail/page display; source story quiz data is absent.
+7. v51's training area exposes multiple distinct tools and a spaced-repetition center. React PracticeView is a basic vocabulary reveal/next loop.
+8. v51's “Me” dashboard calculates rank, XP, coins, streak, goals, weekly activity, skills, CEFR journey and badges. React's current progress view only summarizes lesson completion and average score; achievements/rewards render generic data rows.
+9. v51's premium screen is a demo presentation (explicitly says no real payment). React currently displays an unconfigured-service empty state. Neither should be represented as real billing.
+10. Existing CI validates selected contracts/builds and source integrity; it does not validate visual parity or these end-to-end user journeys.
+
+## Execution order and evidence gates
+
+Work through the matrix in this order; do not mark a row complete merely because a component or route exists.
+
+1. **Freeze the reference baseline** — preserve the source blob hash above and confirm it remains unchanged before and after every implementation batch.
+2. **Rebuild global shell and onboarding** — SHELL-01 through SHELL-08. Capture source/reference and React screenshots at identical viewport sizes.
+3. **Rebuild the five-tab information architecture** — match tab order, labels, icons, selection, navigation state, overlays and back behavior.
+4. **Port Learn and exercise runtime** — LEARN-01 through LEARN-06, with fixture-based tests for every exercise type and scoring path.
+5. **Port Immerse** — IMM-01 through IMM-07, with deterministic conversation and roleplay fixtures.
+6. **Port Stories** — STORY-01 through STORY-06; keep STORY-05 blocked until approved quiz data exists.
+7. **Port Train** — TRAIN-01 through TRAIN-09, including spaced repetition and mastery.
+8. **Port Me, rewards and settings** — ME-01 through ME-08.
+9. **Port data, audio, animation and platform behavior** — DATA/AUDIO/ANIM/PLATFORM rows.
+10. **Run acceptance** — screenshot-diff per screen/state, browser E2E, responsive/RTL/keyboard checks, and physical Android/iPhone tests. Record reproduction steps, expected/actual result, viewport/device, evidence link and status for every case.
+11. **Re-run all CI after each repair batch** and verify the v51 source hash remains unchanged.
+
+## Acceptance record
+
+No parity row is marked EXACT in this initial inspection. All rows must be updated only with direct code comparison and reproducible evidence. For visual acceptance, capture both reference and React at the same viewport, device scale, theme, scroll position and app state; compare layout, typography, colors, spacing, iconography, artwork, animation frame/state and overlays. For functional acceptance, execute the same user action sequence in both versions and compare visible output and persisted state.
+
+### Evidence still required
+
+- Browser session and paired screenshots for every screen/state.
+- Pixel/region comparison results and mismatch log.
+- Automated end-to-end results for all navigation and exercise flows.
+- Real audio and microphone tests on supported browsers.
+- Physical Android and iPhone acceptance.
+- Configured Supabase and AI service acceptance where applicable.
+- Approved source-backed story quiz specification, if story quizzes are required.
+
