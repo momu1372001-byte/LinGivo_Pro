@@ -28,6 +28,19 @@ assert.match(finishHandler, /today:\s*todayBase \+ completed\.xp \+ progressBonu
 assert.doesNotMatch(finishHandler, /today:\s*todayBase \+ completed\.xp \+ 20/,
   'The lifetime-only completion bonus must not inflate daily XP');
 
+// Immersion must use the shared platform adapters rather than browser-only speech APIs,
+// so the same roleplay flows can use Capacitor-native TTS and speech recognition.
+const immersionStart = workspace.indexOf('function ImmersionRoleplayView');
+const immersionEnd = workspace.indexOf('function DialogueView', immersionStart);
+assert.ok(immersionStart >= 0 && immersionEnd > immersionStart, 'Immersion runtime must remain inspectable');
+const immersionRuntime = workspace.slice(immersionStart, immersionEnd);
+assert.match(immersionRuntime, /audioService\.play\(/,
+  'Immersion roleplay and lesson playback must use the cross-platform audio service');
+assert.match(immersionRuntime, /speechService\.startRecognition\(/,
+  'Immersion microphone input must use the cross-platform speech service');
+assert.doesNotMatch(immersionRuntime, /window\.speechSynthesis|SpeechRecognition/,
+  'Immersion must not bypass native adapters with browser-only speech APIs');
+
 const report = readJson('scripts/extraction-report.json');
 const catalog = readJson('data/source/lingivo-v51/source-catalog.json');
 assert.equal(report.source.gitBlobSha, expectedBlob, 'Extraction report must point to approved v51');
