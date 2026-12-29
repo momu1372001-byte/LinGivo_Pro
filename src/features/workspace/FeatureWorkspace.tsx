@@ -7,6 +7,7 @@ import type {
 import type { ContentRegistry } from '@/content/manifest/registry';
 import { AudioActionButton } from '@/components/audio/AudioActionButton';
 import { audioService } from '@/services/audio/audioService';
+import { speechService } from '@/services/speech/speechService';
 import { SpeechPracticePanel } from '@/features/speaking/SpeechPracticePanel';
 
 type FeatureRoute =
@@ -282,14 +283,6 @@ type RoleplayTurn = [string, string, Array<[string, string]>, Array<[string, str
 type RoleplaySource = { n: string; e: string; p: number; t: string; d: string; c: string; ms?: string; g?: string; sc?: string[]; dk?: boolean; end: [string, string]; T: RoleplayTurn[] };
 type RoleplayMessage = { u?: 1; b?: 1; tip?: string; t: string; ar?: string; show?: boolean };
 type RoleplaySession = { i: number; m: RoleplayMessage[]; tr: number; xp: number; w: number; mine: Array<[string, string]>; mood: string; call: boolean; done: boolean; hint: boolean };
-type SpeechRecognitionLike = {
-  lang: string;
-  onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
-  onend: (() => void) | null;
-  onerror: (() => void) | null;
-  start: () => void;
-  stop: () => void;
-};
 const ROLEPLAY_GENERIC_REPLIES = ['I see!', 'That sounds great.', 'Interesting!', 'Oh, really? Nice.', 'Good answer!'];
 
 function roleplaySource(dialogue: DialogueContent): RoleplaySource | null {
@@ -338,7 +331,6 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   const sessionRef = useRef(session);
   const submitRef = useRef<(text: string, fromHint?: boolean) => void>(() => {});
   const micRef = useRef<() => void>(() => {});
-  const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const chatScrollRef = useRef<HTMLDivElement | null>(null);
   const activeRef = useRef(true);
   const update = (next: RoleplaySession) => { sessionRef.current = next; setSession(next); };
@@ -347,22 +339,25 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   };
   const speak = (text: string, autoListen = true) => {
     let completed = false;
-    const onSpeechEnd = () => { if (completed) return; completed = true; if (autoListen && activeRef.current && sessionRef.current.call && !sessionRef.current.done) micRef.current(); };
-    try {
-      if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
-        if (autoListen) window.setTimeout(onSpeechEnd, 1200);
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      const speechState = readHe1();
-      utterance.lang = 'en-US'; utterance.rate = speechState.sl === true ? 0.65 : 0.92; utterance.pitch = source.p;
-      utterance.onend = onSpeechEnd;
-      utterance.onerror = onSpeechEnd;
-      window.speechSynthesis.speak(utterance);
-      if (autoListen) window.setTimeout(onSpeechEnd, Math.max(3000, text.length * 130) + 2500);
-    } catch {
+    let fallbackTimer: number | null = null;
+    const onSpeechEnd = () => {
+      if (completed) return;
+      completed = true;
+      if (fallbackTimer !== null) window.clearTimeout(fallbackTimer);
+      if (autoListen && activeRef.current && sessionRef.current.call && !sessionRef.current.done) micRef.current();
+    };
+    const speechState = readHe1();
+    void audioService.play({
+      text,
+      options: { language: 'en-US', rate: speechState.sl === true ? 0.65 : 0.92, pitch: source.p },
+    }).then(onSpeechEnd).catch(() => {
       if (autoListen) window.setTimeout(onSpeechEnd, 1200);
+    });
+    if (autoListen) {
+      fallbackTimer = window.setTimeout(() => {
+        audioService.stop();
+        onSpeechEnd();
+      }, Math.max(3000, text.length * 130) + 2500);
     }
   };
   const speakRef = useRef(speak);
@@ -407,7 +402,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     try { localStorage.setItem('he1', JSON.stringify(result)); } catch { /* Completion stays visible in this session. */ }
     setThinking(false);
     update({ ...completed, done: true, hint: false, mood: '😍' });
-    try { window.speechSynthesis?.cancel(); } catch { /* optional */ }
+    audioService.stop();
   };
   const deliverBotReply = (base: RoleplaySession, botText: string, translation?: string, completed = false) => {
     update(base);
@@ -466,17 +461,24 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   };
   submitRef.current = submit;
   const startMic = () => {
-    const speechWindow = window as unknown as { SpeechRecognition?: new () => SpeechRecognitionLike; webkitSpeechRecognition?: new () => SpeechRecognitionLike };
-    const Recognition = speechWindow.SpeechRecognition ?? speechWindow.webkitSpeechRecognition;
-    if (!Recognition) { update({ ...sessionRef.current, m: [...sessionRef.current.m, { tip: '🎤 المتصفح لا يدعم التعرف على الكلام. يمكنك كتابة ردك.', t: '🎤 المتصفح لا يدعم التعرف على الكلام. يمكنك كتابة ردك.' }] }); return; }
-    try {
-      window.speechSynthesis?.cancel();
-      const recognition = new Recognition(); recognition.lang = 'en-US';
-      recognition.onresult = (event) => { setListening(false); submitRef.current(event.results[0]?.[0]?.transcript ?? ''); };
-      recognition.onend = () => setListening(false);
-      recognition.onerror = () => { setListening(false); update({ ...sessionRef.current, m: [...sessionRef.current.m, { tip: 'تعذّر استخدام الميكروفون. تحقق من الإذن أو اكتب إجابتك.', t: 'تعذّر استخدام الميكروفون. تحقق من الإذن أو اكتب إجابتك.' }] }); };
-      recognitionRef.current = recognition; setListening(true); recognition.start();
-    } catch { setListening(false); }
+    if (listening || thinking || sessionRef.current.done) return;
+    audioService.stop();
+    setListening(true);
+    void (async () => {
+      try {
+        const permitted = await speechService.requestPermission();
+        if (!permitted) throw new Error('تم رفض إذن الميكروفون أو التعرف على الكلام.');
+        const transcript = await speechService.startRecognition({ language: 'en-US', continuous: false, interimResults: false, maxAlternatives: 1 });
+        if (activeRef.current && transcript.trim()) submitRef.current(transcript);
+      } catch (cause) {
+        if (activeRef.current) {
+          const message = cause instanceof Error ? cause.message : 'تعذّر استخدام الميكروفون. تحقق من الإذن أو اكتب إجابتك.';
+          update({ ...sessionRef.current, m: [...sessionRef.current.m, { tip: '🎤 ' + message, t: '🎤 ' + message }] });
+        }
+      } finally {
+        if (activeRef.current) setListening(false);
+      }
+    })();
   };
   micRef.current = startMic;
   useEffect(() => { sessionRef.current = session; }, [session]);
@@ -503,8 +505,8 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     return () => {
       activeRef.current = false;
       if (botTimerRef.current !== null) window.clearTimeout(botTimerRef.current);
-      recognitionRef.current?.stop();
-      try { window.speechSynthesis?.cancel(); } catch { /* optional */ }
+      speechService.stopRecognition();
+      audioService.stop();
     };
   }, []);
   const toggleCallMode = () => {
@@ -520,8 +522,8 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   const close = () => {
     activeRef.current = false;
     if (botTimerRef.current !== null) { window.clearTimeout(botTimerRef.current); botTimerRef.current = null; }
-    recognitionRef.current?.stop();
-    try { window.speechSynthesis?.cancel(); } catch { /* optional */ }
+    speechService.stopRecognition();
+    audioService.stop();
     onBack();
   };
   const pause = () => {
@@ -774,30 +776,22 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
         } else setLineIndex((value) => value + 1);
       }, 500);
     };
-    try {
-      if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) throw new Error('Speech synthesis unavailable');
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(line.english);
-      const speechState = readHe1();
-      const paceRates = [0.65, 0.8, 0.9];
-      const paceIndex = typeof speechState.ps === 'number' ? Math.max(0, Math.min(2, Math.floor(speechState.ps))) : 0;
-      utterance.lang = 'en-US';
-      utterance.rate = speechState.sl === true ? 0.65 : paceRates[paceIndex];
-      utterance.pitch = lineIndex % 2 ? 1.35 : 0.8;
-      utterance.onend = advance;
-      utterance.onerror = advance;
-      speakTimer = window.setTimeout(() => {
-        try { window.speechSynthesis.speak(utterance); } catch { advance(); }
-      }, 60);
-      fallbackTimer = window.setTimeout(advance, Math.max(2500, line.english.length * 120) + 2000);
-    } catch {
-      fallbackTimer = window.setTimeout(advance, Math.max(1800, line.english.length * 80));
-    }
+    const speechState = readHe1();
+    const paceRates = [0.65, 0.8, 0.9];
+    const paceIndex = typeof speechState.ps === 'number' ? Math.max(0, Math.min(2, Math.floor(speechState.ps))) : 0;
+    audioService.stop();
+    speakTimer = window.setTimeout(() => {
+      void audioService.play({
+        text: line.english,
+        options: { language: 'en-US', rate: speechState.sl === true ? 0.65 : paceRates[paceIndex], pitch: lineIndex % 2 ? 1.35 : 0.8 },
+      }).then(advance).catch(advance);
+    }, 60);
+    fallbackTimer = window.setTimeout(advance, Math.max(2500, line.english.length * 120) + 2000);
     return () => {
       if (fallbackTimer !== null) window.clearTimeout(fallbackTimer);
       if (speakTimer !== null) window.clearTimeout(speakTimer);
       if (advanceTimer !== null) window.clearTimeout(advanceTimer);
-      try { window.speechSynthesis?.cancel(); } catch { /* optional */ }
+      audioService.stop();
     };
   }, [view, isPlaying, playbackDone, lineIndex, dialogue.id, dialogue.lines]);
   const answerQuiz = (answer: string) => {
