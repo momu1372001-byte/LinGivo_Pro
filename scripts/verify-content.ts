@@ -260,9 +260,9 @@ ok('all v51-generated JSON entities validate and have globally unique IDs', () =
   }
 
   assert.deepEqual(counts, {
-    units: 3, lessons: 25, stories: 30, dialogues: 103, vocabulary: 13,
+    units: 3, lessons: 25, stories: 30, dialogues: 156, vocabulary: 13,
   });
-  assert.equal(total, 174);
+  assert.equal(total, 227);
 
   const catalogPath = join(root, 'data', 'source', 'lingivo-v51', 'source-catalog.json');
   const catalog = JSON.parse(readFileSync(catalogPath, 'utf8')) as {
