@@ -1330,7 +1330,7 @@ function ProgressView({ registry, lessonProgress }: { registry: ContentRegistry;
   const averageScore = Object.keys(lessonProgress).length ? Math.round(Object.values(lessonProgress).reduce((sum, item) => sum + item.percentage, 0) / Object.keys(lessonProgress).length) : 0;
   const storiesRead = Array.isArray(state.rd2) ? state.rd2.filter((id): id is string => typeof id === 'string').length : 0;
   const reviewRecords = readVocabularyReviews();
-  const vocabularyWords = registry.vocabulary.flatMap((pack) => pack.words);
+  const vocabularyWords = registry.vocabulary.filter((pack): pack is VocabularyPackContent => pack.type === 'vocabulary-pack').flatMap((pack) => pack.words);
   const reviewedWords = vocabularyWords.filter((word) => !!reviewRecords[word.id]).length;
   const dueWords = vocabularyWords.filter((word) => !reviewRecords[word.id] || reviewRecords[word.id].nextReviewAt <= Date.now()).length;
   const totalXp = typeof state.xp === 'number' && Number.isFinite(state.xp) ? state.xp : 0;
