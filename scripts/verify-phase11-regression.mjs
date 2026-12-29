@@ -51,7 +51,7 @@ assert.match(workspace, /const intervals = \[1, 3, 7, 14, 30\]/,
   'Review intervals must remain explicit and deterministic');
 assert.match(workspace, /if \(progress < 5\) addLessonCoins\(5\)/,
   'Completing the same source lesson quiz repeatedly must not farm completion coins');
-assert.match(workspace, /function ProgressView\(\{ registry \}/,
+assert.match(workspace, /function ProgressView\(\{ registry, lessonProgress \}/,
   'Progress must be rendered from the active content registry and v51 state');
 assert.match(workspace, /function RewardsView\(\)/,
   'Rewards must display persisted user balances rather than static placeholders');
@@ -61,6 +61,9 @@ assert.match(workspace, /const unsupported = new Set\(\['cw3', 'sp10', 'tm60'\]\
   'Achievements without runtime tracking must remain explicitly unverified');
 assert.match(workspace, /function readHe1\(\)/,
   'Progress and rewards must share the existing v51 local state record');
+const appShell = readFileSync(join(root, 'src/app/AppShell.tsx'), 'utf8');
+assert.match(appShell, /lessonProgress=\{progress\}/,
+  'The progress page must receive the same synchronized lesson results used by the lesson browser');
 
 
 const report = readJson('scripts/extraction-report.json');
