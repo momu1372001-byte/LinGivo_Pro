@@ -409,7 +409,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     let matched = turn[3].find((item) => { try { return new RegExp(item[0], 'i').test(text); } catch { return false; } });
     if (dialogue.id.startsWith('L_')) {
       const expectedWords: string[] = turn[2][0]?.[0].toLowerCase().match(/[a-z']+/g) ?? [];
-      const userWords = text.toLowerCase().match(/[a-z']+/g) ?? [];
+      const userWords: string[] = text.toLowerCase().match(/[a-z']+/g) ?? [];
       const percentage = expectedWords.length ? Math.round(expectedWords.filter((word) => userWords.includes(word)).length / expectedWords.length * 100) : 0;
       matched = percentage >= 50 ? ['', 'Perfect!'] : undefined;
       messages.push({ tip: '🎯 تطابق جملتك مع النموذج: ' + percentage + '%' + (percentage < 50 ? ' — النموذج: ' + (turn[2][0]?.[0] ?? '') : ''), t: '' });
