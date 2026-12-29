@@ -60,6 +60,11 @@
     "sourceKind": "D-daily",
     "speakerEmoji": "🧑",
     "emoji": "😮‍💨",
+    "topicIndex": 10,
+    "topic": "My Day",
+    "topicEmoji": "📅",
+    "topicColor": "#8a55d9",
+    "topicBackground": "#e6dcf8",
     "sourceData": "d44|A Stressful Day|😮‍💨|B1|Friend|🧑|You look exhausted. What happened today?=تبدو مرهقًا. ماذا حدث اليوم؟|Everything went wrong. I missed my bus and arrived late.=كل شيء سار بشكل خاطئ. فاتتني الحافلة ووصلت متأخرًا.|Oh no! Did your boss say anything?=يا إلهي! هل قال مديرك شيئًا؟|Luckily, he was understanding, but I had a lot of work to catch up on.=لحسن الحظ كان متفهمًا، لكن كان عليّ تعويض الكثير من العمل.|Did you manage to finish it?=هل تمكنت من إنهائه؟|Almost. I will complete the rest tomorrow morning.=تقريبًا. سأكمل الباقي صباح الغد.|You deserve a break. Why not go for a walk?=تستحق استراحة. لماذا لا تخرج للمشي؟|Good idea. Some fresh air will help me relax.=فكرة جيدة. بعض الهواء النقي سيساعدني على الاسترخاء."
   }
 }

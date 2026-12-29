@@ -48,6 +48,11 @@
     "sourceKind": "D-daily",
     "speakerEmoji": "🧒",
     "emoji": "🎒",
+    "topicIndex": 10,
+    "topic": "My Day",
+    "topicEmoji": "📅",
+    "topicColor": "#8a55d9",
+    "topicBackground": "#e6dcf8",
     "sourceData": "d36|Going to School|🎒|A1|Classmate|🧒|How do you go to school?=كيف تذهب إلى المدرسة؟|I go by bus.=أذهب بالحافلة.|Is your school far?=هل مدرستك بعيدة؟|No, it is near my home.=لا، إنها قريبة من بيتي.|What do you study today?=ماذا تدرس اليوم؟|I study English and math.=أدرس الإنجليزية والرياضيات."
   }
 }

@@ -48,6 +48,11 @@
     "sourceKind": "D-daily",
     "speakerEmoji": "👩",
     "emoji": "🌙",
+    "topicIndex": 10,
+    "topic": "My Day",
+    "topicEmoji": "📅",
+    "topicColor": "#8a55d9",
+    "topicBackground": "#e6dcf8",
     "sourceData": "d37|My Evening|🌙|A1|Mom|👩|Are you hungry?=هل أنت جائع؟|Yes, I want dinner.=نعم، أريد العشاء.|What do you do after dinner?=ماذا تفعل بعد العشاء؟|I watch TV with my family.=أشاهد التلفاز مع عائلتي.|When do you go to bed?=متى تنام؟|I go to bed at ten.=أنام في العاشرة."
   }
 }

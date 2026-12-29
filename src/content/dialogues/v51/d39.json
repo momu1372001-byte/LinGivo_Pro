@@ -60,6 +60,11 @@
     "sourceKind": "D-daily",
     "speakerEmoji": "🧑",
     "emoji": "💼",
+    "topicIndex": 10,
+    "topic": "My Day",
+    "topicEmoji": "📅",
+    "topicColor": "#8a55d9",
+    "topicBackground": "#e6dcf8",
     "sourceData": "d39|My Day at Work|💼|A2|Friend|🧑|How was your day today?=كيف كان يومك اليوم؟|It was busy, but good.=كان مزدحمًا لكنه جيد.|What did you do in the morning?=ماذا فعلت في الصباح؟|I had a meeting and answered emails.=حضرت اجتماعًا وأجبت عن الرسائل.|Did you have lunch with your team?=هل تناولت الغداء مع فريقك؟|Yes, we ate at a small restaurant.=نعم، أكلنا في مطعم صغير.|When did you finish work?=متى انتهيت من العمل؟|I finished at five and went home.=انتهيت في الخامسة وعدت إلى البيت."
   }
 }

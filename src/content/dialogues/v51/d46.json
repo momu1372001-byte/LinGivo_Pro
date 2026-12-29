@@ -60,6 +60,11 @@
     "sourceKind": "D-daily",
     "speakerEmoji": "🙂",
     "emoji": "📝",
+    "topicIndex": 10,
+    "topic": "My Day",
+    "topicEmoji": "📅",
+    "topicColor": "#8a55d9",
+    "topicBackground": "#e6dcf8",
     "sourceData": "d46|Planning Tomorrow|📝|B1|Partner|🙂|What is on your schedule for tomorrow?=ما جدولك ليوم غد؟|I have a dentist appointment in the morning.=لدي موعد مع طبيب الأسنان صباحًا.|Is that all?=هل هذا كل شيء؟|No, I also need to pick up my parcel and buy groceries.=لا، عليّ أيضًا استلام طردي وشراء البقالة.|Would you like me to cook dinner?=هل تريدني أن أطبخ العشاء؟|That would be great, because I will be tired after running errands.=سيكون رائعًا لأنني سأكون متعبًا بعد قضاء المشاوير.|Then I will prepare something light.=إذن سأحضّر شيئًا خفيفًا.|Thanks. I really appreciate your help.=شكرًا. أقدّر مساعدتك حقًا."
   }
 }

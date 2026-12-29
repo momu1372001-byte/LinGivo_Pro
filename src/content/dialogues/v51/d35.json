@@ -48,6 +48,11 @@
     "sourceKind": "D-daily",
     "speakerEmoji": "🙂",
     "emoji": "☀️",
+    "topicIndex": 10,
+    "topic": "My Day",
+    "topicEmoji": "📅",
+    "topicColor": "#8a55d9",
+    "topicBackground": "#e6dcf8",
     "sourceData": "d35|My Morning|☀️|A1|Friend|🙂|What time do you wake up?=ما الوقت الذي تستيقظ فيه؟|I wake up at seven.=أستيقظ في السابعة.|What do you eat for breakfast?=ماذا تأكل في الفطور؟|I eat bread and eggs.=آكل الخبز والبيض.|Do you drink tea or coffee?=هل تشرب الشاي أم القهوة؟|I drink tea with milk.=أشرب الشاي بالحليب."
   }
 }

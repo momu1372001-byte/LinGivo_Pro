@@ -50,6 +50,10 @@
     "emoji": "🕒",
     "arabicTitle": "الأيام والوقت",
     "topicIndex": 10,
+    "topic": "My Day",
+    "topicEmoji": "📅",
+    "topicColor": "#8a55d9",
+    "topicBackground": "#e6dcf8",
     "sourceData": "p07|Days and Time|الأيام والوقت|🕒|A1|10|Teacher|🧑‍🏫|What day is it today?=أي يوم اليوم؟|Today is Monday.=اليوم الإثنين.|What time is it now?=كم الساعة الآن؟|It is half past three.=الساعة الثالثة والنصف.|When is the English class?=متى حصة الإنجليزية؟|It is on Tuesday at five o'clock.=يوم الثلاثاء في الخامسة."
   }
 }

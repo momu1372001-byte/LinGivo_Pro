@@ -3927,7 +3927,8 @@
           ]
         ],
         "sourceRow": "d35|My Morning|☀️|A1|Friend|🙂|What time do you wake up?=ما الوقت الذي تستيقظ فيه؟|I wake up at seven.=أستيقظ في السابعة.|What do you eat for breakfast?=ماذا تأكل في الفطور؟|I eat bread and eggs.=آكل الخبز والبيض.|Do you drink tea or coffee?=هل تشرب الشاي أم القهوة؟|I drink tea with milk.=أشرب الشاي بالحليب.",
-        "sourceIndex": 0
+        "sourceIndex": 0,
+        "topicIndex": 10
       },
       {
         "id": "d36",
@@ -3963,7 +3964,8 @@
           ]
         ],
         "sourceRow": "d36|Going to School|🎒|A1|Classmate|🧒|How do you go to school?=كيف تذهب إلى المدرسة؟|I go by bus.=أذهب بالحافلة.|Is your school far?=هل مدرستك بعيدة؟|No, it is near my home.=لا، إنها قريبة من بيتي.|What do you study today?=ماذا تدرس اليوم؟|I study English and math.=أدرس الإنجليزية والرياضيات.",
-        "sourceIndex": 1
+        "sourceIndex": 1,
+        "topicIndex": 10
       },
       {
         "id": "d37",
@@ -3999,7 +4001,8 @@
           ]
         ],
         "sourceRow": "d37|My Evening|🌙|A1|Mom|👩|Are you hungry?=هل أنت جائع؟|Yes, I want dinner.=نعم، أريد العشاء.|What do you do after dinner?=ماذا تفعل بعد العشاء؟|I watch TV with my family.=أشاهد التلفاز مع عائلتي.|When do you go to bed?=متى تنام؟|I go to bed at ten.=أنام في العاشرة.",
-        "sourceIndex": 2
+        "sourceIndex": 2,
+        "topicIndex": 10
       },
       {
         "id": "d38",
@@ -4035,7 +4038,8 @@
           ]
         ],
         "sourceRow": "d38|Who Lives With You|🏠|A1|Neighbor|🧑|Who lives with you?=من يعيش معك؟|I live with my parents.=أعيش مع والديّ.|Do you have a brother?=هل لديك أخ؟|Yes, I have one brother.=نعم، لدي أخ واحد.|What is his name?=ما اسمه؟|His name is Omar.=اسمه عمر.",
-        "sourceIndex": 3
+        "sourceIndex": 3,
+        "topicIndex": 10
       },
       {
         "id": "d39",
@@ -4079,7 +4083,8 @@
           ]
         ],
         "sourceRow": "d39|My Day at Work|💼|A2|Friend|🧑|How was your day today?=كيف كان يومك اليوم؟|It was busy, but good.=كان مزدحمًا لكنه جيد.|What did you do in the morning?=ماذا فعلت في الصباح؟|I had a meeting and answered emails.=حضرت اجتماعًا وأجبت عن الرسائل.|Did you have lunch with your team?=هل تناولت الغداء مع فريقك؟|Yes, we ate at a small restaurant.=نعم، أكلنا في مطعم صغير.|When did you finish work?=متى انتهيت من العمل؟|I finished at five and went home.=انتهيت في الخامسة وعدت إلى البيت.",
-        "sourceIndex": 4
+        "sourceIndex": 4,
+        "topicIndex": 10
       },
       {
         "id": "d40",
@@ -4123,7 +4128,8 @@
           ]
         ],
         "sourceRow": "d40|What Did You Do Yesterday?|📅|A2|Friend|🧑|What did you do yesterday?=ماذا فعلت أمس؟|I visited my grandmother in the afternoon.=زرت جدتي بعد الظهر.|How is she?=كيف حالها؟|She is fine. We drank tea and talked.=هي بخير. شربنا الشاي وتحدثنا.|Did you cook dinner?=هل طبخت العشاء؟|No, I bought pizza on the way home.=لا، اشتريت بيتزا في طريق العودة.|Did you watch anything?=هل شاهدت شيئًا؟|Yes, I watched a funny movie.=نعم، شاهدت فيلمًا مضحكًا.",
-        "sourceIndex": 5
+        "sourceIndex": 5,
+        "topicIndex": 10
       },
       {
         "id": "d41",
@@ -4167,7 +4173,8 @@
           ]
         ],
         "sourceRow": "d41|My Weekend Plans|🎉|A2|Neighbor|🧑|What are you doing this weekend?=ماذا ستفعل في نهاية الأسبوع؟|I am going to visit my cousins.=سأزور أبناء عمي.|Where do they live?=أين يعيشون؟|They live in another city.=يعيشون في مدينة أخرى.|How will you travel?=كيف ستسافر؟|We are going by train on Friday.=سنذهب بالقطار يوم الجمعة.|That sounds nice! What will you do there?=يبدو جميلًا! ماذا ستفعل هناك؟|We will play football and have a big lunch.=سنلعب كرة القدم ونتناول غداءً كبيرًا.",
-        "sourceIndex": 6
+        "sourceIndex": 6,
+        "topicIndex": 10
       },
       {
         "id": "d42",
@@ -4211,7 +4218,8 @@
           ]
         ],
         "sourceRow": "d42|Cooking Dinner|🍳|A2|Brother|👦|What are you cooking tonight?=ماذا تطبخ الليلة؟|I am cooking rice with chicken.=أطبخ أرزًا مع دجاج.|Do you need any help?=هل تحتاج إلى مساعدة؟|Yes, please cut the tomatoes.=نعم، من فضلك قطّع الطماطم.|Is the chicken ready?=هل الدجاج جاهز؟|Not yet. It needs ten more minutes.=ليس بعد. يحتاج عشر دقائق أخرى.|Smells delicious. Let me set the table.=رائحته شهية. دعني أجهّز الطاولة.|Thank you. Dinner will be ready soon.=شكرًا. سيكون العشاء جاهزًا قريبًا.",
-        "sourceIndex": 7
+        "sourceIndex": 7,
+        "topicIndex": 10
       },
       {
         "id": "d43",
@@ -4255,7 +4263,8 @@
           ]
         ],
         "sourceRow": "d43|Describing My Daily Routine|⏰|B1|Colleague|🧑‍💼|Tell me about your typical day.=حدّثني عن يومك المعتاد.|I usually get up at six and exercise for half an hour.=أستيقظ عادةً في السادسة وأتمرن نصف ساعة.|That is a healthy start. What happens next?=بداية صحية. ماذا يحدث بعد ذلك؟|After breakfast, I commute to work, which takes about forty minutes.=بعد الفطور أذهب إلى العمل وتستغرق الرحلة نحو أربعين دقيقة.|How do you spend your lunch break?=كيف تقضي استراحة الغداء؟|I often eat with colleagues, or I take a short walk if the weather is nice.=غالبًا آكل مع زملائي أو أمشي قليلًا إن كان الجو لطيفًا.|And how do you relax in the evening?=وكيف تسترخي في المساء؟|I cook dinner, call my family, and read before I go to sleep.=أطبخ العشاء وأتصل بعائلتي وأقرأ قبل أن أنام.",
-        "sourceIndex": 8
+        "sourceIndex": 8,
+        "topicIndex": 10
       },
       {
         "id": "d44",
@@ -4299,7 +4308,8 @@
           ]
         ],
         "sourceRow": "d44|A Stressful Day|😮‍💨|B1|Friend|🧑|You look exhausted. What happened today?=تبدو مرهقًا. ماذا حدث اليوم؟|Everything went wrong. I missed my bus and arrived late.=كل شيء سار بشكل خاطئ. فاتتني الحافلة ووصلت متأخرًا.|Oh no! Did your boss say anything?=يا إلهي! هل قال مديرك شيئًا؟|Luckily, he was understanding, but I had a lot of work to catch up on.=لحسن الحظ كان متفهمًا، لكن كان عليّ تعويض الكثير من العمل.|Did you manage to finish it?=هل تمكنت من إنهائه؟|Almost. I will complete the rest tomorrow morning.=تقريبًا. سأكمل الباقي صباح الغد.|You deserve a break. Why not go for a walk?=تستحق استراحة. لماذا لا تخرج للمشي؟|Good idea. Some fresh air will help me relax.=فكرة جيدة. بعض الهواء النقي سيساعدني على الاسترخاء.",
-        "sourceIndex": 9
+        "sourceIndex": 9,
+        "topicIndex": 10
       },
       {
         "id": "d45",
@@ -4343,7 +4353,8 @@
           ]
         ],
         "sourceRow": "d45|Telling About My Week|🗓️|B1|Friend|🧑|So, how was your week?=إذن، كيف كان أسبوعك؟|It was quite productive. I finished an important project at work.=كان مثمرًا جدًا. أنهيت مشروعًا مهمًا في العمل.|Congratulations! Did you celebrate?=مبروك! هل احتفلتم؟|Yes, my team took me out for dinner on Thursday.=نعم، دعاني فريقي إلى العشاء يوم الخميس.|Did anything unexpected happen?=هل حدث شيء غير متوقع؟|Actually, I ran into an old classmate at the restaurant.=في الواقع، صادفت زميل دراسة قديمًا في المطعم.|What a coincidence! Did you talk for long?=يا لها من مصادفة! هل تحدثتما طويلًا؟|We chatted for an hour and decided to meet again soon.=تحدثنا ساعة وقررنا اللقاء مجددًا قريبًا.",
-        "sourceIndex": 10
+        "sourceIndex": 10,
+        "topicIndex": 10
       },
       {
         "id": "d46",
@@ -4387,7 +4398,8 @@
           ]
         ],
         "sourceRow": "d46|Planning Tomorrow|📝|B1|Partner|🙂|What is on your schedule for tomorrow?=ما جدولك ليوم غد؟|I have a dentist appointment in the morning.=لدي موعد مع طبيب الأسنان صباحًا.|Is that all?=هل هذا كل شيء؟|No, I also need to pick up my parcel and buy groceries.=لا، عليّ أيضًا استلام طردي وشراء البقالة.|Would you like me to cook dinner?=هل تريدني أن أطبخ العشاء؟|That would be great, because I will be tired after running errands.=سيكون رائعًا لأنني سأكون متعبًا بعد قضاء المشاوير.|Then I will prepare something light.=إذن سأحضّر شيئًا خفيفًا.|Thanks. I really appreciate your help.=شكرًا. أقدّر مساعدتك حقًا.",
-        "sourceIndex": 11
+        "sourceIndex": 11,
+        "topicIndex": 10
       },
       {
         "id": "d47",
@@ -4431,7 +4443,8 @@
           ]
         ],
         "sourceRow": "d47|Reflecting on My Day|🪞|B2|Coach|🧑‍🏫|Looking back on today, what are you most proud of?=عند النظر إلى اليوم، بماذا تفخر أكثر؟|I stayed calm during a difficult meeting, which is something I have been working on.=حافظت على هدوئي في اجتماع صعب، وهو ما أعمل عليه.|How did you manage that?=كيف نجحت في ذلك؟|I took a deep breath and listened carefully before responding.=أخذت نفسًا عميقًا واستمعت جيدًا قبل أن أرد.|Was there anything you would do differently?=هل هناك شيء كنت ستفعله بشكل مختلف؟|I would prepare more thoroughly, since I felt unready when they asked about the budget.=كنت سأستعد بشكل أدق، فقد شعرت بعدم الجاهزية حين سألوا عن الميزانية.|That is a valuable insight. What will you change tomorrow?=ملاحظة قيّمة. ماذا ستغيّر غدًا؟|I plan to review the figures tonight so I can answer with confidence.=أخطط لمراجعة الأرقام الليلة لأجيب بثقة.",
-        "sourceIndex": 12
+        "sourceIndex": 12,
+        "topicIndex": 10
       },
       {
         "id": "d48",
@@ -4475,7 +4488,8 @@
           ]
         ],
         "sourceRow": "d48|Balancing Work and Life|⚖️|B2|Friend|🧑|You seem to work late every day. How do you cope?=يبدو أنك تعمل متأخرًا كل يوم. كيف تتأقلم؟|Honestly, it is exhausting, but I try to set boundaries in the evening.=بصراحة الأمر مرهق، لكنني أحاول وضع حدود في المساء.|Such as?=مثل ماذا؟|I switch off my notifications after eight and spend time with my family.=أغلق الإشعارات بعد الثامنة وأقضي الوقت مع عائلتي.|Does your manager accept that?=هل يتقبل مديرك ذلك؟|Most of the time, as long as I deliver results on schedule.=في الغالب، ما دمت أنجز النتائج في موعدها.|I admire your discipline. I struggle to disconnect.=أعجب بانضباطك. أجد صعوبة في الانفصال.|It took me months, but it improved my sleep and my mood.=استغرق الأمر شهورًا، لكنه حسّن نومي ومزاجي.",
-        "sourceIndex": 13
+        "sourceIndex": 13,
+        "topicIndex": 10
       },
       {
         "id": "d49",
@@ -4519,7 +4533,8 @@
           ]
         ],
         "sourceRow": "d49|An Unexpected Day|🌪️|B2|Colleague|🧑‍💼|I heard your day did not go as planned.=سمعت أن يومك لم يسر كما خُطّط.|That is an understatement. My flight was cancelled, so I had to rebook everything.=هذا وصف خفيف. أُلغيت رحلتي فاضطررت لإعادة حجز كل شيء.|How did you deal with it?=كيف تعاملت مع الأمر؟|I called the airline, explained my situation, and they offered me a seat on the next flight.=اتصلت بالشركة وشرحت وضعي فعرضوا عليّ مقعدًا في الرحلة التالية.|Did you lose any money?=هل خسرت أي مال؟|Fortunately not, although I missed an important meeting.=لحسن الحظ لا، رغم أنني فوّتّ اجتماعًا مهمًا.|Were you able to join online?=هل استطعت الانضمام عبر الإنترنت؟|Yes, I connected from the airport, which saved the situation.=نعم، اتصلت من المطار وهذا أنقذ الموقف.",
-        "sourceIndex": 14
+        "sourceIndex": 14,
+        "topicIndex": 10
       },
       {
         "id": "d50",
@@ -4563,7 +4578,8 @@
           ]
         ],
         "sourceRow": "d50|Talking About My Habits|🔁|B2|Coach|🧑‍🏫|What daily habits have improved your life most?=ما العادات اليومية التي حسّنت حياتك أكثر؟|Writing a short plan each morning has helped me stay focused.=كتابة خطة قصيرة كل صباح ساعدتني على التركيز.|Interesting. How long have you been doing that?=مثير. منذ متى تفعل ذلك؟|For about six months, and I have noticed that I waste far less time.=منذ نحو ستة أشهر، ولاحظت أنني أضيّع وقتًا أقل بكثير.|Do you ever skip it?=هل تتخطاه أحيانًا؟|Occasionally, but I never let it become a pattern.=أحيانًا، لكنني لا أدعه يتحول إلى عادة.|What advice would you give to someone starting?=ما نصيحتك لمن يبدأ؟|Begin with something small, and be consistent rather than perfect.=ابدأ بشيء صغير وكن منتظمًا بدل أن تكون مثاليًا.",
-        "sourceIndex": 15
+        "sourceIndex": 15,
+        "topicIndex": 10
       }
     ],
     "immersion": [
@@ -6568,6 +6584,12 @@
         "☎️",
         "#00d68f",
         "#cdf7e9"
+      ],
+      [
+        "My Day",
+        "📅",
+        "#8a55d9",
+        "#e6dcf8"
       ]
     ],
     "topicByDialogue": {
@@ -6599,7 +6621,23 @@
       "d24": 1,
       "d27": 1,
       "d28": 1,
-      "d26": 8
+      "d26": 8,
+      "d35": 10,
+      "d36": 10,
+      "d37": 10,
+      "d38": 10,
+      "d39": 10,
+      "d40": 10,
+      "d41": 10,
+      "d42": 10,
+      "d43": 10,
+      "d44": 10,
+      "d45": 10,
+      "d46": 10,
+      "d47": 10,
+      "d48": 10,
+      "d49": 10,
+      "d50": 10
     },
     "levelNames": {
       "A1": "مبتدئ",

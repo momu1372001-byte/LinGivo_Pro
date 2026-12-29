@@ -50,6 +50,10 @@
     "emoji": "🔮",
     "arabicTitle": "التوقعات والوعود",
     "topicIndex": 10,
+    "topic": "My Day",
+    "topicEmoji": "📅",
+    "topicColor": "#8a55d9",
+    "topicBackground": "#e6dcf8",
     "sourceData": "p27|Predictions and Promises|التوقعات والوعود|🔮|B1|10|Colleague|🧑‍💼|Do you think the project will finish on time?=هل تظن أن المشروع سينتهي في وقته؟|It might, if everyone works hard.=ربما، إذا اجتهد الجميع.|What will you do if we are late?=ماذا ستفعل إذا تأخرنا؟|I will talk to the manager and ask for more time.=سأتحدث مع المدير وأطلب مهلة أكثر.|I promise I will help you with the report.=أعدك أنني سأساعدك في التقرير.|Thank you. I will not forget that.=شكرًا. لن أنسى ذلك."
   }
 }

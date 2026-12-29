@@ -60,6 +60,11 @@
     "sourceKind": "D-daily",
     "speakerEmoji": "🧑‍💼",
     "emoji": "🌪️",
+    "topicIndex": 10,
+    "topic": "My Day",
+    "topicEmoji": "📅",
+    "topicColor": "#8a55d9",
+    "topicBackground": "#e6dcf8",
     "sourceData": "d49|An Unexpected Day|🌪️|B2|Colleague|🧑‍💼|I heard your day did not go as planned.=سمعت أن يومك لم يسر كما خُطّط.|That is an understatement. My flight was cancelled, so I had to rebook everything.=هذا وصف خفيف. أُلغيت رحلتي فاضطررت لإعادة حجز كل شيء.|How did you deal with it?=كيف تعاملت مع الأمر؟|I called the airline, explained my situation, and they offered me a seat on the next flight.=اتصلت بالشركة وشرحت وضعي فعرضوا عليّ مقعدًا في الرحلة التالية.|Did you lose any money?=هل خسرت أي مال؟|Fortunately not, although I missed an important meeting.=لحسن الحظ لا، رغم أنني فوّتّ اجتماعًا مهمًا.|Were you able to join online?=هل استطعت الانضمام عبر الإنترنت؟|Yes, I connected from the airport, which saved the situation.=نعم، اتصلت من المطار وهذا أنقذ الموقف."
   }
 }

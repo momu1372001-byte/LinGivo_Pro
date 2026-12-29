@@ -60,6 +60,11 @@
     "sourceKind": "D-daily",
     "speakerEmoji": "🧑",
     "emoji": "📅",
+    "topicIndex": 10,
+    "topic": "My Day",
+    "topicEmoji": "📅",
+    "topicColor": "#8a55d9",
+    "topicBackground": "#e6dcf8",
     "sourceData": "d40|What Did You Do Yesterday?|📅|A2|Friend|🧑|What did you do yesterday?=ماذا فعلت أمس؟|I visited my grandmother in the afternoon.=زرت جدتي بعد الظهر.|How is she?=كيف حالها؟|She is fine. We drank tea and talked.=هي بخير. شربنا الشاي وتحدثنا.|Did you cook dinner?=هل طبخت العشاء؟|No, I bought pizza on the way home.=لا، اشتريت بيتزا في طريق العودة.|Did you watch anything?=هل شاهدت شيئًا؟|Yes, I watched a funny movie.=نعم، شاهدت فيلمًا مضحكًا."
   }
 }

@@ -60,6 +60,11 @@
     "sourceKind": "D-daily",
     "speakerEmoji": "👦",
     "emoji": "🍳",
+    "topicIndex": 10,
+    "topic": "My Day",
+    "topicEmoji": "📅",
+    "topicColor": "#8a55d9",
+    "topicBackground": "#e6dcf8",
     "sourceData": "d42|Cooking Dinner|🍳|A2|Brother|👦|What are you cooking tonight?=ماذا تطبخ الليلة؟|I am cooking rice with chicken.=أطبخ أرزًا مع دجاج.|Do you need any help?=هل تحتاج إلى مساعدة؟|Yes, please cut the tomatoes.=نعم، من فضلك قطّع الطماطم.|Is the chicken ready?=هل الدجاج جاهز؟|Not yet. It needs ten more minutes.=ليس بعد. يحتاج عشر دقائق أخرى.|Smells delicious. Let me set the table.=رائحته شهية. دعني أجهّز الطاولة.|Thank you. Dinner will be ready soon.=شكرًا. سيكون العشاء جاهزًا قريبًا."
   }
 }

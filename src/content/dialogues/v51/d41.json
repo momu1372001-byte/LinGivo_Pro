@@ -60,6 +60,11 @@
     "sourceKind": "D-daily",
     "speakerEmoji": "🧑",
     "emoji": "🎉",
+    "topicIndex": 10,
+    "topic": "My Day",
+    "topicEmoji": "📅",
+    "topicColor": "#8a55d9",
+    "topicBackground": "#e6dcf8",
     "sourceData": "d41|My Weekend Plans|🎉|A2|Neighbor|🧑|What are you doing this weekend?=ماذا ستفعل في نهاية الأسبوع؟|I am going to visit my cousins.=سأزور أبناء عمي.|Where do they live?=أين يعيشون؟|They live in another city.=يعيشون في مدينة أخرى.|How will you travel?=كيف ستسافر؟|We are going by train on Friday.=سنذهب بالقطار يوم الجمعة.|That sounds nice! What will you do there?=يبدو جميلًا! ماذا ستفعل هناك؟|We will play football and have a big lunch.=سنلعب كرة القدم ونتناول غداءً كبيرًا."
   }
 }

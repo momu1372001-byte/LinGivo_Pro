@@ -48,6 +48,11 @@
     "sourceKind": "D-daily",
     "speakerEmoji": "🧑",
     "emoji": "🏠",
+    "topicIndex": 10,
+    "topic": "My Day",
+    "topicEmoji": "📅",
+    "topicColor": "#8a55d9",
+    "topicBackground": "#e6dcf8",
     "sourceData": "d38|Who Lives With You|🏠|A1|Neighbor|🧑|Who lives with you?=من يعيش معك؟|I live with my parents.=أعيش مع والديّ.|Do you have a brother?=هل لديك أخ؟|Yes, I have one brother.=نعم، لدي أخ واحد.|What is his name?=ما اسمه؟|His name is Omar.=اسمه عمر."
   }
 }
