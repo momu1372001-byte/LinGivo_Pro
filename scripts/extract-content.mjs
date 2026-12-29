@@ -498,7 +498,7 @@ dialogueRows.forEach((dialogue, index) => {
       speakerEmoji: dialogue.speakerEmoji,
       emoji: dialogue.emoji,
       ...(dialogue.arabicTitle ? { arabicTitle: dialogue.arabicTitle } : {}),
-      ...(topicIndex !== undefined ? { topicIndex, topic: TP[topicIndex]?.[0] } : {}),
+      ...(topicIndex !== undefined ? { topicIndex, topic: TP[topicIndex]?.[0], topicEmoji: TP[topicIndex]?.[1], topicColor: TP[topicIndex]?.[2], topicBackground: TP[topicIndex]?.[3] } : {}),
       sourceData: dialogue.sourceData ?? dialogue.sourceRow,
     },
   });
