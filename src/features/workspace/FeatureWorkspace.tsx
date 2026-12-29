@@ -790,7 +790,8 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
 }
 
 function DialogueView({ dialogues, vocabulary, selectedId, onSelect }: { dialogues: DialogueContent[]; vocabulary: VocabularyPackContent[]; selectedId?: string; onSelect: (id: string) => void }) {
-  const [section, setSection] = useState<'lessons' | 'paused' | 'favorites' | 'review' | 'topics' | 'worlds'>('lessons');
+  const [section, setSection] = useState<'lessons' | 'paused' | 'favorites' | 'review' | 'topics'>('lessons');
+  const [, forceRefresh] = useState(0);
   const [topicIndex, setTopicIndex] = useState<number | null>(null);
   const selected = dialogues.find((dialogue) => dialogue.id === selectedId);
   if (selected) {
@@ -857,13 +858,33 @@ function DialogueView({ dialogues, vocabulary, selectedId, onSelect }: { dialogu
     const sourceKey = typeof word.metadata?.sourceKey === 'string' ? word.metadata.sourceKey : word.id;
     return learnedKeys.includes(sourceKey);
   });
+  const deletePaused = (key: string) => {
+    const current = readHe1();
+    const paused = current.chp && typeof current.chp === 'object' && !Array.isArray(current.chp)
+      ? { ...(current.chp as Record<string, unknown>) } : {};
+    delete paused[key];
+    try { localStorage.setItem('he1', JSON.stringify({ ...current, chp: paused })); } catch { /* current screen remains usable */ }
+    forceRefresh((value) => value + 1);
+  };
   return <section className="space-y-4" dir="rtl">
-    <div className="grid grid-cols-3 gap-1 rounded-2xl bg-slate-100 p-1">
-      <button type="button" onClick={() => setSection('lessons')} className={section === 'lessons' ? 'rounded-xl bg-white px-2 py-3 text-xs font-bold text-indigo-700 shadow-sm' : 'rounded-xl px-2 py-3 text-xs font-semibold text-slate-600'}>الدروس</button>
-      <button type="button" onClick={() => setSection('topics')} className={section === 'topics' ? 'rounded-xl bg-white px-2 py-3 text-xs font-bold text-indigo-700 shadow-sm' : 'rounded-xl px-2 py-3 text-xs font-semibold text-slate-600'}>الموضوعات</button>
-      <button type="button" onClick={() => setSection('worlds')} className={section === 'worlds' ? 'rounded-xl bg-white px-2 py-3 text-xs font-bold text-indigo-700 shadow-sm' : 'rounded-xl px-2 py-3 text-xs font-semibold text-slate-600'}>عوالم الانغماس</button>
+    <div className="grid grid-cols-4 gap-1 rounded-2xl bg-slate-100 p-1">
+      <button type="button" onClick={() => setSection('lessons')} className={section === 'lessons' ? 'rounded-xl bg-white px-1 py-3 text-xs font-bold text-indigo-700 shadow-sm' : 'rounded-xl px-1 py-3 text-xs font-semibold text-slate-600'}>الدروس</button>
+      <button type="button" onClick={() => setSection('paused')} className={section === 'paused' ? 'rounded-xl bg-white px-1 py-3 text-xs font-bold text-indigo-700 shadow-sm' : 'rounded-xl px-1 py-3 text-xs font-semibold text-slate-600'}>المؤجلة{pausedEntries.length ? ' (' + pausedEntries.length + ')' : ''}</button>
+      <button type="button" onClick={() => setSection('favorites')} className={section === 'favorites' ? 'rounded-xl bg-white px-1 py-3 text-xs font-bold text-indigo-700 shadow-sm' : 'rounded-xl px-1 py-3 text-xs font-semibold text-slate-600'}>المفضلة</button>
+      <button type="button" onClick={() => setSection('review')} className={section === 'review' ? 'rounded-xl bg-white px-1 py-3 text-xs font-bold text-indigo-700 shadow-sm' : 'rounded-xl px-1 py-3 text-xs font-semibold text-slate-600'}>مراجعة</button>
     </div>
     {section === 'lessons' ? <>
+      <header><h3 className="text-lg font-black text-slate-900">🌌 عوالم الانغماس</h3><p className="text-sm leading-6 text-slate-500">عِش مغامرة حقيقية: أكمل المهمة، اكسب ثقة الشخصية، واجمع النجوم ⭐⭐⭐</p></header>
+      <div className="space-y-2">{roleplays.map((dialogue) => {
+        const source = roleplaySource(dialogue);
+        const stars = typeof earnedStars[dialogue.id] === 'number' ? Math.max(0, Math.min(3, earnedStars[dialogue.id] as number)) : 0;
+        const description = source?.d.replace(/ · \d+ أسئلة/, '') ?? dialogue.level;
+        return <button key={dialogue.id} type="button" onClick={() => onSelect(dialogue.id)} className="flex w-full items-center gap-3 rounded-2xl border border-slate-200 p-4 text-right" style={{ background: source?.c ?? '#f1eafe', color: '#222' }}>
+          <span className="text-4xl">{source?.e ?? '🌌'}</span>
+          <span className="min-w-0 flex-1"><b dir="ltr" className="block truncate text-left text-base">{source?.t ?? dialogue.title}</b><small className="block text-right">{description}</small></span>
+          <span className="shrink-0 text-sm">{pausedChats[dialogue.id] ? '⏸ ' : ''}{stars ? '⭐'.repeat(stars) : '▶'}</span>
+        </button>;
+      })}</div>
       <section className="space-y-2 rounded-2xl border border-pink-100 p-4" style={{ background: 'linear-gradient(135deg,#ffd9ee,#e3d6ff)', color: '#222' }}>
         <h3 className="font-black">🎭 تحدّي الانغماس اليومي</h3>
         <p className="text-xs leading-6">{dailyChallengeDone ? '✅ أنجزته اليوم! عُد غدًا لتحدٍّ جديد.' : 'العب حوارًا تفاعليًا واحدًا واربح +10 🪙 إضافية.'}</p>
@@ -892,9 +913,29 @@ function DialogueView({ dialogues, vocabulary, selectedId, onSelect }: { dialogu
         </section>;
       })}
       <button type="button" onClick={() => { setTopicIndex(null); setSection('topics'); }} className="w-full rounded-xl bg-slate-100 px-4 py-3 text-sm font-bold text-indigo-700">كل الموضوعات ←</button>
-    </> : section === 'topics' ? <>
+    </> : section === 'paused' ? <>
+      <h3 className="font-black text-slate-900">⏸ محادثاتك المؤجلة</h3>
+      {pausedEntries.length ? <div className="space-y-3">{pausedEntries.map((entry) => {
+        const saved = pausedChats[entry.key] && typeof pausedChats[entry.key] === 'object' ? pausedChats[entry.key] as Record<string, unknown> : {};
+        const roleplay = entry.lessonChat ? sourceLessonWorld(entry.dialogue, dialogues) : roleplaySource(entry.dialogue);
+        const question = typeof saved.i === 'number' ? saved.i + 1 : 1;
+        const trust = typeof saved.tr === 'number' ? saved.tr : 0;
+        return <article key={entry.key} className="rounded-2xl border border-slate-200 p-4" style={{ background: roleplay?.c ?? '#eef2ff' }}>
+          <div className="flex items-center gap-3"><span className="text-3xl">{roleplay?.e ?? '💬'}</span><div className="min-w-0 flex-1"><b className="block truncate">{entry.lessonChat ? entry.dialogue.title : roleplay?.t ?? entry.dialogue.title}</b><small>توقفت عند سؤال {question} · ❤️ {trust}%</small></div></div>
+          <div className="mt-3 flex gap-2"><button type="button" onClick={() => onSelect(entry.dialogue.id)} className="flex-1 rounded-xl bg-indigo-600 px-3 py-2 text-sm font-bold text-white">▶ أكمل المحادثة</button><button type="button" onClick={() => deletePaused(entry.key)} aria-label="حذف المحادثة المؤجلة" className="rounded-xl bg-white px-3 py-2">🗑️</button></div>
+        </article>;
+      })}</div> : <EmptyState title="لا توجد محادثات مؤجلة" description="اضغط «إيقاف مؤقت» داخل أي محادثة لتجدها هنا." />}
+    </> : section === 'favorites' ? <>
+      <h3 className="font-black text-slate-900">⭐ دروسك المفضلة</h3>
+      {favoriteDialogues.length ? <div className="grid gap-3 sm:grid-cols-2">{favoriteDialogues.map((dialogue) => <button key={dialogue.id} type="button" onClick={() => onSelect(dialogue.id)} className="rounded-2xl border border-slate-200 bg-white p-4 text-right"><p className="text-xs text-indigo-600">{dialogue.level} · {typeof dialogue.metadata?.topic === 'string' ? dialogue.metadata.topic : 'حوار'}</p><b className="mt-1 block">{dialogue.title}</b></button>)}</div> : <EmptyState title="لا توجد دروس مفضلة" description="احفظ درسًا باستخدام النجمة في صفحة تفاصيله." />}
+    </> : section === 'review' ? <>
+      <h3 className="font-black text-slate-900">🧠 الكلمات التي تعلمتها</h3>
+      {learnedWords.length ? <div className="grid gap-2 sm:grid-cols-2">{learnedWords.map((word) => <article key={word.id} className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3">
+        <span className="text-3xl">{word.emoji ?? '💬'}</span><div className="min-w-0 flex-1"><b dir="ltr" className="block text-left">{word.english}</b><span className="text-sm text-slate-600">{word.translation}</span></div><AudioActionButton text={word.english} options={{ language: 'en', dialect: 'US' }} />
+      </article>)}</div> : <EmptyState title="لا توجد كلمات للمراجعة بعد" description="أكمل الدروس وتعلم كلمات جديدة لتظهر هنا." />}
+    </> : <>
       {topicIndex === null ? <>
-        <p className="text-sm leading-6 text-slate-500">اختر موضوعًا لعرض الحوارات الأصلية المرتبطة به.</p>
+        <div className="flex items-center justify-between"><h3 className="font-black text-slate-900">الموضوعات</h3><button type="button" onClick={() => setSection('lessons')} className="text-sm font-semibold text-indigo-700">← الدروس</button></div>
         <div className="grid gap-3 sm:grid-cols-2">{orderedTopics.map(([index, group]) => <button key={index} type="button" onClick={() => setTopicIndex(index)} className="flex items-center gap-4 rounded-2xl border border-slate-200 p-4 text-right transition hover:border-indigo-300" style={{ background: group.background }}>
           <span className="text-3xl">{group.emoji}</span><span className="min-w-0 flex-1"><b className="block text-slate-900">{group.title}</b><span className="mt-1 block text-xs text-slate-600">{group.items.length} حوارًا</span></span><span style={{ color: group.color }}>←</span>
         </button>)}</div>
@@ -907,16 +948,6 @@ function DialogueView({ dialogues, vocabulary, selectedId, onSelect }: { dialogu
           <p className="text-xs text-indigo-600">{dialogue.level} · {dialogue.lines.length} جمل</p><h3 className="mt-2 font-bold">{dialogue.title}</h3>
         </button>)}</div>
       </>}
-    </> : <>
-      <header className="rounded-2xl bg-gradient-to-l from-indigo-100 to-pink-100 p-4"><h3 className="font-black text-slate-900">🌌 عوالم الانغماس</h3><p className="mt-1 text-sm leading-6 text-slate-700">أكمل المهمة، ابنِ ثقة الشخصية، واجمع النجوم من خلال الرد باللغة الإنجليزية.</p></header>
-      <div className="grid gap-3 sm:grid-cols-2">{roleplays.map((dialogue) => {
-        const source = roleplaySource(dialogue);
-        return <button key={dialogue.id} type="button" onClick={() => onSelect(dialogue.id)} className="overflow-hidden rounded-2xl border border-slate-200 bg-white text-right transition hover:border-pink-300 hover:shadow-sm">
-          <div className="flex items-center gap-4 p-5" style={{ background: source?.g ?? source?.c ?? '#f1eafe' }}><span className="text-5xl">{source?.e ?? '🌌'}</span><div className="min-w-0"><p className="text-xs font-bold text-slate-600">{source?.d ?? dialogue.level}</p><h3 className="mt-1 font-black text-slate-900">{source?.t ?? dialogue.title}</h3></div></div>
-          <div className="flex items-center justify-between p-4 text-xs text-slate-500"><span>{source?.T.length ?? 0} أسئلة · {dialogue.level}</span><span>{pausedChats[dialogue.id] ? '⏸ استكمال' : '▶ ابدأ المهمة'} · {'⭐'.repeat(typeof earnedStars[dialogue.id] === 'number' ? Math.max(0, Math.min(3, earnedStars[dialogue.id] as number)) : 0)}</span></div>
-        </button>;
-      })}</div>
-      {roleplays.length === 0 && <EmptyState title="عوالم الانغماس غير متاحة" description="لم يتم العثور على حوارات تفاعلية ذات بيانات مصدر مكتملة." />}
     </>}
   </section>;
 }
