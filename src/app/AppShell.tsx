@@ -167,7 +167,9 @@ function tabForRoute(route: string): PrimaryTab {
 function CurrentScreen() {
   const { location, navigate } = useRouter();
   const { result, status } = useContent();
-  const { passwordRecovery } = useAuth();
+  const { passwordRecovery, user } = useAuth();
+  const lessonProgressKey = user?.id ? `${PROGRESS_KEY}.user.${user.id}` : PROGRESS_KEY;
+  const lessonProgress = readProgress(lessonProgressKey);
   const [profile, setProfile] = useState<V51Profile>(() => readV51Profile());
   const [activeTab, setActiveTab] = useState<PrimaryTab>(() => tabForRoute(location.name));
   const [booting, setBooting] = useState(true);
@@ -229,7 +231,7 @@ function CurrentScreen() {
           {location.name === 'account' ? <AuthPage onBack={() => navigate('home')} />
             : location.name === 'tutor' ? <AiTutorPage onBack={() => navigate('home')} />
             : isFeatureRoute && result ? (
-              <FeatureWorkspace route={location.name as FeatureRoute} params={location.params} registry={result.registry} lessonProgress={progress}
+              <FeatureWorkspace route={location.name as FeatureRoute} params={location.params} registry={result.registry} lessonProgress={lessonProgress}
                 onNavigate={(route, params) => navigate(route, params)} />
             ) : <ContentBrowser />}
         </Suspense>
