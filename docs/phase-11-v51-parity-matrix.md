@@ -4,7 +4,7 @@
 
 - Sole approved behavioral and visual reference: `public/Lingivo-v51.html`.
 - Reference Git blob at the inspected Phase 11 head: `ba988599b094d9c22c65daeed22fd15316a1e312` (993,674 characters; 5,024 lines).
-- Inspected Phase 11 head for this follow-up: `5b9f30838e3ef8b8084b51e647b57a0c36552c80`.
+- Inspected Phase 11 head for this release acceleration checkpoint: `eb63eb977e5498011c5db76693023fc0086f3ba4`. Some detailed row notes below describe earlier inspection snapshots and must not be treated as fresh verification of this head.
 - This document records a source/code inspection baseline. It is not a claim of pixel parity, browser acceptance, or completed implementation.
 - Do not modify the approved HTML reference to make the React implementation appear to pass.
 - Do not invent source content. In particular, extracted story records do not contain source-backed quiz arrays; story quizzes stay blocked until approved content is supplied.
