@@ -51,6 +51,9 @@
     "arabicTitle": "نقاش أكاديمي",
     "topicIndex": 1,
     "topic": "Workplace Interactions",
+    "topicEmoji": "👔",
+    "topicColor": "#f5a800",
+    "topicBackground": "#fdeccf",
     "sourceData": "p47|An Academic Discussion|نقاش أكاديمي|🎓|C1|1|Professor|👨‍🎓|How would you defend your thesis?=كيف تدافع عن أطروحتك؟|It rests on the premise that environment shapes behaviour.=تقوم على أن البيئة تشكل السلوك.|Is that not an oversimplification?=أليس هذا تبسيطًا مفرطًا؟|To a degree, which is why I address the exceptions.=إلى حد ما، ولذلك أتناول الاستثناءات.|And what are the limitations?=وما أوجه القصور؟|The sample was small, so the findings are tentative.=العينة صغيرة، فالنتائج أولية."
   }
 }

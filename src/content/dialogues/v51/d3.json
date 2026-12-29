@@ -38,6 +38,9 @@
     "emoji": "🧑",
     "topicIndex": 0,
     "topic": "Everyday Interactions",
+    "topicEmoji": "😄",
+    "topicColor": "#00d68f",
+    "topicBackground": "#cdf7e9",
     "sourceData": {
       "id": "d3",
       "t": "Do you have an English name?",

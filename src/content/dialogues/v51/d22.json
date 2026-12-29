@@ -62,6 +62,9 @@
     "emoji": "🎧",
     "topicIndex": 2,
     "topic": "Shopping",
+    "topicEmoji": "🛍️",
+    "topicColor": "#e8369f",
+    "topicBackground": "#fadff0",
     "sourceData": [
       "d22",
       "Complaining About a Product",

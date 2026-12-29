@@ -38,6 +38,9 @@
     "emoji": "🚕",
     "topicIndex": 9,
     "topic": "Phone Calls",
+    "topicEmoji": "☎️",
+    "topicColor": "#00d68f",
+    "topicBackground": "#cdf7e9",
     "sourceData": {
       "id": "d2",
       "t": "A call from your driver",

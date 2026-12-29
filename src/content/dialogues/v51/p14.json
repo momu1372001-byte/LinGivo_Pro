@@ -51,6 +51,9 @@
     "arabicTitle": "شراء الملابس",
     "topicIndex": 2,
     "topic": "Shopping",
+    "topicEmoji": "🛍️",
+    "topicColor": "#e8369f",
+    "topicBackground": "#fadff0",
     "sourceData": "p14|Buying Clothes|شراء الملابس|👕|A2|2|Shop Assistant|🛍️|Can I help you?=هل يمكنني مساعدتك؟|Yes, I am looking for a blue jacket.=نعم، أبحث عن جاكيت أزرق.|What size are you?=ما مقاسك؟|I am medium. Can I try it on?=مقاسي وسط. هل يمكنني تجربته؟|Of course. The fitting room is over there.=بالطبع. غرفة القياس هناك.|It fits well. How much is it?=مناسب تمامًا. بكم هو؟"
   }
 }

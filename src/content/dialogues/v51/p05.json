@@ -51,6 +51,9 @@
     "arabicTitle": "الأرقام والهاتف",
     "topicIndex": 9,
     "topic": "Phone Calls",
+    "topicEmoji": "☎️",
+    "topicColor": "#00d68f",
+    "topicBackground": "#cdf7e9",
     "sourceData": "p05|Numbers and Phone|الأرقام والهاتف|🔢|A1|9|Friend|🙂|What is your phone number?=ما رقم هاتفك؟|It is zero one two, three four five.=إنه صفر واحد اثنان، ثلاثة أربعة خمسة.|Can you say it again, please?=هل يمكنك إعادته من فضلك؟|Zero one two, three four five.=صفر واحد اثنان، ثلاثة أربعة خمسة.|How many brothers do you have?=كم أخًا لديك؟|I have three brothers.=لدي ثلاثة إخوة."
   }
 }

@@ -50,6 +50,9 @@
     "emoji": "🕒",
     "topicIndex": 0,
     "topic": "Everyday Interactions",
+    "topicEmoji": "😄",
+    "topicColor": "#00d68f",
+    "topicBackground": "#cdf7e9",
     "sourceData": [
       "d14",
       "Asking the Time",

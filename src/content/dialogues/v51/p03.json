@@ -51,6 +51,9 @@
     "arabicTitle": "من فضلك وشكرًا",
     "topicIndex": 0,
     "topic": "Everyday Interactions",
+    "topicEmoji": "😄",
+    "topicColor": "#00d68f",
+    "topicBackground": "#cdf7e9",
     "sourceData": "p03|Please and Thank You|من فضلك وشكرًا|🙏|A1|0|Waiter|🧑‍🍳|Excuse me, can I have some water, please?=عفوًا، هل يمكنني الحصول على ماء من فضلك؟|Sure! Here you are.=بالتأكيد! تفضل.|Thank you very much.=شكرًا جزيلًا.|You are welcome.=عفوًا، لا شكر على واجب.|Sorry, I did not hear you.=آسف، لم أسمعك.|No problem. I will say it again.=لا مشكلة. سأعيدها."
   }
 }

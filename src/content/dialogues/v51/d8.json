@@ -62,6 +62,9 @@
     "emoji": "🏨",
     "topicIndex": 5,
     "topic": "Travel",
+    "topicEmoji": "✈️",
+    "topicColor": "#e8369f",
+    "topicBackground": "#fadff0",
     "sourceData": {
       "id": "d8",
       "t": "Checking in at the hotel",

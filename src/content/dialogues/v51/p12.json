@@ -51,6 +51,9 @@
     "arabicTitle": "ماذا تعمل؟",
     "topicIndex": 1,
     "topic": "Workplace Interactions",
+    "topicEmoji": "👔",
+    "topicColor": "#f5a800",
+    "topicBackground": "#fdeccf",
     "sourceData": "p12|What Do You Do?|ماذا تعمل؟|💼|A2|1|New Colleague|🧑‍💼|What do you do for a living?=ماذا تعمل؟|I am an engineer. I work in a small company.=أنا مهندس. أعمل في شركة صغيرة.|Do you like your job?=هل تحب عملك؟|Yes, but I work long hours.=نعم، لكنني أعمل ساعات طويلة.|What time do you start work?=متى تبدأ العمل؟|I start at eight and finish at four.=أبدأ في الثامنة وأنتهي في الرابعة."
   }
 }

@@ -51,6 +51,9 @@
     "arabicTitle": "السؤال عن الاتجاهات",
     "topicIndex": 4,
     "topic": "Transport",
+    "topicEmoji": "🚦",
+    "topicColor": "#f5a800",
+    "topicBackground": "#fdeccf",
     "sourceData": "p15|Asking for Directions|السؤال عن الاتجاهات|🧭|A2|4|Passer-by|🚶|Excuse me, how do I get to the train station?=عفوًا، كيف أصل إلى محطة القطار؟|Go straight and turn left at the traffic light.=امشِ مباشرة ثم انعطف يسارًا عند الإشارة.|Is it far from here?=هل هي بعيدة من هنا؟|No, it is about ten minutes on foot.=لا، تبعد نحو عشر دقائق سيرًا.|Is there a bus?=هل توجد حافلة؟|Yes, take bus number twelve from the corner.=نعم، استقل الحافلة رقم اثنتي عشرة من الزاوية."
   }
 }

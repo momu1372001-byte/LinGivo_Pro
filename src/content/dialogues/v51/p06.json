@@ -51,6 +51,9 @@
     "arabicTitle": "عائلتي",
     "topicIndex": 7,
     "topic": "Home Life",
+    "topicEmoji": "🛏️",
+    "topicColor": "#ff6a1a",
+    "topicBackground": "#fde0cf",
     "sourceData": "p06|My Family|عائلتي|👨‍👩‍👧|A1|7|Friend|🙂|Who is this in the picture?=من هذا في الصورة؟|This is my mother, and this is my father.=هذه أمي وهذا أبي.|Do you have sisters?=هل لديك أخوات؟|Yes, I have two sisters.=نعم، لدي أختان.|What are their names?=ما أسماؤهما؟|Their names are Mona and Huda.=اسمهما منى وهدى."
   }
 }

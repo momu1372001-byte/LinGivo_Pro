@@ -50,6 +50,9 @@
     "emoji": "🎫",
     "topicIndex": 4,
     "topic": "Transport",
+    "topicEmoji": "🚦",
+    "topicColor": "#f5a800",
+    "topicBackground": "#fdeccf",
     "sourceData": {
       "id": "d4",
       "t": "Buying a ticket",

@@ -51,6 +51,9 @@
     "arabicTitle": "إدارة اجتماع",
     "topicIndex": 1,
     "topic": "Workplace Interactions",
+    "topicEmoji": "👔",
+    "topicColor": "#f5a800",
+    "topicBackground": "#fdeccf",
     "sourceData": "p43|Chairing a Meeting|إدارة اجتماع|🗂️|C1|1|Team Member|🧑|Shall we get the ball rolling?=هل نبدأ؟|Certainly. The main item today is next year's budget.=بالتأكيد. البند الرئيسي ميزانية العام القادم.|May I raise a related issue?=هل أطرح مسألة ذات صلة؟|Could we park that and come back to it later?=هل نؤجلها ونعود إليها لاحقًا؟|Fine by me.=لا مانع لدي.|Then let us move on to the figures.=إذن لننتقل إلى الأرقام."
   }
 }

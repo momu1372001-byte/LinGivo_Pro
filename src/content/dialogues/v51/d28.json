@@ -62,6 +62,9 @@
     "emoji": "🎙️",
     "topicIndex": 1,
     "topic": "Workplace Interactions",
+    "topicEmoji": "👔",
+    "topicColor": "#f5a800",
+    "topicBackground": "#fdeccf",
     "sourceData": [
       "d28",
       "Giving an Opinion in a Debate",

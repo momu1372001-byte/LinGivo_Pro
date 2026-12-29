@@ -62,6 +62,9 @@
     "emoji": "🎬",
     "topicIndex": 8,
     "topic": "Leisure & Entertainment",
+    "topicEmoji": "🎮",
+    "topicColor": "#f5a800",
+    "topicBackground": "#fdeccf",
     "sourceData": [
       "d26",
       "Talking About a Movie",

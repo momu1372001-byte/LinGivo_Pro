@@ -51,6 +51,9 @@
     "arabicTitle": "تحليل حجة",
     "topicIndex": 8,
     "topic": "Leisure & Entertainment",
+    "topicEmoji": "🎮",
+    "topicColor": "#f5a800",
+    "topicBackground": "#fdeccf",
     "sourceData": "p39|Analyzing an Argument|تحليل حجة|🔍|C1|8|Professor|🧑‍🏫|What is the main weakness in the author's argument?=ما نقطة الضعف الرئيسية في حجة المؤلفة؟|She relies heavily on anecdotes rather than solid evidence.=تعتمد كثيرًا على الحكايات بدل الأدلة القوية.|Could her conclusions still be valid?=هل يمكن أن تظل استنتاجاتها صحيحة؟|Possibly, but the reasoning would need stronger support to be convincing.=ربما، لكن المنطق يحتاج دعمًا أقوى ليكون مقنعًا.|How would you strengthen it?=كيف ستقوّيها؟|By including comparative data and addressing potential counterarguments.=بإضافة بيانات مقارنة ومعالجة الحجج المضادة المحتملة."
   }
 }

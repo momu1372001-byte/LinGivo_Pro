@@ -62,6 +62,9 @@
     "emoji": "📞",
     "topicIndex": 3,
     "topic": "Ordering Food",
+    "topicEmoji": "🍽️",
+    "topicColor": "#00d68f",
+    "topicBackground": "#cdf7e9",
     "sourceData": [
       "d19",
       "Booking a Table",

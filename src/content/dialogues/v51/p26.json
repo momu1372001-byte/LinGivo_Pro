@@ -51,6 +51,9 @@
     "arabicTitle": "سرد قصة",
     "topicIndex": 8,
     "topic": "Leisure & Entertainment",
+    "topicEmoji": "🎮",
+    "topicColor": "#f5a800",
+    "topicBackground": "#fdeccf",
     "sourceData": "p26|Telling a Story|سرد قصة|📖|B1|8|Friend|🙂|You will not believe what happened to me yesterday.=لن تصدّق ما حدث لي أمس.|What happened? Tell me everything.=ماذا حدث؟ أخبرني بكل شيء.|I was walking home when I saw my old teacher.=كنت أمشي إلى البيت حين رأيت معلمي القديم.|Did she recognize you?=هل عرفتك؟|Yes, and she was surprised because I was wearing a suit.=نعم، وقد تفاجأت لأنني كنت أرتدي بدلة.|That is a lovely story.=إنها قصة جميلة."
   }
 }

@@ -51,6 +51,9 @@
     "arabicTitle": "التواصل وقت الأزمات",
     "topicIndex": 1,
     "topic": "Workplace Interactions",
+    "topicEmoji": "👔",
+    "topicColor": "#f5a800",
+    "topicBackground": "#fdeccf",
     "sourceData": "p50|Crisis Communication|التواصل وقت الأزمات|🚨|C1|1|Journalist|🎙️|Can you confirm that customer data was exposed?=هل تؤكد تسرب بيانات العملاء؟|We are investigating and will share verified facts.=نحقق وسنشارك الحقائق المؤكدة.|Why were users not informed sooner?=لماذا لم يبلغ المستخدمون أبكر؟|In hindsight, we should have acted more swiftly.=بأثر رجعي، كان علينا التحرك أسرع.|What assurances can you offer?=ما الضمانات التي تقدمونها؟|An independent audit is already under way.=بدأ بالفعل تدقيق مستقل."
   }
 }

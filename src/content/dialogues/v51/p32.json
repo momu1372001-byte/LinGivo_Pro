@@ -51,6 +51,9 @@
     "arabicTitle": "نقل ما قيل",
     "topicIndex": 1,
     "topic": "Workplace Interactions",
+    "topicEmoji": "👔",
+    "topicColor": "#f5a800",
+    "topicBackground": "#fdeccf",
     "sourceData": "p32|Reporting What Was Said|نقل ما قيل|🗣️|B2|1|Colleague|🧑‍💼|What did the manager say in the meeting?=ماذا قال المدير في الاجتماع؟|He said that the deadline had been moved to next week.=قال إن الموعد النهائي نُقل إلى الأسبوع القادم.|Did he explain why?=هل شرح السبب؟|He mentioned that the client had asked for extra features.=ذكر أن العميل طلب ميزات إضافية.|Did he say anything about the budget?=هل قال شيئًا عن الميزانية؟|He told us that it would increase slightly.=أخبرنا أنها ستزداد قليلًا."
   }
 }

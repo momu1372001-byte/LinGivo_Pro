@@ -51,6 +51,9 @@
     "arabicTitle": "حجز موعد",
     "topicIndex": 9,
     "topic": "Phone Calls",
+    "topicEmoji": "☎️",
+    "topicColor": "#00d68f",
+    "topicBackground": "#cdf7e9",
     "sourceData": "p20|Booking an Appointment|حجز موعد|☎️|A2|9|Receptionist|🛎️|Hello, I would like to make an appointment, please.=مرحبًا، أودّ حجز موعد من فضلك.|Certainly. What day suits you?=بالتأكيد. أي يوم يناسبك؟|Is Thursday morning possible?=هل صباح الخميس ممكن؟|Let me check. Yes, ten o'clock is free.=دعني أتحقق. نعم، العاشرة متاحة.|Could you give me your name and number?=هل يمكنك إعطائي اسمك ورقمك؟|Of course. It is Omar Hassan.=بالطبع. إنه عمر حسن."
   }
 }

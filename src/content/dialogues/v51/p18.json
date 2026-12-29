@@ -51,6 +51,9 @@
     "arabicTitle": "عطلتي الماضية",
     "topicIndex": 5,
     "topic": "Travel",
+    "topicEmoji": "✈️",
+    "topicColor": "#e8369f",
+    "topicBackground": "#fadff0",
     "sourceData": "p18|My Last Holiday|عطلتي الماضية|🏖️|A2|5|Friend|🙂|Where did you go on your last holiday?=أين ذهبت في عطلتك الأخيرة؟|I went to Alexandria with my family.=ذهبت إلى الإسكندرية مع عائلتي.|How was the trip?=كيف كانت الرحلة؟|It was wonderful. We swam every day.=كانت رائعة. سبحنا كل يوم.|Did you take many photos?=هل التقطت صورًا كثيرة؟|Yes, I took more than two hundred.=نعم، التقطت أكثر من مئتين."
   }
 }

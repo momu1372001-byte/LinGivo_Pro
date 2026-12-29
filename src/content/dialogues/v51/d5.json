@@ -50,6 +50,9 @@
     "emoji": "🩺",
     "topicIndex": 6,
     "topic": "Health & Sickness",
+    "topicEmoji": "❤️",
+    "topicColor": "#8a55d9",
+    "topicBackground": "#e6dcf8",
     "sourceData": {
       "id": "d5",
       "t": "At the doctor",

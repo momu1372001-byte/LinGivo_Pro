@@ -51,6 +51,9 @@
     "arabicTitle": "أين المكان؟",
     "topicIndex": 4,
     "topic": "Transport",
+    "topicEmoji": "🚦",
+    "topicColor": "#f5a800",
+    "topicBackground": "#fdeccf",
     "sourceData": "p10|Where Is It?|أين المكان؟|📍|A1|4|Local|🧭|Excuse me, where is the bathroom?=عفوًا، أين دورة المياه؟|It is next to the door.=بجانب الباب.|Is the bank near here?=هل البنك قريب من هنا؟|Yes, it is on the left.=نعم، إنه على اليسار.|Is it far?=هل هو بعيد؟|No, it is only two minutes away.=لا، يبعد دقيقتين فقط."
   }
 }

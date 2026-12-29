@@ -51,6 +51,9 @@
     "arabicTitle": "من أين أنت؟",
     "topicIndex": 0,
     "topic": "Everyday Interactions",
+    "topicEmoji": "😄",
+    "topicColor": "#00d68f",
+    "topicBackground": "#cdf7e9",
     "sourceData": "p04|Where Are You From?|من أين أنت؟|🌍|A1|0|Carlos|🧑|Where are you from?=من أين أنت؟|I am from Egypt. And you?=أنا من مصر. وأنت؟|I am from Spain.=أنا من إسبانيا.|Do you speak English?=هل تتحدث الإنجليزية؟|Yes, a little. I am learning.=نعم، قليلًا. أنا أتعلّم.|That is great! Keep going.=هذا رائع! واصل."
   }
 }

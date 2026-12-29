@@ -62,6 +62,9 @@
     "emoji": "🏢",
     "topicIndex": 7,
     "topic": "Home Life",
+    "topicEmoji": "🛏️",
+    "topicColor": "#ff6a1a",
+    "topicBackground": "#fde0cf",
     "sourceData": [
       "d23",
       "Renting an Apartment",

@@ -51,6 +51,9 @@
     "arabicTitle": "ما هذا؟",
     "topicIndex": 0,
     "topic": "Everyday Interactions",
+    "topicEmoji": "😄",
+    "topicColor": "#00d68f",
+    "topicBackground": "#cdf7e9",
     "sourceData": "p08|What Is This?|ما هذا؟|🎨|A1|0|Teacher|🧑‍🏫|What is this?=ما هذا؟|It is a book.=إنه كتاب.|What color is it?=ما لونه؟|It is red.=لونه أحمر.|Is that your bag?=هل تلك حقيبتك؟|Yes, it is my bag.=نعم، إنها حقيبتي."
   }
 }

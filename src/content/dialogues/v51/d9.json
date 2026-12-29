@@ -62,6 +62,9 @@
     "emoji": "📞",
     "topicIndex": 9,
     "topic": "Phone Calls",
+    "topicEmoji": "☎️",
+    "topicColor": "#00d68f",
+    "topicBackground": "#cdf7e9",
     "sourceData": {
       "id": "d9",
       "t": "A call with a friend",

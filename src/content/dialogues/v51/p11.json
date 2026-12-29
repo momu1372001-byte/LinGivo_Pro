@@ -51,6 +51,9 @@
     "arabicTitle": "بيتي",
     "topicIndex": 7,
     "topic": "Home Life",
+    "topicEmoji": "🛏️",
+    "topicColor": "#ff6a1a",
+    "topicBackground": "#fde0cf",
     "sourceData": "p11|My Home|بيتي|🏡|A2|7|Friend|🙂|Tell me about your new apartment.=حدّثني عن شقتك الجديدة.|It has two bedrooms and a small kitchen.=فيها غرفتا نوم ومطبخ صغير.|Is there a balcony?=هل يوجد شرفة؟|Yes, there is a big balcony with a nice view.=نعم، توجد شرفة كبيرة بإطلالة جميلة.|Are there any shops near it?=هل توجد محلات قريبة منها؟|Yes, there is a supermarket across the street.=نعم، يوجد سوبرماركت عبر الشارع."
   }
 }

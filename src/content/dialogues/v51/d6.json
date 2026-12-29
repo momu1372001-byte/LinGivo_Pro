@@ -50,6 +50,9 @@
     "emoji": "🍽️",
     "topicIndex": 3,
     "topic": "Ordering Food",
+    "topicEmoji": "🍽️",
+    "topicColor": "#00d68f",
+    "topicBackground": "#cdf7e9",
     "sourceData": {
       "id": "d6",
       "t": "At the restaurant",

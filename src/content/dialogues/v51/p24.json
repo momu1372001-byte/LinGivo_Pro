@@ -51,6 +51,9 @@
     "arabicTitle": "تقديم النصائح",
     "topicIndex": 6,
     "topic": "Health & Sickness",
+    "topicEmoji": "❤️",
+    "topicColor": "#8a55d9",
+    "topicBackground": "#e6dcf8",
     "sourceData": "p24|Giving Advice|تقديم النصائح|💡|B1|6|Friend|🙂|I cannot sleep well these days.=لا أستطيع النوم جيدًا هذه الأيام.|You should avoid coffee in the evening.=عليك تجنّب القهوة في المساء.|I already do. I think I am stressed about work.=أفعل ذلك أصلًا. أظن أنني متوتر بسبب العمل.|If I were you, I would take a short break.=لو كنت مكانك لأخذت استراحة قصيرة.|That is a good idea. Maybe I should go for walks.=فكرة جيدة. ربما عليّ أن أخرج للمشي.|Yes, and try to go to bed at the same time every night.=نعم، وحاول النوم في الوقت نفسه كل ليلة."
   }
 }

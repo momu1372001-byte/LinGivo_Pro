@@ -51,6 +51,9 @@
     "arabicTitle": "الطقس والفصول",
     "topicIndex": 0,
     "topic": "Everyday Interactions",
+    "topicEmoji": "😄",
+    "topicColor": "#00d68f",
+    "topicBackground": "#cdf7e9",
     "sourceData": "p13|Weather and Seasons|الطقس والفصول|⛅|A2|0|Neighbor|🧑|What is the weather like today?=كيف الطقس اليوم؟|It is cloudy and a little cold.=الجو غائم وبارد قليلًا.|Is it going to rain?=هل ستمطر؟|Yes, I think it will rain this afternoon.=نعم، أظن أنها ستمطر بعد الظهر.|Which season do you like best?=أي فصل تحب أكثر؟|I like spring because it is warm and green.=أحب الربيع لأنه دافئ وأخضر."
   }
 }

@@ -51,6 +51,9 @@
     "arabicTitle": "المقارنة بين الأشياء",
     "topicIndex": 2,
     "topic": "Shopping",
+    "topicEmoji": "🛍️",
+    "topicColor": "#e8369f",
+    "topicBackground": "#fadff0",
     "sourceData": "p17|Comparing Things|المقارنة بين الأشياء|⚖️|A2|2|Salesperson|🧑‍💼|Which phone is better?=أي هاتف أفضل؟|This one is faster, but that one is cheaper.=هذا أسرع، لكن ذاك أرخص.|Which one has a bigger screen?=أيهما شاشته أكبر؟|The black one has the biggest screen.=الأسود له أكبر شاشة.|Is it more expensive than the white one?=هل هو أغلى من الأبيض؟|Yes, but it is also more powerful.=نعم، لكنه أيضًا أقوى."
   }
 }

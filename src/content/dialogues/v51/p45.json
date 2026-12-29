@@ -51,6 +51,9 @@
     "arabicTitle": "تحليل البيانات",
     "topicIndex": 1,
     "topic": "Workplace Interactions",
+    "topicEmoji": "👔",
+    "topicColor": "#f5a800",
+    "topicBackground": "#fdeccf",
     "sourceData": "p45|Analysing Data|تحليل البيانات|📊|C1|1|Analyst|👩‍🔬|What do these figures suggest?=ماذا توحي هذه الأرقام؟|There is a marked upward trend since spring.=هناك اتجاه صاعد واضح منذ الربيع.|Could it simply be seasonal?=ألا يكون موسميًا فحسب؟|Possibly, but the pattern did not occur last year.=ربما، لكن النمط لم يحدث العام الماضي.|So we should not jump to conclusions.=إذن لا نتسرع في الاستنتاج.|Agreed, further research is warranted.=أوافق، الأمر يستدعي مزيدًا من البحث."
   }
 }

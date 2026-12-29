@@ -51,6 +51,9 @@
     "arabicTitle": "أشياء أحبها",
     "topicIndex": 3,
     "topic": "Ordering Food",
+    "topicEmoji": "🍽️",
+    "topicColor": "#00d68f",
+    "topicBackground": "#cdf7e9",
     "sourceData": "p09|Things I Like|أشياء أحبها|🍎|A1|3|Friend|🙂|Do you like pizza?=هل تحب البيتزا؟|Yes, I like it very much.=نعم، أحبها كثيرًا.|Do you like fish?=هل تحب السمك؟|No, I do not like fish.=لا، لا أحب السمك.|What is your favorite drink?=ما مشروبك المفضل؟|My favorite drink is orange juice.=مشروبي المفضل عصير البرتقال."
   }
 }

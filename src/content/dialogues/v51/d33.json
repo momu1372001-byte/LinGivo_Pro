@@ -50,6 +50,9 @@
     "emoji": "🏨",
     "topicIndex": 5,
     "topic": "Travel",
+    "topicEmoji": "✈️",
+    "topicColor": "#e8369f",
+    "topicBackground": "#fadff0",
     "sourceData": [
       "d33",
       "A Problem at the Hotel",
