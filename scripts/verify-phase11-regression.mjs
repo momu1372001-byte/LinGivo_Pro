@@ -61,6 +61,15 @@ assert.match(workspace, /const unsupported = new Set\(\['cw3', 'sp10', 'tm60'\]\
   'Achievements without runtime tracking must remain explicitly unverified');
 assert.match(workspace, /function readHe1\(\)/,
   'Progress and rewards must share the existing v51 local state record');
+assert.match(workspace, /function SourceLessonPracticeView\(\{ lesson, onBack \}/,
+  'Unit practice must have a dedicated source-backed exercise view');
+assert.match(workspace, /step\.type === 'exercises' \|\| step\.type === 'review'/,
+  'Unit practice must consume only exercise and review rows already present in lesson JSON');
+assert.match(workspace, /unitPractice && scopedLesson \? <SourceLessonPracticeView/,
+  'The learning path practice node must open its selected lesson exercises');
+assert.match(workspace, /unitReview && scopedLesson \? <PracticeView/,
+  'The learning path review node must open spaced review for that lesson vocabulary');
+
 const appShell = readFileSync(join(root, 'src/app/AppShell.tsx'), 'utf8');
 assert.match(appShell, /lessonProgress=\{progress\}/,
   'The progress page must receive the same synchronized lesson results used by the lesson browser');
