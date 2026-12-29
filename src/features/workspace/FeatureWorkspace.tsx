@@ -844,6 +844,19 @@ function DialogueView({ dialogues, vocabulary, selectedId, onSelect }: { dialogu
     ? savedState.chp as Record<string, unknown> : {};
   const earnedStars = savedState.cs && typeof savedState.cs === 'object' && !Array.isArray(savedState.cs)
     ? savedState.cs as Record<string, unknown> : {};
+  const favoriteIds = Array.isArray(savedState.favD) ? savedState.favD.filter((item): item is string => typeof item === 'string') : [];
+  const favoriteDialogues = orderedRegular.filter((dialogue) => favoriteIds.includes(dialogue.id));
+  const pausedEntries = Object.keys(pausedChats).map((key) => {
+    const lessonChat = key.startsWith('L_');
+    const id = lessonChat ? key.slice(2) : key;
+    const dialogue = dialogues.find((item) => item.id === id);
+    return dialogue ? { key, dialogue, lessonChat } : null;
+  }).filter((item): item is { key: string; dialogue: DialogueContent; lessonChat: boolean } => item !== null);
+  const learnedKeys = Array.isArray(savedState.learned) ? savedState.learned.filter((item): item is string => typeof item === 'string') : [];
+  const learnedWords = vocabulary.flatMap((pack) => pack.words).filter((word) => {
+    const sourceKey = typeof word.metadata?.sourceKey === 'string' ? word.metadata.sourceKey : word.id;
+    return learnedKeys.includes(sourceKey);
+  });
   return <section className="space-y-4" dir="rtl">
     <div className="grid grid-cols-3 gap-1 rounded-2xl bg-slate-100 p-1">
       <button type="button" onClick={() => setSection('lessons')} className={section === 'lessons' ? 'rounded-xl bg-white px-2 py-3 text-xs font-bold text-indigo-700 shadow-sm' : 'rounded-xl px-2 py-3 text-xs font-semibold text-slate-600'}>الدروس</button>
