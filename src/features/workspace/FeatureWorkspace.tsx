@@ -590,6 +590,7 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
   const [quizIndex, setQuizIndex] = useState(0);
   const [quizOptions, setQuizOptions] = useState<string[]>([]);
   const [quizWrong, setQuizWrong] = useState(false);
+  const [quizSelected, setQuizSelected] = useState<string | null>(null);
   const [quizAnswered, setQuizAnswered] = useState(false);
   const [quizFirstTry, setQuizFirstTry] = useState(0);
   const [quizDone, setQuizDone] = useState(false);
@@ -630,7 +631,7 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
     else if (step === 2) { setLineIndex(0); setView('audio'); }
     else if (step === 3) setView('chat');
     else {
-      setQuizIndex(0); setQuizOptions(makeQuizOptions(0)); setQuizWrong(false);
+      setQuizIndex(0); setQuizOptions(makeQuizOptions(0)); setQuizWrong(false); setQuizSelected(null);
       setQuizAnswered(false); setQuizFirstTry(0); setQuizDone(false); setView('quiz');
     }
   };
@@ -659,6 +660,7 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
   const answerQuiz = (answer: string) => {
     if (quizAnswered || quizDone) return;
     const correct = dialogue.lines[quizIndex * 2 + 1]?.english;
+    setQuizSelected(answer);
     if (answer === correct) {
       setQuizAnswered(true);
       if (!quizWrong) setQuizFirstTry((value) => value + 1);
@@ -678,6 +680,7 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
     setQuizIndex(nextIndex);
     setQuizOptions(makeQuizOptions(nextIndex));
     setQuizWrong(false);
+    setQuizSelected(null);
     setQuizAnswered(false);
   };
 
@@ -740,7 +743,7 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
       <div className="rounded-2xl bg-white p-5"><p className="text-xs text-indigo-600">اختر الرد المناسب</p><p dir="ltr" className="mt-2 text-left text-lg font-bold">{dialogue.lines[quizIndex * 2]?.english}</p><p className="mt-2 text-sm text-slate-500">{dialogue.lines[quizIndex * 2]?.translation}</p></div>
       <div className="space-y-2">{quizOptions.map((option, index) => {
         const correct = option === dialogue.lines[quizIndex * 2 + 1]?.english;
-        const style = quizAnswered && correct ? 'border-emerald-400 bg-emerald-50 text-emerald-900' : quizWrong && !correct ? 'border-rose-200 bg-rose-50 text-rose-900' : 'border-slate-200 bg-white text-slate-800';
+        const style = quizAnswered && correct ? 'border-emerald-400 bg-emerald-50 text-emerald-900' : quizWrong && quizSelected === option && !correct ? 'border-rose-300 bg-rose-50 text-rose-900' : 'border-slate-200 bg-white text-slate-800';
         return <button key={index} type="button" disabled={quizAnswered} onClick={() => answerQuiz(option)} className={'w-full rounded-xl border p-4 text-left text-sm font-semibold transition ' + style} dir="ltr">{option}</button>;
       })}</div>
       {quizWrong && !quizAnswered && <p className="text-sm text-rose-700">حاول مرة أخرى.</p>}
