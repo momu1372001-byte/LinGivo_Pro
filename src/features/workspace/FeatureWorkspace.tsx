@@ -486,6 +486,267 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   </section>;
 }
 
+function sourceLessonWorld(dialogue: DialogueContent): RoleplaySource {
+  const meta = dialogue.metadata ?? {};
+  const lines = dialogue.lines;
+  const turns: RoleplayTurn[] = [];
+  for (let index = 0; index + 1 < lines.length; index += 2) {
+    const answer = lines[index + 1];
+    const keywords = (answer.english.toLowerCase().match(/[a-z]{4,}/g) ?? []).join('|');
+    turns.push([
+      lines[index].english, lines[index].translation ?? '',
+      [[answer.english, answer.translation ?? '']],
+      keywords ? [[keywords, 'Perfect!']] : [],
+    ]);
+  }
+  const lastLine = lines.length % 2 === 1 ? lines[lines.length - 1] : undefined;
+  const color = typeof meta.topicBackground === 'string' ? meta.topicBackground : '#e3d6ff';
+  return {
+    n: lines[0]?.speaker ?? 'Partner',
+    e: typeof meta.speakerEmoji === 'string' ? meta.speakerEmoji : '🙂',
+    p: 0.95,
+    t: dialogue.title,
+    d: 'درس تفاعلي',
+    c: color,
+    ms: 'أكمل الموقف: ' + dialogue.title,
+    g: 'linear-gradient(' + color + ',#fff)',
+    sc: [typeof meta.emoji === 'string' ? meta.emoji : '💬', '💬', '✨'],
+    end: lastLine ? [lastLine.english, lastLine.translation ?? ''] : ['Great job! You completed the lesson.', 'أحسنت! أكملت الدرس.'],
+    T: turns,
+  };
+}
+
+function updateLessonProgress(id: string, target: number) {
+  const state = readHe1();
+  const old = state.lp && typeof state.lp === 'object' && !Array.isArray(state.lp) ? state.lp as Record<string, unknown> : {};
+  const current = typeof old[id] === 'number' ? old[id] as number : 0;
+  if (target <= current) return;
+  const next = {
+    ...state,
+    lp: { ...old, [id]: target },
+    xp: (typeof state.xp === 'number' ? state.xp : 0) + 10,
+    today: (typeof state.today === 'number' ? state.today : 0) + 10,
+  };
+  try { localStorage.setItem('he1', JSON.stringify(next)); } catch { /* The lesson remains usable without persistence. */ }
+}
+function addLessonCoins(amount: number) {
+  const state = readHe1();
+  try { localStorage.setItem('he1', JSON.stringify({ ...state, coins: (typeof state.coins === 'number' ? state.coins : 0) + amount })); }
+  catch { /* Keep the current lesson available if storage is unavailable. */ }
+}
+function shuffleLessonChoices(values: string[]) {
+  const items = [...values];
+  for (let index = items.length - 1; index > 0; index--) {
+    const target = Math.floor(Math.random() * (index + 1));
+    [items[index], items[target]] = [items[target], items[index]];
+  }
+  return items;
+}
+
+function ImmersionLessonView({ dialogue, dialogues, onBack }: {
+  dialogue: DialogueContent; dialogues: DialogueContent[]; onBack: () => void;
+}) {
+  type LessonView = 'detail' | 'video' | 'phrases' | 'audio' | 'chat' | 'quiz';
+  const [view, setView] = useState<LessonView>('detail');
+  const [lineIndex, setLineIndex] = useState(0);
+  const [quizIndex, setQuizIndex] = useState(0);
+  const [quizOptions, setQuizOptions] = useState<string[]>([]);
+  const [quizWrong, setQuizWrong] = useState(false);
+  const [quizAnswered, setQuizAnswered] = useState(false);
+  const [quizFirstTry, setQuizFirstTry] = useState(0);
+  const [quizDone, setQuizDone] = useState(false);
+  const [, refresh] = useState(0);
+  const meta = dialogue.metadata ?? {};
+  const state = readHe1();
+  const progressMap = state.lp && typeof state.lp === 'object' && !Array.isArray(state.lp) ? state.lp as Record<string, unknown> : {};
+  const progress = typeof progressMap[dialogue.id] === 'number' ? progressMap[dialogue.id] as number : 0;
+  const favoriteList = Array.isArray(state.favD) ? state.favD.filter((item): item is string => typeof item === 'string') : [];
+  const favorites = favoriteList.includes(dialogue.id);
+  const ratingMap = state.lr && typeof state.lr === 'object' && !Array.isArray(state.lr) ? state.lr as Record<string, unknown> : {};
+  const rating = typeof ratingMap[dialogue.id] === 'number' ? ratingMap[dialogue.id] as number : 0;
+  const masteryMap = state.dm && typeof state.dm === 'object' && !Array.isArray(state.dm) ? state.dm as Record<string, unknown> : {};
+  const bestStars = typeof masteryMap[dialogue.id] === 'number' ? Math.max(0, Math.min(3, masteryMap[dialogue.id] as number)) : 0;
+  const pausedMap = state.chp && typeof state.chp === 'object' && !Array.isArray(state.chp) ? state.chp as Record<string, unknown> : {};
+  const paused = !!pausedMap['L_' + dialogue.id];
+  const topicTitle = typeof meta.topic === 'string' ? meta.topic : 'محادثة تعليمية';
+  const topicEmoji = typeof meta.topicEmoji === 'string' ? meta.topicEmoji : '💬';
+  const topicColor = typeof meta.topicColor === 'string' ? meta.topicColor : '#6366f1';
+  const topicBackground = typeof meta.topicBackground === 'string' ? meta.topicBackground : '#eef2ff';
+  const speaker = dialogue.lines[0]?.speaker ?? 'Partner';
+  const speakerEmoji = typeof meta.speakerEmoji === 'string' ? meta.speakerEmoji : '🙂';
+  const userAvatar = typeof state.av === 'string' ? state.av : '🙂';
+  const phrases = dialogue.lines.filter((_, index) => index % 2 === 1).slice(0, 6);
+  const totalQuizQuestions = Math.floor(dialogue.lines.length / 2);
+  const makeQuizOptions = (index: number) => {
+    const correct = dialogue.lines[index * 2 + 1]?.english;
+    if (!correct) return [];
+    const distractors = dialogues.filter((item) => item.id !== dialogue.id)
+      .flatMap((item) => item.lines.filter((_, line) => line % 2 === 1).map((line) => line.english))
+      .filter((text) => text !== correct);
+    const unique = [...new Set(distractors)];
+    return shuffleLessonChoices([correct, ...shuffleLessonChoices(unique).slice(0, 2)]);
+  };
+  const beginStep = (step: number) => {
+    if (progress < step) return;
+    if (step === 0) { setLineIndex(0); setView('video'); }
+    else if (step === 1) setView('phrases');
+    else if (step === 2) { setLineIndex(0); setView('audio'); }
+    else if (step === 3) setView('chat');
+    else {
+      setQuizIndex(0); setQuizOptions(makeQuizOptions(0)); setQuizWrong(false);
+      setQuizAnswered(false); setQuizFirstTry(0); setQuizDone(false); setView('quiz');
+    }
+  };
+  const toggleFavorite = () => {
+    const current = readHe1();
+    const list = Array.isArray(current.favD) ? current.favD.filter((item): item is string => typeof item === 'string') : [];
+    const next = list.includes(dialogue.id) ? list.filter((item) => item !== dialogue.id) : [...list, dialogue.id];
+    try { localStorage.setItem('he1', JSON.stringify({ ...current, favD: next })); } catch { /* optional */ }
+    refresh((value) => value + 1);
+  };
+  const setRating = (value: number) => {
+    const current = readHe1();
+    const ratings = current.lr && typeof current.lr === 'object' && !Array.isArray(current.lr) ? current.lr as Record<string, unknown> : {};
+    try { localStorage.setItem('he1', JSON.stringify({ ...current, lr: { ...ratings, [dialogue.id]: value } })); } catch { /* optional */ }
+    refresh((item) => item + 1);
+  };
+  const completeVideoOrAudio = () => {
+    updateLessonProgress(dialogue.id, view === 'video' ? 1 : 3);
+    setView('detail');
+  };
+  const nextLine = () => {
+    if (lineIndex + 1 >= dialogue.lines.length) { completeVideoOrAudio(); return; }
+    setLineIndex((value) => value + 1);
+  };
+  const previousLine = () => setLineIndex((value) => Math.max(0, value - 1));
+  const answerQuiz = (answer: string) => {
+    if (quizAnswered || quizDone) return;
+    const correct = dialogue.lines[quizIndex * 2 + 1]?.english;
+    if (answer === correct) {
+      setQuizAnswered(true);
+      if (!quizWrong) setQuizFirstTry((value) => value + 1);
+    } else {
+      setQuizWrong(true);
+    }
+  };
+  const advanceQuiz = () => {
+    if (!quizAnswered) return;
+    if (quizIndex + 1 >= totalQuizQuestions) {
+      updateLessonProgress(dialogue.id, 5);
+      addLessonCoins(5);
+      setQuizDone(true);
+      return;
+    }
+    const nextIndex = quizIndex + 1;
+    setQuizIndex(nextIndex);
+    setQuizOptions(makeQuizOptions(nextIndex));
+    setQuizWrong(false);
+    setQuizAnswered(false);
+  };
+
+  if (view === 'chat') {
+    const chatDialogue: DialogueContent = { ...dialogue, id: 'L_' + dialogue.id };
+    return <ImmersionRoleplayView key={chatDialogue.id} dialogue={chatDialogue} source={sourceLessonWorld(dialogue)} onBack={() => { setView('detail'); refresh((value) => value + 1); }} />;
+  }
+
+  if (view === 'video' || view === 'audio') {
+    const line = dialogue.lines[lineIndex];
+    const isCharacter = lineIndex % 2 === 0;
+    return <section className="space-y-4" dir="rtl">
+      <div className="flex items-center justify-between"><button type="button" onClick={() => setView('detail')} className="text-sm font-semibold text-indigo-700">← تفاصيل الدرس</button><span className="text-xs text-slate-500">{view === 'video' ? '🎬 شاهد المشهد' : '🎧 الدرس الصوتي'}</span></div>
+      <div className="h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-indigo-500" style={{ width: ((lineIndex + 1) / dialogue.lines.length * 100) + '%' }} /></div>
+      {view === 'video' ? <div className="rounded-3xl p-5" style={{ background: 'linear-gradient(135deg,' + topicBackground + ',#fff)' }}>
+        <div className="flex items-center justify-around py-4">
+          <div className="text-center"><div className="animate-bounce text-6xl">{isCharacter ? speakerEmoji : '🙂'}</div><p className="mt-2 text-xs font-bold">{isCharacter ? speaker : 'أنت'}</p></div>
+          <div className="text-2xl text-slate-300">↔</div>
+          <div className="text-center"><div className="text-6xl">{isCharacter ? userAvatar : speakerEmoji}</div><p className="mt-2 text-xs font-bold">{isCharacter ? 'أنت' : speaker}</p></div>
+        </div>
+        <div className="rounded-2xl bg-white p-5 shadow-sm">
+          <p className="text-xs text-indigo-600">{isCharacter ? speaker : 'أنت'} · {lineIndex + 1}/{dialogue.lines.length}</p>
+          <p dir="ltr" className="mt-2 text-left text-lg font-bold text-slate-900">{line.english}</p>
+          {line.translation && <p className="mt-2 text-sm leading-7 text-slate-600">{line.translation}</p>}
+          <div className="mt-3"><AudioActionButton text={line.english} audio={line.audio} options={{ language: 'en', dialect: 'US' }} /></div>
+        </div>
+      </div> : <div className="rounded-3xl border border-slate-200 bg-white p-6 text-center">
+        <div className="mx-auto mb-4 flex h-28 items-center justify-center gap-2 text-indigo-400">{Array.from({ length: 12 }, (_, index) => <span key={index} className="w-1.5 rounded-full bg-indigo-300" style={{ height: (18 + (index % 4) * 13) + 'px' }} />)}</div>
+        <p className="font-bold">المقطع الصوتي {lineIndex + 1} من {dialogue.lines.length}</p>
+        <p className="mt-1 text-xs text-slate-500">استمع إلى الجملة دون عرض نص الحوار.</p>
+        <div className="mt-4"><AudioActionButton text={line.english} audio={line.audio} options={{ language: 'en', dialect: 'US' }} /></div>
+      </div>}
+      <div className="flex items-center gap-3">
+        <button type="button" disabled={lineIndex === 0} onClick={previousLine} className="flex-1 rounded-xl bg-slate-100 px-4 py-3 font-bold disabled:opacity-40">السابق</button>
+        <button type="button" onClick={nextLine} className="flex-1 rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">{lineIndex + 1 >= dialogue.lines.length ? 'إكمال الخطوة ✓' : 'التالي ←'}</button>
+      </div>
+    </section>;
+  }
+
+  if (view === 'phrases') return <section className="space-y-4" dir="rtl">
+    <button type="button" onClick={() => setView('detail')} className="text-sm font-semibold text-indigo-700">← تفاصيل الدرس</button>
+    <header><h3 className="text-xl font-black">🔑 العبارات الأساسية</h3><p className="mt-1 text-sm text-slate-500">استوعب الردود التي ستحتاج إليها أثناء الحوار.</p></header>
+    {phrases.map((line, index) => <article key={line.id} className="rounded-2xl border border-slate-200 bg-white p-4">
+      <p className="text-xs text-indigo-600">عبارة {index + 1}</p><p dir="ltr" className="mt-1 text-left font-bold">{line.english}</p>
+      {line.translation && <p className="mt-2 text-sm text-slate-600">{line.translation}</p>}
+      <div className="mt-2"><AudioActionButton text={line.english} audio={line.audio} options={{ language: 'en', dialect: 'US' }} /></div>
+    </article>)}
+    <button type="button" onClick={() => { updateLessonProgress(dialogue.id, 2); setView('detail'); }} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">فهمت ✓</button>
+  </section>;
+
+  if (view === 'quiz') return <section className="space-y-4" dir="rtl">
+    <button type="button" onClick={() => setView('detail')} className="text-sm font-semibold text-indigo-700">← تفاصيل الدرس</button>
+    {quizDone ? <div className="rounded-3xl border border-emerald-200 bg-emerald-50 p-6 text-center">
+      <div className="text-5xl">🎉</div><h3 className="mt-3 text-xl font-black text-emerald-900">أنهيت التمرين!</h3>
+      <p className="mt-2 text-sm text-emerald-900">صحيحة من أول مرة: {quizFirstTry}/{totalQuizQuestions}</p><p className="mt-1 font-bold text-emerald-900">+5 🪙</p>
+      <button type="button" onClick={() => setView('detail')} className="mt-4 w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">إنهاء</button>
+    </div> : <>
+      <div className="flex items-center justify-between"><h3 className="text-xl font-black">✏️ حلّ التمرين</h3><span className="text-xs text-slate-500">{quizIndex + 1}/{totalQuizQuestions}</span></div>
+      <div className="h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-indigo-500" style={{ width: ((quizIndex + 1) / totalQuizQuestions * 100) + '%' }} /></div>
+      <div className="rounded-2xl bg-white p-5"><p className="text-xs text-indigo-600">اختر الرد المناسب</p><p dir="ltr" className="mt-2 text-left text-lg font-bold">{dialogue.lines[quizIndex * 2]?.english}</p><p className="mt-2 text-sm text-slate-500">{dialogue.lines[quizIndex * 2]?.translation}</p></div>
+      <div className="space-y-2">{quizOptions.map((option, index) => {
+        const correct = option === dialogue.lines[quizIndex * 2 + 1]?.english;
+        const style = quizAnswered && correct ? 'border-emerald-400 bg-emerald-50 text-emerald-900' : quizWrong && !correct ? 'border-rose-200 bg-rose-50 text-rose-900' : 'border-slate-200 bg-white text-slate-800';
+        return <button key={index} type="button" disabled={quizAnswered} onClick={() => answerQuiz(option)} className={'w-full rounded-xl border p-4 text-left text-sm font-semibold transition ' + style} dir="ltr">{option}</button>;
+      })}</div>
+      {quizWrong && !quizAnswered && <p className="text-sm text-rose-700">حاول مرة أخرى.</p>}
+      {quizAnswered && <button type="button" onClick={advanceQuiz} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">{quizIndex + 1 >= totalQuizQuestions ? 'إنهاء التمرين' : 'السؤال التالي ←'}</button>}
+    </>}
+  </section>;
+
+  const steps = [
+    ['🎬', 'شاهد الفيديو'], ['📝', 'العبارات الأساسية'], ['🎧', 'الدرس الصوتي'], ['🎤', 'تعلّم الحوار'], ['✏️', 'حلّ تمرين'],
+  ];
+  return <section className="space-y-4" dir="rtl">
+    <button type="button" onClick={onBack} className="text-sm font-semibold text-indigo-700">← كل الموضوعات</button>
+    <header className="overflow-hidden rounded-3xl p-5" style={{ background: topicBackground }}>
+      <div className="flex items-center justify-between">
+        <button type="button" onClick={toggleFavorite} aria-label={favorites ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة'} className="rounded-full bg-white/80 px-3 py-2 text-xl">{favorites ? '⭐' : '☆'}</button>
+        <span className="rounded-full bg-white/80 px-3 py-1 text-xs font-bold">{dialogue.level}</span>
+      </div>
+      <div className="py-3 text-center"><div className="text-6xl">{typeof meta.emoji === 'string' ? meta.emoji : '💬'}</div>
+        <h2 dir="ltr" className="mt-3 text-2xl font-black text-slate-900">{dialogue.title}</h2>
+        <div className="mt-3 flex flex-wrap justify-center gap-2"><span className="rounded-full px-3 py-1 text-xs font-bold text-white" style={{ background: topicColor }}>{topicEmoji} {topicTitle}</span><span className="rounded-full bg-white/80 px-3 py-1 text-xs font-bold">{dialogue.level}</span></div>
+      </div>
+      <div className="flex items-center justify-between rounded-2xl bg-white/80 p-3">
+        <div className="flex items-center gap-3"><span className="text-3xl">{speakerEmoji}</span><div><b className="block text-sm">تحدّث مع {speaker}</b><span className="text-xs text-slate-500">موقف حقيقي · {'⭐'.repeat(bestStars)}{'☆'.repeat(3 - bestStars)}</span></div></div>
+        <button type="button" onClick={() => setView('chat')} className="rounded-xl bg-indigo-600 px-3 py-2 text-xs font-bold text-white">{paused ? '▶ أكمل المحادثة' : '🎭 ابدأ المحادثة'}</button>
+      </div>
+    </header>
+    <div className="flex items-center justify-between"><div><h3 className="font-black">مراحل الدرس</h3><p className="text-xs text-slate-500">{progress}/5 خطوات مكتملة</p></div><span className="text-sm font-bold text-indigo-700">{Math.round(progress / 5 * 100)}%</span></div>
+    <div className="h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-indigo-500 transition-all" style={{ width: (progress / 5 * 100) + '%' }} /></div>
+    <div className="space-y-2">{steps.map((step, index) => {
+      const locked = progress < index;
+      const complete = progress > index;
+      return <button key={index} type="button" disabled={locked} onClick={() => beginStep(index)} className="flex w-full items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-right disabled:opacity-45">
+        <span className="text-2xl">{step[0]}</span><span className="flex-1"><b className="block">{step[1]}</b><span className="text-xs text-slate-500">{locked ? 'أكمل الخطوة السابقة أولًا' : complete ? 'مكتملة' : 'ابدأ هذه الخطوة'}</span></span>
+        <span className="font-bold text-indigo-700">{locked ? '🔒' : complete ? '✓' : '←'}</span>
+      </button>;
+    })}</div>
+    <div className="rounded-2xl bg-slate-50 p-4">
+      <p className="mb-2 text-sm font-bold">قيّم هذا الدرس</p>
+      <div className="flex gap-2">{[1, 2, 3, 4, 5].map((value) => <button key={value} type="button" onClick={() => setRating(value)} className="text-2xl" aria-label={'التقييم ' + value}>{rating >= value ? '★' : '☆'}</button>)}</div>
+    </div>
+  </section>;
+}
+
 function DialogueView({ dialogues, selectedId, onSelect }: { dialogues: DialogueContent[]; selectedId?: string; onSelect: (id: string) => void }) {
   const [section, setSection] = useState<'dialogues' | 'worlds'>('dialogues');
   const [topicIndex, setTopicIndex] = useState<number | null>(null);
@@ -493,15 +754,7 @@ function DialogueView({ dialogues, selectedId, onSelect }: { dialogues: Dialogue
   if (selected) {
     const roleplay = roleplaySource(selected);
     if (roleplay) return <ImmersionRoleplayView key={selected.id} dialogue={selected} source={roleplay} onBack={() => onSelect('')} />;
-    return <section className="space-y-3" dir="rtl">
-      <button type="button" onClick={() => onSelect('')} className="text-sm font-semibold text-indigo-700">← كل الحوارات</button>
-      <header className="rounded-2xl bg-white p-5"><p className="text-xs text-indigo-600">{selected.level} · {selected.lines.length} جمل</p><h3 className="mt-1 text-xl font-black">{selected.title}</h3></header>
-      {selected.lines.map((line, index) => <article key={line.id} className={index % 2 ? 'mr-auto max-w-[92%] rounded-2xl bg-indigo-100 p-4' : 'ml-auto max-w-[92%] rounded-2xl border border-slate-200 bg-white p-4'}>
-        <p className="mb-1 text-xs font-bold text-indigo-700">{line.speaker}</p><p dir="ltr" className="text-left font-semibold text-slate-900">{line.english}</p>
-        {line.translation && <p className="mt-2 text-sm text-slate-600">{line.translation}</p>}
-        <div className="mt-3"><AudioActionButton text={line.english} audio={line.audio} options={{ language: 'en', dialect: 'US' }} /></div>
-      </article>)}
-    </section>;
+    return <ImmersionLessonView key={selected.id} dialogue={selected} dialogues={dialogues} onBack={() => onSelect('')} />;
   }
   const roleplays = dialogues.filter((dialogue) => roleplaySource(dialogue)).sort((a, b) => {
     const levelRank = (level: string) => {
