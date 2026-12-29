@@ -523,7 +523,7 @@ function sourceLessonWorld(dialogue: DialogueContent, dialogues: DialogueContent
   }
   const lastLine = lines.length % 2 === 1 ? lines[lines.length - 1] : undefined;
   const lessonPalette = ['#ffe7c9', '#d6f3ff', '#e3d6ff', '#ffe3f1', '#d7f3e6'];
-  const orderedLessons = dialogues.filter((item) => !roleplaySource(item)).sort((a, b) => a.level.localeCompare(b.level));
+  const orderedLessons = dialogues.filter((item) => !roleplaySource(item)).sort((a, b) => a.level.localeCompare(b.level) || a.order - b.order);
   const lessonIndex = Math.max(0, orderedLessons.findIndex((item) => item.id === dialogue.id));
   const color = lessonPalette[lessonIndex % lessonPalette.length];
   return {
