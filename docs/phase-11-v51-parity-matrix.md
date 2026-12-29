@@ -34,13 +34,15 @@ The v51 source is a mobile-first Arabic RTL application shell with a centered ap
 
 The original tab set is not equivalent to the React navigation list. Do not preserve the generic React navigation as a substitute for the v51 navigation.
 
-## Current implementation progress (commit `d03bbe0b3c8fc494ebed4e27b3dfb1d200b59b24`)
+## Current implementation progress (latest inspected code commit `64cd1db28785a0d1f13a8f77b246e2e66a7e397c`)
 
 - Added the v51 mobile-first app frame with a 480px maximum width, fixed five-item bottom navigation, RTL direction, safe-area-aware bottom spacing, and responsive small-screen navigation.
 - Added a React SVG rendering of the source owl artwork, with CSS motion states, and a branded boot screen with decorative ambient shapes, wordmark animation, and progress indicator.
 - Added the original three-step onboarding contract (name, daily XP goal, starting level), the matching Arabic option labels, progress dots, back navigation, and persistence through the source `he1` state key while preserving existing state fields.
 - Added the Tajawal font stylesheet and updated CSP allow-list entries for the Google Fonts stylesheet.
 - These are **partial** parity implementations until paired screenshots and end-to-end interaction evidence confirm visual/behavioral equivalence. The five tab destinations still lead into the existing partial feature screens; this work does not claim that those sections are complete.
+- The Stories workspace now implements the source-backed home/My Space split, A1–B2 level filtering, first-three featured ordering, per-level completion progress, favorites and recently-read collections, story detail metadata, a reading view with translation toggle and font-size controls, paragraph audio actions, and one-time completion rewards (+15 XP and +5 coins). Story state is merged into the existing `he1` object so unrelated profile/progression fields are preserved. Premium story taps route to the existing premium screen.
+- Stories remain **PARTIAL**: source scene artwork (`SCN`) is not yet ported; reader playback/scroll behavior and exact styling are not screenshot-verified; the source quiz is generated dynamically from story paragraphs by `squiz()` rather than stored as static `quiz` arrays, and that source algorithm is not yet connected to the React lesson/session engine.
 
 ## Detailed parity matrix
 
@@ -86,12 +88,12 @@ The original tab set is not equivalent to the React navigation list. Do not pres
 
 | ID | v51 requirement / source evidence | React location inspected | Status | Required work / acceptance evidence |
 |---|---|---|---|---|
-| STORY-01 | Story home and “My space” tabs, level filters A1–B2, featured carousel and read progress | `StoryView` | PARTIAL | Recreate exact filters, featured order, progress bars, saved/recent sections and visual card composition. |
-| STORY-02 | Story artwork/scenes, level/category/premium tags, detail hero and metadata | `StoryView` | PARTIAL | Match artwork generation/assets, hero, metadata and responsive layout. |
-| STORY-03 | Reading mode, pages, translation visibility, playback controls and reading settings | Story pages + AudioActionButton | PARTIAL | Match exact reading layout, page navigation, audio playback state, translation toggle, reading speed and settings sheet. |
-| STORY-04 | Story favorites and recently read state | No complete equivalent demonstrated | PARTIAL | Implement and persist both collections and verify all add/remove/reopen flows. |
-| STORY-05 | Short story quiz action | Extracted story JSON has no source-backed quiz records | BLOCKED | Do not invent quiz questions. Keep blocked until user supplies an approved quiz source/specification. |
-| STORY-06 | Completion, read progress, XP/rewards and story state | Current view has no full v51 reward lifecycle | PARTIAL | Port exact source-backed completion and reward rules, then verify persistence. |
+| STORY-01 | Story home and “My space” tabs, level filters A1–B2, featured carousel and read progress | `StoryView` | PARTIAL | Home/My Space, A1–B2 filters, first-three featured cards, progress bars, favorites and recent-read groups are implemented. Verify exact card geometry, counts, order and responsive behavior against paired screenshots. |
+| STORY-02 | Story artwork/scenes, level/category/premium tags, detail hero and metadata | `StoryView` | PARTIAL | Source level/category/premium metadata and emoji fallback are rendered; source scene artwork helper `SCN` and exact hero artwork/layout still need porting and screenshot comparison. Premium taps route to the existing premium screen. |
+| STORY-03 | Reading mode, pages, translation visibility, playback controls and reading settings | `StoryView` + `AudioActionButton` | PARTIAL | Paragraph reading, translation toggle, font-size controls and per-paragraph audio actions are implemented. Exact playback lifecycle, reading progress/scroll behavior, speed/settings sheet and visual layout remain unverified. |
+| STORY-04 | Story favorites and recently read state | `StoryView` | PARTIAL | Favorites (`fav` with `st` prefix) and recently-read IDs (`read`) are merged into and persisted through `he1`; add/remove/reopen and storage-failure behavior still require acceptance tests. |
+| STORY-05 | Short story quiz action | Source `squiz()` dynamically derives build/listen exercise items from each story's paragraph tokens; no static `quiz` arrays are present | BLOCKED | Do not invent quiz content. Port the exact source tokenization, distractor selection, question ordering and answer rules, then connect to the React session engine. This is an implementation/engine gap, not evidence that the source has no quiz behavior. |
+| STORY-06 | Completion, read progress, XP/rewards and story state | `StoryView` | PARTIAL | One-time completion state and +15 XP/+5 coins are implemented and persisted with `he1`; verify reward idempotency, daily XP rollover and preservation of other source state. |
 
 ### E. Train tab and training tools
 
