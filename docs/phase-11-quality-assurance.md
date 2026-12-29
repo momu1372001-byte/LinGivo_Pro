@@ -40,18 +40,20 @@ Run on deployed/test builds and record screenshots or screen recordings for each
 
 ## Verification evidence and remaining limitations
 
-Latest completed Phase 11 pull-request workflow results for head commit `d84f8e7a33a32fb833a9fe53986a6a5065350fb8`:
+Latest Phase 11 head inspected during this review: `769c00eb164eba011d6d2ecadb4a09f12e4dcf62`.
 
-- Web CI run `52464638737`: **success**. Extraction, content verification, lesson/audio/auth/AI/platform checks, Phase 11 source-integrity regression, dependency audit, TypeScript, ESLint and production build passed.
-- Native Mobile CI run `52464638759`: **success**. Android native shell/plugin build and iOS native shell/plugin build both passed.
+- Web CI pull-request run `52466236780`: **success**. Extraction, content verification, lesson/audio/auth/AI/platform checks, Phase 11 source-integrity regression, dependency audit, TypeScript, ESLint and production build passed.
+- Native Mobile CI push run `52466230187` for the same head commit: **success**. Android and iOS native shell/plugin build jobs passed.
+- Native Mobile CI pull-request run `52466236638` for the same head commit: Android **success**; iOS was **cancelled**. A retry of the cancelled iOS job was requested and is **queued** at the time of this update. The successful push-triggered iOS build is useful evidence, but the PR-triggered retry is being tracked separately.
 
 Inspection of the extracted story JSON files found no source-backed `quiz` records. The temporary quiz UI integration was therefore removed rather than shipping an untestable, dormant feature or inventing questions and attributing them to v51. The current acceptance scope covers the story list, pages, translations and audio; story quizzes remain a content/product gap until approved quiz data is supplied.
 
 The following items remain unverified by CI and must not be represented as passing:
 
-- Browser-based screenshot comparison and end-to-end manual acceptance, including story quiz selection, feedback, progression, final score and retry.
-- Physical Android or iPhone device testing (the jobs above verify native builds, not hands-on device behavior).
+- Browser-based screenshot comparison and end-to-end manual acceptance, including story list, pages, translations, audio, navigation and interaction states.
+- Physical Android or iPhone device testing (native CI verifies builds, not hands-on device behavior).
 - Account and AI end-to-end acceptance still require the configured Supabase project, deployed Edge Function and secrets.
+- Pixel-level parity against v51 has not been established.
 
 ## Acceptance rules
 
