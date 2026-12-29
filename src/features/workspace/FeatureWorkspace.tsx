@@ -488,6 +488,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
 
 function DialogueView({ dialogues, selectedId, onSelect }: { dialogues: DialogueContent[]; selectedId?: string; onSelect: (id: string) => void }) {
   const [section, setSection] = useState<'dialogues' | 'worlds'>('dialogues');
+  const [topicIndex, setTopicIndex] = useState<number | null>(null);
   const selected = dialogues.find((dialogue) => dialogue.id === selectedId);
   if (selected) {
     const roleplay = roleplaySource(selected);
@@ -510,6 +511,26 @@ function DialogueView({ dialogues, selectedId, onSelect }: { dialogues: Dialogue
     return levelRank(a.level) - levelRank(b.level);
   });
   const regular = dialogues.filter((dialogue) => !roleplaySource(dialogue));
+  const topicGroups = new Map<number, { title: string; emoji: string; color: string; background: string; items: DialogueContent[] }>();
+  regular.forEach((dialogue) => {
+    const meta = dialogue.metadata ?? {};
+    const index = typeof meta.topicIndex === 'number' ? meta.topicIndex : -1;
+    const group = topicGroups.get(index) ?? {
+      title: typeof meta.topic === 'string' ? meta.topic : 'محادثات إضافية',
+      emoji: typeof meta.topicEmoji === 'string' ? meta.topicEmoji : '💬',
+      color: typeof meta.topicColor === 'string' ? meta.topicColor : '#6366f1',
+      background: typeof meta.topicBackground === 'string' ? meta.topicBackground : '#eef2ff',
+      items: [],
+    };
+    group.items.push(dialogue);
+    topicGroups.set(index, group);
+  });
+  const orderedTopics = [...topicGroups.entries()].sort((a, b) => {
+    if (a[0] < 0) return 1;
+    if (b[0] < 0) return -1;
+    return a[0] - b[0];
+  });
+  const activeTopic = topicIndex === null ? undefined : topicGroups.get(topicIndex);
   const savedState = readHe1();
   const pausedChats = savedState.chp && typeof savedState.chp === 'object' && !Array.isArray(savedState.chp)
     ? savedState.chp as Record<string, unknown> : {};
@@ -517,14 +538,24 @@ function DialogueView({ dialogues, selectedId, onSelect }: { dialogues: Dialogue
     ? savedState.cs as Record<string, unknown> : {};
   return <section className="space-y-4" dir="rtl">
     <div className="grid grid-cols-2 gap-2 rounded-2xl bg-slate-100 p-1">
-      <button type="button" onClick={() => setSection('dialogues')} className={section === 'dialogues' ? 'rounded-xl bg-white px-3 py-3 text-sm font-bold text-indigo-700 shadow-sm' : 'rounded-xl px-3 py-3 text-sm font-semibold text-slate-600'}>الحوارات</button>
+      <button type="button" onClick={() => setSection('dialogues')} className={section === 'dialogues' ? 'rounded-xl bg-white px-3 py-3 text-sm font-bold text-indigo-700 shadow-sm' : 'rounded-xl px-3 py-3 text-sm font-semibold text-slate-600'}>الموضوعات</button>
       <button type="button" onClick={() => setSection('worlds')} className={section === 'worlds' ? 'rounded-xl bg-white px-3 py-3 text-sm font-bold text-indigo-700 shadow-sm' : 'rounded-xl px-3 py-3 text-sm font-semibold text-slate-600'}>عوالم الانغماس</button>
     </div>
     {section === 'dialogues' ? <>
-      <p className="text-sm leading-6 text-slate-500">حوارات تعليمية أصلية مرتبة حسب المستوى، مع الترجمة وتشغيل النطق.</p>
-      <div className="grid gap-3 sm:grid-cols-2">{regular.map((dialogue) => <button key={dialogue.id} type="button" onClick={() => onSelect(dialogue.id)} className="rounded-2xl border border-slate-200 bg-white p-5 text-right transition hover:border-indigo-300">
-        <p className="text-xs text-indigo-600">{dialogue.level} · {dialogue.lines.length} جمل</p><h3 className="mt-2 font-bold">{dialogue.title}</h3>
-      </button>)}</div>
+      {topicIndex === null ? <>
+        <p className="text-sm leading-6 text-slate-500">اختر موضوعًا لعرض الحوارات الأصلية المرتبطة به.</p>
+        <div className="grid gap-3 sm:grid-cols-2">{orderedTopics.map(([index, group]) => <button key={index} type="button" onClick={() => setTopicIndex(index)} className="flex items-center gap-4 rounded-2xl border border-slate-200 p-4 text-right transition hover:border-indigo-300" style={{ background: group.background }}>
+          <span className="text-3xl">{group.emoji}</span><span className="min-w-0 flex-1"><b className="block text-slate-900">{group.title}</b><span className="mt-1 block text-xs text-slate-600">{group.items.length} حوارًا</span></span><span style={{ color: group.color }}>←</span>
+        </button>)}</div>
+      </> : <>
+        <button type="button" onClick={() => setTopicIndex(null)} className="text-sm font-semibold text-indigo-700">← كل الموضوعات</button>
+        <header className="flex items-center gap-3 rounded-2xl p-4" style={{ background: activeTopic?.background ?? '#eef2ff' }}>
+          <span className="text-3xl">{activeTopic?.emoji}</span><div><h3 className="font-black text-slate-900">{activeTopic?.title ?? 'الموضوع'}</h3><p className="text-xs text-slate-600">{activeTopic?.items.length ?? 0} حوارًا</p></div>
+        </header>
+        <div className="grid gap-3 sm:grid-cols-2">{(activeTopic?.items ?? []).map((dialogue) => <button key={dialogue.id} type="button" onClick={() => onSelect(dialogue.id)} className="rounded-2xl border border-slate-200 bg-white p-5 text-right transition hover:border-indigo-300">
+          <p className="text-xs text-indigo-600">{dialogue.level} · {dialogue.lines.length} جمل</p><h3 className="mt-2 font-bold">{dialogue.title}</h3>
+        </button>)}</div>
+      </>}
     </> : <>
       <header className="rounded-2xl bg-gradient-to-l from-indigo-100 to-pink-100 p-4"><h3 className="font-black text-slate-900">🌌 عوالم الانغماس</h3><p className="mt-1 text-sm leading-6 text-slate-700">أكمل المهمة، ابنِ ثقة الشخصية، واجمع النجوم من خلال الرد باللغة الإنجليزية.</p></header>
       <div className="grid gap-3 sm:grid-cols-2">{roleplays.map((dialogue) => {
