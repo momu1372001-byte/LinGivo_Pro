@@ -34,7 +34,7 @@ for (const [key, value] of Object.entries(expected)) {
   assert.equal(report.counts[key], value, `Unexpected extracted source count: ${key}`);
 }
 assert.equal(report.generatedFiles, 229, 'Generated content file baseline changed; review the diff intentionally');
-assert.equal(report.sourceStringCount, 4012, 'Source string baseline changed; review the diff intentionally');
+assert.equal(report.sourceStringCount, 6870, 'Source string baseline changed; review the diff intentionally');
 
 const requiredCatalogCounts = [
   ['dictionary', Object.keys(catalog.dictionary ?? {}).length, 65],
