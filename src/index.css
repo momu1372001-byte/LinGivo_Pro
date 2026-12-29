@@ -188,6 +188,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--v51-purple)
 .v51-unit-section { margin-top: 14px; }
 .v51-unit-banner { margin: 0 0 4px; padding: 14px; border-radius: 16px; background: var(--v51-gray); font-size: 19px; font-weight: 800; line-height: 1.5; transition: opacity .2s; }
 .v51-unit-path { position: relative; display: flex; flex-direction: column; align-items: center; padding: 20px 0 40px; }
+.v51-path-node { transform: translateX(var(--node-offset, 0px)); }
 button.v51-c3 { position: absolute; top: calc(50% - 44px); z-index: 0; width: 72px; height: 88px; padding: 0; border: 0; background: none; perspective: 260px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 button.v51-c3.r { right: 2px; }
 button.v51-c3.l { left: 2px; }
