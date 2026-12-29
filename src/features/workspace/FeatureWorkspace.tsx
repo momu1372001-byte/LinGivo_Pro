@@ -617,7 +617,7 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
   const makeQuizOptions = (index: number) => {
     const correct = dialogue.lines[index * 2 + 1]?.english;
     if (!correct) return [];
-    const distractors = dialogues.filter((item) => item.id !== dialogue.id)
+    const distractors = dialogues.filter((item) => item.id !== dialogue.id && !roleplaySource(item))
       .flatMap((item) => item.lines.filter((_, line) => line % 2 === 1).map((line) => line.english))
       .filter((text) => text !== correct);
     const unique = [...new Set(distractors)];
