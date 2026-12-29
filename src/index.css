@@ -115,6 +115,23 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--v51-purple)
 .v51-app .v51-scroll .bg-indigo-700, .v51-app .v51-scroll .bg-indigo-600 { background-color: var(--v51-purple); }
 .v51-app .v51-scroll .from-indigo-700 { --tw-gradient-from: var(--v51-purple) var(--tw-gradient-from-position); --tw-gradient-to: rgb(138 85 217 / 0%) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
 @keyframes v51-float { 50% { transform: translateX(var(--mascot-offset, 0px)) translateY(-8px); } }
+@keyframes v51-c3-shadow { 0%,100% { transform: scale(1); opacity: .8; } 50% { transform: scale(.7); opacity: .5; } }
+@keyframes v51-c3-accent { 0%,100% { transform: translateY(0) rotate(-10deg); } 50% { transform: translateY(-6px) rotate(14deg); } }
+@keyframes v51-c3-hue-filter { to { filter: hue-rotate(360deg); } }
+@keyframes v51-c3-wave { 0%,100% { transform: rotateY(-25deg) rotateZ(-4deg); } 50% { transform: rotateY(25deg) rotateZ(5deg); } }
+@keyframes v51-c3-look { 0%,100% { transform: rotateY(-45deg); } 50% { transform: rotateY(45deg); } }
+@keyframes v51-c3-bounce { 0%,100% { transform: translateY(0) scale(1.1,.85); } 50% { transform: translateY(-20px) scale(.92,1.12); } }
+@keyframes v51-c3-sway { 0%,100% { transform: rotateZ(-12deg) rotateY(-20deg) translateX(-4px); } 50% { transform: rotateZ(12deg) rotateY(20deg) translateX(4px); } }
+@keyframes v51-c3-hue { 0%,100% { transform: rotateY(-22deg); } 50% { transform: rotateY(22deg); } }
+@keyframes v51-c3-jump { 0%,60%,100% { transform: translateY(0); } 30% { transform: translateY(-26px) rotateX(20deg); } }
+@keyframes v51-c3-spin { to { transform: rotateY(360deg); } }
+@keyframes v51-c3-shake { 0%,100% { transform: none; } 10%,30%,50%,70%,90% { transform: translateX(-4px) rotateZ(-8deg); } 20%,40%,60%,80% { transform: translateX(4px) rotateZ(8deg); } }
+@keyframes v51-c3-float { 0%,100% { transform: translateY(0) rotateY(-15deg); } 50% { transform: translateY(-12px) rotateY(15deg); } }
+@keyframes v51-c3-nod { 0%,100% { transform: rotateX(0); } 30% { transform: rotateX(22deg) translateY(3px); } 60% { transform: rotateX(-8deg); } }
+@keyframes v51-c3-hop { 0%,100% { transform: translateY(0) rotateY(0); } 25% { transform: translateY(-14px) rotateY(90deg); } 50% { transform: translateY(0) rotateY(180deg); } 75% { transform: translateY(-14px) rotateY(270deg); } }
+@keyframes v51-c3-fly { 0%,100% { transform: translate(-6px,4px) rotateZ(-10deg) rotateY(-20deg); } 50% { transform: translate(6px,-14px) rotateZ(8deg) rotateY(20deg); } }
+@keyframes v51-c3-pulse { 0%,100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(1); } 45% { transform: scale(1.14); } }
+
 @keyframes v51-boot-pop { from { transform: scale(.92); } }
 @keyframes v51-rise { from { transform: translateY(8px); } }
 @keyframes v51-progress { 0% { margin-inline-start: -40%; } 100% { margin-inline-start: 100%; } }
@@ -170,11 +187,20 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--v51-purple)
 .v51-course-progress-bar i { display: block; height: 100%; border-radius: inherit; background: var(--v51-green); transition: width .4s; }
 .v51-unit-section { margin-top: 14px; }
 .v51-unit-banner { margin: 0 0 4px; padding: 14px; border-radius: 16px; background: var(--v51-gray); font-size: 19px; font-weight: 800; line-height: 1.5; transition: opacity .2s; }
-.v51-unit-path { display: flex; flex-direction: column; align-items: center; padding: 12px 0 30px; }
-.v51-unit-mascot { position: relative; display: flex; width: 100px; height: 78px; align-items: center; justify-content: center; margin-bottom: 4px; font-size: 48px; perspective: 180px; animation: v51-float 3.2s ease-in-out infinite; }
-.v51-unit-mascot b { position: absolute; right: 4px; bottom: 0; font-size: 24px; }
-.v51-unit-mascot.left { --mascot-offset: -16px; }
-.v51-unit-mascot.right { --mascot-offset: 16px; }
+.v51-unit-path { position: relative; display: flex; flex-direction: column; align-items: center; padding: 20px 0 40px; }
+button.v51-c3 { position: absolute; top: calc(50% - 44px); z-index: 0; width: 72px; height: 88px; padding: 0; border: 0; background: none; perspective: 260px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button.v51-c3.r { right: 2px; }
+button.v51-c3.l { left: 2px; }
+.v51-c3b { position: relative; display: block; width: 60px; height: 60px; margin: 0 auto; transform-style: preserve-3d; animation: var(--v51-c3-animation) 3s ease-in-out infinite; }
+.v51-c3b i, .v51-c3b b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 50px; line-height: 1; font-style: normal; }
+.v51-c3b b { filter: drop-shadow(0 4px 5px rgba(0,0,0,.3)); }
+.v51-c3sh { position: absolute; left: 50%; bottom: 4px; width: 46px; height: 10px; margin-left: -23px; border-radius: 50%; background: radial-gradient(rgba(0,0,0,.35), transparent 70%); animation: v51-c3-shadow 3s ease-in-out infinite; }
+.v51-c3a { position: absolute; top: -6px; right: -4px; font-size: 22px; animation: v51-c3-accent 2s ease-in-out infinite; }
+.v51-c3:active .v51-c3b { animation-duration: .5s; }
+.v51-c3.spin .v51-c3b { animation-timing-function: linear; animation-duration: 4s; }
+.v51-c3.shake .v51-c3b { animation-duration: 1.4s; }
+.v51-c3.pulse .v51-c3b { animation-duration: 1.3s; }
+.v51-c3.hue .v51-c3b i, .v51-c3.hue .v51-c3b b { animation: v51-c3-hue-filter 5s linear infinite; }
 .v51-path-node { position: relative; display: grid; width: 92px; height: 92px; flex: 0 0 92px; place-items: center; margin: 14px 0; border-radius: 50%; font-size: 38px; font-weight: 800; transition: transform .12s, filter .2s; }
 .v51-path-node:active:not(:disabled) { scale: .94; }
 .v51-path-node.done { background: radial-gradient(circle at 35% 30%, #7bf0c4, var(--v51-green)); color: #fff; box-shadow: 0 8px 0 var(--v51-green-dark); }
@@ -194,5 +220,5 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--v51-purple)
   .v51-daily-translation { font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .v51-unit-mascot, .v51-chest-button.ready, .v51-path-node.current { animation: none !important; }
+  .v51-c3b, .v51-c3a, .v51-c3sh, .v51-c3b i, .v51-c3b b, .v51-chest-button.ready, .v51-path-node.current { animation: none !important; }
 }

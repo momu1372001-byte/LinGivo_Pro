@@ -83,10 +83,14 @@ function getLessonSource(lesson: LessonContent): LessonSource | null {
   };
 }
 
-const UNIT_MASCOTS: Array<[string, string]> = [
-  ['😄', '👋'], ['🧑‍✈️', '🗺️'], ['🍔', '😋'], ['👨‍👩‍👧', '❤️'], ['🎨', '🌈'],
-  ['🔢', '✨'], ['🧭', '📍'], ['⏰', '😴'], ['☀️', '☁️'], ['👩‍⚕️', '💊'],
-  ['🛍️', '💳'], ['✈️', '🌍'], ['🥰', '🎸'],
+const UNIT_MASCOTS: Array<[string, string, string, string]> = [
+  ['😄', '👋', 'wave', 'Hello!'], ['🧑‍✈️', '🗺️', 'look', 'Where are you from?'],
+  ['🍔', '😋', 'bounce', 'Yummy!'], ['👨‍👩‍👧', '❤️', 'sway', 'This is my family.'],
+  ['🎨', '🌈', 'hue', 'What color is it?'], ['🔢', '✨', 'jump', 'One, two, three!'],
+  ['🧭', '📍', 'spin', 'Let us go!'], ['⏰', '😴', 'shake', 'Good morning!'],
+  ['☀️', '☁️', 'float', 'It is sunny today.'], ['👩‍⚕️', '💊', 'nod', 'How do you feel?'],
+  ['🛍️', '💳', 'hop', 'How much is it?'], ['✈️', '🌍', 'fly', 'Have a nice trip!'],
+  ['🥰', '🎸', 'pulse', 'I love it!'],
 ];
 
 export function V51LearnHome({ registry, onNavigate }: Props) {
@@ -179,9 +183,15 @@ export function V51LearnHome({ registry, onNavigate }: Props) {
               {lockedSection ? '🔒' : '✅'} {source.a}
             </div>
             <div className="v51-unit-path">
-              <div className={`v51-unit-mascot ${index % 2 ? 'left' : 'right'}`} aria-hidden="true">
-                <span>{mascot[0]}</span><b>{mascot[1]}</b>
-              </div>
+              <button type="button" className={`v51-c3 ${index % 2 ? 'l' : 'r'} ${mascot[2]}`}
+                aria-label={mascot[3]} onClick={() => { void audioService.play({ text: mascot[3], options: { language: 'en-US', dialect: 'US' } }).catch(() => setAudioError('تعذّر تشغيل النطق على هذا الجهاز.')); }}>
+                <span className="v51-c3b" style={{ '--v51-c3-animation': `v51-c3-${mascot[2]}` } as CSSProperties}>
+                  {[1, 2, 3, 4, 5].map((layer) => <i key={layer} style={{ transform: `translateZ(-${layer * 2}px)`, filter: `brightness(${1 - layer * .1})` }}>{mascot[0]}</i>)}
+                  <b>{mascot[0]}</b>
+                </span>
+                <span className="v51-c3sh" />
+                <span className="v51-c3a">{mascot[1]}</span>
+              </button>
               {([
                 { emoji: '🎓', mode: 'learn' as const, route: 'learning' as const },
                 { emoji: '🏋️', mode: 'practice' as const, route: 'practice' as const },
