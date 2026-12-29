@@ -522,8 +522,8 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
       <span className={`cav ${thinking ? 'tk' : ''}`}>{source.e}<i>{session.mood}</i></span>
       <div><b>{source.n} {session.mood}</b><small>{thinking ? 'يكتب…' : 'متصل'} · سؤال {Math.min(session.i + 1, source.T.length)} / {source.T.length}</small></div>
       {!session.done && <button type="button" onClick={pause} disabled={thinking} aria-label="إيقاف مؤقت" title="إيقاف مؤقت">&#x23F8;</button>}
-      <button type="button" onClick={toggleCallMode} aria-label="وضع المكالمة">{session.call ? '&#x1F4DE;&#x2705;' : '&#x1F4DE;'}</button>
-      <button type="button" onClick={toggleSpeechSpeed} aria-label={slowSpeech ? 'إلغاء إبطاء النطق' : 'إبطاء النطق'}>{slowSpeech ? '&#x1F422;' : '&#x1F407;'}</button>
+      <button type="button" onClick={toggleCallMode} aria-label="وضع المكالمة">{session.call ? String.fromCodePoint(0x1F4DE, 0x2705) : String.fromCodePoint(0x1F4DE)}</button>
+      <button type="button" onClick={toggleSpeechSpeed} aria-label={slowSpeech ? 'إلغاء إبطاء النطق' : 'إبطاء النطق'}>{slowSpeech ? String.fromCodePoint(0x1F422) : String.fromCodePoint(0x1F407)}</button>
     </header>
     <div className="chms">
       &#x1F3AF; {mission}
@@ -567,7 +567,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
       <div className="chi">
         <button type="button" disabled={thinking} onClick={() => update({ ...sessionRef.current, hint: !sessionRef.current.hint })} aria-label="عرض التلميحات">&#x1F4A1;</button>
         <input value={draft} disabled={thinking} onChange={(event) => setDraft(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter') submit(draft); }} placeholder="اكتب ردك بالإنجليزية…" dir="auto" />
-        <button type="button" onClick={startMic} disabled={thinking} aria-label="التحدث بالميكروفون">{listening ? '&#x1F534;' : '&#x1F3A4;'}</button>
+        <button type="button" onClick={startMic} disabled={thinking} aria-label="التحدث بالميكروفون">{listening ? String.fromCodePoint(0x1F534) : String.fromCodePoint(0x1F3A4)}</button>
         <button type="button" onClick={() => submit(draft)} disabled={thinking || !draft.trim()} aria-label="إرسال الرد">&#x27A4;</button>
       </div>
     </>}
