@@ -502,7 +502,13 @@ function DialogueView({ dialogues, selectedId, onSelect }: { dialogues: Dialogue
       </article>)}
     </section>;
   }
-  const roleplays = dialogues.filter((dialogue) => roleplaySource(dialogue));
+  const roleplays = dialogues.filter((dialogue) => roleplaySource(dialogue)).sort((a, b) => {
+    const levelRank = (level: string) => {
+      const index = ['A1', 'A2', 'B1', 'B2'].indexOf(level);
+      return index < 0 ? 99 : index;
+    };
+    return levelRank(a.level) - levelRank(b.level);
+  });
   const regular = dialogues.filter((dialogue) => !roleplaySource(dialogue));
   const savedState = readHe1();
   const pausedChats = savedState.chp && typeof savedState.chp === 'object' && !Array.isArray(savedState.chp)
