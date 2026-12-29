@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d12",
+  "title": "Meeting a Friend",
+  "level": "A1",
+  "order": 12,
+  "lines": [
+    {
+      "id": "d12-line-1",
+      "speaker": "Sara",
+      "english": "Hi! How are you?",
+      "translation": "مرحبًا! كيف حالك؟"
+    },
+    {
+      "id": "d12-line-2",
+      "speaker": "Sara",
+      "english": "I am fine, thanks. And you?",
+      "translation": "أنا بخير، شكرًا. وأنت؟"
+    },
+    {
+      "id": "d12-line-3",
+      "speaker": "Sara",
+      "english": "I am good. What is this?",
+      "translation": "أنا بخير. ما هذا؟"
+    },
+    {
+      "id": "d12-line-4",
+      "speaker": "Sara",
+      "english": "This is my new bag.",
+      "translation": "هذه حقيبتي الجديدة."
+    },
+    {
+      "id": "d12-line-5",
+      "speaker": "Sara",
+      "english": "It is nice! What color is it?",
+      "translation": "إنها جميلة! ما لونها؟"
+    },
+    {
+      "id": "d12-line-6",
+      "speaker": "Sara",
+      "english": "It is blue.",
+      "translation": "لونها أزرق."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "ND",
+    "speakerEmoji": "👧",
+    "emoji": "👋",
+    "topicIndex": 0,
+    "topic": "Everyday Interactions",
+    "topicEmoji": "😄",
+    "topicColor": "#00d68f",
+    "topicBackground": "#cdf7e9",
+    "sourceData": [
+      "d12",
+      "Meeting a Friend",
+      "👋",
+      "A1",
+      "Sara",
+      "👧",
+      [
+        [
+          "Hi! How are you?",
+          "مرحبًا! كيف حالك؟"
+        ],
+        [
+          "I am fine, thanks. And you?",
+          "أنا بخير، شكرًا. وأنت؟"
+        ],
+        [
+          "I am good. What is this?",
+          "أنا بخير. ما هذا؟"
+        ],
+        [
+          "This is my new bag.",
+          "هذه حقيبتي الجديدة."
+        ],
+        [
+          "It is nice! What color is it?",
+          "إنها جميلة! ما لونها؟"
+        ],
+        [
+          "It is blue.",
+          "لونها أزرق."
+        ]
+      ]
+    ]
+  }
+}

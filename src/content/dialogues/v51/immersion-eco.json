@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-eco",
+  "title": "🌍 مناظرة البيئة مع البروفيسور جرين",
+  "level": "B2",
+  "order": 1015,
+  "lines": [
+    {
+      "id": "eco-turn-1",
+      "speaker": "Professor Green",
+      "english": "Which environmental issue concerns you most?",
+      "translation": "ما أكثر قضية بيئية تقلقك؟"
+    },
+    {
+      "id": "eco-turn-2",
+      "speaker": "Professor Green",
+      "english": "Who should take responsibility: governments or individuals?",
+      "translation": "من المسؤول: الحكومات أم الأفراد؟"
+    },
+    {
+      "id": "eco-turn-3",
+      "speaker": "Professor Green",
+      "english": "Some say green policies cost jobs. Do you agree?",
+      "translation": "يقال إن السياسات الخضراء تقضي على الوظائف. هل توافق؟"
+    },
+    {
+      "id": "eco-turn-4",
+      "speaker": "Professor Green",
+      "english": "What have you changed in your own life?",
+      "translation": "ماذا غيرت في حياتك؟"
+    },
+    {
+      "id": "eco-turn-5",
+      "speaker": "Professor Green",
+      "english": "Are you optimistic about the future?",
+      "translation": "هل أنت متفائل بالمستقبل؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Professor Green",
+      "e": "🌍",
+      "p": 1,
+      "t": "🌍 مناظرة البيئة مع البروفيسور جرين",
+      "d": "B2 · نقاش · 5 أسئلة",
+      "c": "#d7f3e6",
+      "ms": "دافع عن رأيك بحجج مقنعة",
+      "g": "linear-gradient(#d7f3e6,#fff)",
+      "sc": [
+        "🌍",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "An excellent debate. Well argued!",
+        "مناظرة ممتازة. حجج قوية!"
+      ],
+      "T": [
+        [
+          "Which environmental issue concerns you most?",
+          "ما أكثر قضية بيئية تقلقك؟",
+          [
+            [
+              "Climate change worries me the most.",
+              "التغير المناخي يقلقني أكثر."
+            ],
+            [
+              "Plastic pollution is out of control.",
+              "تلوث البلاستيك خارج السيطرة."
+            ]
+          ],
+          [
+            [
+              "climate|plastic|pollution",
+              "A pressing issue."
+            ]
+          ]
+        ],
+        [
+          "Who should take responsibility: governments or individuals?",
+          "من المسؤول: الحكومات أم الأفراد؟",
+          [
+            [
+              "Governments should lead with clear laws.",
+              "على الحكومات القيادة بقوانين واضحة."
+            ],
+            [
+              "Both share the responsibility.",
+              "المسؤولية مشتركة."
+            ]
+          ],
+          [
+            [
+              "government|both|individual",
+              "A fair argument."
+            ]
+          ]
+        ],
+        [
+          "Some say green policies cost jobs. Do you agree?",
+          "يقال إن السياسات الخضراء تقضي على الوظائف. هل توافق؟",
+          [
+            [
+              "Not necessarily, they create new ones.",
+              "ليس بالضرورة، فهي تخلق وظائف."
+            ],
+            [
+              "To some extent, but retraining helps.",
+              "إلى حد ما، لكن إعادة التأهيل تساعد."
+            ]
+          ],
+          [
+            [
+              "create|extent|agree",
+              "Well put."
+            ]
+          ]
+        ],
+        [
+          "What have you changed in your own life?",
+          "ماذا غيرت في حياتك؟",
+          [
+            [
+              "I have cut down on plastic.",
+              "قللت من البلاستيك."
+            ],
+            [
+              "I use public transport more often.",
+              "أستخدم النقل العام أكثر."
+            ]
+          ],
+          [
+            [
+              "plastic|transport|recycl",
+              "Every step counts."
+            ]
+          ]
+        ],
+        [
+          "Are you optimistic about the future?",
+          "هل أنت متفائل بالمستقبل؟",
+          [
+            [
+              "I am cautiously optimistic.",
+              "متفائل بحذر."
+            ],
+            [
+              "Only if we act now.",
+              "فقط إن تحركنا الآن."
+            ]
+          ],
+          [
+            [
+              "optimistic|act|hope",
+              "I share that view."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

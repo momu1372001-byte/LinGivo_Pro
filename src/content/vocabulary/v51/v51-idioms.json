@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "type": "vocabulary-pack",
+  "id": "v51-idioms",
+  "title": "تعابير يومية",
+  "level": "B1",
+  "order": 9,
+  "words": [],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "kind": "idioms",
+    "idioms": [
+      {
+        "id": "idiom-1",
+        "english": "Break a leg!",
+        "translation": "بالتوفيق!"
+      },
+      {
+        "id": "idiom-2",
+        "english": "Piece of cake",
+        "translation": "سهل جدًا"
+      },
+      {
+        "id": "idiom-3",
+        "english": "Once in a blue moon",
+        "translation": "نادرًا جدًا"
+      },
+      {
+        "id": "idiom-4",
+        "english": "Under the weather",
+        "translation": "متوعّك صحيًا"
+      },
+      {
+        "id": "idiom-5",
+        "english": "Hit the books",
+        "translation": "ذاكر بجد"
+      }
+    ],
+    "sourceData": [
+      [
+        "Break a leg!",
+        "بالتوفيق!"
+      ],
+      [
+        "Piece of cake",
+        "سهل جدًا"
+      ],
+      [
+        "Once in a blue moon",
+        "نادرًا جدًا"
+      ],
+      [
+        "Under the weather",
+        "متوعّك صحيًا"
+      ],
+      [
+        "Hit the books",
+        "ذاكر بجد"
+      ]
+    ]
+  }
+}

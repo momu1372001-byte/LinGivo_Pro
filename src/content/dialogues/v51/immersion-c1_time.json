@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-c1_time",
+  "title": "⏳ مسافر من المستقبل",
+  "level": "C1",
+  "order": 1055,
+  "lines": [
+    {
+      "id": "c1_time-turn-1",
+      "speaker": "Traveller Orion",
+      "english": "I come from 2150. What would you ask me?",
+      "translation": "جئت من 2150. ماذا تسألني؟"
+    },
+    {
+      "id": "c1_time-turn-2",
+      "speaker": "Traveller Orion",
+      "english": "Had you known, what would you have changed?",
+      "translation": "لو علمت، ماذا كنت ستغير؟"
+    },
+    {
+      "id": "c1_time-turn-3",
+      "speaker": "Traveller Orion",
+      "english": "Should I reveal your future?",
+      "translation": "أأكشف لك مستقبلك؟"
+    },
+    {
+      "id": "c1_time-turn-4",
+      "speaker": "Traveller Orion",
+      "english": "What should humanity preserve?",
+      "translation": "ماذا تحفظ البشرية؟"
+    },
+    {
+      "id": "c1_time-turn-5",
+      "speaker": "Traveller Orion",
+      "english": "Send one message to the future.",
+      "translation": "أرسل رسالة للمستقبل."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Traveller Orion",
+      "e": "⏳",
+      "p": 1,
+      "t": "⏳ مسافر من المستقبل",
+      "d": "C1 · خيال علمي · 5 أسئلة",
+      "c": "#d6f3ff",
+      "ms": "أقنعه بمستقبل أفضل",
+      "g": "linear-gradient(#d6f3ff,#fff)",
+      "sc": [
+        "⏳",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "The future just changed for the better.",
+        "تغير المستقبل للأفضل."
+      ],
+      "T": [
+        [
+          "I come from 2150. What would you ask me?",
+          "جئت من 2150. ماذا تسألني؟",
+          [
+            [
+              "Did we manage to halt climate change?",
+              "هل أوقفنا تغير المناخ؟"
+            ],
+            [
+              "What do you wish we had done differently?",
+              "ما الذي تتمنى لو غيرناه؟"
+            ]
+          ],
+          [
+            [
+              "climate|differently",
+              "Only partly."
+            ]
+          ]
+        ],
+        [
+          "Had you known, what would you have changed?",
+          "لو علمت، ماذا كنت ستغير؟",
+          [
+            [
+              "I would have wasted far less.",
+              "كنت سأقلل الهدر كثيرًا."
+            ],
+            [
+              "I would have spoken up sooner.",
+              "كنت سأتكلم أبكر."
+            ]
+          ],
+          [
+            [
+              "waste|spoken",
+              "It is not too late."
+            ]
+          ]
+        ],
+        [
+          "Should I reveal your future?",
+          "أأكشف لك مستقبلك؟",
+          [
+            [
+              "I would rather not know.",
+              "أفضل ألا أعرف."
+            ],
+            [
+              "Only if it can still be altered.",
+              "إن كان قابلًا للتغيير."
+            ]
+          ],
+          [
+            [
+              "rather|alter",
+              "Wise."
+            ]
+          ]
+        ],
+        [
+          "What should humanity preserve?",
+          "ماذا تحفظ البشرية؟",
+          [
+            [
+              "Our languages, above all.",
+              "لغاتنا قبل كل شيء."
+            ],
+            [
+              "Our capacity for empathy.",
+              "قدرتنا على التعاطف."
+            ]
+          ],
+          [
+            [
+              "language|empathy",
+              "Both survived, barely."
+            ]
+          ]
+        ],
+        [
+          "Send one message to the future.",
+          "أرسل رسالة للمستقبل.",
+          [
+            [
+              "Never take freedom for granted.",
+              "لا تستهينوا بالحرية."
+            ],
+            [
+              "Remember that we did try.",
+              "تذكروا أننا حاولنا."
+            ]
+          ],
+          [
+            [
+              "freedom|try",
+              "I will deliver it."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

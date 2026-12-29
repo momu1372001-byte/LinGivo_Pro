@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "id": "v51-lesson-16",
+  "title": "Intermediate 3: Technology",
+  "description": "متوسط 3: التقنية",
+  "unitId": "v51-intermediate",
+  "level": "A2",
+  "order": 16,
+  "steps": [
+    {
+      "id": "v51-lesson-16-vocabulary",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "v51-lesson-16-word-1",
+          "english": "phone",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "phone"
+          }
+        },
+        {
+          "id": "v51-lesson-16-word-2",
+          "english": "computer",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "computer"
+          }
+        },
+        {
+          "id": "v51-lesson-16-word-3",
+          "english": "internet",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "internet"
+          }
+        },
+        {
+          "id": "v51-lesson-16-word-4",
+          "english": "message",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "message"
+          }
+        },
+        {
+          "id": "v51-lesson-16-word-5",
+          "english": "password",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "password"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-16-sentences",
+      "type": "sentences",
+      "items": [
+        {
+          "id": "v51-lesson-16-sentence-1",
+          "english": "I send a message from my phone.",
+          "translation": "أرسل رسالة من هاتفي.",
+          "metadata": {}
+        },
+        {
+          "id": "v51-lesson-16-sentence-2",
+          "english": "The internet is very slow today.",
+          "translation": "الإنترنت بطيء جدًا اليوم.",
+          "metadata": {}
+        },
+        {
+          "id": "v51-lesson-16-sentence-3",
+          "english": "Please do not share your password with anyone.",
+          "translation": "من فضلك لا تشارك كلمة مرورك مع أحد.",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-16-exercises",
+      "type": "exercises",
+      "items": [
+        {
+          "id": "v51-lesson-16-question-1",
+          "type": "reading",
+          "prompt": "What did Sara change?",
+          "answer": "her password",
+          "options": [
+            "her password",
+            "her phone",
+            "her office"
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reading",
+            "rawRow": "Sara lost her phone yesterday. She could not send messages or use the internet. Today she found it, and she changed her password.|فقدت سارة هاتفها أمس. لم تستطع إرسال الرسائل أو استخدام الإنترنت. اليوم وجدته وغيّرت كلمة مرورها.|What did Sara change?|her password;her phone;her office|0",
+            "passage": "Sara lost her phone yesterday. She could not send messages or use the internet. Today she found it, and she changed her password.",
+            "passageTranslation": "فقدت سارة هاتفها أمس. لم تستطع إرسال الرسائل أو استخدام الإنترنت. اليوم وجدته وغيّرت كلمة مرورها."
+          }
+        },
+        {
+          "id": "v51-lesson-16-question-2",
+          "type": "fill-blank",
+          "prompt": "I use my ___ to send messages.",
+          "answer": "phone",
+          "options": [
+            "phone",
+            "boss",
+            "salary"
+          ],
+          "correctIndex": 0,
+          "hint": "phone = هاتف.",
+          "metadata": {
+            "sourceKind": "fill",
+            "rawRow": "I use my ___ to send messages.|phone;boss;salary|0|phone = هاتف."
+          }
+        },
+        {
+          "id": "v51-lesson-16-question-3",
+          "type": "multiple-choice",
+          "prompt": "Can you send me the message?",
+          "answer": "Sure, I will send it now.",
+          "options": [
+            "Sure, I will send it now.",
+            "Yes, it is blue.",
+            "I am a teacher."
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reply",
+            "rawRow": "Can you send me the message?|Sure, I will send it now.;Yes, it is blue.;I am a teacher.|0"
+          }
+        },
+        {
+          "id": "v51-lesson-16-question-4",
+          "type": "multiple-choice",
+          "prompt": "Never share your ___ with anyone.",
+          "answer": "password",
+          "options": [
+            "password",
+            "weekend",
+            "dinner"
+          ],
+          "correctIndex": 0,
+          "hint": "password = كلمة مرور.",
+          "metadata": {
+            "sourceKind": "vocabulary",
+            "rawRow": "Never share your ___ with anyone.|password;weekend;dinner|0|password = كلمة مرور."
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceSection": "NU",
+    "sourceIndex": 2,
+    "sourceData": [
+      "Intermediate 3: Technology",
+      "متوسط 3: التقنية",
+      [
+        "phone|هاتف|📱|/foʊn/",
+        "computer|حاسوب|💻|/kəmˈpjuːtər/",
+        "internet|إنترنت|🌐|/ˈɪntərnɛt/",
+        "message|رسالة|💬|/ˈmɛsɪdʒ/",
+        "password|كلمة مرور|🔑|/ˈpæswɜːrd/"
+      ],
+      [
+        [
+          "I send a message from my phone.",
+          "أرسل رسالة من هاتفي."
+        ],
+        [
+          "The internet is very slow today.",
+          "الإنترنت بطيء جدًا اليوم."
+        ],
+        [
+          "Please do not share your password with anyone.",
+          "من فضلك لا تشارك كلمة مرورك مع أحد."
+        ]
+      ]
+    ],
+    "sourceExerciseRows": [
+      "Sara lost her phone yesterday. She could not send messages or use the internet. Today she found it, and she changed her password.|فقدت سارة هاتفها أمس. لم تستطع إرسال الرسائل أو استخدام الإنترنت. اليوم وجدته وغيّرت كلمة مرورها.|What did Sara change?|her password;her phone;her office|0",
+      "I use my ___ to send messages.|phone;boss;salary|0|phone = هاتف.",
+      "Can you send me the message?|Sure, I will send it now.;Yes, it is blue.;I am a teacher.|0",
+      "Never share your ___ with anyone.|password;weekend;dinner|0|password = كلمة مرور."
+    ]
+  }
+}

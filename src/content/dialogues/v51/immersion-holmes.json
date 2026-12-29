@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-holmes",
+  "title": "🔍 لغز الجريمة مع المحقق هولمز",
+  "level": "B1",
+  "order": 1004,
+  "lines": [
+    {
+      "id": "holmes-turn-1",
+      "speaker": "Detective Holmes",
+      "english": "Ah, you must be my new assistant. A famous painting disappeared from the museum last night. Where were you yesterday evening?",
+      "translation": "أنت مساعدي الجديد إذًا. اختفت لوحة شهيرة من المتحف الليلة الماضية. أين كنت أمس مساءً؟"
+    },
+    {
+      "id": "holmes-turn-2",
+      "speaker": "Detective Holmes",
+      "english": "The guard said he heard a noise at midnight. What would you ask him first?",
+      "translation": "قال الحارس إنه سمع ضجيجًا عند منتصف الليل. ماذا ستسأله أولًا؟"
+    },
+    {
+      "id": "holmes-turn-3",
+      "speaker": "Detective Holmes",
+      "english": "We found a muddy footprint under the open window. What does it tell us?",
+      "translation": "وجدنا أثر قدم موحلًا تحت النافذة المفتوحة. ماذا يخبرنا ذلك؟"
+    },
+    {
+      "id": "holmes-turn-4",
+      "speaker": "Detective Holmes",
+      "english": "One suspect is the museum manager. He says he was sleeping, but his coat is wet. How would you describe his story?",
+      "translation": "أحد المشتبه بهم مدير المتحف. يقول إنه كان نائمًا لكن معطفه مبلل. كيف تصف قصته؟"
+    },
+    {
+      "id": "holmes-turn-5",
+      "speaker": "Detective Holmes",
+      "english": "He confessed! The painting was hidden in his garage. How did you solve this case so quickly?",
+      "translation": "لقد اعترف! كانت اللوحة مخبأة في مرآبه. كيف حللت القضية بهذه السرعة؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Detective Holmes",
+      "e": "🕵️",
+      "p": 0.75,
+      "t": "🔍 لغز الجريمة مع المحقق هولمز",
+      "d": "B1 · غموض وتحقيق · 5 أسئلة",
+      "c": "#e8dcc8",
+      "ms": "اكتشف من سرق اللوحة الثمينة",
+      "g": "linear-gradient(#2a2a35,#4a3b2a)",
+      "dk": 1,
+      "sc": [
+        "🔍",
+        "🕯️",
+        "🗝️",
+        "🎩"
+      ],
+      "end": [
+        "Brilliant work! The thief is caught, thanks to your sharp mind.",
+        "عمل رائع! تم القبض على اللص بفضل ذكائك."
+      ],
+      "T": [
+        [
+          "Ah, you must be my new assistant. A famous painting disappeared from the museum last night. Where were you yesterday evening?",
+          "أنت مساعدي الجديد إذًا. اختفت لوحة شهيرة من المتحف الليلة الماضية. أين كنت أمس مساءً؟",
+          [
+            [
+              "I was at home reading a book.",
+              "كنت في البيت أقرأ كتابًا."
+            ],
+            [
+              "I was having dinner with my family.",
+              "كنت أتناول العشاء مع عائلتي."
+            ],
+            [
+              "I was working until late at night.",
+              "كنت أعمل حتى وقت متأخر."
+            ]
+          ],
+          [
+            [
+              "home|read",
+              "Hmm, a quiet evening. Very believable."
+            ],
+            [
+              "dinner|family",
+              "Good, you have a clear alibi."
+            ],
+            [
+              "work|late",
+              "Interesting. Can anyone confirm that?"
+            ]
+          ]
+        ],
+        [
+          "The guard said he heard a noise at midnight. What would you ask him first?",
+          "قال الحارس إنه سمع ضجيجًا عند منتصف الليل. ماذا ستسأله أولًا؟",
+          [
+            [
+              "Did you see anyone near the painting?",
+              "هل رأيت أحدًا قرب اللوحة؟"
+            ],
+            [
+              "What exactly did you hear?",
+              "ماذا سمعت بالضبط؟"
+            ],
+            [
+              "Where were you at that time?",
+              "أين كنت في ذلك الوقت؟"
+            ]
+          ],
+          [
+            [
+              "see|anyone",
+              "Excellent question! He saw a tall person."
+            ],
+            [
+              "hear|exactly",
+              "Good detail! It sounded like a window."
+            ],
+            [
+              "where|time",
+              "Sharp! He was at the main door."
+            ]
+          ]
+        ],
+        [
+          "We found a muddy footprint under the open window. What does it tell us?",
+          "وجدنا أثر قدم موحلًا تحت النافذة المفتوحة. ماذا يخبرنا ذلك؟",
+          [
+            [
+              "The thief came from the garden.",
+              "اللص جاء من الحديقة."
+            ],
+            [
+              "The thief is probably a man with big shoes.",
+              "اللص على الأرجح رجل بحذاء كبير."
+            ],
+            [
+              "Someone wanted us to follow this clue.",
+              "أحدهم أرادنا أن نتبع هذا الدليل."
+            ]
+          ],
+          [
+            [
+              "garden|outside",
+              "Exactly! The garden is the way in."
+            ],
+            [
+              "man|shoe|big",
+              "Good observation. Size forty-four."
+            ],
+            [
+              "clue|follow",
+              "Clever thought! It may be a trap."
+            ]
+          ]
+        ],
+        [
+          "One suspect is the museum manager. He says he was sleeping, but his coat is wet. How would you describe his story?",
+          "أحد المشتبه بهم مدير المتحف. يقول إنه كان نائمًا لكن معطفه مبلل. كيف تصف قصته؟",
+          [
+            [
+              "His story is strange because it rained outside.",
+              "قصته غريبة لأن المطر نزل في الخارج."
+            ],
+            [
+              "I think he is lying to us.",
+              "أظنه يكذب علينا."
+            ],
+            [
+              "We need more proof before we accuse him.",
+              "نحتاج دليلًا أكثر قبل اتهامه."
+            ]
+          ],
+          [
+            [
+              "strange|rain",
+              "Yes! A wet coat means he was outside."
+            ],
+            [
+              "lying|lie",
+              "Maybe. But we need evidence."
+            ],
+            [
+              "proof|evidence",
+              "Wise! A good detective never rushes."
+            ]
+          ]
+        ],
+        [
+          "He confessed! The painting was hidden in his garage. How did you solve this case so quickly?",
+          "لقد اعترف! كانت اللوحة مخبأة في مرآبه. كيف حللت القضية بهذه السرعة؟",
+          [
+            [
+              "I paid attention to the small details.",
+              "انتبهت للتفاصيل الصغيرة."
+            ],
+            [
+              "I asked the right questions.",
+              "سألت الأسئلة الصحيحة."
+            ],
+            [
+              "I had a great teacher, Detective Holmes.",
+              "كان لدي معلم عظيم، المحقق هولمز."
+            ]
+          ],
+          [
+            [
+              "detail|attention",
+              "Details are everything in this job."
+            ],
+            [
+              "question",
+              "Yes, questions open every door."
+            ],
+            [
+              "teacher|holmes",
+              "Ha! Flattery works on me."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

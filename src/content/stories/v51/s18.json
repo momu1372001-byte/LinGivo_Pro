@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s18",
+  "title": "The New Neighbor",
+  "level": "A2",
+  "order": 18,
+  "premium": false,
+  "pages": [
+    {
+      "id": "s18-page-1",
+      "text": "A new family lives next to us now.",
+      "translation": "تسكن عائلة جديدة بجانبنا الآن."
+    },
+    {
+      "id": "s18-page-2",
+      "text": "Their son is my age, and his name is Omar.",
+      "translation": "ابنهم في عمري واسمه عمر."
+    },
+    {
+      "id": "s18-page-3",
+      "text": "One day, my mother made a cake for them.",
+      "translation": "في يوم ما، صنعت أمي كعكة لهم."
+    },
+    {
+      "id": "s18-page-4",
+      "text": "I took the cake to their door.",
+      "translation": "أخذت الكعكة إلى بابهم."
+    },
+    {
+      "id": "s18-page-5",
+      "text": "Omar opened the door and smiled at me.",
+      "translation": "فتح عمر الباب وابتسم لي."
+    },
+    {
+      "id": "s18-page-6",
+      "text": "We talked about school and football.",
+      "translation": "تحدثنا عن المدرسة وكرة القدم."
+    },
+    {
+      "id": "s18-page-7",
+      "text": "Now he is my best friend.",
+      "translation": "الآن هو أفضل صديق لي."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "🏡",
+    "category": "Community",
+    "color": "#d7f3e6",
+    "sourceData": {
+      "id": "s18",
+      "t": "The New Neighbor",
+      "l": "A2",
+      "g": "Community",
+      "e": "🏡",
+      "c": "#d7f3e6",
+      "p": [
+        [
+          "A new family lives next to us now.",
+          "تسكن عائلة جديدة بجانبنا الآن."
+        ],
+        [
+          "Their son is my age, and his name is Omar.",
+          "ابنهم في عمري واسمه عمر."
+        ],
+        [
+          "One day, my mother made a cake for them.",
+          "في يوم ما، صنعت أمي كعكة لهم."
+        ],
+        [
+          "I took the cake to their door.",
+          "أخذت الكعكة إلى بابهم."
+        ],
+        [
+          "Omar opened the door and smiled at me.",
+          "فتح عمر الباب وابتسم لي."
+        ],
+        [
+          "We talked about school and football.",
+          "تحدثنا عن المدرسة وكرة القدم."
+        ],
+        [
+          "Now he is my best friend.",
+          "الآن هو أفضل صديق لي."
+        ]
+      ]
+    }
+  }
+}

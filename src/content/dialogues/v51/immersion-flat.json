@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-flat",
+  "title": "🏠 استئجار شقة مع السيد لي",
+  "level": "B1",
+  "order": 1013,
+  "lines": [
+    {
+      "id": "flat-turn-1",
+      "speaker": "Mr. Lee",
+      "english": "What kind of apartment are you looking for?",
+      "translation": "ما نوع الشقة التي تبحث عنها؟"
+    },
+    {
+      "id": "flat-turn-2",
+      "speaker": "Mr. Lee",
+      "english": "What do you think of this living room?",
+      "translation": "ما رأيك في غرفة المعيشة؟"
+    },
+    {
+      "id": "flat-turn-3",
+      "speaker": "Mr. Lee",
+      "english": "The rent is nine hundred a month. How does that sound?",
+      "translation": "الإيجار تسعمئة شهريًا. ما رأيك؟"
+    },
+    {
+      "id": "flat-turn-4",
+      "speaker": "Mr. Lee",
+      "english": "How long would you like to stay?",
+      "translation": "كم تنوي البقاء؟"
+    },
+    {
+      "id": "flat-turn-5",
+      "speaker": "Mr. Lee",
+      "english": "Is there anything you want before signing?",
+      "translation": "هل تريد شيئًا قبل التوقيع؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Mr. Lee",
+      "e": "🏠",
+      "p": 1,
+      "t": "🏠 استئجار شقة مع السيد لي",
+      "d": "B1 · تفاوض · 5 أسئلة",
+      "c": "#ffe7c9",
+      "ms": "اتفق على إيجار مناسب",
+      "g": "linear-gradient(#ffe7c9,#fff)",
+      "sc": [
+        "🏠",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Deal! Welcome to your new home.",
+        "اتفقنا! أهلًا بك في بيتك الجديد."
+      ],
+      "T": [
+        [
+          "What kind of apartment are you looking for?",
+          "ما نوع الشقة التي تبحث عنها؟",
+          [
+            [
+              "I need a quiet place near work.",
+              "مكان هادئ قرب عملي."
+            ],
+            [
+              "I am looking for two bedrooms.",
+              "أبحث عن غرفتي نوم."
+            ]
+          ],
+          [
+            [
+              "quiet|bedroom|near",
+              "I have just the one."
+            ]
+          ]
+        ],
+        [
+          "What do you think of this living room?",
+          "ما رأيك في غرفة المعيشة؟",
+          [
+            [
+              "It is bright and spacious.",
+              "مضيئة وواسعة."
+            ],
+            [
+              "It is smaller than I expected.",
+              "أصغر مما توقعت."
+            ]
+          ],
+          [
+            [
+              "bright|spacious|small",
+              "I see your point."
+            ]
+          ]
+        ],
+        [
+          "The rent is nine hundred a month. How does that sound?",
+          "الإيجار تسعمئة شهريًا. ما رأيك؟",
+          [
+            [
+              "Could you lower it a little?",
+              "هل تخفضه قليلًا؟"
+            ],
+            [
+              "Does that include bills?",
+              "هل يشمل الفواتير؟"
+            ]
+          ],
+          [
+            [
+              "lower|bill|include",
+              "We can discuss that."
+            ]
+          ]
+        ],
+        [
+          "How long would you like to stay?",
+          "كم تنوي البقاء؟",
+          [
+            [
+              "At least one year.",
+              "سنة على الأقل."
+            ],
+            [
+              "Six months, if possible.",
+              "ستة أشهر إن أمكن."
+            ]
+          ],
+          [
+            [
+              "year|month",
+              "That works."
+            ]
+          ]
+        ],
+        [
+          "Is there anything you want before signing?",
+          "هل تريد شيئًا قبل التوقيع؟",
+          [
+            [
+              "I would like to read the contract.",
+              "أود قراءة العقد."
+            ],
+            [
+              "Could you repair the heater first?",
+              "هل تصلح المدفأة أولًا؟"
+            ]
+          ],
+          [
+            [
+              "contract|repair|heater",
+              "Absolutely."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

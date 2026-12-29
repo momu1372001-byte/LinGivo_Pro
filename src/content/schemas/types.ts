@@ -1,19 +1,17 @@
-/**
- * Content type system for Lingivo's JSON-driven content engine.
- *
- * All educational content is data, never embedded in components. Every
- * entity carries a stable unique id, an order, and a metadata bag for
- * future extensions without schema breakage.
- */
-
+/** JSON contracts for the data-driven Lingivo content engine. */
 export const CONTENT_SCHEMA_VERSION = 1 as const;
-
 export type ContentLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
 
-export type MediaReference =
-  | { type: 'url'; value: string }
-  | { type: 'bundled'; value: string }
-  | { type: 'emoji'; value: string };
+export type MediaReference = string | {
+  type: 'url' | 'bundled' | 'emoji';
+  value: string;
+  mimeType?: string;
+  language?: string;
+  dialect?: string;
+  durationMs?: number;
+  alt?: string;
+  poster?: string;
+};
 
 export interface ContentMetadata {
   [key: string]: unknown;
@@ -24,16 +22,18 @@ export interface MediaAsset {
   kind: 'image' | 'audio' | 'video' | 'attachment';
   reference: MediaReference;
   description?: string;
+  mimeType?: string;
+  language?: string;
+  dialect?: string;
+  durationMs?: number;
+  order?: number;
 }
 
 export interface WordItem {
   id: string;
   english: string;
   translation: string;
-  pronunciation?: {
-    ipa?: string;
-    audio?: string;
-  };
+  pronunciation?: { ipa?: string; audio?: string | MediaReference; };
   image?: MediaReference;
   emoji?: string;
   metadata?: ContentMetadata;
@@ -43,7 +43,7 @@ export interface SentenceItem {
   id: string;
   english: string;
   translation: string;
-  audio?: string;
+  audio?: string | MediaReference;
   metadata?: ContentMetadata;
 }
 
@@ -52,34 +52,50 @@ export interface GrammarExplanation {
   title: string;
   body: string;
   examples?: SentenceItem[];
-}
-
-export type ExerciseType =
-  | 'multiple-choice'
-  | 'matching'
-  | 'typing'
-  | 'listening'
-  | 'arrange'
-  | 'speaking';
-
-export interface ExerciseItem {
-  id: string;
-  type: ExerciseType;
-  prompt: string;
-  answer: string;
-  options?: string[];
-  audio?: string;
-  image?: MediaReference;
-  hint?: string;
   metadata?: ContentMetadata;
 }
 
+export type ExerciseType =
+  | 'multiple-choice' | 'matching' | 'typing' | 'listening' | 'arrange' | 'speaking'
+  | 'fill-blank' | 'true-false' | 'translation' | 'ordering' | 'reading' | 'custom';
+
+export interface ExerciseItem {
+  id: string;
+  type: ExerciseType | (string & {});
+  prompt: string;
+  answer: string;
+  options?: string[];
+  correctIndex?: number;
+  audio?: string | MediaReference;
+  image?: MediaReference;
+  hint?: string;
+  explanation?: string;
+  metadata?: ContentMetadata;
+}
+
+/** Known structured steps plus a forward-compatible extension shape. */
 export type LessonStep =
-  | { id: string; type: 'vocabulary'; items: WordItem[] }
-  | { id: string; type: 'sentences'; items: SentenceItem[] }
-  | { id: string; type: 'grammar'; items: GrammarExplanation[] }
-  | { id: string; type: 'exercises'; items: ExerciseItem[] }
-  | { id: string; type: 'review'; items: ExerciseItem[] };
+  | { id: string; type: 'vocabulary'; items: WordItem[]; title?: string; metadata?: ContentMetadata }
+  | { id: string; type: 'sentences'; items: SentenceItem[]; title?: string; metadata?: ContentMetadata }
+  | { id: string; type: 'grammar'; items: GrammarExplanation[]; title?: string; metadata?: ContentMetadata }
+  | { id: string; type: 'exercises' | 'review'; items: ExerciseItem[]; title?: string; metadata?: ContentMetadata }
+  | {
+      id: string;
+      type: 'video' | 'audio' | 'image';
+      title?: string;
+      media: MediaReference;
+      items?: unknown[];
+      metadata?: ContentMetadata;
+    }
+  | {
+      id: string;
+      type: string;
+      title?: string;
+      items?: unknown[];
+      media?: MediaReference;
+      metadata?: ContentMetadata;
+      [key: string]: unknown;
+    };
 
 export interface LessonContent {
   schemaVersion: number;
@@ -94,11 +110,12 @@ export interface LessonContent {
   coverImage?: MediaReference;
   estimatedMinutes?: number;
   steps: LessonStep[];
-  audio?: string[];
-  video?: string[];
+  audio?: Array<string | MediaReference>;
+  video?: Array<string | MediaReference>;
   attachments?: MediaAsset[];
   settings?: ContentMetadata;
   metadata?: ContentMetadata;
+  [key: string]: unknown;
 }
 
 export interface UnitContent {
@@ -111,8 +128,9 @@ export interface UnitContent {
   order: number;
   icon?: MediaReference;
   image?: MediaReference;
-  /** Lessons registered via manifest files. Order inside the unit is by lesson `order`. */
+  lessons?: string[];
   metadata?: ContentMetadata;
+  [key: string]: unknown;
 }
 
 export interface StoryContent {
@@ -129,10 +147,13 @@ export interface StoryContent {
     text: string;
     translation?: string;
     image?: MediaReference;
-    audio?: string;
+    audio?: string | MediaReference;
+    video?: MediaReference;
+    metadata?: ContentMetadata;
   }>;
   quiz?: ExerciseItem[];
   metadata?: ContentMetadata;
+  [key: string]: unknown;
 }
 
 export interface DialogueContent {
@@ -147,9 +168,11 @@ export interface DialogueContent {
     speaker: string;
     english: string;
     translation?: string;
-    audio?: string;
+    audio?: string | MediaReference;
+    metadata?: ContentMetadata;
   }>;
   metadata?: ContentMetadata;
+  [key: string]: unknown;
 }
 
 export interface VocabularyPackContent {
@@ -161,10 +184,10 @@ export interface VocabularyPackContent {
   order: number;
   words: WordItem[];
   metadata?: ContentMetadata;
+  [key: string]: unknown;
 }
 
 export type ContentFile = UnitContent | LessonContent | StoryContent | DialogueContent | VocabularyPackContent;
-
 export type ContentCollectionKey = 'units' | 'lessons' | 'stories' | 'dialogues' | 'vocabulary';
 
 export const collectionKeyForType: Record<ContentFile['type'], ContentCollectionKey> = {

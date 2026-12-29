@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-lib",
+  "title": "📚 استعارة كتاب من المكتبة",
+  "level": "A2",
+  "order": 1026,
+  "lines": [
+    {
+      "id": "lib-turn-1",
+      "speaker": "Librarian Eve",
+      "english": "Are you looking for something special?",
+      "translation": "هل تبحث عن شيء معين؟"
+    },
+    {
+      "id": "lib-turn-2",
+      "speaker": "Librarian Eve",
+      "english": "Do you prefer short or long books?",
+      "translation": "تفضل الكتب القصيرة أم الطويلة؟"
+    },
+    {
+      "id": "lib-turn-3",
+      "speaker": "Librarian Eve",
+      "english": "Do you have a library card?",
+      "translation": "هل لديك بطاقة مكتبة؟"
+    },
+    {
+      "id": "lib-turn-4",
+      "speaker": "Librarian Eve",
+      "english": "You can keep it for two weeks. Is that enough?",
+      "translation": "تحتفظ به أسبوعين. هل يكفي؟"
+    },
+    {
+      "id": "lib-turn-5",
+      "speaker": "Librarian Eve",
+      "english": "What did you read last month?",
+      "translation": "ماذا قرأت الشهر الماضي؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Librarian Eve",
+      "e": "📚",
+      "p": 1,
+      "t": "📚 استعارة كتاب من المكتبة",
+      "d": "A2 · ثقافة · 5 أسئلة",
+      "c": "#e8dcc8",
+      "ms": "استعر كتابًا يناسبك",
+      "g": "linear-gradient(#e8dcc8,#fff)",
+      "sc": [
+        "📚",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Enjoy your reading!",
+        "قراءة ممتعة!"
+      ],
+      "T": [
+        [
+          "Are you looking for something special?",
+          "هل تبحث عن شيء معين؟",
+          [
+            [
+              "I am looking for a story book.",
+              "أبحث عن كتاب قصص."
+            ],
+            [
+              "I need a book about history.",
+              "أحتاج كتاب تاريخ."
+            ]
+          ],
+          [
+            [
+              "story|history|book",
+              "Follow me."
+            ]
+          ]
+        ],
+        [
+          "Do you prefer short or long books?",
+          "تفضل الكتب القصيرة أم الطويلة؟",
+          [
+            [
+              "Short books are better for me.",
+              "القصيرة أنسب لي."
+            ],
+            [
+              "I like long ones.",
+              "أحب الطويلة."
+            ]
+          ],
+          [
+            [
+              "short|long",
+              "I see."
+            ]
+          ]
+        ],
+        [
+          "Do you have a library card?",
+          "هل لديك بطاقة مكتبة؟",
+          [
+            [
+              "No, can I get one?",
+              "لا، هل أحصل عليها؟"
+            ],
+            [
+              "Yes, here it is.",
+              "نعم، تفضل."
+            ]
+          ],
+          [
+            [
+              "card|yes|no|here",
+              "Certainly."
+            ]
+          ]
+        ],
+        [
+          "You can keep it for two weeks. Is that enough?",
+          "تحتفظ به أسبوعين. هل يكفي؟",
+          [
+            [
+              "Yes, that is enough.",
+              "نعم، يكفي."
+            ],
+            [
+              "Can I keep it longer?",
+              "هل أحتفظ به مدة أطول؟"
+            ]
+          ],
+          [
+            [
+              "enough|longer|yes",
+              "You can renew it."
+            ]
+          ]
+        ],
+        [
+          "What did you read last month?",
+          "ماذا قرأت الشهر الماضي؟",
+          [
+            [
+              "I read a funny story.",
+              "قرأت قصة مضحكة."
+            ],
+            [
+              "I did not read anything.",
+              "لم أقرأ شيئًا."
+            ]
+          ],
+          [
+            [
+              "read",
+              "Time to enjoy this one!"
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p31",
+  "title": "What Would You Do?",
+  "level": "B2",
+  "order": 81,
+  "lines": [
+    {
+      "id": "p31-line-1",
+      "speaker": "Friend",
+      "english": "If you won a million dollars, what would you do?",
+      "translation": "لو ربحت مليون دولار، ماذا ستفعل؟"
+    },
+    {
+      "id": "p31-line-2",
+      "speaker": "Friend",
+      "english": "I would pay off my debts and travel around the world.",
+      "translation": "سأسدد ديوني وأسافر حول العالم."
+    },
+    {
+      "id": "p31-line-3",
+      "speaker": "Friend",
+      "english": "Would you quit your job?",
+      "translation": "هل ستترك عملك؟"
+    },
+    {
+      "id": "p31-line-4",
+      "speaker": "Friend",
+      "english": "Probably not, because I would get bored without a purpose.",
+      "translation": "على الأرجح لا، لأنني سأشعر بالملل بلا هدف."
+    },
+    {
+      "id": "p31-line-5",
+      "speaker": "Friend",
+      "english": "If you could live anywhere, where would you choose?",
+      "translation": "لو استطعت العيش في أي مكان، فأين تختار؟"
+    },
+    {
+      "id": "p31-line-6",
+      "speaker": "Friend",
+      "english": "Somewhere quiet near the sea, where I could work remotely.",
+      "translation": "مكانًا هادئًا قرب البحر حيث أستطيع العمل عن بُعد."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🙂",
+    "emoji": "🎯",
+    "arabicTitle": "ماذا كنت ستفعل؟",
+    "topicIndex": 8,
+    "topic": "Leisure & Entertainment",
+    "topicEmoji": "🎮",
+    "topicColor": "#f5a800",
+    "topicBackground": "#fdeccf",
+    "sourceData": "p31|What Would You Do?|ماذا كنت ستفعل؟|🎯|B2|8|Friend|🙂|If you won a million dollars, what would you do?=لو ربحت مليون دولار، ماذا ستفعل؟|I would pay off my debts and travel around the world.=سأسدد ديوني وأسافر حول العالم.|Would you quit your job?=هل ستترك عملك؟|Probably not, because I would get bored without a purpose.=على الأرجح لا، لأنني سأشعر بالملل بلا هدف.|If you could live anywhere, where would you choose?=لو استطعت العيش في أي مكان، فأين تختار؟|Somewhere quiet near the sea, where I could work remotely.=مكانًا هادئًا قرب البحر حيث أستطيع العمل عن بُعد."
+  }
+}

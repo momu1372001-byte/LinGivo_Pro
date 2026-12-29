@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "id": "v51-lesson-12",
+  "title": "Unit 12: Travel",
+  "description": "الوحدة 12: السفر",
+  "unitId": "v51-basic",
+  "level": "A1",
+  "order": 12,
+  "steps": [
+    {
+      "id": "v51-lesson-12-vocabulary",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "v51-lesson-12-word-1",
+          "english": "train",
+          "translation": "قطار",
+          "emoji": "🚆",
+          "pronunciation": {
+            "ipa": "/treɪn/"
+          },
+          "metadata": {
+            "sourceKey": "train"
+          }
+        },
+        {
+          "id": "v51-lesson-12-word-2",
+          "english": "ticket",
+          "translation": "تذكرة",
+          "emoji": "🎫",
+          "pronunciation": {
+            "ipa": "/ˈtɪkɪt/"
+          },
+          "metadata": {
+            "sourceKey": "ticket"
+          }
+        },
+        {
+          "id": "v51-lesson-12-word-3",
+          "english": "airport",
+          "translation": "مطار",
+          "emoji": "✈️",
+          "pronunciation": {
+            "ipa": "/ˈɛrpɔːrt/"
+          },
+          "metadata": {
+            "sourceKey": "airport"
+          }
+        },
+        {
+          "id": "v51-lesson-12-word-4",
+          "english": "hotel",
+          "translation": "فندق",
+          "emoji": "🏨",
+          "pronunciation": {
+            "ipa": "/hoʊˈtɛl/"
+          },
+          "metadata": {
+            "sourceKey": "hotel"
+          }
+        },
+        {
+          "id": "v51-lesson-12-word-5",
+          "english": "trip",
+          "translation": "رحلة",
+          "emoji": "🧳",
+          "pronunciation": {
+            "ipa": "/trɪp/"
+          },
+          "metadata": {
+            "sourceKey": "trip"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-12-sentences",
+      "type": "sentences",
+      "items": [
+        {
+          "id": "v51-lesson-12-sentence-1",
+          "english": "I need a ticket for the train.",
+          "translation": "أحتاج إلى تذكرة للقطار.",
+          "metadata": {
+            "sourceWordTokens": [
+              "I",
+              "need",
+              "a",
+              "ticket",
+              "for",
+              "the",
+              "train"
+            ],
+            "sourceDistractors": [
+              "hotel",
+              "trip"
+            ]
+          }
+        },
+        {
+          "id": "v51-lesson-12-sentence-2",
+          "english": "The airport is far from the hotel.",
+          "translation": "المطار بعيد عن الفندق.",
+          "metadata": {
+            "sourceWordTokens": [
+              "The",
+              "airport",
+              "is",
+              "far",
+              "from",
+              "the",
+              "hotel"
+            ],
+            "sourceDistractors": [
+              "train",
+              "near"
+            ]
+          }
+        },
+        {
+          "id": "v51-lesson-12-sentence-3",
+          "english": "We are going on a trip next week.",
+          "translation": "سنذهب في رحلة الأسبوع القادم.",
+          "metadata": {
+            "sourceWordTokens": [
+              "We",
+              "are",
+              "going",
+              "on",
+              "a",
+              "trip",
+              "next",
+              "week"
+            ],
+            "sourceDistractors": [
+              "train",
+              "today"
+            ]
+          }
+        },
+        {
+          "id": "v51-lesson-12-sentence-4",
+          "english": "Where can I buy a ticket?",
+          "translation": "أين يمكنني شراء تذكرة؟",
+          "metadata": {
+            "sourceWordTokens": [
+              "Where",
+              "can",
+              "I",
+              "buy",
+              "a",
+              "ticket"
+            ],
+            "sourceDistractors": [
+              "train",
+              "the"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-12-exercises",
+      "type": "exercises",
+      "items": [
+        {
+          "id": "v51-lesson-12-question-1",
+          "type": "reading",
+          "prompt": "How do they go to the airport?",
+          "answer": "by train",
+          "options": [
+            "by train",
+            "by bus",
+            "by car"
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reading",
+            "rawRow": "We go to the airport by train. We have tickets for the trip. Our hotel is in the city.|نذهب إلى المطار بالقطار. لدينا تذاكر للرحلة. فندقنا في المدينة.|How do they go to the airport?|by train;by bus;by car|0",
+            "passage": "We go to the airport by train. We have tickets for the trip. Our hotel is in the city.",
+            "passageTranslation": "نذهب إلى المطار بالقطار. لدينا تذاكر للرحلة. فندقنا في المدينة."
+          }
+        },
+        {
+          "id": "v51-lesson-12-question-2",
+          "type": "fill-blank",
+          "prompt": "I have a ___ for the train.",
+          "answer": "ticket",
+          "options": [
+            "ticket",
+            "sleep",
+            "rain"
+          ],
+          "correctIndex": 0,
+          "hint": "ticket = تذكرة.",
+          "metadata": {
+            "sourceKind": "fill",
+            "rawRow": "I have a ___ for the train.|ticket;sleep;rain|0|ticket = تذكرة."
+          }
+        },
+        {
+          "id": "v51-lesson-12-question-3",
+          "type": "multiple-choice",
+          "prompt": "Where is the airport?",
+          "answer": "It is near the city.",
+          "options": [
+            "It is near the city.",
+            "I am tired.",
+            "I like music."
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reply",
+            "rawRow": "Where is the airport?|It is near the city.;I am tired.;I like music.|0"
+          }
+        },
+        {
+          "id": "v51-lesson-12-question-4",
+          "type": "multiple-choice",
+          "prompt": "I need a ___ to travel by train.",
+          "answer": "ticket",
+          "options": [
+            "ticket",
+            "apple",
+            "sister"
+          ],
+          "correctIndex": 0,
+          "hint": "ticket = تذكرة.",
+          "metadata": {
+            "sourceKind": "vocabulary",
+            "rawRow": "I need a ___ to travel by train.|ticket;apple;sister|0|ticket = تذكرة."
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceSection": "L",
+    "sourceIndex": 11,
+    "sourceData": {
+      "t": "Unit 12: Travel",
+      "a": "الوحدة 12: السفر",
+      "w": [
+        "train",
+        "ticket",
+        "airport",
+        "hotel",
+        "trip"
+      ],
+      "s": [
+        [
+          "I need a ticket for the train.",
+          "أحتاج إلى تذكرة للقطار.",
+          [
+            "I",
+            "need",
+            "a",
+            "ticket",
+            "for",
+            "the",
+            "train"
+          ],
+          [
+            "hotel",
+            "trip"
+          ]
+        ],
+        [
+          "The airport is far from the hotel.",
+          "المطار بعيد عن الفندق.",
+          [
+            "The",
+            "airport",
+            "is",
+            "far",
+            "from",
+            "the",
+            "hotel"
+          ],
+          [
+            "train",
+            "near"
+          ]
+        ],
+        [
+          "We are going on a trip next week.",
+          "سنذهب في رحلة الأسبوع القادم.",
+          [
+            "We",
+            "are",
+            "going",
+            "on",
+            "a",
+            "trip",
+            "next",
+            "week"
+          ],
+          [
+            "train",
+            "today"
+          ]
+        ],
+        [
+          "Where can I buy a ticket?",
+          "أين يمكنني شراء تذكرة؟",
+          [
+            "Where",
+            "can",
+            "I",
+            "buy",
+            "a",
+            "ticket"
+          ],
+          [
+            "train",
+            "the"
+          ]
+        ]
+      ]
+    },
+    "sourceExerciseRows": [
+      "We go to the airport by train. We have tickets for the trip. Our hotel is in the city.|نذهب إلى المطار بالقطار. لدينا تذاكر للرحلة. فندقنا في المدينة.|How do they go to the airport?|by train;by bus;by car|0",
+      "I have a ___ for the train.|ticket;sleep;rain|0|ticket = تذكرة.",
+      "Where is the airport?|It is near the city.;I am tired.;I like music.|0",
+      "I need a ___ to travel by train.|ticket;apple;sister|0|ticket = تذكرة."
+    ]
+  }
+}

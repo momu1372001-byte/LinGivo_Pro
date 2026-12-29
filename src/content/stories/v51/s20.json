@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s20",
+  "title": "A Weekend in the Mountains",
+  "level": "B1",
+  "order": 20,
+  "premium": false,
+  "pages": [
+    {
+      "id": "s20-page-1",
+      "text": "Last weekend, my friends and I decided to go camping in the mountains.",
+      "translation": "في عطلة نهاية الأسبوع الماضية، قررت أنا وأصدقائي الذهاب للتخييم في الجبال."
+    },
+    {
+      "id": "s20-page-2",
+      "text": "We left the city on Friday afternoon and drove for three hours.",
+      "translation": "غادرنا المدينة بعد ظهر الجمعة وقدنا لمدة ثلاث ساعات."
+    },
+    {
+      "id": "s20-page-3",
+      "text": "When we arrived, the sun was already going down.",
+      "translation": "عندما وصلنا، كانت الشمس تغيب بالفعل."
+    },
+    {
+      "id": "s20-page-4",
+      "text": "We put up two tents and made a small fire.",
+      "translation": "نصبنا خيمتين وأشعلنا نارًا صغيرة."
+    },
+    {
+      "id": "s20-page-5",
+      "text": "That night, we cooked dinner and watched thousands of stars.",
+      "translation": "في تلك الليلة، طبخنا العشاء وشاهدنا آلاف النجوم."
+    },
+    {
+      "id": "s20-page-6",
+      "text": "The next morning, we walked up a long path to the top.",
+      "translation": "في صباح اليوم التالي، مشينا في طريق طويل إلى القمة."
+    },
+    {
+      "id": "s20-page-7",
+      "text": "It was difficult and our legs were tired, but the view was amazing.",
+      "translation": "كان الأمر صعبًا وكانت أقدامنا متعبة، لكن المنظر كان مذهلًا."
+    },
+    {
+      "id": "s20-page-8",
+      "text": "We took many photos and promised to come back.",
+      "translation": "التقطنا صورًا كثيرة ووعدنا بالعودة."
+    },
+    {
+      "id": "s20-page-9",
+      "text": "I think nature is the best way to forget our problems.",
+      "translation": "أعتقد أن الطبيعة أفضل وسيلة لننسى مشكلاتنا."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "⛰️",
+    "category": "Adventure",
+    "color": "#d6e8ff",
+    "sourceData": {
+      "id": "s20",
+      "t": "A Weekend in the Mountains",
+      "l": "B1",
+      "g": "Adventure",
+      "e": "⛰️",
+      "c": "#d6e8ff",
+      "p": [
+        [
+          "Last weekend, my friends and I decided to go camping in the mountains.",
+          "في عطلة نهاية الأسبوع الماضية، قررت أنا وأصدقائي الذهاب للتخييم في الجبال."
+        ],
+        [
+          "We left the city on Friday afternoon and drove for three hours.",
+          "غادرنا المدينة بعد ظهر الجمعة وقدنا لمدة ثلاث ساعات."
+        ],
+        [
+          "When we arrived, the sun was already going down.",
+          "عندما وصلنا، كانت الشمس تغيب بالفعل."
+        ],
+        [
+          "We put up two tents and made a small fire.",
+          "نصبنا خيمتين وأشعلنا نارًا صغيرة."
+        ],
+        [
+          "That night, we cooked dinner and watched thousands of stars.",
+          "في تلك الليلة، طبخنا العشاء وشاهدنا آلاف النجوم."
+        ],
+        [
+          "The next morning, we walked up a long path to the top.",
+          "في صباح اليوم التالي، مشينا في طريق طويل إلى القمة."
+        ],
+        [
+          "It was difficult and our legs were tired, but the view was amazing.",
+          "كان الأمر صعبًا وكانت أقدامنا متعبة، لكن المنظر كان مذهلًا."
+        ],
+        [
+          "We took many photos and promised to come back.",
+          "التقطنا صورًا كثيرة ووعدنا بالعودة."
+        ],
+        [
+          "I think nature is the best way to forget our problems.",
+          "أعتقد أن الطبيعة أفضل وسيلة لننسى مشكلاتنا."
+        ]
+      ]
+    }
+  }
+}

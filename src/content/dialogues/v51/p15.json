@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p15",
+  "title": "Asking for Directions",
+  "level": "A2",
+  "order": 65,
+  "lines": [
+    {
+      "id": "p15-line-1",
+      "speaker": "Passer-by",
+      "english": "Excuse me, how do I get to the train station?",
+      "translation": "عفوًا، كيف أصل إلى محطة القطار؟"
+    },
+    {
+      "id": "p15-line-2",
+      "speaker": "Passer-by",
+      "english": "Go straight and turn left at the traffic light.",
+      "translation": "امشِ مباشرة ثم انعطف يسارًا عند الإشارة."
+    },
+    {
+      "id": "p15-line-3",
+      "speaker": "Passer-by",
+      "english": "Is it far from here?",
+      "translation": "هل هي بعيدة من هنا؟"
+    },
+    {
+      "id": "p15-line-4",
+      "speaker": "Passer-by",
+      "english": "No, it is about ten minutes on foot.",
+      "translation": "لا، تبعد نحو عشر دقائق سيرًا."
+    },
+    {
+      "id": "p15-line-5",
+      "speaker": "Passer-by",
+      "english": "Is there a bus?",
+      "translation": "هل توجد حافلة؟"
+    },
+    {
+      "id": "p15-line-6",
+      "speaker": "Passer-by",
+      "english": "Yes, take bus number twelve from the corner.",
+      "translation": "نعم، استقل الحافلة رقم اثنتي عشرة من الزاوية."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🚶",
+    "emoji": "🧭",
+    "arabicTitle": "السؤال عن الاتجاهات",
+    "topicIndex": 4,
+    "topic": "Transport",
+    "topicEmoji": "🚦",
+    "topicColor": "#f5a800",
+    "topicBackground": "#fdeccf",
+    "sourceData": "p15|Asking for Directions|السؤال عن الاتجاهات|🧭|A2|4|Passer-by|🚶|Excuse me, how do I get to the train station?=عفوًا، كيف أصل إلى محطة القطار؟|Go straight and turn left at the traffic light.=امشِ مباشرة ثم انعطف يسارًا عند الإشارة.|Is it far from here?=هل هي بعيدة من هنا؟|No, it is about ten minutes on foot.=لا، تبعد نحو عشر دقائق سيرًا.|Is there a bus?=هل توجد حافلة؟|Yes, take bus number twelve from the corner.=نعم، استقل الحافلة رقم اثنتي عشرة من الزاوية."
+  }
+}

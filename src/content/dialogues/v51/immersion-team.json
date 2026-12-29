@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-team",
+  "title": "👩‍💼 أول يوم في العمل مع كيت",
+  "level": "B1",
+  "order": 1030,
+  "lines": [
+    {
+      "id": "team-turn-1",
+      "speaker": "Manager Kate",
+      "english": "How are you finding your first day?",
+      "translation": "كيف تجد يومك الأول؟"
+    },
+    {
+      "id": "team-turn-2",
+      "speaker": "Manager Kate",
+      "english": "What did you do in your last job?",
+      "translation": "ماذا كنت تعمل سابقًا؟"
+    },
+    {
+      "id": "team-turn-3",
+      "speaker": "Manager Kate",
+      "english": "How do you prefer to work?",
+      "translation": "كيف تفضل العمل؟"
+    },
+    {
+      "id": "team-turn-4",
+      "speaker": "Manager Kate",
+      "english": "Could you finish this report by Thursday?",
+      "translation": "هل تنهي التقرير قبل الخميس؟"
+    },
+    {
+      "id": "team-turn-5",
+      "speaker": "Manager Kate",
+      "english": "Is there anything you would like to ask?",
+      "translation": "هل تود أن تسأل عن شيء؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Manager Kate",
+      "e": "👩‍💼",
+      "p": 1,
+      "t": "👩‍💼 أول يوم في العمل مع كيت",
+      "d": "B1 · عمل · 5 أسئلة",
+      "c": "#d6e4ff",
+      "ms": "اندمج مع فريقك الجديد",
+      "g": "linear-gradient(#d6e4ff,#fff)",
+      "sc": [
+        "👩‍💼",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Welcome to the team!",
+        "أهلًا بك في الفريق!"
+      ],
+      "T": [
+        [
+          "How are you finding your first day?",
+          "كيف تجد يومك الأول؟",
+          [
+            [
+              "So far, everything has been great.",
+              "كل شيء رائع حتى الآن."
+            ],
+            [
+              "I feel a little nervous.",
+              "أشعر بقليل من التوتر."
+            ]
+          ],
+          [
+            [
+              "great|nervous",
+              "That is completely normal."
+            ]
+          ]
+        ],
+        [
+          "What did you do in your last job?",
+          "ماذا كنت تعمل سابقًا؟",
+          [
+            [
+              "I worked in customer service.",
+              "عملت في خدمة العملاء."
+            ],
+            [
+              "I managed a small project.",
+              "أدرت مشروعًا صغيرًا."
+            ]
+          ],
+          [
+            [
+              "customer|project|work",
+              "Useful experience."
+            ]
+          ]
+        ],
+        [
+          "How do you prefer to work?",
+          "كيف تفضل العمل؟",
+          [
+            [
+              "I enjoy working in a team.",
+              "أستمتع بالعمل الجماعي."
+            ],
+            [
+              "I focus better on my own.",
+              "أركز أفضل وحدي."
+            ]
+          ],
+          [
+            [
+              "team|own",
+              "Good to know."
+            ]
+          ]
+        ],
+        [
+          "Could you finish this report by Thursday?",
+          "هل تنهي التقرير قبل الخميس؟",
+          [
+            [
+              "Yes, I will have it ready.",
+              "نعم، سيكون جاهزًا."
+            ],
+            [
+              "Could I have one more day?",
+              "هل أحصل على يوم إضافي؟"
+            ]
+          ],
+          [
+            [
+              "ready|yes|day",
+              "Thanks for being clear."
+            ]
+          ]
+        ],
+        [
+          "Is there anything you would like to ask?",
+          "هل تود أن تسأل عن شيء؟",
+          [
+            [
+              "Who should I ask for help?",
+              "من أسأل عند الحاجة للمساعدة؟"
+            ],
+            [
+              "When is the team meeting?",
+              "متى اجتماع الفريق؟"
+            ]
+          ],
+          [
+            [
+              "help|meeting|who",
+              "I will show you."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

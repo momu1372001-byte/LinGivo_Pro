@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p12",
+  "title": "What Do You Do?",
+  "level": "A2",
+  "order": 62,
+  "lines": [
+    {
+      "id": "p12-line-1",
+      "speaker": "New Colleague",
+      "english": "What do you do for a living?",
+      "translation": "ماذا تعمل؟"
+    },
+    {
+      "id": "p12-line-2",
+      "speaker": "New Colleague",
+      "english": "I am an engineer. I work in a small company.",
+      "translation": "أنا مهندس. أعمل في شركة صغيرة."
+    },
+    {
+      "id": "p12-line-3",
+      "speaker": "New Colleague",
+      "english": "Do you like your job?",
+      "translation": "هل تحب عملك؟"
+    },
+    {
+      "id": "p12-line-4",
+      "speaker": "New Colleague",
+      "english": "Yes, but I work long hours.",
+      "translation": "نعم، لكنني أعمل ساعات طويلة."
+    },
+    {
+      "id": "p12-line-5",
+      "speaker": "New Colleague",
+      "english": "What time do you start work?",
+      "translation": "متى تبدأ العمل؟"
+    },
+    {
+      "id": "p12-line-6",
+      "speaker": "New Colleague",
+      "english": "I start at eight and finish at four.",
+      "translation": "أبدأ في الثامنة وأنتهي في الرابعة."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🧑‍💼",
+    "emoji": "💼",
+    "arabicTitle": "ماذا تعمل؟",
+    "topicIndex": 1,
+    "topic": "Workplace Interactions",
+    "topicEmoji": "👔",
+    "topicColor": "#f5a800",
+    "topicBackground": "#fdeccf",
+    "sourceData": "p12|What Do You Do?|ماذا تعمل؟|💼|A2|1|New Colleague|🧑‍💼|What do you do for a living?=ماذا تعمل؟|I am an engineer. I work in a small company.=أنا مهندس. أعمل في شركة صغيرة.|Do you like your job?=هل تحب عملك؟|Yes, but I work long hours.=نعم، لكنني أعمل ساعات طويلة.|What time do you start work?=متى تبدأ العمل؟|I start at eight and finish at four.=أبدأ في الثامنة وأنتهي في الرابعة."
+  }
+}

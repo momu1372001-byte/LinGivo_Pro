@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "id": "v51-lesson-10",
+  "title": "Unit 10: Health",
+  "description": "الوحدة 10: الصحة",
+  "unitId": "v51-basic",
+  "level": "A1",
+  "order": 10,
+  "steps": [
+    {
+      "id": "v51-lesson-10-vocabulary",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "v51-lesson-10-word-1",
+          "english": "head",
+          "translation": "رأس",
+          "emoji": "🙆",
+          "pronunciation": {
+            "ipa": "/hɛd/"
+          },
+          "metadata": {
+            "sourceKey": "head"
+          }
+        },
+        {
+          "id": "v51-lesson-10-word-2",
+          "english": "hand",
+          "translation": "يد",
+          "emoji": "✋",
+          "pronunciation": {
+            "ipa": "/hænd/"
+          },
+          "metadata": {
+            "sourceKey": "hand"
+          }
+        },
+        {
+          "id": "v51-lesson-10-word-3",
+          "english": "eye",
+          "translation": "عين",
+          "emoji": "👁️",
+          "pronunciation": {
+            "ipa": "/aɪ/"
+          },
+          "metadata": {
+            "sourceKey": "eye"
+          }
+        },
+        {
+          "id": "v51-lesson-10-word-4",
+          "english": "doctor",
+          "translation": "طبيب",
+          "emoji": "👨‍⚕️",
+          "pronunciation": {
+            "ipa": "/ˈdɑːktər/"
+          },
+          "metadata": {
+            "sourceKey": "doctor"
+          }
+        },
+        {
+          "id": "v51-lesson-10-word-5",
+          "english": "help",
+          "translation": "مساعدة",
+          "emoji": "🆘",
+          "pronunciation": {
+            "ipa": "/hɛlp/"
+          },
+          "metadata": {
+            "sourceKey": "help"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-10-sentences",
+      "type": "sentences",
+      "items": [
+        {
+          "id": "v51-lesson-10-sentence-1",
+          "english": "My head and hand hurt.",
+          "translation": "رأسي ويدي يؤلمانني.",
+          "metadata": {
+            "sourceWordTokens": [
+              "My",
+              "head",
+              "and",
+              "hand",
+              "hurt"
+            ],
+            "sourceDistractors": [
+              "eye",
+              "is"
+            ]
+          }
+        },
+        {
+          "id": "v51-lesson-10-sentence-2",
+          "english": "I need to see a doctor.",
+          "translation": "أحتاج إلى رؤية طبيب.",
+          "metadata": {
+            "sourceWordTokens": [
+              "I",
+              "need",
+              "to",
+              "see",
+              "a",
+              "doctor"
+            ],
+            "sourceDistractors": [
+              "help",
+              "eye"
+            ]
+          }
+        },
+        {
+          "id": "v51-lesson-10-sentence-3",
+          "english": "Can you help me, please?",
+          "translation": "هل يمكنك مساعدتي من فضلك؟",
+          "metadata": {
+            "sourceWordTokens": [
+              "Can",
+              "you",
+              "help",
+              "me",
+              "please"
+            ],
+            "sourceDistractors": [
+              "I",
+              "my"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-10-exercises",
+      "type": "exercises",
+      "items": [
+        {
+          "id": "v51-lesson-10-question-1",
+          "type": "reading",
+          "prompt": "What does the doctor say?",
+          "answer": "drink water and sleep",
+          "options": [
+            "drink water and sleep",
+            "buy shoes",
+            "go to school"
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reading",
+            "rawRow": "My head hurts. I need a doctor. The doctor says: drink water and sleep.|رأسي يؤلمني. أحتاج طبيبًا. الطبيب يقول: اشرب ماءً ونم.|What does the doctor say?|drink water and sleep;buy shoes;go to school|0",
+            "passage": "My head hurts. I need a doctor. The doctor says: drink water and sleep.",
+            "passageTranslation": "رأسي يؤلمني. أحتاج طبيبًا. الطبيب يقول: اشرب ماءً ونم."
+          }
+        },
+        {
+          "id": "v51-lesson-10-question-2",
+          "type": "fill-blank",
+          "prompt": "My ___ hurts.",
+          "answer": "head",
+          "options": [
+            "head",
+            "shirt",
+            "train"
+          ],
+          "correctIndex": 0,
+          "hint": "head = رأس.",
+          "metadata": {
+            "sourceKind": "fill",
+            "rawRow": "My ___ hurts.|head;shirt;train|0|head = رأس."
+          }
+        },
+        {
+          "id": "v51-lesson-10-question-3",
+          "type": "multiple-choice",
+          "prompt": "What is wrong?",
+          "answer": "I have a headache.",
+          "options": [
+            "I have a headache.",
+            "I am from Egypt.",
+            "It is blue."
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reply",
+            "rawRow": "What is wrong?|I have a headache.;I am from Egypt.;It is blue.|0"
+          }
+        },
+        {
+          "id": "v51-lesson-10-question-4",
+          "type": "multiple-choice",
+          "prompt": "Call the ___!",
+          "answer": "doctor",
+          "options": [
+            "doctor",
+            "shoes",
+            "movie"
+          ],
+          "correctIndex": 0,
+          "hint": "doctor = طبيب.",
+          "metadata": {
+            "sourceKind": "vocabulary",
+            "rawRow": "Call the ___!|doctor;shoes;movie|0|doctor = طبيب."
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceSection": "L",
+    "sourceIndex": 9,
+    "sourceData": {
+      "t": "Unit 10: Health",
+      "a": "الوحدة 10: الصحة",
+      "w": [
+        "head",
+        "hand",
+        "eye",
+        "doctor",
+        "help"
+      ],
+      "s": [
+        [
+          "My head and hand hurt.",
+          "رأسي ويدي يؤلمانني.",
+          [
+            "My",
+            "head",
+            "and",
+            "hand",
+            "hurt"
+          ],
+          [
+            "eye",
+            "is"
+          ]
+        ],
+        [
+          "I need to see a doctor.",
+          "أحتاج إلى رؤية طبيب.",
+          [
+            "I",
+            "need",
+            "to",
+            "see",
+            "a",
+            "doctor"
+          ],
+          [
+            "help",
+            "eye"
+          ]
+        ],
+        [
+          "Can you help me, please?",
+          "هل يمكنك مساعدتي من فضلك؟",
+          [
+            "Can",
+            "you",
+            "help",
+            "me",
+            "please"
+          ],
+          [
+            "I",
+            "my"
+          ]
+        ]
+      ]
+    },
+    "sourceExerciseRows": [
+      "My head hurts. I need a doctor. The doctor says: drink water and sleep.|رأسي يؤلمني. أحتاج طبيبًا. الطبيب يقول: اشرب ماءً ونم.|What does the doctor say?|drink water and sleep;buy shoes;go to school|0",
+      "My ___ hurts.|head;shirt;train|0|head = رأس.",
+      "What is wrong?|I have a headache.;I am from Egypt.;It is blue.|0",
+      "Call the ___!|doctor;shoes;movie|0|doctor = طبيب."
+    ]
+  }
+}

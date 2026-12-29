@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d27",
+  "title": "Negotiating a Salary",
+  "level": "B2",
+  "order": 27,
+  "lines": [
+    {
+      "id": "d27-line-1",
+      "speaker": "HR Manager",
+      "english": "We would like to offer you the position. Do you have any questions about the package?",
+      "translation": "نود أن نعرض عليك الوظيفة. هل لديك أسئلة عن الحزمة؟"
+    },
+    {
+      "id": "d27-line-2",
+      "speaker": "HR Manager",
+      "english": "Yes, I would like to discuss the salary. It is lower than I expected.",
+      "translation": "نعم، أود مناقشة الراتب. إنه أقل مما توقعت."
+    },
+    {
+      "id": "d27-line-3",
+      "speaker": "HR Manager",
+      "english": "I understand. What figure did you have in mind?",
+      "translation": "أتفهم ذلك. ما الرقم الذي كان في ذهنك؟"
+    },
+    {
+      "id": "d27-line-4",
+      "speaker": "HR Manager",
+      "english": "Given my experience, I was hoping for around fifteen percent more.",
+      "translation": "نظرًا لخبرتي، كنت آمل بزيادة نحو خمسة عشر بالمئة."
+    },
+    {
+      "id": "d27-line-5",
+      "speaker": "HR Manager",
+      "english": "That is a considerable increase. Can you justify it?",
+      "translation": "هذه زيادة كبيرة. هل تستطيع تبريرها؟"
+    },
+    {
+      "id": "d27-line-6",
+      "speaker": "HR Manager",
+      "english": "Certainly. I have led two successful projects that increased sales significantly.",
+      "translation": "بالتأكيد. قدت مشروعين ناجحين زادا المبيعات كثيرًا."
+    },
+    {
+      "id": "d27-line-7",
+      "speaker": "HR Manager",
+      "english": "Impressive. Let me speak with the director and get back to you.",
+      "translation": "مثير للإعجاب. دعني أتحدث مع المدير وأعود إليك."
+    },
+    {
+      "id": "d27-line-8",
+      "speaker": "HR Manager",
+      "english": "Thank you. I am confident we can reach an agreement.",
+      "translation": "شكرًا. أنا واثق أننا سنصل إلى اتفاق."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "ND",
+    "speakerEmoji": "👩‍💼",
+    "emoji": "🤝",
+    "topicIndex": 1,
+    "topic": "Workplace Interactions",
+    "topicEmoji": "👔",
+    "topicColor": "#f5a800",
+    "topicBackground": "#fdeccf",
+    "sourceData": [
+      "d27",
+      "Negotiating a Salary",
+      "🤝",
+      "B2",
+      "HR Manager",
+      "👩‍💼",
+      [
+        [
+          "We would like to offer you the position. Do you have any questions about the package?",
+          "نود أن نعرض عليك الوظيفة. هل لديك أسئلة عن الحزمة؟"
+        ],
+        [
+          "Yes, I would like to discuss the salary. It is lower than I expected.",
+          "نعم، أود مناقشة الراتب. إنه أقل مما توقعت."
+        ],
+        [
+          "I understand. What figure did you have in mind?",
+          "أتفهم ذلك. ما الرقم الذي كان في ذهنك؟"
+        ],
+        [
+          "Given my experience, I was hoping for around fifteen percent more.",
+          "نظرًا لخبرتي، كنت آمل بزيادة نحو خمسة عشر بالمئة."
+        ],
+        [
+          "That is a considerable increase. Can you justify it?",
+          "هذه زيادة كبيرة. هل تستطيع تبريرها؟"
+        ],
+        [
+          "Certainly. I have led two successful projects that increased sales significantly.",
+          "بالتأكيد. قدت مشروعين ناجحين زادا المبيعات كثيرًا."
+        ],
+        [
+          "Impressive. Let me speak with the director and get back to you.",
+          "مثير للإعجاب. دعني أتحدث مع المدير وأعود إليك."
+        ],
+        [
+          "Thank you. I am confident we can reach an agreement.",
+          "شكرًا. أنا واثق أننا سنصل إلى اتفاق."
+        ]
+      ]
+    ]
+  }
+}

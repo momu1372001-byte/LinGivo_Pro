@@ -1,0 +1,197 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+
+const root = process.cwd();
+const readJson = (path) => JSON.parse(readFileSync(join(root, path), 'utf8'));
+const sourcePath = 'public/Lingivo-v51.html';
+const source = readFileSync(join(root, sourcePath));
+const expectedBlob = 'ba988599b094d9c22c65daeed22fd15316a1e312';
+const actualBlob = createHash('sha1')
+  .update(Buffer.from(`blob ${source.length}\0`))
+  .update(source)
+  .digest('hex');
+assert.equal(actualBlob, expectedBlob, 'Approved v51 source must remain byte-for-byte unchanged');
+
+// Immersion chat completion mirrors v51: the +20 completion bonus is lifetime XP,
+// while the daily XP counter receives only per-answer XP and the lesson progress bonus.
+const workspace = readFileSync(join(root, 'src/features/workspace/FeatureWorkspace.tsx'), 'utf8');
+const finishStart = workspace.indexOf('const finish = (completed: RoleplaySession)');
+const finishEnd = workspace.indexOf('const deliverBotReply', finishStart);
+assert.ok(finishStart >= 0 && finishEnd > finishStart, 'Immersion roleplay completion handler must remain inspectable');
+const finishHandler = workspace.slice(finishStart, finishEnd);
+assert.match(finishHandler, /xp:\s*\(typeof state\.xp === 'number' \? state\.xp : 0\) \+ completed\.xp \+ 20 \+ progressBonus/,
+  'Lifetime XP must include the source +20 completion bonus');
+assert.match(finishHandler, /today:\s*todayBase \+ completed\.xp \+ progressBonus/,
+  'Daily XP must exclude the source +20 lifetime-only completion bonus');
+assert.doesNotMatch(finishHandler, /today:\s*todayBase \+ completed\.xp \+ 20/,
+  'The lifetime-only completion bonus must not inflate daily XP');
+
+// Immersion must use the shared platform adapters rather than browser-only speech APIs,
+// so the same roleplay flows can use Capacitor-native TTS and speech recognition.
+const immersionStart = workspace.indexOf('function ImmersionRoleplayView');
+const immersionEnd = workspace.indexOf('function DialogueView', immersionStart);
+assert.ok(immersionStart >= 0 && immersionEnd > immersionStart, 'Immersion runtime must remain inspectable');
+const immersionRuntime = workspace.slice(immersionStart, immersionEnd);
+assert.match(immersionRuntime, /audioService\.play\(/,
+  'Immersion roleplay and lesson playback must use the cross-platform audio service');
+assert.match(immersionRuntime, /speechService\.startRecognition\(/,
+  'Immersion microphone input must use the cross-platform speech service');
+assert.doesNotMatch(immersionRuntime, /window\.speechSynthesis|SpeechRecognition/,
+  'Immersion must not bypass native adapters with browser-only speech APIs');
+ 
+// Practice, progress, rewards, and achievements must use persisted v51/user state
+// and must not create replacement learning content.
+assert.match(workspace, /const VOCABULARY_REVIEW_KEY = 'lingivo\.vocabulary-review\.v1'/,
+  'Spaced vocabulary review must have a versioned persistence key');
+assert.match(workspace, /nextReviewAt: Date\.now\(\) \+ intervalDays \* 24 \* 60 \* 60 \* 1000/,
+  'Review assessments must persist a concrete next-review date');
+assert.match(workspace, /const intervals = \[1, 3, 7, 14, 30\]/,
+  'Review intervals must remain explicit and deterministic');
+assert.match(workspace, /if \(progress < 5\) addLessonCoins\(5\)/,
+  'Completing the same source lesson quiz repeatedly must not farm completion coins');
+assert.match(workspace, /function ProgressView\(\{ registry, lessonProgress \}/,
+  'Progress must be rendered from the active content registry and v51 state');
+assert.match(workspace, /function RewardsView\(\)/,
+  'Rewards must display persisted user balances rather than static placeholders');
+assert.match(workspace, /function AchievementsView\(\{ data, registry, lessonProgress \}/,
+  'Achievements must be evaluated from the source-defined achievement list');
+assert.match(workspace, /const unsupported = new Set\(\['cw3', 'sp10', 'tm60'\]\)/,
+  'Achievements without runtime tracking must remain explicitly unverified');
+assert.match(workspace, /function readHe1\(\)/,
+  'Progress and rewards must share the existing v51 local state record');
+assert.match(workspace, /function SourceLessonPracticeView\(\{ lesson, onBack, onComplete \}/,
+  'Unit practice must have a dedicated source-backed exercise view');
+assert.match(workspace, /step\.type === 'exercises' \|\| step\.type === 'review'/,
+  'Unit practice must consume only exercise and review rows already present in lesson JSON');
+assert.match(workspace, /exercise\.audio && <div className=/,
+  'Source-backed listening exercises must expose their stored audio asset when present');
+assert.match(workspace, /unitPractice && scopedLesson \? <SourceLessonPracticeView/,
+  'The learning path practice node must open its selected lesson exercises');
+assert.match(workspace, /unitReview && scopedLesson \? <PracticeView/,
+  'The learning path review node must open spaced review for that lesson vocabulary');
+assert.match(workspace, /function completeSourcePathNode\(lesson: LessonContent, nodeOffset: number/,
+  'Completing a unit practice or review must advance the matching v51 learning-path node');
+assert.match(workspace, /boundedSession onComplete=\{\(\) => \{ completeSourcePathNode\(scopedLesson, 2\)/,
+  'Unit review must finish as a bounded session before unlocking the next path node');
+
+const appShell = readFileSync(join(root, 'src/app/AppShell.tsx'), 'utf8');
+assert.match(appShell, /lessonProgress=\{lessonProgress\}/,
+  'The progress page must receive the same synchronized lesson results used by the lesson browser');
+assert.match(appShell, /const lessonProgressKey = user\?\.id \?/, 
+  'The progress page must read the signed-in user-specific progress record when available');
+
+
+const report = readJson('scripts/extraction-report.json');
+const catalog = readJson('data/source/lingivo-v51/source-catalog.json');
+assert.equal(report.source.gitBlobSha, expectedBlob, 'Extraction report must point to approved v51');
+assert.equal(report.source.bytes, source.length, 'Extraction report byte count must match v51');
+assert.equal(catalog.source.gitBlobSha, expectedBlob, 'Lossless source catalog must point to approved v51');
+
+const expected = {
+  words: 65, coreLessons: 13, extendedLessons: 12, lessons: 25,
+  coreExerciseRows: 52, extendedExerciseRows: 48,
+  storiesBase: 11, storiesAdded: 19, stories: 30,
+  dialoguesIMM: 9, dialoguesND: 20, dialoguesN: 5,
+  dialoguesDaily: 16, dialoguesImmersion: 50, dialogues: 100, topics: 11, immersionWorlds: 56,
+  grammarRules: 10, phraseCategories: 4, irregularVerbs: 24,
+  idioms: 5, alphabet: 26, numbers: 28, achievements: 13,
+  placementQuestions: 10, vocabularyPacks: 13,
+};
+for (const [key, value] of Object.entries(expected)) {
+  assert.equal(report.counts[key], value, `Unexpected extracted source count: ${key}`);
+}
+assert.equal(report.generatedFiles, 229, 'Generated content file baseline changed; review the diff intentionally');
+assert.equal(report.sourceStringCount, 6874, 'Source string baseline changed; review the diff intentionally');
+
+const requiredCatalogCounts = [
+  ['dictionary', Object.keys(catalog.dictionary ?? {}).length, 65],
+  ['stories', catalog.stories?.length, 30],
+  ['lessons.core', catalog.lessons?.core?.length, 13],
+  ['lessons.extended', catalog.lessons?.extended?.length, 12],
+  ['dialogues.core', catalog.dialogues?.core?.length, 9],
+  ['dialogues.extended', catalog.dialogues?.extended?.length, 20],
+  ['dialogues.intermediate', catalog.dialogues?.intermediate?.length, 5],
+  ['dialogues.daily', catalog.dialogues?.daily?.length, 16],
+  ['dialogues.immersion', catalog.dialogues?.immersion?.length, 50],
+  ['dialogueLookups.topics', catalog.dialogueLookups?.topics?.length, 11],
+  ['immersionWorlds', Object.keys(catalog.immersionWorlds ?? {}).length, 56],
+  ['vocabulary.grammar', catalog.vocabulary?.grammar?.length, 10],
+  ['vocabulary.phrases', Object.keys(catalog.vocabulary?.phrases ?? {}).length, 4],
+  ['vocabulary.idioms', catalog.vocabulary?.idioms?.length, 5],
+  ['vocabulary.alphabet', catalog.vocabulary?.alphabet?.length, 26],
+  ['vocabulary.numbers', catalog.vocabulary?.numbers?.length, 28],
+  ['placementQuestions', catalog.placementQuestions?.length, 10],
+];
+for (const [name, actual, expected] of requiredCatalogCounts) {
+  assert.equal(actual, expected, `Source catalog count changed or section missing: ${name}`);
+}
+
+const dialogueDirectory = 'src/content/dialogues/v51';
+const roleplayFiles = readdirSync(join(root, dialogueDirectory))
+  .filter((name) => name.startsWith('immersion-') && name.endsWith('.json')).sort();
+assert.equal(roleplayFiles.length, 56, 'Every source CHATS world must have an independent JSON file');
+const roleplayIds = new Set();
+for (const fileName of roleplayFiles) {
+  const world = readJson(join(dialogueDirectory, fileName));
+  assert.equal(world.type, 'dialogue', fileName);
+  assert.equal(world.metadata?.kind, 'interactive-roleplay', fileName);
+  assert.ok(world.id.startsWith('immersion-'), fileName);
+  assert.ok(!roleplayIds.has(world.id), `Duplicate roleplay world id: ${world.id}`);
+  roleplayIds.add(world.id);
+  const sourceData = world.metadata?.sourceData;
+  assert.ok(sourceData && typeof sourceData === 'object', `Missing sourceData: ${fileName}`);
+  assert.ok(Array.isArray(sourceData.T) && sourceData.T.length > 0, `Missing turns: ${fileName}`);
+  assert.ok(Array.isArray(sourceData.end) && typeof sourceData.end[0] === 'string' && typeof sourceData.end[1] === 'string', `Missing completion text: ${fileName}`);
+  assert.equal(world.lines.length, sourceData.T.length, `Turn/line count mismatch: ${fileName}`);
+  for (const [index, turn] of sourceData.T.entries()) {
+    assert.ok(Array.isArray(turn) && typeof turn[0] === 'string' && typeof turn[1] === 'string', `Malformed prompt/translation: ${fileName} turn ${index + 1}`);
+    assert.ok(Array.isArray(turn[2]) && turn[2].length > 0, `Missing suggestions: ${fileName} turn ${index + 1}`);
+    assert.ok(Array.isArray(turn[3]), `Missing response patterns: ${fileName} turn ${index + 1}`);
+    assert.equal(world.lines[index].english, turn[0], `Prompt changed during extraction: ${fileName} turn ${index + 1}`);
+    assert.equal(world.lines[index].translation, turn[1], `Translation changed during extraction: ${fileName} turn ${index + 1}`);
+  }
+}
+
+const catalogTopics = catalog.dialogueLookups?.topics ?? [];
+assert.equal(catalogTopics.length, 11, 'The approved v51 topic catalog must retain all eleven topics, including My Day');
+const regularDialogueFiles = readdirSync(join(root, dialogueDirectory))
+  .filter((name) => name.endsWith('.json') && !name.startsWith('immersion-'));
+let topicTaggedCount = 0;
+for (const fileName of regularDialogueFiles) {
+  const dialogue = readJson(join(dialogueDirectory, fileName));
+  const meta = dialogue.metadata ?? {};
+  if (typeof meta.topicIndex !== 'number') continue;
+  topicTaggedCount++;
+  const topic = catalogTopics[meta.topicIndex];
+  assert.ok(topic, `Unknown source topic index in ${fileName}`);
+  assert.equal(meta.topic, topic[0], `Topic name mismatch: ${fileName}`);
+  assert.equal(meta.topicEmoji, topic[1], `Topic emoji mismatch: ${fileName}`);
+  assert.equal(meta.topicColor, topic[2], `Topic color mismatch: ${fileName}`);
+  assert.equal(meta.topicBackground, topic[3], `Topic background mismatch: ${fileName}`);
+}
+assert.equal(topicTaggedCount, 100, 'All source-topic and My Day dialogues must retain their topic presentation metadata');
+
+function countJsonFiles(directory) {
+  let count = 0;
+  for (const entry of readdirSync(join(root, directory))) {
+    const path = join(root, directory, entry);
+    if (statSync(path).isDirectory()) count += countJsonFiles(relative(root, path));
+    else if (entry.endsWith('.json')) count++;
+  }
+  return count;
+}
+const contentDirectories = [
+  'src/content/units/v51',
+  'src/content/lessons/v51',
+  'src/content/stories/v51',
+  'src/content/dialogues/v51',
+  'src/content/vocabulary/v51',
+];
+const generatedContentFiles = contentDirectories.reduce((sum, directory) => sum + countJsonFiles(directory), 0);
+const generatedJsonArtifacts = generatedContentFiles + 2; // source-catalog.json and extraction-report.json are generated alongside content JSON.
+assert.equal(generatedJsonArtifacts, report.generatedFiles, 'Generated JSON artifacts do not match the extraction report');
+
+console.log('Phase 11 source-integrity and extraction-regression checks passed.');
+console.log(`Verified ${generatedContentFiles} content JSON files (+ 2 extraction metadata artifacts) against the approved v51 baseline.`);

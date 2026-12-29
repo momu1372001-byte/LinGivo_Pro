@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-c1_debate",
+  "title": "🎙️ مناظرة: العمل عن بعد",
+  "level": "C1",
+  "order": 1053,
+  "lines": [
+    {
+      "id": "c1_debate-turn-1",
+      "speaker": "Moderator Alex",
+      "english": "Is remote work here to stay?",
+      "translation": "هل العمل عن بعد باق؟"
+    },
+    {
+      "id": "c1_debate-turn-2",
+      "speaker": "Moderator Alex",
+      "english": "Opponents say productivity suffers. Your rebuttal?",
+      "translation": "يقال إن الإنتاجية تتضرر. ردك؟"
+    },
+    {
+      "id": "c1_debate-turn-3",
+      "speaker": "Moderator Alex",
+      "english": "What about isolation?",
+      "translation": "وماذا عن العزلة؟"
+    },
+    {
+      "id": "c1_debate-turn-4",
+      "speaker": "Moderator Alex",
+      "english": "Who benefits the most?",
+      "translation": "من المستفيد الأكبر؟"
+    },
+    {
+      "id": "c1_debate-turn-5",
+      "speaker": "Moderator Alex",
+      "english": "Your closing remark?",
+      "translation": "كلمتك الختامية؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Moderator Alex",
+      "e": "🎙️",
+      "p": 1,
+      "t": "🎙️ مناظرة: العمل عن بعد",
+      "d": "C1 · مناظرة · 5 أسئلة",
+      "c": "#e8dcc8",
+      "ms": "فنّد الحجج بذكاء",
+      "g": "linear-gradient(#e8dcc8,#fff)",
+      "sc": [
+        "🎙️",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "A masterfully argued case.",
+        "مرافعة متقنة."
+      ],
+      "T": [
+        [
+          "Is remote work here to stay?",
+          "هل العمل عن بعد باق؟",
+          [
+            [
+              "Undoubtedly, in some hybrid form.",
+              "بلا شك بشكل هجين."
+            ],
+            [
+              "I suspect the trend will partly reverse.",
+              "أظنه سينحسر جزئيًا."
+            ]
+          ],
+          [
+            [
+              "hybrid|reverse",
+              "Bold."
+            ]
+          ]
+        ],
+        [
+          "Opponents say productivity suffers. Your rebuttal?",
+          "يقال إن الإنتاجية تتضرر. ردك؟",
+          [
+            [
+              "The evidence suggests otherwise.",
+              "الأدلة تشير لعكس ذلك."
+            ],
+            [
+              "That hinges on how it is managed.",
+              "يعتمد على الإدارة."
+            ]
+          ],
+          [
+            [
+              "evidence|hinge",
+              "Go on."
+            ]
+          ]
+        ],
+        [
+          "What about isolation?",
+          "وماذا عن العزلة؟",
+          [
+            [
+              "It is a genuine drawback, admittedly.",
+              "عيب حقيقي لا شك."
+            ],
+            [
+              "Regular gatherings can offset it.",
+              "اللقاءات تعوضه."
+            ]
+          ],
+          [
+            [
+              "drawback|offset",
+              "Fair."
+            ]
+          ]
+        ],
+        [
+          "Who benefits the most?",
+          "من المستفيد الأكبر؟",
+          [
+            [
+              "Parents and carers, by and large.",
+              "الآباء ومقدمو الرعاية غالبًا."
+            ],
+            [
+              "Those living far from major cities.",
+              "البعيدون عن المدن."
+            ]
+          ],
+          [
+            [
+              "parent|cities",
+              "Indeed."
+            ]
+          ]
+        ],
+        [
+          "Your closing remark?",
+          "كلمتك الختامية؟",
+          [
+            [
+              "Flexibility should be the norm, not a perk.",
+              "المرونة أصل لا امتياز."
+            ],
+            [
+              "There is no one-size-fits-all answer.",
+              "لا حل يناسب الجميع."
+            ]
+          ],
+          [
+            [
+              "flexib|size",
+              "Thank you."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

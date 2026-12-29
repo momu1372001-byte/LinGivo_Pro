@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p48",
+  "title": "Networking at an Event",
+  "level": "C1",
+  "order": 98,
+  "lines": [
+    {
+      "id": "p48-line-1",
+      "speaker": "Guest",
+      "english": "I do not believe we have been introduced.",
+      "translation": "لا أظن أننا تعارفنا."
+    },
+    {
+      "id": "p48-line-2",
+      "speaker": "Guest",
+      "english": "I am Karim. I caught your talk this morning.",
+      "translation": "أنا كريم. حضرت حديثك هذا الصباح."
+    },
+    {
+      "id": "p48-line-3",
+      "speaker": "Guest",
+      "english": "I hope it was not too technical.",
+      "translation": "أرجو ألا يكون تقنيًا أكثر من اللازم."
+    },
+    {
+      "id": "p48-line-4",
+      "speaker": "Guest",
+      "english": "Not at all, it struck a chord with me.",
+      "translation": "إطلاقًا، لقد لامسني."
+    },
+    {
+      "id": "p48-line-5",
+      "speaker": "Guest",
+      "english": "We ought to compare notes sometime.",
+      "translation": "علينا تبادل الأفكار يومًا ما."
+    },
+    {
+      "id": "p48-line-6",
+      "speaker": "Guest",
+      "english": "I would welcome that. Here is my card.",
+      "translation": "يسعدني ذلك. هذه بطاقتي."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🧑‍💼",
+    "emoji": "🥂",
+    "arabicTitle": "بناء العلاقات المهنية",
+    "topicIndex": 1,
+    "topic": "Workplace Interactions",
+    "topicEmoji": "👔",
+    "topicColor": "#f5a800",
+    "topicBackground": "#fdeccf",
+    "sourceData": "p48|Networking at an Event|بناء العلاقات المهنية|🥂|C1|1|Guest|🧑‍💼|I do not believe we have been introduced.=لا أظن أننا تعارفنا.|I am Karim. I caught your talk this morning.=أنا كريم. حضرت حديثك هذا الصباح.|I hope it was not too technical.=أرجو ألا يكون تقنيًا أكثر من اللازم.|Not at all, it struck a chord with me.=إطلاقًا، لقد لامسني.|We ought to compare notes sometime.=علينا تبادل الأفكار يومًا ما.|I would welcome that. Here is my card.=يسعدني ذلك. هذه بطاقتي."
+  }
+}

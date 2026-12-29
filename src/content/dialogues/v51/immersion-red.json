@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-red",
+  "title": "🏴‍☠️ كنز القراصنة مع الكابتن ريدبيرد",
+  "level": "A1",
+  "order": 1005,
+  "lines": [
+    {
+      "id": "red-turn-1",
+      "speaker": "Captain Redbeard",
+      "english": "Ahoy! I am Captain Redbeard. Do you want to find a treasure with me? What is your name?",
+      "translation": "أهلًا! أنا الكابتن ريدبيرد. هل تريد أن تجد كنزًا معي؟ ما اسمك؟"
+    },
+    {
+      "id": "red-turn-2",
+      "speaker": "Captain Redbeard",
+      "english": "First, we need a ship. What color do you like for our ship?",
+      "translation": "أولًا نحتاج سفينة. ما اللون الذي تحبه لسفينتنا؟"
+    },
+    {
+      "id": "red-turn-3",
+      "speaker": "Captain Redbeard",
+      "english": "Look at the map! The treasure is on a small island. How many days do we need to sail?",
+      "translation": "انظر إلى الخريطة! الكنز في جزيرة صغيرة. كم يومًا نحتاج للإبحار؟"
+    },
+    {
+      "id": "red-turn-4",
+      "speaker": "Captain Redbeard",
+      "english": "We are hungry. What food do we take on the ship?",
+      "translation": "نحن جائعون. ما الطعام الذي نأخذه على السفينة؟"
+    },
+    {
+      "id": "red-turn-5",
+      "speaker": "Captain Redbeard",
+      "english": "Land! I see the island! Where do we dig for the treasure?",
+      "translation": "يابسة! أرى الجزيرة! أين نحفر بحثًا عن الكنز؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Captain Redbeard",
+      "e": "🏴‍☠️",
+      "p": 0.6,
+      "t": "🏴‍☠️ كنز القراصنة مع الكابتن ريدبيرد",
+      "d": "A1 · مغامرة بحرية · 5 أسئلة",
+      "c": "#ffe7b0",
+      "ms": "ابحث عن الكنز المدفون في الجزيرة",
+      "g": "linear-gradient(#bfe9ff,#ffe7b0)",
+      "sc": [
+        "🌊",
+        "⛵",
+        "🦜",
+        "💰"
+      ],
+      "end": [
+        "Ho ho ho! We found the treasure! You are my best sailor.",
+        "هو هو هو! وجدنا الكنز! أنت أفضل بحار لدي."
+      ],
+      "T": [
+        [
+          "Ahoy! I am Captain Redbeard. Do you want to find a treasure with me? What is your name?",
+          "أهلًا! أنا الكابتن ريدبيرد. هل تريد أن تجد كنزًا معي؟ ما اسمك؟",
+          [
+            [
+              "Yes! My name is Lina.",
+              "نعم! اسمي لينا."
+            ],
+            [
+              "I am Lina. I want the treasure!",
+              "أنا لينا. أريد الكنز!"
+            ],
+            [
+              "Hello Captain, I am Lina.",
+              "مرحبًا كابتن، أنا لينا."
+            ]
+          ],
+          [
+            [
+              "yes|want",
+              "Splendid! A brave sailor!"
+            ]
+          ]
+        ],
+        [
+          "First, we need a ship. What color do you like for our ship?",
+          "أولًا نحتاج سفينة. ما اللون الذي تحبه لسفينتنا؟",
+          [
+            [
+              "I like a blue ship.",
+              "أحب سفينة زرقاء."
+            ],
+            [
+              "I like a red ship.",
+              "أحب سفينة حمراء."
+            ],
+            [
+              "I want a big black ship.",
+              "أريد سفينة سوداء كبيرة."
+            ]
+          ],
+          [
+            [
+              "blue",
+              "Blue like the sea! Beautiful."
+            ],
+            [
+              "red",
+              "Red like my beard! Perfect."
+            ],
+            [
+              "black|big",
+              "Big and black. Scary!"
+            ]
+          ]
+        ],
+        [
+          "Look at the map! The treasure is on a small island. How many days do we need to sail?",
+          "انظر إلى الخريطة! الكنز في جزيرة صغيرة. كم يومًا نحتاج للإبحار؟",
+          [
+            [
+              "We need three days.",
+              "نحتاج ثلاثة أيام."
+            ],
+            [
+              "I think five days.",
+              "أظن خمسة أيام."
+            ],
+            [
+              "I do not know. Ten days?",
+              "لا أعرف. عشرة أيام؟"
+            ]
+          ],
+          [
+            [
+              "three|3",
+              "Three days, aye aye!"
+            ],
+            [
+              "five|5",
+              "Five days, good."
+            ],
+            [
+              "ten|10",
+              "Ten days is long. We need more food!"
+            ]
+          ]
+        ],
+        [
+          "We are hungry. What food do we take on the ship?",
+          "نحن جائعون. ما الطعام الذي نأخذه على السفينة؟",
+          [
+            [
+              "We take bread and fish.",
+              "نأخذ الخبز والسمك."
+            ],
+            [
+              "I like apples and cheese.",
+              "أحب التفاح والجبن."
+            ],
+            [
+              "We take water and rice.",
+              "نأخذ الماء والأرز."
+            ]
+          ],
+          [
+            [
+              "bread|fish",
+              "Yum, pirates love fish!"
+            ],
+            [
+              "apple|cheese",
+              "Fresh apples! Smart sailor."
+            ],
+            [
+              "water|rice",
+              "Water is important at sea."
+            ]
+          ]
+        ],
+        [
+          "Land! I see the island! Where do we dig for the treasure?",
+          "يابسة! أرى الجزيرة! أين نحفر بحثًا عن الكنز؟",
+          [
+            [
+              "Under the big palm tree.",
+              "تحت شجرة النخيل الكبيرة."
+            ],
+            [
+              "Next to the red rock.",
+              "بجانب الصخرة الحمراء."
+            ],
+            [
+              "Near the beach.",
+              "قرب الشاطئ."
+            ]
+          ],
+          [
+            [
+              "palm|tree",
+              "Dig, dig, dig! Gold!"
+            ],
+            [
+              "rock",
+              "Smart! The map shows a red rock."
+            ],
+            [
+              "beach",
+              "Sand is easy to dig!"
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

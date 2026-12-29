@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s29",
+  "title": "The Lighthouse Keeper",
+  "level": "B1",
+  "order": 29,
+  "premium": false,
+  "pages": [
+    {
+      "id": "s29-page-1",
+      "text": "On a rocky island, an old man lived alone in a tall lighthouse.",
+      "translation": "على جزيرة صخرية، عاش رجل عجوز وحده في منارة عالية."
+    },
+    {
+      "id": "s29-page-2",
+      "text": "Every night, he climbed the stairs to turn on the great light.",
+      "translation": "كل ليلة كان يصعد الدرج ليشعل الضوء الكبير."
+    },
+    {
+      "id": "s29-page-3",
+      "text": "One stormy evening, the waves became huge and the wind was very strong.",
+      "translation": "في مساء عاصف، صارت الأمواج ضخمة والرياح قوية جدًا."
+    },
+    {
+      "id": "s29-page-4",
+      "text": "A small fishing boat was lost in the dark, and its crew was afraid.",
+      "translation": "ضاع قارب صيد صغير في الظلام وكان طاقمه خائفًا."
+    },
+    {
+      "id": "s29-page-5",
+      "text": "Thanks to the bright light, the fishermen found the harbor and returned safely.",
+      "translation": "بفضل الضوء الساطع، وجد الصيادون الميناء وعادوا سالمين."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "🗼",
+    "category": "Adventure",
+    "color": "#d6e8ff",
+    "sourceData": {
+      "id": "s29",
+      "t": "The Lighthouse Keeper",
+      "l": "B1",
+      "g": "Adventure",
+      "e": "🗼",
+      "c": "#d6e8ff",
+      "p": [
+        [
+          "On a rocky island, an old man lived alone in a tall lighthouse.",
+          "على جزيرة صخرية، عاش رجل عجوز وحده في منارة عالية."
+        ],
+        [
+          "Every night, he climbed the stairs to turn on the great light.",
+          "كل ليلة كان يصعد الدرج ليشعل الضوء الكبير."
+        ],
+        [
+          "One stormy evening, the waves became huge and the wind was very strong.",
+          "في مساء عاصف، صارت الأمواج ضخمة والرياح قوية جدًا."
+        ],
+        [
+          "A small fishing boat was lost in the dark, and its crew was afraid.",
+          "ضاع قارب صيد صغير في الظلام وكان طاقمه خائفًا."
+        ],
+        [
+          "Thanks to the bright light, the fishermen found the harbor and returned safely.",
+          "بفضل الضوء الساطع، وجد الصيادون الميناء وعادوا سالمين."
+        ]
+      ]
+    }
+  }
+}

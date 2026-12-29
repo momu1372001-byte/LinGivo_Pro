@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "id": "v51-lesson-17",
+  "title": "Intermediate 4: The past",
+  "description": "متوسط 4: الماضي",
+  "unitId": "v51-intermediate",
+  "level": "A2",
+  "order": 17,
+  "steps": [
+    {
+      "id": "v51-lesson-17-vocabulary",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "v51-lesson-17-word-1",
+          "english": "yesterday",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "yesterday"
+          }
+        },
+        {
+          "id": "v51-lesson-17-word-2",
+          "english": "visited",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "visited"
+          }
+        },
+        {
+          "id": "v51-lesson-17-word-3",
+          "english": "watched",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "watched"
+          }
+        },
+        {
+          "id": "v51-lesson-17-word-4",
+          "english": "decided",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "decided"
+          }
+        },
+        {
+          "id": "v51-lesson-17-word-5",
+          "english": "remember",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "remember"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-17-sentences",
+      "type": "sentences",
+      "items": [
+        {
+          "id": "v51-lesson-17-sentence-1",
+          "english": "Yesterday I visited my grandfather.",
+          "translation": "أمس زرتُ جدي.",
+          "metadata": {}
+        },
+        {
+          "id": "v51-lesson-17-sentence-2",
+          "english": "We watched a long movie and finished late.",
+          "translation": "شاهدنا فيلمًا طويلًا وانتهينا متأخرين.",
+          "metadata": {}
+        },
+        {
+          "id": "v51-lesson-17-sentence-3",
+          "english": "Now I remember that we decided to study harder.",
+          "translation": "الآن أتذكر أننا قررنا أن ندرس أكثر.",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-17-exercises",
+      "type": "exercises",
+      "items": [
+        {
+          "id": "v51-lesson-17-question-1",
+          "type": "reading",
+          "prompt": "What did they do after the film?",
+          "answer": "cooked dinner",
+          "options": [
+            "cooked dinner",
+            "went to work",
+            "slept"
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reading",
+            "rawRow": "Yesterday I visited my aunt. We watched a film together and then we cooked dinner. I remember that it was a lovely day.|أمس زرت خالتي. شاهدنا فيلمًا معًا ثم طبخنا العشاء. أتذكر أنه كان يومًا جميلًا.|What did they do after the film?|cooked dinner;went to work;slept|0",
+            "passage": "Yesterday I visited my aunt. We watched a film together and then we cooked dinner. I remember that it was a lovely day.",
+            "passageTranslation": "أمس زرت خالتي. شاهدنا فيلمًا معًا ثم طبخنا العشاء. أتذكر أنه كان يومًا جميلًا."
+          }
+        },
+        {
+          "id": "v51-lesson-17-question-2",
+          "type": "fill-blank",
+          "prompt": "Yesterday I ___ my friend.",
+          "answer": "visited",
+          "options": [
+            "visited",
+            "visit",
+            "visiting"
+          ],
+          "correctIndex": 0,
+          "hint": "في الماضي نقول visited.",
+          "metadata": {
+            "sourceKind": "fill",
+            "rawRow": "Yesterday I ___ my friend.|visited;visit;visiting|0|في الماضي نقول visited."
+          }
+        },
+        {
+          "id": "v51-lesson-17-question-3",
+          "type": "multiple-choice",
+          "prompt": "What did you do yesterday?",
+          "answer": "I visited my grandfather.",
+          "options": [
+            "I visited my grandfather.",
+            "I will visit him.",
+            "I visit him every day."
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reply",
+            "rawRow": "What did you do yesterday?|I visited my grandfather.;I will visit him.;I visit him every day.|0"
+          }
+        },
+        {
+          "id": "v51-lesson-17-question-4",
+          "type": "multiple-choice",
+          "prompt": "We ___ a movie last night.",
+          "answer": "watched",
+          "options": [
+            "watched",
+            "watch",
+            "watching"
+          ],
+          "correctIndex": 0,
+          "hint": "الماضي المنتظم يأخذ ed.",
+          "metadata": {
+            "sourceKind": "vocabulary",
+            "rawRow": "We ___ a movie last night.|watched;watch;watching|0|الماضي المنتظم يأخذ ed."
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceSection": "NU",
+    "sourceIndex": 3,
+    "sourceData": [
+      "Intermediate 4: The past",
+      "متوسط 4: الماضي",
+      [
+        "yesterday|أمس|📆|/ˈjɛstərdeɪ/",
+        "visited|زار|🗺️|/ˈvɪzɪtɪd/",
+        "watched|شاهد|📺|/wɑːtʃt/",
+        "decided|قرّر|🤔|/dɪˈsaɪdɪd/",
+        "remember|يتذكر|🧠|/rɪˈmɛmbər/"
+      ],
+      [
+        [
+          "Yesterday I visited my grandfather.",
+          "أمس زرتُ جدي."
+        ],
+        [
+          "We watched a long movie and finished late.",
+          "شاهدنا فيلمًا طويلًا وانتهينا متأخرين."
+        ],
+        [
+          "Now I remember that we decided to study harder.",
+          "الآن أتذكر أننا قررنا أن ندرس أكثر."
+        ]
+      ]
+    ],
+    "sourceExerciseRows": [
+      "Yesterday I visited my aunt. We watched a film together and then we cooked dinner. I remember that it was a lovely day.|أمس زرت خالتي. شاهدنا فيلمًا معًا ثم طبخنا العشاء. أتذكر أنه كان يومًا جميلًا.|What did they do after the film?|cooked dinner;went to work;slept|0",
+      "Yesterday I ___ my friend.|visited;visit;visiting|0|في الماضي نقول visited.",
+      "What did you do yesterday?|I visited my grandfather.;I will visit him.;I visit him every day.|0",
+      "We ___ a movie last night.|watched;watch;watching|0|الماضي المنتظم يأخذ ed."
+    ]
+  }
+}

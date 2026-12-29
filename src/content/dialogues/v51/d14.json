@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d14",
+  "title": "Asking the Time",
+  "level": "A1",
+  "order": 14,
+  "lines": [
+    {
+      "id": "d14-line-1",
+      "speaker": "Passerby",
+      "english": "Excuse me, do you have the time?",
+      "translation": "عذرًا، هل تعرف الوقت؟"
+    },
+    {
+      "id": "d14-line-2",
+      "speaker": "Passerby",
+      "english": "Yes, it is three o clock.",
+      "translation": "نعم، الساعة الثالثة."
+    },
+    {
+      "id": "d14-line-3",
+      "speaker": "Passerby",
+      "english": "Thank you. Is the shop open?",
+      "translation": "شكرًا. هل المتجر مفتوح؟"
+    },
+    {
+      "id": "d14-line-4",
+      "speaker": "Passerby",
+      "english": "Yes, it is open until nine.",
+      "translation": "نعم، مفتوح حتى التاسعة."
+    },
+    {
+      "id": "d14-line-5",
+      "speaker": "Passerby",
+      "english": "Great! Have a nice day.",
+      "translation": "رائع! يومًا سعيدًا."
+    },
+    {
+      "id": "d14-line-6",
+      "speaker": "Passerby",
+      "english": "You too. Bye!",
+      "translation": "وأنت أيضًا. إلى اللقاء!"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "ND",
+    "speakerEmoji": "🧑‍🦱",
+    "emoji": "🕒",
+    "topicIndex": 0,
+    "topic": "Everyday Interactions",
+    "topicEmoji": "😄",
+    "topicColor": "#00d68f",
+    "topicBackground": "#cdf7e9",
+    "sourceData": [
+      "d14",
+      "Asking the Time",
+      "🕒",
+      "A1",
+      "Passerby",
+      "🧑‍🦱",
+      [
+        [
+          "Excuse me, do you have the time?",
+          "عذرًا، هل تعرف الوقت؟"
+        ],
+        [
+          "Yes, it is three o clock.",
+          "نعم، الساعة الثالثة."
+        ],
+        [
+          "Thank you. Is the shop open?",
+          "شكرًا. هل المتجر مفتوح؟"
+        ],
+        [
+          "Yes, it is open until nine.",
+          "نعم، مفتوح حتى التاسعة."
+        ],
+        [
+          "Great! Have a nice day.",
+          "رائع! يومًا سعيدًا."
+        ],
+        [
+          "You too. Bye!",
+          "وأنت أيضًا. إلى اللقاء!"
+        ]
+      ]
+    ]
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-school",
+  "title": "🏫 اليوم الأول في المدرسة مع آنا",
+  "level": "A1",
+  "order": 1016,
+  "lines": [
+    {
+      "id": "school-turn-1",
+      "speaker": "Miss Anna",
+      "english": "Hello! What is your name?",
+      "translation": "مرحبًا! ما اسمك؟"
+    },
+    {
+      "id": "school-turn-2",
+      "speaker": "Miss Anna",
+      "english": "How old are you?",
+      "translation": "كم عمرك؟"
+    },
+    {
+      "id": "school-turn-3",
+      "speaker": "Miss Anna",
+      "english": "What is in your bag?",
+      "translation": "ماذا في حقيبتك؟"
+    },
+    {
+      "id": "school-turn-4",
+      "speaker": "Miss Anna",
+      "english": "What do you like to study?",
+      "translation": "ماذا تحب أن تدرس؟"
+    },
+    {
+      "id": "school-turn-5",
+      "speaker": "Miss Anna",
+      "english": "Where do you sit?",
+      "translation": "أين تجلس؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Miss Anna",
+      "e": "🏫",
+      "p": 1,
+      "t": "🏫 اليوم الأول في المدرسة مع آنا",
+      "d": "A1 · مدرسة · 5 أسئلة",
+      "c": "#d6f3ff",
+      "ms": "تعرّف على صفك الجديد",
+      "g": "linear-gradient(#d6f3ff,#fff)",
+      "sc": [
+        "🏫",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Great first day. See you tomorrow!",
+        "يوم أول رائع. أراك غدًا!"
+      ],
+      "T": [
+        [
+          "Hello! What is your name?",
+          "مرحبًا! ما اسمك؟",
+          [
+            [
+              "My name is Adam.",
+              "اسمي آدم."
+            ],
+            [
+              "I am Nour.",
+              "أنا نور."
+            ]
+          ],
+          [
+            [
+              "name|am",
+              "Welcome to class!"
+            ]
+          ]
+        ],
+        [
+          "How old are you?",
+          "كم عمرك؟",
+          [
+            [
+              "I am ten years old.",
+              "عمري عشر سنوات."
+            ],
+            [
+              "I am twenty.",
+              "عمري عشرون."
+            ]
+          ],
+          [
+            [
+              "ten|twenty|years",
+              "Thank you."
+            ]
+          ]
+        ],
+        [
+          "What is in your bag?",
+          "ماذا في حقيبتك؟",
+          [
+            [
+              "I have a book.",
+              "لدي كتاب."
+            ],
+            [
+              "I have two pens.",
+              "لدي قلمان."
+            ]
+          ],
+          [
+            [
+              "book|pen",
+              "Very good!"
+            ]
+          ]
+        ],
+        [
+          "What do you like to study?",
+          "ماذا تحب أن تدرس؟",
+          [
+            [
+              "I like English.",
+              "أحب الإنجليزية."
+            ],
+            [
+              "I like math.",
+              "أحب الرياضيات."
+            ]
+          ],
+          [
+            [
+              "english|math",
+              "Me too!"
+            ]
+          ]
+        ],
+        [
+          "Where do you sit?",
+          "أين تجلس؟",
+          [
+            [
+              "I sit near the window.",
+              "أجلس قرب النافذة."
+            ],
+            [
+              "I sit next to Sam.",
+              "أجلس بجانب سام."
+            ]
+          ],
+          [
+            [
+              "window|next",
+              "Nice seat!"
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

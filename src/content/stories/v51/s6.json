@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s6",
+  "title": "The Red Apple",
+  "level": "A2",
+  "order": 6,
+  "premium": false,
+  "pages": [
+    {
+      "id": "s6-page-1",
+      "text": "There is a red apple on the table.",
+      "translation": "توجد تفاحة حمراء على الطاولة."
+    },
+    {
+      "id": "s6-page-2",
+      "text": "My sister wants to eat it.",
+      "translation": "أختي تريد أن تأكلها."
+    },
+    {
+      "id": "s6-page-3",
+      "text": "But it is for our mother.",
+      "translation": "لكنها لأمنا."
+    },
+    {
+      "id": "s6-page-4",
+      "text": "So we share it together.",
+      "translation": "لذا نتشاركها معًا."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "🍎",
+    "color": "#ffd6d6",
+    "sourceData": {
+      "id": "s6",
+      "t": "The Red Apple",
+      "l": "A2",
+      "e": "🍎",
+      "c": "#ffd6d6",
+      "p": [
+        [
+          "There is a red apple on the table.",
+          "توجد تفاحة حمراء على الطاولة."
+        ],
+        [
+          "My sister wants to eat it.",
+          "أختي تريد أن تأكلها."
+        ],
+        [
+          "But it is for our mother.",
+          "لكنها لأمنا."
+        ],
+        [
+          "So we share it together.",
+          "لذا نتشاركها معًا."
+        ]
+      ]
+    }
+  }
+}

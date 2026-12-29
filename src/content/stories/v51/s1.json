@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s1",
+  "title": "Where Is the Washroom?",
+  "level": "A1",
+  "order": 1,
+  "premium": false,
+  "pages": [
+    {
+      "id": "s1-page-1",
+      "text": "Excuse me, where is the washroom?",
+      "translation": "لو سمحت، أين دورة المياه؟"
+    },
+    {
+      "id": "s1-page-2",
+      "text": "It is next to the door.",
+      "translation": "إنها بجانب الباب."
+    },
+    {
+      "id": "s1-page-3",
+      "text": "Thank you very much!",
+      "translation": "شكرًا جزيلًا!"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "🚻",
+    "color": "#d7f3e6",
+    "sourceData": {
+      "id": "s1",
+      "t": "Where Is the Washroom?",
+      "l": "A1",
+      "e": "🚻",
+      "c": "#d7f3e6",
+      "p": [
+        [
+          "Excuse me, where is the washroom?",
+          "لو سمحت، أين دورة المياه؟"
+        ],
+        [
+          "It is next to the door.",
+          "إنها بجانب الباب."
+        ],
+        [
+          "Thank you very much!",
+          "شكرًا جزيلًا!"
+        ]
+      ]
+    }
+  }
+}

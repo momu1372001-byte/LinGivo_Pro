@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d18",
+  "title": "Shopping for Clothes",
+  "level": "A2",
+  "order": 18,
+  "lines": [
+    {
+      "id": "d18-line-1",
+      "speaker": "Assistant",
+      "english": "Can I help you find something?",
+      "translation": "هل أساعدك في إيجاد شيء؟"
+    },
+    {
+      "id": "d18-line-2",
+      "speaker": "Assistant",
+      "english": "I am looking for a jacket.",
+      "translation": "أبحث عن جاكيت."
+    },
+    {
+      "id": "d18-line-3",
+      "speaker": "Assistant",
+      "english": "What size are you?",
+      "translation": "ما مقاسك؟"
+    },
+    {
+      "id": "d18-line-4",
+      "speaker": "Assistant",
+      "english": "I am a medium.",
+      "translation": "مقاسي متوسط."
+    },
+    {
+      "id": "d18-line-5",
+      "speaker": "Assistant",
+      "english": "Here is a nice black one.",
+      "translation": "هذا واحد أسود جميل."
+    },
+    {
+      "id": "d18-line-6",
+      "speaker": "Assistant",
+      "english": "Can I try it on, please?",
+      "translation": "هل يمكنني تجربته من فضلك؟"
+    },
+    {
+      "id": "d18-line-7",
+      "speaker": "Assistant",
+      "english": "Of course. The fitting room is there.",
+      "translation": "بالطبع. غرفة القياس هناك."
+    },
+    {
+      "id": "d18-line-8",
+      "speaker": "Assistant",
+      "english": "It fits well. I will take it.",
+      "translation": "مقاسه مناسب. سآخذه."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "ND",
+    "speakerEmoji": "🧑‍💼",
+    "emoji": "👕",
+    "topicIndex": 2,
+    "topic": "Shopping",
+    "topicEmoji": "🛍️",
+    "topicColor": "#e8369f",
+    "topicBackground": "#fadff0",
+    "sourceData": [
+      "d18",
+      "Shopping for Clothes",
+      "👕",
+      "A2",
+      "Assistant",
+      "🧑‍💼",
+      [
+        [
+          "Can I help you find something?",
+          "هل أساعدك في إيجاد شيء؟"
+        ],
+        [
+          "I am looking for a jacket.",
+          "أبحث عن جاكيت."
+        ],
+        [
+          "What size are you?",
+          "ما مقاسك؟"
+        ],
+        [
+          "I am a medium.",
+          "مقاسي متوسط."
+        ],
+        [
+          "Here is a nice black one.",
+          "هذا واحد أسود جميل."
+        ],
+        [
+          "Can I try it on, please?",
+          "هل يمكنني تجربته من فضلك؟"
+        ],
+        [
+          "Of course. The fitting room is there.",
+          "بالطبع. غرفة القياس هناك."
+        ],
+        [
+          "It fits well. I will take it.",
+          "مقاسه مناسب. سآخذه."
+        ]
+      ]
+    ]
+  }
+}

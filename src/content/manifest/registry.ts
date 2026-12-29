@@ -1,30 +1,16 @@
-/**
- * Content registry: receives validated content files from any source,
- * builds the unit → lesson graph, and reports (never silently swallows)
- * relationship problems.
- *
- * Behaviors required by the spec:
- * - Scenario A: a lesson referencing an existing unit id is attached to it automatically.
- * - Scenario B: a lesson referencing a missing unit becomes "orphaned"; if the
- *   lesson carries `metadata.unit` (title/level/order), the registry creates the
- *   unit from it — otherwise a clear validation issue is reported. No silent
- *   half-made units.
- * - Scenario C: registering a unit makes it available by level automatically.
- * - Duplicate ids and duplicate orders are reported as issues, first wins.
- */
+/** Content registry: identity, relationship resolution, and stable ordering. */
+import {
+  collectionKeyForType as collectionKeyForTypeMap,
+  type ContentCollectionKey,
+  type ContentFile,
+  type ContentLevel,
+  type LessonContent,
+  type UnitContent,
+} from '../schemas/types.ts';
+import type { ValidationIssue } from '../schemas/errors';
 
-import { collectionKeyForType as collectionKeyForTypeMap, type ContentCollectionKey, type ContentFile, type LessonContent, type UnitContent } from '../schemas/types.ts';
-import type { ValidationIssue } from '../schemas/errors.ts';
-
-export interface ContentIssue extends ValidationIssue {
-  sourceRef?: string;
-}
-
-export interface UnitNode {
-  unit: UnitContent;
-  lessons: LessonContent[];
-}
-
+export interface ContentIssue extends ValidationIssue { sourceRef?: string; }
+export interface UnitNode { unit: UnitContent; lessons: LessonContent[]; }
 export interface ContentRegistry {
   units: UnitNode[];
   lessons: LessonContent[];
@@ -33,153 +19,123 @@ export interface ContentRegistry {
   vocabulary: ContentFile[];
   issues: ContentIssue[];
 }
-
 export interface OrphanUnitInfo {
   title: string;
-  level?: string;
+  level?: ContentLevel;
   order?: number;
   description?: string;
 }
-
 export interface RegisterInput {
   file: ContentFile;
   sourceRef: string;
-  /** For Scenario B: explicit unit metadata for a lesson whose unit does not exist. */
   orphanUnitInfo?: OrphanUnitInfo;
 }
-
 function byOrder(a: { order: number }, b: { order: number }): number {
   return a.order - b.order;
 }
-
 export function createRegistry(): ContentRegistry {
   return { units: [], lessons: [], stories: [], dialogues: [], vocabulary: [], issues: [] };
 }
-
-// Units and lessons have dedicated registration paths; the generic
-// collections only ever hold story/dialogue/vocabulary files.
 function collectionOf(registry: ContentRegistry, key: ContentCollectionKey): ContentFile[] {
   switch (key) {
-    case 'stories':
-      return registry.stories;
-    case 'dialogues':
-      return registry.dialogues;
-    case 'vocabulary':
-      return registry.vocabulary;
-    default:
-      return [];
+    case 'stories': return registry.stories;
+    case 'dialogues': return registry.dialogues;
+    case 'vocabulary': return registry.vocabulary;
+    default: return [];
   }
 }
-
 function collectionKeyFor(file: ContentFile): ContentCollectionKey {
   return collectionKeyForTypeMap[file.type];
 }
-
+function hasId(registry: ContentRegistry, id: string): boolean {
+  return registry.units.some((node) => node.unit.id === id) ||
+    registry.lessons.some((item) => item.id === id) ||
+    registry.stories.some((item) => item.id === id) ||
+    registry.dialogues.some((item) => item.id === id) ||
+    registry.vocabulary.some((item) => item.id === id);
+}
 export function registerFile(registry: ContentRegistry, input: RegisterInput): void {
   const { file, sourceRef } = input;
-  switch (file.type) {
-    case 'unit':
-      registerUnit(registry, file, sourceRef);
-      return;
-    case 'lesson': {
-      if (registry.lessons.some((f) => f.id === file.id)) {
-        registry.issues.push({
-          code: 'DUPLICATE_ID',
-          message: `lesson id "${file.id}" is already registered`,
-          entityRef: file.id,
-          sourceRef,
-        });
-        return;
-      }
-      registry.lessons.push(file);
-      return;
-    }
-    default: {
-      const collection = collectionOf(registry, collectionKeyFor(file));
-      if (collection.some((f) => f.id === file.id)) {
-        registry.issues.push({
-          code: 'DUPLICATE_ID',
-          message: `${file.type} id "${file.id}" is already registered`,
-          entityRef: file.id,
-          sourceRef,
-        });
-        return;
-      }
-      collection.push(file);
-    }
-  }
-}
-
-function registerUnit(registry: ContentRegistry, unit: UnitContent, sourceRef: string): void {
-  const duplicate = registry.units.find((n) => n.unit.id === unit.id);
-  if (duplicate) {
+  if (hasId(registry, file.id)) {
     registry.issues.push({
       code: 'DUPLICATE_ID',
-      message: `unit id "${unit.id}" is already registered`,
-      entityRef: unit.id,
+      message: `content id "${file.id}" is already registered; duplicate from ${sourceRef} was ignored`,
+      entityRef: file.id,
       sourceRef,
     });
     return;
   }
-  registry.units.push({ unit, lessons: [] });
+  switch (file.type) {
+    case 'unit':
+      registry.units.push({ unit: file, lessons: [] });
+      return;
+    case 'lesson':
+      registry.lessons.push(file);
+      return;
+    default:
+      collectionOf(registry, collectionKeyFor(file)).push(file);
+  }
+}
+function unitInfoFromLesson(lesson: LessonContent, supplied?: OrphanUnitInfo): OrphanUnitInfo | undefined {
+  if (supplied?.title) return supplied;
+  const metadata = lesson.metadata?.unit;
+  if (typeof metadata !== 'object' || metadata === null || Array.isArray(metadata)) return undefined;
+  const candidate = metadata as Record<string, unknown>;
+  if (typeof candidate.title !== 'string' || !candidate.title.trim()) return undefined;
+  return {
+    title: candidate.title,
+    description: typeof candidate.description === 'string' ? candidate.description : undefined,
+    level: typeof candidate.level === 'string' && ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].includes(candidate.level)
+      ? candidate.level as ContentLevel : lesson.level,
+    order: typeof candidate.order === 'number' && Number.isFinite(candidate.order) ? candidate.order : lesson.order,
+  };
 }
 
-/**
- * Resolve all lesson → unit relationships. Call once after all files are
- * registered, then units and lessons are ordered and graph-complete.
- */
+/** Resolve lesson → unit links after all sources have been registered. */
 export function resolveRegistry(registry: ContentRegistry, orphanUnitInfoById: Record<string, OrphanUnitInfo> = {}): void {
-  const unitById = new Map(registry.units.map((n) => [n.unit.id, n]));
-
+  const unitById = new Map(registry.units.map((node) => [node.unit.id, node]));
   const sortedLessons = [...registry.lessons].sort(byOrder);
+  const keptLessons: LessonContent[] = [];
+
   for (const lesson of sortedLessons) {
     let node = unitById.get(lesson.unitId);
     if (!node) {
-      const info = orphanUnitInfoById[lesson.unitId];
-      if (info && info.title) {
-        node = {
-          unit: {
-            schemaVersion: 1,
-            type: 'unit',
-            id: lesson.unitId,
-            title: info.title,
-            description: info.description,
-            level: (info.level as UnitContent['level']) ?? lesson.level,
-            order: info.order ?? lesson.order,
-          },
-          lessons: [],
-        };
-        registry.units.push(node);
-        unitById.set(node.unit.id, node);
+      const info = unitInfoFromLesson(lesson, orphanUnitInfoById[lesson.unitId]);
+      if (!info) {
         registry.issues.push({
           code: 'MISSING_RELATION',
-          message: `unit "${lesson.unitId}" was missing and was created from lesson-supplied unit metadata`,
-          entityRef: lesson.unitId,
-          sourceRef: lesson.id,
-        });
-      } else {
-        registry.issues.push({
-          code: 'MISSING_RELATION',
-          message: `lesson "${lesson.id}" references missing unit "${lesson.unitId}" and no unit metadata was supplied; lesson is skipped`,
+          message: `lesson "${lesson.id}" references missing unit "${lesson.unitId}" and has no metadata.unit definition; lesson is skipped`,
           entityRef: lesson.id,
           field: 'unitId',
           sourceRef: lesson.id,
         });
         continue;
       }
+      node = {
+        unit: {
+          schemaVersion: 1,
+          type: 'unit',
+          id: lesson.unitId,
+          title: info.title,
+          description: info.description,
+          level: info.level ?? lesson.level,
+          order: info.order ?? lesson.order,
+        },
+        lessons: [],
+      };
+      registry.units.push(node);
+      unitById.set(node.unit.id, node);
     }
     node.lessons.push(lesson);
+    keptLessons.push(lesson);
   }
 
-  const kept = sortedLessons.filter((l) => unitById.has(l.unitId));
-  registry.lessons.length = 0;
-  registry.lessons.push(...kept);
-
+  registry.lessons = keptLessons;
   for (const node of registry.units) {
     node.lessons.sort(byOrder);
-    const seen = new Set<number>();
+    const seenOrders = new Set<number>();
     for (const lesson of node.lessons) {
-      if (seen.has(lesson.order)) {
+      if (seenOrders.has(lesson.order)) {
         registry.issues.push({
           code: 'INVALID_FIELD',
           message: `duplicate order ${lesson.order} in unit "${node.unit.id}" (lesson "${lesson.id}")`,
@@ -187,20 +143,35 @@ export function resolveRegistry(registry: ContentRegistry, orphanUnitInfoById: R
           field: 'order',
         });
       }
-      seen.add(lesson.order);
+      seenOrders.add(lesson.order);
+    }
+
+    // Unit lesson lists are optional indexes. If supplied, validate references
+    // without making the list the sole source of truth for lesson membership.
+    for (const lessonId of node.unit.lessons ?? []) {
+      const lesson = registry.lessons.find((item) => item.id === lessonId);
+      if (!lesson) {
+        registry.issues.push({
+          code: 'MISSING_RELATION',
+          message: `unit "${node.unit.id}" lists missing lesson "${lessonId}"`,
+          entityRef: node.unit.id,
+          field: 'lessons',
+        });
+      } else if (lesson.unitId !== node.unit.id) {
+        registry.issues.push({
+          code: 'MISSING_RELATION',
+          message: `unit "${node.unit.id}" lists lesson "${lessonId}" which references unit "${lesson.unitId}"`,
+          entityRef: lessonId,
+          field: 'unitId',
+        });
+      }
     }
   }
-
   registry.units.sort((a, b) => byOrder(a.unit, b.unit));
 }
-
-/** Group units by learning level for level-based navigation. */
 export function unitsByLevel(registry: ContentRegistry): Record<string, UnitNode[]> {
   const out: Record<string, UnitNode[]> = {};
-  for (const node of registry.units) {
-    (out[node.unit.level] ??= []).push(node);
-  }
+  for (const node of registry.units) (out[node.unit.level] ??= []).push(node);
   return out;
 }
-
 export { collectionKeyForTypeMap as collectionKeyForType };

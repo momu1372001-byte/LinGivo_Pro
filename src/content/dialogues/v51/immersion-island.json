@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-island",
+  "title": "🏝️ النجاة في جزيرة مع جين",
+  "level": "B1",
+  "order": 1037,
+  "lines": [
+    {
+      "id": "island-turn-1",
+      "speaker": "Survivor Jane",
+      "english": "We are stuck here. What should we do first?",
+      "translation": "علقنا هنا. ماذا نفعل أولًا؟"
+    },
+    {
+      "id": "island-turn-2",
+      "speaker": "Survivor Jane",
+      "english": "How can we make a fire?",
+      "translation": "كيف نشعل نارًا؟"
+    },
+    {
+      "id": "island-turn-3",
+      "speaker": "Survivor Jane",
+      "english": "What can we eat?",
+      "translation": "ماذا نأكل؟"
+    },
+    {
+      "id": "island-turn-4",
+      "speaker": "Survivor Jane",
+      "english": "I am getting worried. What do you say?",
+      "translation": "بدأت أقلق. ماذا تقول؟"
+    },
+    {
+      "id": "island-turn-5",
+      "speaker": "Survivor Jane",
+      "english": "How can we call for help?",
+      "translation": "كيف نطلب النجدة؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Survivor Jane",
+      "e": "🏝️",
+      "p": 1,
+      "t": "🏝️ النجاة في جزيرة مع جين",
+      "d": "B1 · مغامرة · 5 أسئلة",
+      "c": "#ffe7b0",
+      "ms": "ابقَ حيًا حتى تصل النجدة",
+      "g": "linear-gradient(#ffe7b0,#fff)",
+      "sc": [
+        "🏝️",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "A ship! We are saved!",
+        "سفينة! نجونا!"
+      ],
+      "T": [
+        [
+          "We are stuck here. What should we do first?",
+          "علقنا هنا. ماذا نفعل أولًا؟",
+          [
+            [
+              "We need to find fresh water.",
+              "نبحث عن ماء عذب."
+            ],
+            [
+              "Let us build a shelter.",
+              "لنبنِ مأوى."
+            ]
+          ],
+          [
+            [
+              "water|shelter",
+              "Agreed."
+            ]
+          ]
+        ],
+        [
+          "How can we make a fire?",
+          "كيف نشعل نارًا؟",
+          [
+            [
+              "We could use dry wood.",
+              "نستخدم خشبًا جافًا."
+            ],
+            [
+              "My glasses might help.",
+              "قد تساعد نظارتي."
+            ]
+          ],
+          [
+            [
+              "wood|glass",
+              "Clever!"
+            ]
+          ]
+        ],
+        [
+          "What can we eat?",
+          "ماذا نأكل؟",
+          [
+            [
+              "We can try catching fish.",
+              "نحاول صيد السمك."
+            ],
+            [
+              "There are coconuts over there.",
+              "هناك جوز هند."
+            ]
+          ],
+          [
+            [
+              "fish|coconut",
+              "That will keep us going."
+            ]
+          ]
+        ],
+        [
+          "I am getting worried. What do you say?",
+          "بدأت أقلق. ماذا تقول؟",
+          [
+            [
+              "Do not worry, someone will find us.",
+              "لا تقلقي، سيجدنا أحد."
+            ],
+            [
+              "We have to stay positive.",
+              "علينا أن نتفاءل."
+            ]
+          ],
+          [
+            [
+              "worry|positive|find",
+              "Thank you."
+            ]
+          ]
+        ],
+        [
+          "How can we call for help?",
+          "كيف نطلب النجدة؟",
+          [
+            [
+              "We should write SOS on the sand.",
+              "نكتب SOS على الرمل."
+            ],
+            [
+              "Let us make smoke signals.",
+              "لنرسل إشارات دخان."
+            ]
+          ],
+          [
+            [
+              "sos|smoke",
+              "Brilliant!"
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p36",
+  "title": "A Persuasive Presentation",
+  "level": "C1",
+  "order": 86,
+  "lines": [
+    {
+      "id": "p36-line-1",
+      "speaker": "Audience Member",
+      "english": "Why should we invest in this approach rather than our current one?",
+      "translation": "لماذا نستثمر في هذا النهج بدل الحالي؟"
+    },
+    {
+      "id": "p36-line-2",
+      "speaker": "Audience Member",
+      "english": "Because the data demonstrates a consistent improvement in efficiency across every region.",
+      "translation": "لأن البيانات تُظهر تحسنًا ثابتًا في الكفاءة في كل المناطق."
+    },
+    {
+      "id": "p36-line-3",
+      "speaker": "Audience Member",
+      "english": "But the initial cost is considerable.",
+      "translation": "لكن التكلفة الأولية كبيرة."
+    },
+    {
+      "id": "p36-line-4",
+      "speaker": "Audience Member",
+      "english": "Admittedly, yet it pays for itself within eighteen months.",
+      "translation": "صحيح، لكنها تسترد نفسها خلال ثمانية عشر شهرًا."
+    },
+    {
+      "id": "p36-line-5",
+      "speaker": "Audience Member",
+      "english": "What evidence do you have that the results are sustainable?",
+      "translation": "ما الدليل على أن النتائج مستدامة؟"
+    },
+    {
+      "id": "p36-line-6",
+      "speaker": "Audience Member",
+      "english": "Three independent studies reached the same conclusion, which is hard to dismiss.",
+      "translation": "توصلت ثلاث دراسات مستقلة إلى النتيجة نفسها، ومن الصعب تجاهل ذلك."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🧑‍💼",
+    "emoji": "🎤",
+    "arabicTitle": "عرض مُقنع",
+    "topicIndex": 1,
+    "topic": "Workplace Interactions",
+    "topicEmoji": "👔",
+    "topicColor": "#f5a800",
+    "topicBackground": "#fdeccf",
+    "sourceData": "p36|A Persuasive Presentation|عرض مُقنع|🎤|C1|1|Audience Member|🧑‍💼|Why should we invest in this approach rather than our current one?=لماذا نستثمر في هذا النهج بدل الحالي؟|Because the data demonstrates a consistent improvement in efficiency across every region.=لأن البيانات تُظهر تحسنًا ثابتًا في الكفاءة في كل المناطق.|But the initial cost is considerable.=لكن التكلفة الأولية كبيرة.|Admittedly, yet it pays for itself within eighteen months.=صحيح، لكنها تسترد نفسها خلال ثمانية عشر شهرًا.|What evidence do you have that the results are sustainable?=ما الدليل على أن النتائج مستدامة؟|Three independent studies reached the same conclusion, which is hard to dismiss.=توصلت ثلاث دراسات مستقلة إلى النتيجة نفسها، ومن الصعب تجاهل ذلك."
+  }
+}

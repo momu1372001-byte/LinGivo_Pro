@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p44",
+  "title": "Idioms at Work",
+  "level": "C1",
+  "order": 94,
+  "lines": [
+    {
+      "id": "p44-line-1",
+      "speaker": "Mentor",
+      "english": "You look as if you are burning the candle at both ends.",
+      "translation": "يبدو أنك ترهق نفسك ليلًا ونهارًا."
+    },
+    {
+      "id": "p44-line-2",
+      "speaker": "Mentor",
+      "english": "I have bitten off more than I can chew.",
+      "translation": "تحملت أكثر مما أطيق."
+    },
+    {
+      "id": "p44-line-3",
+      "speaker": "Mentor",
+      "english": "It might be time to call it a day.",
+      "translation": "ربما حان وقت التوقف لليوم."
+    },
+    {
+      "id": "p44-line-4",
+      "speaker": "Mentor",
+      "english": "I cannot, the deadline is just around the corner.",
+      "translation": "لا أستطيع، الموعد النهائي قريب جدًا."
+    },
+    {
+      "id": "p44-line-5",
+      "speaker": "Mentor",
+      "english": "Let me take some of the weight off your shoulders.",
+      "translation": "دعني أخفف عنك بعض العبء."
+    },
+    {
+      "id": "p44-line-6",
+      "speaker": "Mentor",
+      "english": "You are a lifesaver.",
+      "translation": "أنت منقذي."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "👨‍🏫",
+    "emoji": "💬",
+    "arabicTitle": "تعابير العمل الاصطلاحية",
+    "topicIndex": 1,
+    "topic": "Workplace Interactions",
+    "topicEmoji": "👔",
+    "topicColor": "#f5a800",
+    "topicBackground": "#fdeccf",
+    "sourceData": "p44|Idioms at Work|تعابير العمل الاصطلاحية|💬|C1|1|Mentor|👨‍🏫|You look as if you are burning the candle at both ends.=يبدو أنك ترهق نفسك ليلًا ونهارًا.|I have bitten off more than I can chew.=تحملت أكثر مما أطيق.|It might be time to call it a day.=ربما حان وقت التوقف لليوم.|I cannot, the deadline is just around the corner.=لا أستطيع، الموعد النهائي قريب جدًا.|Let me take some of the weight off your shoulders.=دعني أخفف عنك بعض العبء.|You are a lifesaver.=أنت منقذي."
+  }
+}

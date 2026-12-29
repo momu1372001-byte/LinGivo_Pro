@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-c1_board",
+  "title": "📈 إقناع مجلس الإدارة",
+  "level": "C1",
+  "order": 1047,
+  "lines": [
+    {
+      "id": "c1_board-turn-1",
+      "speaker": "Chairman Edward",
+      "english": "What is the rationale behind this strategy?",
+      "translation": "ما مبرر هذه الاستراتيجية؟"
+    },
+    {
+      "id": "c1_board-turn-2",
+      "speaker": "Chairman Edward",
+      "english": "What if it backfires?",
+      "translation": "ماذا لو انقلبت النتائج؟"
+    },
+    {
+      "id": "c1_board-turn-3",
+      "speaker": "Chairman Edward",
+      "english": "Why not wait another year?",
+      "translation": "لم لا ننتظر عامًا؟"
+    },
+    {
+      "id": "c1_board-turn-4",
+      "speaker": "Chairman Edward",
+      "english": "How will you measure success?",
+      "translation": "كيف تقيس النجاح؟"
+    },
+    {
+      "id": "c1_board-turn-5",
+      "speaker": "Chairman Edward",
+      "english": "Anything you wish to add?",
+      "translation": "هل تضيف شيئًا؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Chairman Edward",
+      "e": "📈",
+      "p": 1,
+      "t": "📈 إقناع مجلس الإدارة",
+      "d": "C1 · قيادة · 5 أسئلة",
+      "c": "#fff3c4",
+      "ms": "دافع عن استراتيجيتك",
+      "g": "linear-gradient(#fff3c4,#fff)",
+      "sc": [
+        "📈",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "The board approves your plan.",
+        "المجلس يوافق على خطتك."
+      ],
+      "T": [
+        [
+          "What is the rationale behind this strategy?",
+          "ما مبرر هذه الاستراتيجية؟",
+          [
+            [
+              "Our market share is steadily eroding.",
+              "حصتنا السوقية تتآكل."
+            ],
+            [
+              "It positions us ahead of the curve.",
+              "تضعنا في المقدمة."
+            ]
+          ],
+          [
+            [
+              "market|curve",
+              "Continue."
+            ]
+          ]
+        ],
+        [
+          "What if it backfires?",
+          "ماذا لو انقلبت النتائج؟",
+          [
+            [
+              "We have a contingency plan in place.",
+              "لدينا خطة طوارئ."
+            ],
+            [
+              "We would scale back without major losses.",
+              "نقلصها دون خسائر كبيرة."
+            ]
+          ],
+          [
+            [
+              "contingency|scale",
+              "Reassuring."
+            ]
+          ]
+        ],
+        [
+          "Why not wait another year?",
+          "لم لا ننتظر عامًا؟",
+          [
+            [
+              "Delay would cost us far more.",
+              "التأخير أكثر كلفة."
+            ],
+            [
+              "Our competitors will not wait.",
+              "منافسونا لن ينتظروا."
+            ]
+          ],
+          [
+            [
+              "delay|competitor",
+              "Point taken."
+            ]
+          ]
+        ],
+        [
+          "How will you measure success?",
+          "كيف تقيس النجاح؟",
+          [
+            [
+              "Chiefly through customer retention.",
+              "أساسًا بالاحتفاظ بالعملاء."
+            ],
+            [
+              "We have set quarterly milestones.",
+              "وضعنا مراحل ربع سنوية."
+            ]
+          ],
+          [
+            [
+              "retention|milestone",
+              "Sound."
+            ]
+          ]
+        ],
+        [
+          "Anything you wish to add?",
+          "هل تضيف شيئًا؟",
+          [
+            [
+              "I would urge the board to act decisively.",
+              "أحث المجلس على الحسم."
+            ],
+            [
+              "I am happy to take further questions.",
+              "يسعدني تلقي الأسئلة."
+            ]
+          ],
+          [
+            [
+              "urge|question",
+              "Thank you."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

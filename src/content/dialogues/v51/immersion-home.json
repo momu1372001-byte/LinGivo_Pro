@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-home",
+  "title": "🏡 زيارة بيت الجدة روز",
+  "level": "A1",
+  "order": 1017,
+  "lines": [
+    {
+      "id": "home-turn-1",
+      "speaker": "Grandma Rose",
+      "english": "Hello, my dear! How are you?",
+      "translation": "أهلًا يا عزيزي! كيف حالك؟"
+    },
+    {
+      "id": "home-turn-2",
+      "speaker": "Grandma Rose",
+      "english": "Do you want tea or juice?",
+      "translation": "تريد شايًا أم عصيرًا؟"
+    },
+    {
+      "id": "home-turn-3",
+      "speaker": "Grandma Rose",
+      "english": "Do you have a brother or a sister?",
+      "translation": "هل لديك أخ أو أخت؟"
+    },
+    {
+      "id": "home-turn-4",
+      "speaker": "Grandma Rose",
+      "english": "What does your father do?",
+      "translation": "ماذا يعمل والدك؟"
+    },
+    {
+      "id": "home-turn-5",
+      "speaker": "Grandma Rose",
+      "english": "Do you like my garden?",
+      "translation": "هل تعجبك حديقتي؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Grandma Rose",
+      "e": "🏡",
+      "p": 1,
+      "t": "🏡 زيارة بيت الجدة روز",
+      "d": "A1 · عائلة · 5 أسئلة",
+      "c": "#ffe3f1",
+      "ms": "حدّث الجدة عن عائلتك",
+      "g": "linear-gradient(#ffe3f1,#fff)",
+      "sc": [
+        "🏡",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Come again soon, my dear!",
+        "عد قريبًا يا عزيزي!"
+      ],
+      "T": [
+        [
+          "Hello, my dear! How are you?",
+          "أهلًا يا عزيزي! كيف حالك؟",
+          [
+            [
+              "I am fine, thank you.",
+              "أنا بخير، شكرًا."
+            ],
+            [
+              "I am very happy.",
+              "أنا سعيد جدًا."
+            ]
+          ],
+          [
+            [
+              "fine|happy|good",
+              "I am glad!"
+            ]
+          ]
+        ],
+        [
+          "Do you want tea or juice?",
+          "تريد شايًا أم عصيرًا؟",
+          [
+            [
+              "Tea, please.",
+              "شاي من فضلك."
+            ],
+            [
+              "I want juice.",
+              "أريد عصيرًا."
+            ]
+          ],
+          [
+            [
+              "tea|juice",
+              "Here you are."
+            ]
+          ]
+        ],
+        [
+          "Do you have a brother or a sister?",
+          "هل لديك أخ أو أخت؟",
+          [
+            [
+              "I have one brother.",
+              "لدي أخ واحد."
+            ],
+            [
+              "I have two sisters.",
+              "لدي أختان."
+            ]
+          ],
+          [
+            [
+              "brother|sister",
+              "How lovely!"
+            ]
+          ]
+        ],
+        [
+          "What does your father do?",
+          "ماذا يعمل والدك؟",
+          [
+            [
+              "He is a doctor.",
+              "هو طبيب."
+            ],
+            [
+              "He is a teacher.",
+              "هو معلم."
+            ]
+          ],
+          [
+            [
+              "doctor|teacher|engineer",
+              "A good job!"
+            ]
+          ]
+        ],
+        [
+          "Do you like my garden?",
+          "هل تعجبك حديقتي؟",
+          [
+            [
+              "Yes, it is beautiful.",
+              "نعم، إنها جميلة."
+            ],
+            [
+              "I like the flowers.",
+              "أحب الزهور."
+            ]
+          ],
+          [
+            [
+              "beautiful|flower|yes",
+              "Thank you, dear."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d41",
+  "title": "My Weekend Plans",
+  "level": "A2",
+  "order": 41,
+  "lines": [
+    {
+      "id": "d41-line-1",
+      "speaker": "Neighbor",
+      "english": "What are you doing this weekend?",
+      "translation": "ماذا ستفعل في نهاية الأسبوع؟"
+    },
+    {
+      "id": "d41-line-2",
+      "speaker": "Neighbor",
+      "english": "I am going to visit my cousins.",
+      "translation": "سأزور أبناء عمي."
+    },
+    {
+      "id": "d41-line-3",
+      "speaker": "Neighbor",
+      "english": "Where do they live?",
+      "translation": "أين يعيشون؟"
+    },
+    {
+      "id": "d41-line-4",
+      "speaker": "Neighbor",
+      "english": "They live in another city.",
+      "translation": "يعيشون في مدينة أخرى."
+    },
+    {
+      "id": "d41-line-5",
+      "speaker": "Neighbor",
+      "english": "How will you travel?",
+      "translation": "كيف ستسافر؟"
+    },
+    {
+      "id": "d41-line-6",
+      "speaker": "Neighbor",
+      "english": "We are going by train on Friday.",
+      "translation": "سنذهب بالقطار يوم الجمعة."
+    },
+    {
+      "id": "d41-line-7",
+      "speaker": "Neighbor",
+      "english": "That sounds nice! What will you do there?",
+      "translation": "يبدو جميلًا! ماذا ستفعل هناك؟"
+    },
+    {
+      "id": "d41-line-8",
+      "speaker": "Neighbor",
+      "english": "We will play football and have a big lunch.",
+      "translation": "سنلعب كرة القدم ونتناول غداءً كبيرًا."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-daily",
+    "speakerEmoji": "🧑",
+    "emoji": "🎉",
+    "topicIndex": 10,
+    "topic": "My Day",
+    "topicEmoji": "📅",
+    "topicColor": "#8a55d9",
+    "topicBackground": "#e6dcf8",
+    "sourceData": "d41|My Weekend Plans|🎉|A2|Neighbor|🧑|What are you doing this weekend?=ماذا ستفعل في نهاية الأسبوع؟|I am going to visit my cousins.=سأزور أبناء عمي.|Where do they live?=أين يعيشون؟|They live in another city.=يعيشون في مدينة أخرى.|How will you travel?=كيف ستسافر؟|We are going by train on Friday.=سنذهب بالقطار يوم الجمعة.|That sounds nice! What will you do there?=يبدو جميلًا! ماذا ستفعل هناك؟|We will play football and have a big lunch.=سنلعب كرة القدم ونتناول غداءً كبيرًا."
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-jack",
+  "title": "في المطعم مع جاك",
+  "level": "A2",
+  "order": 1001,
+  "lines": [
+    {
+      "id": "jack-turn-1",
+      "speaker": "Jack",
+      "english": "Good evening! Welcome to Blue Sea restaurant. Table for how many people?",
+      "translation": "مساء الخير! أهلًا بك في مطعم البحر الأزرق. طاولة لكم شخص؟"
+    },
+    {
+      "id": "jack-turn-2",
+      "speaker": "Jack",
+      "english": "Here is the menu. Would you like something to drink first?",
+      "translation": "تفضل القائمة. هل تريد شيئًا لتشربه أولًا؟"
+    },
+    {
+      "id": "jack-turn-3",
+      "speaker": "Jack",
+      "english": "Are you ready to order? Today the grilled fish is very good.",
+      "translation": "هل أنت مستعد للطلب؟ السمك المشوي اليوم ممتاز."
+    },
+    {
+      "id": "jack-turn-4",
+      "speaker": "Jack",
+      "english": "Would you like a salad or soup with that?",
+      "translation": "هل تريد سلطة أم شوربة معه؟"
+    },
+    {
+      "id": "jack-turn-5",
+      "speaker": "Jack",
+      "english": "Is everything OK with your food?",
+      "translation": "هل كل شيء على ما يرام مع طعامك؟"
+    },
+    {
+      "id": "jack-turn-6",
+      "speaker": "Jack",
+      "english": "Would you like dessert or the bill?",
+      "translation": "هل تريد حلوى أم الفاتورة؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Jack",
+      "e": "🧑‍🍳",
+      "p": 0.8,
+      "t": "في المطعم مع جاك",
+      "d": "A2 · 6 أسئلة · نادل",
+      "c": "#ffe7c9",
+      "end": [
+        "Thank you for coming! Have a nice evening.",
+        "شكرًا لزيارتك! أتمنى لك أمسية جميلة."
+      ],
+      "T": [
+        [
+          "Good evening! Welcome to Blue Sea restaurant. Table for how many people?",
+          "مساء الخير! أهلًا بك في مطعم البحر الأزرق. طاولة لكم شخص؟",
+          [
+            [
+              "A table for two, please.",
+              "طاولة لشخصين من فضلك."
+            ],
+            [
+              "Just one person, please.",
+              "شخص واحد فقط من فضلك."
+            ],
+            [
+              "We are four people.",
+              "نحن أربعة أشخاص."
+            ]
+          ],
+          [
+            [
+              "two|2",
+              "Perfect, a table for two."
+            ],
+            [
+              "one|1",
+              "A table for one, no problem."
+            ],
+            [
+              "four|4",
+              "A big group! Follow me."
+            ]
+          ]
+        ],
+        [
+          "Here is the menu. Would you like something to drink first?",
+          "تفضل القائمة. هل تريد شيئًا لتشربه أولًا؟",
+          [
+            [
+              "Can I have water, please?",
+              "هل يمكنني الحصول على ماء؟"
+            ],
+            [
+              "I would like orange juice.",
+              "أريد عصير برتقال."
+            ],
+            [
+              "A cup of tea, please.",
+              "كوب شاي من فضلك."
+            ]
+          ],
+          [
+            [
+              "water",
+              "Sure, cold water coming."
+            ],
+            [
+              "juice",
+              "Fresh juice, good choice."
+            ],
+            [
+              "tea",
+              "Hot tea, of course."
+            ]
+          ]
+        ],
+        [
+          "Are you ready to order? Today the grilled fish is very good.",
+          "هل أنت مستعد للطلب؟ السمك المشوي اليوم ممتاز.",
+          [
+            [
+              "I would like the grilled fish.",
+              "أريد السمك المشوي."
+            ],
+            [
+              "What do you recommend?",
+              "ماذا تنصح؟"
+            ],
+            [
+              "I will have chicken and rice.",
+              "سآخذ دجاجًا وأرزًا."
+            ]
+          ],
+          [
+            [
+              "fish",
+              "Excellent choice! Our fish is fresh."
+            ],
+            [
+              "recommend",
+              "I recommend the grilled fish. Everyone loves it."
+            ],
+            [
+              "chicken",
+              "Good choice. It comes with salad."
+            ]
+          ]
+        ],
+        [
+          "Would you like a salad or soup with that?",
+          "هل تريد سلطة أم شوربة معه؟",
+          [
+            [
+              "A salad, please.",
+              "سلطة من فضلك."
+            ],
+            [
+              "I would like soup.",
+              "أريد شوربة."
+            ],
+            [
+              "No, thank you.",
+              "لا، شكرًا."
+            ]
+          ],
+          [
+            [
+              "salad",
+              "One green salad."
+            ],
+            [
+              "soup",
+              "Hot soup, coming up."
+            ],
+            [
+              "no",
+              "No problem at all."
+            ]
+          ]
+        ],
+        [
+          "Is everything OK with your food?",
+          "هل كل شيء على ما يرام مع طعامك؟",
+          [
+            [
+              "Yes, it is delicious!",
+              "نعم، إنه لذيذ!"
+            ],
+            [
+              "It is a little cold.",
+              "إنه بارد قليلًا."
+            ],
+            [
+              "Can I have some more bread?",
+              "هل يمكنني المزيد من الخبز؟"
+            ]
+          ],
+          [
+            [
+              "delicious|good|great",
+              "I am happy you like it."
+            ],
+            [
+              "cold",
+              "I am so sorry! I will bring a hot one right away."
+            ],
+            [
+              "bread",
+              "Of course, I will bring it now."
+            ]
+          ]
+        ],
+        [
+          "Would you like dessert or the bill?",
+          "هل تريد حلوى أم الفاتورة؟",
+          [
+            [
+              "The bill, please.",
+              "الفاتورة من فضلك."
+            ],
+            [
+              "Can I see the dessert menu?",
+              "هل أرى قائمة الحلويات؟"
+            ],
+            [
+              "Can I pay by card?",
+              "هل يمكنني الدفع بالبطاقة؟"
+            ]
+          ],
+          [
+            [
+              "bill",
+              "Here you are."
+            ],
+            [
+              "dessert",
+              "We have cake and ice cream."
+            ],
+            [
+              "card",
+              "Yes, you can pay by card."
+            ]
+          ]
+        ]
+      ],
+      "ms": "اطلب وجبة كاملة وادفع الفاتورة",
+      "g": "linear-gradient(#ffe7c9,#fff)",
+      "sc": [
+        "🍕",
+        "🍽️",
+        "🥗"
+      ]
+    }
+  }
+}

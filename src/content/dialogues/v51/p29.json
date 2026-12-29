@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p29",
+  "title": "Debating a Topic",
+  "level": "B2",
+  "order": 79,
+  "lines": [
+    {
+      "id": "p29-line-1",
+      "speaker": "Debate Partner",
+      "english": "Some people claim that social media does more harm than good.",
+      "translation": "يزعم البعض أن وسائل التواصل تضرّ أكثر مما تنفع."
+    },
+    {
+      "id": "p29-line-2",
+      "speaker": "Debate Partner",
+      "english": "I see your point, but it also connects people across the world.",
+      "translation": "أفهم وجهة نظرك، لكنها تربط الناس حول العالم أيضًا."
+    },
+    {
+      "id": "p29-line-3",
+      "speaker": "Debate Partner",
+      "english": "True, yet it can spread false information very quickly.",
+      "translation": "صحيح، لكنها قد تنشر معلومات كاذبة بسرعة كبيرة."
+    },
+    {
+      "id": "p29-line-4",
+      "speaker": "Debate Partner",
+      "english": "That is a valid concern; however, the solution is education, not bans.",
+      "translation": "هذا قلق وجيه، لكن الحل هو التعليم لا الحظر."
+    },
+    {
+      "id": "p29-line-5",
+      "speaker": "Debate Partner",
+      "english": "I partly agree, though platforms should also take responsibility.",
+      "translation": "أوافق جزئيًا، مع أن المنصات يجب أن تتحمل مسؤوليتها أيضًا."
+    },
+    {
+      "id": "p29-line-6",
+      "speaker": "Debate Partner",
+      "english": "We seem to agree on that, at least.",
+      "translation": "يبدو أننا متفقان على ذلك على الأقل."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🎙️",
+    "emoji": "⚔️",
+    "arabicTitle": "المناظرة",
+    "topicIndex": 8,
+    "topic": "Leisure & Entertainment",
+    "topicEmoji": "🎮",
+    "topicColor": "#f5a800",
+    "topicBackground": "#fdeccf",
+    "sourceData": "p29|Debating a Topic|المناظرة|⚔️|B2|8|Debate Partner|🎙️|Some people claim that social media does more harm than good.=يزعم البعض أن وسائل التواصل تضرّ أكثر مما تنفع.|I see your point, but it also connects people across the world.=أفهم وجهة نظرك، لكنها تربط الناس حول العالم أيضًا.|True, yet it can spread false information very quickly.=صحيح، لكنها قد تنشر معلومات كاذبة بسرعة كبيرة.|That is a valid concern; however, the solution is education, not bans.=هذا قلق وجيه، لكن الحل هو التعليم لا الحظر.|I partly agree, though platforms should also take responsibility.=أوافق جزئيًا، مع أن المنصات يجب أن تتحمل مسؤوليتها أيضًا.|We seem to agree on that, at least.=يبدو أننا متفقان على ذلك على الأقل."
+  }
+}

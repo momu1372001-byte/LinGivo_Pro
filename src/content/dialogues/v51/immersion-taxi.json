@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-taxi",
+  "title": "🚕 ركوب التاكسي مع هناء",
+  "level": "A2",
+  "order": 1027,
+  "lines": [
+    {
+      "id": "taxi-turn-1",
+      "speaker": "Driver Hana",
+      "english": "Good morning! Where to?",
+      "translation": "صباح الخير! إلى أين؟"
+    },
+    {
+      "id": "taxi-turn-2",
+      "speaker": "Driver Hana",
+      "english": "What time is your flight?",
+      "translation": "متى رحلتك؟"
+    },
+    {
+      "id": "taxi-turn-3",
+      "speaker": "Driver Hana",
+      "english": "There is heavy traffic. Should I take another road?",
+      "translation": "الزحام شديد. أسلك طريقًا آخر؟"
+    },
+    {
+      "id": "taxi-turn-4",
+      "speaker": "Driver Hana",
+      "english": "Are you travelling for work or holiday?",
+      "translation": "للعمل أم للإجازة؟"
+    },
+    {
+      "id": "taxi-turn-5",
+      "speaker": "Driver Hana",
+      "english": "Would you like the window open?",
+      "translation": "أفتح النافذة؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Driver Hana",
+      "e": "🚕",
+      "p": 1,
+      "t": "🚕 ركوب التاكسي مع هناء",
+      "d": "A2 · مواصلات · 5 أسئلة",
+      "c": "#fff3c4",
+      "ms": "اوصل إلى المطار في موعدك",
+      "g": "linear-gradient(#fff3c4,#fff)",
+      "sc": [
+        "🚕",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "We are here. Have a safe flight!",
+        "وصلنا. رحلة آمنة!"
+      ],
+      "T": [
+        [
+          "Good morning! Where to?",
+          "صباح الخير! إلى أين؟",
+          [
+            [
+              "To the airport, please.",
+              "إلى المطار من فضلك."
+            ],
+            [
+              "Take me to the airport.",
+              "خذني إلى المطار."
+            ]
+          ],
+          [
+            [
+              "airport",
+              "Right away."
+            ]
+          ]
+        ],
+        [
+          "What time is your flight?",
+          "متى رحلتك؟",
+          [
+            [
+              "It leaves at nine.",
+              "تغادر في التاسعة."
+            ],
+            [
+              "I have two hours.",
+              "أمامي ساعتان."
+            ]
+          ],
+          [
+            [
+              "nine|hour|leave",
+              "We have time."
+            ]
+          ]
+        ],
+        [
+          "There is heavy traffic. Should I take another road?",
+          "الزحام شديد. أسلك طريقًا آخر؟",
+          [
+            [
+              "Yes, please do.",
+              "نعم من فضلك."
+            ],
+            [
+              "Which way is faster?",
+              "أي طريق أسرع؟"
+            ]
+          ],
+          [
+            [
+              "yes|faster|which",
+              "The bridge is quicker."
+            ]
+          ]
+        ],
+        [
+          "Are you travelling for work or holiday?",
+          "للعمل أم للإجازة؟",
+          [
+            [
+              "I am going on holiday.",
+              "ذاهب في إجازة."
+            ],
+            [
+              "It is a work trip.",
+              "رحلة عمل."
+            ]
+          ],
+          [
+            [
+              "holiday|work",
+              "Sounds good."
+            ]
+          ]
+        ],
+        [
+          "Would you like the window open?",
+          "أفتح النافذة؟",
+          [
+            [
+              "Yes, it is warm.",
+              "نعم، الجو دافئ."
+            ],
+            [
+              "No, thank you.",
+              "لا، شكرًا."
+            ]
+          ],
+          [
+            [
+              "yes|no|warm",
+              "Sure."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

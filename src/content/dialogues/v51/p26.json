@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p26",
+  "title": "Telling a Story",
+  "level": "B1",
+  "order": 76,
+  "lines": [
+    {
+      "id": "p26-line-1",
+      "speaker": "Friend",
+      "english": "You will not believe what happened to me yesterday.",
+      "translation": "لن تصدّق ما حدث لي أمس."
+    },
+    {
+      "id": "p26-line-2",
+      "speaker": "Friend",
+      "english": "What happened? Tell me everything.",
+      "translation": "ماذا حدث؟ أخبرني بكل شيء."
+    },
+    {
+      "id": "p26-line-3",
+      "speaker": "Friend",
+      "english": "I was walking home when I saw my old teacher.",
+      "translation": "كنت أمشي إلى البيت حين رأيت معلمي القديم."
+    },
+    {
+      "id": "p26-line-4",
+      "speaker": "Friend",
+      "english": "Did she recognize you?",
+      "translation": "هل عرفتك؟"
+    },
+    {
+      "id": "p26-line-5",
+      "speaker": "Friend",
+      "english": "Yes, and she was surprised because I was wearing a suit.",
+      "translation": "نعم، وقد تفاجأت لأنني كنت أرتدي بدلة."
+    },
+    {
+      "id": "p26-line-6",
+      "speaker": "Friend",
+      "english": "That is a lovely story.",
+      "translation": "إنها قصة جميلة."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🙂",
+    "emoji": "📖",
+    "arabicTitle": "سرد قصة",
+    "topicIndex": 8,
+    "topic": "Leisure & Entertainment",
+    "topicEmoji": "🎮",
+    "topicColor": "#f5a800",
+    "topicBackground": "#fdeccf",
+    "sourceData": "p26|Telling a Story|سرد قصة|📖|B1|8|Friend|🙂|You will not believe what happened to me yesterday.=لن تصدّق ما حدث لي أمس.|What happened? Tell me everything.=ماذا حدث؟ أخبرني بكل شيء.|I was walking home when I saw my old teacher.=كنت أمشي إلى البيت حين رأيت معلمي القديم.|Did she recognize you?=هل عرفتك؟|Yes, and she was surprised because I was wearing a suit.=نعم، وقد تفاجأت لأنني كنت أرتدي بدلة.|That is a lovely story.=إنها قصة جميلة."
+  }
+}

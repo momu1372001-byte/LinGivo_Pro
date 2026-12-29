@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p14",
+  "title": "Buying Clothes",
+  "level": "A2",
+  "order": 64,
+  "lines": [
+    {
+      "id": "p14-line-1",
+      "speaker": "Shop Assistant",
+      "english": "Can I help you?",
+      "translation": "هل يمكنني مساعدتك؟"
+    },
+    {
+      "id": "p14-line-2",
+      "speaker": "Shop Assistant",
+      "english": "Yes, I am looking for a blue jacket.",
+      "translation": "نعم، أبحث عن جاكيت أزرق."
+    },
+    {
+      "id": "p14-line-3",
+      "speaker": "Shop Assistant",
+      "english": "What size are you?",
+      "translation": "ما مقاسك؟"
+    },
+    {
+      "id": "p14-line-4",
+      "speaker": "Shop Assistant",
+      "english": "I am medium. Can I try it on?",
+      "translation": "مقاسي وسط. هل يمكنني تجربته؟"
+    },
+    {
+      "id": "p14-line-5",
+      "speaker": "Shop Assistant",
+      "english": "Of course. The fitting room is over there.",
+      "translation": "بالطبع. غرفة القياس هناك."
+    },
+    {
+      "id": "p14-line-6",
+      "speaker": "Shop Assistant",
+      "english": "It fits well. How much is it?",
+      "translation": "مناسب تمامًا. بكم هو؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🛍️",
+    "emoji": "👕",
+    "arabicTitle": "شراء الملابس",
+    "topicIndex": 2,
+    "topic": "Shopping",
+    "topicEmoji": "🛍️",
+    "topicColor": "#e8369f",
+    "topicBackground": "#fadff0",
+    "sourceData": "p14|Buying Clothes|شراء الملابس|👕|A2|2|Shop Assistant|🛍️|Can I help you?=هل يمكنني مساعدتك؟|Yes, I am looking for a blue jacket.=نعم، أبحث عن جاكيت أزرق.|What size are you?=ما مقاسك؟|I am medium. Can I try it on?=مقاسي وسط. هل يمكنني تجربته؟|Of course. The fitting room is over there.=بالطبع. غرفة القياس هناك.|It fits well. How much is it?=مناسب تمامًا. بكم هو؟"
+  }
+}

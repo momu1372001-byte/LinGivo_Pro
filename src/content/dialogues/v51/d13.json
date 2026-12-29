@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d13",
+  "title": "Dinner with Mom",
+  "level": "A1",
+  "order": 13,
+  "lines": [
+    {
+      "id": "d13-line-1",
+      "speaker": "Mom",
+      "english": "Are you hungry?",
+      "translation": "هل أنت جائع؟"
+    },
+    {
+      "id": "d13-line-2",
+      "speaker": "Mom",
+      "english": "Yes, I am hungry.",
+      "translation": "نعم، أنا جائع."
+    },
+    {
+      "id": "d13-line-3",
+      "speaker": "Mom",
+      "english": "Do you want rice or pasta?",
+      "translation": "هل تريد أرزًا أم مكرونة؟"
+    },
+    {
+      "id": "d13-line-4",
+      "speaker": "Mom",
+      "english": "I want pasta, please.",
+      "translation": "أريد مكرونة من فضلك."
+    },
+    {
+      "id": "d13-line-5",
+      "speaker": "Mom",
+      "english": "Okay. Please wash your hands.",
+      "translation": "حسنًا. اغسل يديك من فضلك."
+    },
+    {
+      "id": "d13-line-6",
+      "speaker": "Mom",
+      "english": "Okay, mom.",
+      "translation": "حاضر يا أمي."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "ND",
+    "speakerEmoji": "👩",
+    "emoji": "🍝",
+    "topicIndex": 7,
+    "topic": "Home Life",
+    "topicEmoji": "🛏️",
+    "topicColor": "#ff6a1a",
+    "topicBackground": "#fde0cf",
+    "sourceData": [
+      "d13",
+      "Dinner with Mom",
+      "🍝",
+      "A1",
+      "Mom",
+      "👩",
+      [
+        [
+          "Are you hungry?",
+          "هل أنت جائع؟"
+        ],
+        [
+          "Yes, I am hungry.",
+          "نعم، أنا جائع."
+        ],
+        [
+          "Do you want rice or pasta?",
+          "هل تريد أرزًا أم مكرونة؟"
+        ],
+        [
+          "I want pasta, please.",
+          "أريد مكرونة من فضلك."
+        ],
+        [
+          "Okay. Please wash your hands.",
+          "حسنًا. اغسل يديك من فضلك."
+        ],
+        [
+          "Okay, mom.",
+          "حاضر يا أمي."
+        ]
+      ]
+    ]
+  }
+}

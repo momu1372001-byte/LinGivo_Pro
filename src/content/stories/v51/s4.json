@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s4",
+  "title": "My Family",
+  "level": "A1",
+  "order": 4,
+  "premium": false,
+  "pages": [
+    {
+      "id": "s4-page-1",
+      "text": "I have a small family.",
+      "translation": "لدي عائلة صغيرة."
+    },
+    {
+      "id": "s4-page-2",
+      "text": "My father is a teacher.",
+      "translation": "أبي معلّم."
+    },
+    {
+      "id": "s4-page-3",
+      "text": "My mother likes coffee.",
+      "translation": "أمي تحب القهوة."
+    },
+    {
+      "id": "s4-page-4",
+      "text": "I love my family.",
+      "translation": "أحب عائلتي."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "👨‍👩‍👧",
+    "color": "#ffe3f1",
+    "sourceData": {
+      "id": "s4",
+      "t": "My Family",
+      "l": "A1",
+      "e": "👨‍👩‍👧",
+      "c": "#ffe3f1",
+      "p": [
+        [
+          "I have a small family.",
+          "لدي عائلة صغيرة."
+        ],
+        [
+          "My father is a teacher.",
+          "أبي معلّم."
+        ],
+        [
+          "My mother likes coffee.",
+          "أمي تحب القهوة."
+        ],
+        [
+          "I love my family.",
+          "أحب عائلتي."
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s10",
+  "title": "At the Doctor",
+  "level": "A2",
+  "order": 10,
+  "premium": false,
+  "pages": [
+    {
+      "id": "s10-page-1",
+      "text": "I have a bad headache today.",
+      "translation": "عندي صداع شديد اليوم."
+    },
+    {
+      "id": "s10-page-2",
+      "text": "My mother takes me to the doctor.",
+      "translation": "أمي تأخذني إلى الطبيب."
+    },
+    {
+      "id": "s10-page-3",
+      "text": "The doctor looks at my eyes and my head.",
+      "translation": "الطبيب يفحص عينيّ ورأسي."
+    },
+    {
+      "id": "s10-page-4",
+      "text": "He says I am tired and need to rest.",
+      "translation": "يقول إنني متعب وأحتاج إلى الراحة."
+    },
+    {
+      "id": "s10-page-5",
+      "text": "I thank him and go home to sleep.",
+      "translation": "أشكره وأعود إلى المنزل لأنام."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "🩺",
+    "color": "#ffe0e0",
+    "sourceData": {
+      "id": "s10",
+      "t": "At the Doctor",
+      "l": "A2",
+      "e": "🩺",
+      "c": "#ffe0e0",
+      "p": [
+        [
+          "I have a bad headache today.",
+          "عندي صداع شديد اليوم."
+        ],
+        [
+          "My mother takes me to the doctor.",
+          "أمي تأخذني إلى الطبيب."
+        ],
+        [
+          "The doctor looks at my eyes and my head.",
+          "الطبيب يفحص عينيّ ورأسي."
+        ],
+        [
+          "He says I am tired and need to rest.",
+          "يقول إنني متعب وأحتاج إلى الراحة."
+        ],
+        [
+          "I thank him and go home to sleep.",
+          "أشكره وأعود إلى المنزل لأنام."
+        ]
+      ]
+    }
+  }
+}

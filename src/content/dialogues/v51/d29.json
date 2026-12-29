@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d29",
+  "title": "Handling a Travel Problem",
+  "level": "B2",
+  "order": 29,
+  "lines": [
+    {
+      "id": "d29-line-1",
+      "speaker": "Airline Staff",
+      "english": "I am afraid your flight has been cancelled due to bad weather.",
+      "translation": "يؤسفني أن رحلتك أُلغيت بسبب سوء الطقس."
+    },
+    {
+      "id": "d29-line-2",
+      "speaker": "Airline Staff",
+      "english": "That is frustrating. What are my options?",
+      "translation": "هذا محبط. ما خياراتي؟"
+    },
+    {
+      "id": "d29-line-3",
+      "speaker": "Airline Staff",
+      "english": "We can book you on the flight tomorrow morning at no extra cost.",
+      "translation": "يمكننا حجزك على رحلة صباح الغد دون تكلفة إضافية."
+    },
+    {
+      "id": "d29-line-4",
+      "speaker": "Airline Staff",
+      "english": "Is there any chance to leave tonight? I have an important meeting.",
+      "translation": "هل هناك فرصة للمغادرة الليلة؟ لدي اجتماع مهم."
+    },
+    {
+      "id": "d29-line-5",
+      "speaker": "Airline Staff",
+      "english": "There is one seat on a flight via Dubai, but it takes longer.",
+      "translation": "هناك مقعد على رحلة عبر دبي لكنها أطول."
+    },
+    {
+      "id": "d29-line-6",
+      "speaker": "Airline Staff",
+      "english": "I will take it, as long as I arrive before noon.",
+      "translation": "سآخذه ما دمت سأصل قبل الظهر."
+    },
+    {
+      "id": "d29-line-7",
+      "speaker": "Airline Staff",
+      "english": "You will land at eleven. I will also arrange a meal voucher.",
+      "translation": "ستهبط في الحادية عشرة. وسأرتب لك قسيمة وجبة."
+    },
+    {
+      "id": "d29-line-8",
+      "speaker": "Airline Staff",
+      "english": "I really appreciate your flexibility. Thank you.",
+      "translation": "أقدّر مرونتك حقًا. شكرًا لك."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "ND",
+    "speakerEmoji": "🧑‍✈️",
+    "emoji": "🧳",
+    "topicIndex": 5,
+    "topic": "Travel",
+    "topicEmoji": "✈️",
+    "topicColor": "#e8369f",
+    "topicBackground": "#fadff0",
+    "sourceData": [
+      "d29",
+      "Handling a Travel Problem",
+      "🧳",
+      "B2",
+      "Airline Staff",
+      "🧑‍✈️",
+      [
+        [
+          "I am afraid your flight has been cancelled due to bad weather.",
+          "يؤسفني أن رحلتك أُلغيت بسبب سوء الطقس."
+        ],
+        [
+          "That is frustrating. What are my options?",
+          "هذا محبط. ما خياراتي؟"
+        ],
+        [
+          "We can book you on the flight tomorrow morning at no extra cost.",
+          "يمكننا حجزك على رحلة صباح الغد دون تكلفة إضافية."
+        ],
+        [
+          "Is there any chance to leave tonight? I have an important meeting.",
+          "هل هناك فرصة للمغادرة الليلة؟ لدي اجتماع مهم."
+        ],
+        [
+          "There is one seat on a flight via Dubai, but it takes longer.",
+          "هناك مقعد على رحلة عبر دبي لكنها أطول."
+        ],
+        [
+          "I will take it, as long as I arrive before noon.",
+          "سآخذه ما دمت سأصل قبل الظهر."
+        ],
+        [
+          "You will land at eleven. I will also arrange a meal voucher.",
+          "ستهبط في الحادية عشرة. وسأرتب لك قسيمة وجبة."
+        ],
+        [
+          "I really appreciate your flexibility. Thank you.",
+          "أقدّر مرونتك حقًا. شكرًا لك."
+        ]
+      ]
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d45",
+  "title": "Telling About My Week",
+  "level": "B1",
+  "order": 45,
+  "lines": [
+    {
+      "id": "d45-line-1",
+      "speaker": "Friend",
+      "english": "So, how was your week?",
+      "translation": "إذن، كيف كان أسبوعك؟"
+    },
+    {
+      "id": "d45-line-2",
+      "speaker": "Friend",
+      "english": "It was quite productive. I finished an important project at work.",
+      "translation": "كان مثمرًا جدًا. أنهيت مشروعًا مهمًا في العمل."
+    },
+    {
+      "id": "d45-line-3",
+      "speaker": "Friend",
+      "english": "Congratulations! Did you celebrate?",
+      "translation": "مبروك! هل احتفلتم؟"
+    },
+    {
+      "id": "d45-line-4",
+      "speaker": "Friend",
+      "english": "Yes, my team took me out for dinner on Thursday.",
+      "translation": "نعم، دعاني فريقي إلى العشاء يوم الخميس."
+    },
+    {
+      "id": "d45-line-5",
+      "speaker": "Friend",
+      "english": "Did anything unexpected happen?",
+      "translation": "هل حدث شيء غير متوقع؟"
+    },
+    {
+      "id": "d45-line-6",
+      "speaker": "Friend",
+      "english": "Actually, I ran into an old classmate at the restaurant.",
+      "translation": "في الواقع، صادفت زميل دراسة قديمًا في المطعم."
+    },
+    {
+      "id": "d45-line-7",
+      "speaker": "Friend",
+      "english": "What a coincidence! Did you talk for long?",
+      "translation": "يا لها من مصادفة! هل تحدثتما طويلًا؟"
+    },
+    {
+      "id": "d45-line-8",
+      "speaker": "Friend",
+      "english": "We chatted for an hour and decided to meet again soon.",
+      "translation": "تحدثنا ساعة وقررنا اللقاء مجددًا قريبًا."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-daily",
+    "speakerEmoji": "🧑",
+    "emoji": "🗓️",
+    "topicIndex": 10,
+    "topic": "My Day",
+    "topicEmoji": "📅",
+    "topicColor": "#8a55d9",
+    "topicBackground": "#e6dcf8",
+    "sourceData": "d45|Telling About My Week|🗓️|B1|Friend|🧑|So, how was your week?=إذن، كيف كان أسبوعك؟|It was quite productive. I finished an important project at work.=كان مثمرًا جدًا. أنهيت مشروعًا مهمًا في العمل.|Congratulations! Did you celebrate?=مبروك! هل احتفلتم؟|Yes, my team took me out for dinner on Thursday.=نعم، دعاني فريقي إلى العشاء يوم الخميس.|Did anything unexpected happen?=هل حدث شيء غير متوقع؟|Actually, I ran into an old classmate at the restaurant.=في الواقع، صادفت زميل دراسة قديمًا في المطعم.|What a coincidence! Did you talk for long?=يا لها من مصادفة! هل تحدثتما طويلًا؟|We chatted for an hour and decided to meet again soon.=تحدثنا ساعة وقررنا اللقاء مجددًا قريبًا."
+  }
+}

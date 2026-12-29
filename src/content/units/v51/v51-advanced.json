@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "type": "unit",
+  "id": "v51-advanced",
+  "title": "Advanced lessons",
+  "level": "B1",
+  "order": 3,
+  "lessons": [
+    "v51-lesson-20",
+    "v51-lesson-21",
+    "v51-lesson-22",
+    "v51-lesson-23",
+    "v51-lesson-24",
+    "v51-lesson-25"
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "grouping": "derived from source lesson title prefixes"
+  }
+}

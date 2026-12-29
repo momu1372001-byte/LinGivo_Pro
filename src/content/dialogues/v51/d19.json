@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d19",
+  "title": "Booking a Table",
+  "level": "A2",
+  "order": 19,
+  "lines": [
+    {
+      "id": "d19-line-1",
+      "speaker": "Host",
+      "english": "Hello, Green Garden restaurant.",
+      "translation": "مرحبًا، مطعم الحديقة الخضراء."
+    },
+    {
+      "id": "d19-line-2",
+      "speaker": "Host",
+      "english": "Hello, I want to book a table.",
+      "translation": "مرحبًا، أريد حجز طاولة."
+    },
+    {
+      "id": "d19-line-3",
+      "speaker": "Host",
+      "english": "For how many people?",
+      "translation": "لكم شخص؟"
+    },
+    {
+      "id": "d19-line-4",
+      "speaker": "Host",
+      "english": "For four people, at eight.",
+      "translation": "لأربعة أشخاص، الساعة الثامنة."
+    },
+    {
+      "id": "d19-line-5",
+      "speaker": "Host",
+      "english": "What is your name, please?",
+      "translation": "ما اسمك من فضلك؟"
+    },
+    {
+      "id": "d19-line-6",
+      "speaker": "Host",
+      "english": "My name is Hassan.",
+      "translation": "اسمي حسن."
+    },
+    {
+      "id": "d19-line-7",
+      "speaker": "Host",
+      "english": "Your table is ready. See you tonight.",
+      "translation": "طاولتك جاهزة. نراك الليلة."
+    },
+    {
+      "id": "d19-line-8",
+      "speaker": "Host",
+      "english": "Thank you. See you!",
+      "translation": "شكرًا. إلى اللقاء!"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "ND",
+    "speakerEmoji": "🧑‍🍳",
+    "emoji": "📞",
+    "topicIndex": 3,
+    "topic": "Ordering Food",
+    "topicEmoji": "🍽️",
+    "topicColor": "#00d68f",
+    "topicBackground": "#cdf7e9",
+    "sourceData": [
+      "d19",
+      "Booking a Table",
+      "📞",
+      "A2",
+      "Host",
+      "🧑‍🍳",
+      [
+        [
+          "Hello, Green Garden restaurant.",
+          "مرحبًا، مطعم الحديقة الخضراء."
+        ],
+        [
+          "Hello, I want to book a table.",
+          "مرحبًا، أريد حجز طاولة."
+        ],
+        [
+          "For how many people?",
+          "لكم شخص؟"
+        ],
+        [
+          "For four people, at eight.",
+          "لأربعة أشخاص، الساعة الثامنة."
+        ],
+        [
+          "What is your name, please?",
+          "ما اسمك من فضلك؟"
+        ],
+        [
+          "My name is Hassan.",
+          "اسمي حسن."
+        ],
+        [
+          "Your table is ready. See you tonight.",
+          "طاولتك جاهزة. نراك الليلة."
+        ],
+        [
+          "Thank you. See you!",
+          "شكرًا. إلى اللقاء!"
+        ]
+      ]
+    ]
+  }
+}

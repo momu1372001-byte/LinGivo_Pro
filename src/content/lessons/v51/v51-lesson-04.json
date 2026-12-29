@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "id": "v51-lesson-04",
+  "title": "Unit 4: Family",
+  "description": "الوحدة 4: العائلة",
+  "unitId": "v51-basic",
+  "level": "A1",
+  "order": 4,
+  "steps": [
+    {
+      "id": "v51-lesson-04-vocabulary",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "v51-lesson-04-word-1",
+          "english": "mother",
+          "translation": "أم",
+          "emoji": "👩",
+          "pronunciation": {
+            "ipa": "/ˈmʌðər/"
+          },
+          "metadata": {
+            "sourceKey": "mother"
+          }
+        },
+        {
+          "id": "v51-lesson-04-word-2",
+          "english": "father",
+          "translation": "أب",
+          "emoji": "👨",
+          "pronunciation": {
+            "ipa": "/ˈfɑːðər/"
+          },
+          "metadata": {
+            "sourceKey": "father"
+          }
+        },
+        {
+          "id": "v51-lesson-04-word-3",
+          "english": "brother",
+          "translation": "أخ",
+          "emoji": "👦",
+          "pronunciation": {
+            "ipa": "/ˈbrʌðər/"
+          },
+          "metadata": {
+            "sourceKey": "brother"
+          }
+        },
+        {
+          "id": "v51-lesson-04-word-4",
+          "english": "sister",
+          "translation": "أخت",
+          "emoji": "👧",
+          "pronunciation": {
+            "ipa": "/ˈsɪstər/"
+          },
+          "metadata": {
+            "sourceKey": "sister"
+          }
+        },
+        {
+          "id": "v51-lesson-04-word-5",
+          "english": "family",
+          "translation": "عائلة",
+          "emoji": "👨‍👩‍👧",
+          "pronunciation": {
+            "ipa": "/ˈfæməli/"
+          },
+          "metadata": {
+            "sourceKey": "family"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-04-sentences",
+      "type": "sentences",
+      "items": [
+        {
+          "id": "v51-lesson-04-sentence-1",
+          "english": "This is my mother.",
+          "translation": "هذه أمي.",
+          "metadata": {
+            "sourceWordTokens": [
+              "This",
+              "is",
+              "my",
+              "mother"
+            ],
+            "sourceDistractors": [
+              "father",
+              "sister"
+            ]
+          }
+        },
+        {
+          "id": "v51-lesson-04-sentence-2",
+          "english": "I have a brother.",
+          "translation": "لدي أخ.",
+          "metadata": {
+            "sourceWordTokens": [
+              "I",
+              "have",
+              "a",
+              "brother"
+            ],
+            "sourceDistractors": [
+              "sister",
+              "is"
+            ]
+          }
+        },
+        {
+          "id": "v51-lesson-04-sentence-3",
+          "english": "My family is very big.",
+          "translation": "عائلتي كبيرة جدًا.",
+          "metadata": {
+            "sourceWordTokens": [
+              "My",
+              "family",
+              "is",
+              "very",
+              "big"
+            ],
+            "sourceDistractors": [
+              "father",
+              "mother"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-04-exercises",
+      "type": "exercises",
+      "items": [
+        {
+          "id": "v51-lesson-04-question-1",
+          "type": "reading",
+          "prompt": "Who is a doctor?",
+          "answer": "mother",
+          "options": [
+            "mother",
+            "father",
+            "brother"
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reading",
+            "rawRow": "This is my family. My mother is a doctor. My father is a teacher. I have a brother and a sister.|هذه عائلتي. أمي طبيبة. أبي معلم. لدي أخ وأخت.|Who is a doctor?|mother;father;brother|0",
+            "passage": "This is my family. My mother is a doctor. My father is a teacher. I have a brother and a sister.",
+            "passageTranslation": "هذه عائلتي. أمي طبيبة. أبي معلم. لدي أخ وأخت."
+          }
+        },
+        {
+          "id": "v51-lesson-04-question-2",
+          "type": "fill-blank",
+          "prompt": "This is ___ mother.",
+          "answer": "my",
+          "options": [
+            "my",
+            "me",
+            "I"
+          ],
+          "correctIndex": 0,
+          "hint": "my صفة ملكية بمعنى (ـي).",
+          "metadata": {
+            "sourceKind": "fill",
+            "rawRow": "This is ___ mother.|my;me;I|0|my صفة ملكية بمعنى (ـي)."
+          }
+        },
+        {
+          "id": "v51-lesson-04-question-3",
+          "type": "multiple-choice",
+          "prompt": "Do you have a brother?",
+          "answer": "Yes, I do.",
+          "options": [
+            "Yes, I do.",
+            "It is red.",
+            "I am hot."
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reply",
+            "rawRow": "Do you have a brother?|Yes, I do.;It is red.;I am hot.|0"
+          }
+        },
+        {
+          "id": "v51-lesson-04-question-4",
+          "type": "multiple-choice",
+          "prompt": "He is my ___.",
+          "answer": "father",
+          "options": [
+            "father",
+            "mother",
+            "sister"
+          ],
+          "correctIndex": 0,
+          "hint": "He للمذكر، لذلك father أب.",
+          "metadata": {
+            "sourceKind": "vocabulary",
+            "rawRow": "He is my ___.|father;mother;sister|0|He للمذكر، لذلك father أب."
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceSection": "L",
+    "sourceIndex": 3,
+    "sourceData": {
+      "t": "Unit 4: Family",
+      "a": "الوحدة 4: العائلة",
+      "w": [
+        "mother",
+        "father",
+        "brother",
+        "sister",
+        "family"
+      ],
+      "s": [
+        [
+          "This is my mother.",
+          "هذه أمي.",
+          [
+            "This",
+            "is",
+            "my",
+            "mother"
+          ],
+          [
+            "father",
+            "sister"
+          ]
+        ],
+        [
+          "I have a brother.",
+          "لدي أخ.",
+          [
+            "I",
+            "have",
+            "a",
+            "brother"
+          ],
+          [
+            "sister",
+            "is"
+          ]
+        ],
+        [
+          "My family is very big.",
+          "عائلتي كبيرة جدًا.",
+          [
+            "My",
+            "family",
+            "is",
+            "very",
+            "big"
+          ],
+          [
+            "father",
+            "mother"
+          ]
+        ]
+      ]
+    },
+    "sourceExerciseRows": [
+      "This is my family. My mother is a doctor. My father is a teacher. I have a brother and a sister.|هذه عائلتي. أمي طبيبة. أبي معلم. لدي أخ وأخت.|Who is a doctor?|mother;father;brother|0",
+      "This is ___ mother.|my;me;I|0|my صفة ملكية بمعنى (ـي).",
+      "Do you have a brother?|Yes, I do.;It is red.;I am hot.|0",
+      "He is my ___.|father;mother;sister|0|He للمذكر، لذلك father أب."
+    ]
+  }
+}

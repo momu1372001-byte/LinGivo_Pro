@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d20",
+  "title": "At the Library",
+  "level": "A2",
+  "order": 20,
+  "lines": [
+    {
+      "id": "d20-line-1",
+      "speaker": "Librarian",
+      "english": "Hello. Can I help you?",
+      "translation": "مرحبًا. هل أساعدك؟"
+    },
+    {
+      "id": "d20-line-2",
+      "speaker": "Librarian",
+      "english": "I am looking for a book about space.",
+      "translation": "أبحث عن كتاب عن الفضاء."
+    },
+    {
+      "id": "d20-line-3",
+      "speaker": "Librarian",
+      "english": "It is on the second floor.",
+      "translation": "إنه في الطابق الثاني."
+    },
+    {
+      "id": "d20-line-4",
+      "speaker": "Librarian",
+      "english": "Can I borrow it for two weeks?",
+      "translation": "هل أستعيره لأسبوعين؟"
+    },
+    {
+      "id": "d20-line-5",
+      "speaker": "Librarian",
+      "english": "Yes, but I need your card.",
+      "translation": "نعم، لكنني أحتاج بطاقتك."
+    },
+    {
+      "id": "d20-line-6",
+      "speaker": "Librarian",
+      "english": "Here is my card.",
+      "translation": "تفضل بطاقتي."
+    },
+    {
+      "id": "d20-line-7",
+      "speaker": "Librarian",
+      "english": "Please return it by the twentieth.",
+      "translation": "أعده قبل العشرين من الشهر."
+    },
+    {
+      "id": "d20-line-8",
+      "speaker": "Librarian",
+      "english": "I will. Thank you!",
+      "translation": "سأفعل. شكرًا لك!"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "ND",
+    "speakerEmoji": "👩‍🏫",
+    "emoji": "📚",
+    "topicIndex": 0,
+    "topic": "Everyday Interactions",
+    "topicEmoji": "😄",
+    "topicColor": "#00d68f",
+    "topicBackground": "#cdf7e9",
+    "sourceData": [
+      "d20",
+      "At the Library",
+      "📚",
+      "A2",
+      "Librarian",
+      "👩‍🏫",
+      [
+        [
+          "Hello. Can I help you?",
+          "مرحبًا. هل أساعدك؟"
+        ],
+        [
+          "I am looking for a book about space.",
+          "أبحث عن كتاب عن الفضاء."
+        ],
+        [
+          "It is on the second floor.",
+          "إنه في الطابق الثاني."
+        ],
+        [
+          "Can I borrow it for two weeks?",
+          "هل أستعيره لأسبوعين؟"
+        ],
+        [
+          "Yes, but I need your card.",
+          "نعم، لكنني أحتاج بطاقتك."
+        ],
+        [
+          "Here is my card.",
+          "تفضل بطاقتي."
+        ],
+        [
+          "Please return it by the twentieth.",
+          "أعده قبل العشرين من الشهر."
+        ],
+        [
+          "I will. Thank you!",
+          "سأفعل. شكرًا لك!"
+        ]
+      ]
+    ]
+  }
+}

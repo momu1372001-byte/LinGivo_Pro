@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "type": "vocabulary-pack",
+  "id": "v51-phrases-3",
+  "title": "عبارات: 🛍️ التسوق",
+  "level": "A1",
+  "order": 5,
+  "words": [
+    {
+      "id": "v51-phrases-3-1",
+      "english": "How much is this?",
+      "translation": "بكم هذا؟"
+    },
+    {
+      "id": "v51-phrases-3-2",
+      "english": "It is too expensive.",
+      "translation": "إنه غالٍ جدًا."
+    },
+    {
+      "id": "v51-phrases-3-3",
+      "english": "Do you have a smaller size?",
+      "translation": "هل لديك مقاس أصغر؟"
+    },
+    {
+      "id": "v51-phrases-3-4",
+      "english": "I will take it.",
+      "translation": "سآخذه."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "kind": "phrases",
+    "category": "🛍️ التسوق",
+    "sourceData": [
+      [
+        "How much is this?",
+        "بكم هذا؟"
+      ],
+      [
+        "It is too expensive.",
+        "إنه غالٍ جدًا."
+      ],
+      [
+        "Do you have a smaller size?",
+        "هل لديك مقاس أصغر؟"
+      ],
+      [
+        "I will take it.",
+        "سآخذه."
+      ]
+    ]
+  }
+}

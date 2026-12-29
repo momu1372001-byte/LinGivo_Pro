@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d4",
+  "title": "Buying a ticket",
+  "level": "A1",
+  "order": 4,
+  "lines": [
+    {
+      "id": "d4-line-1",
+      "speaker": "Ticket Agent",
+      "english": "Good morning. How can I help you?",
+      "translation": "صباح الخير. كيف يمكنني مساعدتك؟"
+    },
+    {
+      "id": "d4-line-2",
+      "speaker": "Ticket Agent",
+      "english": "I need a ticket for the train to Cairo.",
+      "translation": "أحتاج إلى تذكرة للقطار إلى القاهرة."
+    },
+    {
+      "id": "d4-line-3",
+      "speaker": "Ticket Agent",
+      "english": "Do you want one way or return?",
+      "translation": "هل تريد ذهابًا فقط أم ذهابًا وعودة؟"
+    },
+    {
+      "id": "d4-line-4",
+      "speaker": "Ticket Agent",
+      "english": "Return, please. How much is it?",
+      "translation": "ذهاب وعودة من فضلك. كم السعر؟"
+    },
+    {
+      "id": "d4-line-5",
+      "speaker": "Ticket Agent",
+      "english": "It is fifty pounds.",
+      "translation": "إنها خمسون جنيهًا."
+    },
+    {
+      "id": "d4-line-6",
+      "speaker": "Ticket Agent",
+      "english": "Here is the money. Thank you!",
+      "translation": "تفضل المال. شكرًا لك!"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "IMM",
+    "speakerEmoji": "🎫",
+    "emoji": "🎫",
+    "topicIndex": 4,
+    "topic": "Transport",
+    "topicEmoji": "🚦",
+    "topicColor": "#f5a800",
+    "topicBackground": "#fdeccf",
+    "sourceData": {
+      "id": "d4",
+      "t": "Buying a ticket",
+      "e": "🎫",
+      "d": [
+        [
+          "Good morning. How can I help you?",
+          "صباح الخير. كيف يمكنني مساعدتك؟"
+        ],
+        [
+          "I need a ticket for the train to Cairo.",
+          "أحتاج إلى تذكرة للقطار إلى القاهرة."
+        ],
+        [
+          "Do you want one way or return?",
+          "هل تريد ذهابًا فقط أم ذهابًا وعودة؟"
+        ],
+        [
+          "Return, please. How much is it?",
+          "ذهاب وعودة من فضلك. كم السعر؟"
+        ],
+        [
+          "It is fifty pounds.",
+          "إنها خمسون جنيهًا."
+        ],
+        [
+          "Here is the money. Thank you!",
+          "تفضل المال. شكرًا لك!"
+        ]
+      ]
+    }
+  }
+}

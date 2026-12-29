@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-trip",
+  "title": "🗺️ تخطيط رحلة مع ماركو",
+  "level": "B1",
+  "order": 1032,
+  "lines": [
+    {
+      "id": "trip-turn-1",
+      "speaker": "Guide Marco",
+      "english": "What kind of holiday are you dreaming of?",
+      "translation": "أي إجازة تحلم بها؟"
+    },
+    {
+      "id": "trip-turn-2",
+      "speaker": "Guide Marco",
+      "english": "What is your budget?",
+      "translation": "ما ميزانيتك؟"
+    },
+    {
+      "id": "trip-turn-3",
+      "speaker": "Guide Marco",
+      "english": "Where would you like to stay?",
+      "translation": "أين تود الإقامة؟"
+    },
+    {
+      "id": "trip-turn-4",
+      "speaker": "Guide Marco",
+      "english": "Which activity interests you most?",
+      "translation": "أي نشاط يهمك أكثر؟"
+    },
+    {
+      "id": "trip-turn-5",
+      "speaker": "Guide Marco",
+      "english": "What would you do if your flight were cancelled?",
+      "translation": "ماذا تفعل لو ألغيت رحلتك؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Guide Marco",
+      "e": "🗺️",
+      "p": 1,
+      "t": "🗺️ تخطيط رحلة مع ماركو",
+      "d": "B1 · سياحة · 5 أسئلة",
+      "c": "#d6f3ff",
+      "ms": "صمّم رحلة أحلامك",
+      "g": "linear-gradient(#d6f3ff,#fff)",
+      "sc": [
+        "🗺️",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Your trip is planned. Bon voyage!",
+        "رحلتك جاهزة. رحلة سعيدة!"
+      ],
+      "T": [
+        [
+          "What kind of holiday are you dreaming of?",
+          "أي إجازة تحلم بها؟",
+          [
+            [
+              "I would love a relaxing beach holiday.",
+              "إجازة هادئة على الشاطئ."
+            ],
+            [
+              "I prefer exploring old cities.",
+              "أفضل استكشاف المدن القديمة."
+            ]
+          ],
+          [
+            [
+              "beach|cit",
+              "Excellent taste."
+            ]
+          ]
+        ],
+        [
+          "What is your budget?",
+          "ما ميزانيتك؟",
+          [
+            [
+              "Around one thousand dollars.",
+              "حوالي ألف دولار."
+            ],
+            [
+              "I would like to keep it cheap.",
+              "أريدها اقتصادية."
+            ]
+          ],
+          [
+            [
+              "thousand|cheap|dollar",
+              "We can manage that."
+            ]
+          ]
+        ],
+        [
+          "Where would you like to stay?",
+          "أين تود الإقامة؟",
+          [
+            [
+              "A small hotel would be perfect.",
+              "فندق صغير يناسبني."
+            ],
+            [
+              "I am happy to stay in a hostel.",
+              "لا مانع من بيت شباب."
+            ]
+          ],
+          [
+            [
+              "hotel|hostel",
+              "Noted."
+            ]
+          ]
+        ],
+        [
+          "Which activity interests you most?",
+          "أي نشاط يهمك أكثر؟",
+          [
+            [
+              "I want to try the local food.",
+              "تجربة الطعام المحلي."
+            ],
+            [
+              "I am interested in museums.",
+              "تهمني المتاحف."
+            ]
+          ],
+          [
+            [
+              "food|museum",
+              "You will love it."
+            ]
+          ]
+        ],
+        [
+          "What would you do if your flight were cancelled?",
+          "ماذا تفعل لو ألغيت رحلتك؟",
+          [
+            [
+              "I would ask for another flight.",
+              "سأطلب رحلة أخرى."
+            ],
+            [
+              "I would stay calm and wait.",
+              "سأهدأ وأنتظر."
+            ]
+          ],
+          [
+            [
+              "flight|wait|calm",
+              "Sensible."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

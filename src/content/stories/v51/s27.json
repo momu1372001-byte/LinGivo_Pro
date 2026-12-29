@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s27",
+  "title": "The Lost Dog",
+  "level": "A2",
+  "order": 27,
+  "premium": false,
+  "pages": [
+    {
+      "id": "s27-page-1",
+      "text": "I found a small brown dog in the park.",
+      "translation": "وجدت كلبًا بنيًا صغيرًا في الحديقة."
+    },
+    {
+      "id": "s27-page-2",
+      "text": "He looked tired and afraid.",
+      "translation": "بدا متعبًا وخائفًا."
+    },
+    {
+      "id": "s27-page-3",
+      "text": "I gave him some water and sat beside him.",
+      "translation": "أعطيته بعض الماء وجلست بجانبه."
+    },
+    {
+      "id": "s27-page-4",
+      "text": "Then I saw a name on his collar and called the number.",
+      "translation": "ثم رأيت اسمًا على طوقه واتصلت بالرقم."
+    },
+    {
+      "id": "s27-page-5",
+      "text": "His owner came in ten minutes and thanked me with a big smile.",
+      "translation": "جاء صاحبه بعد عشر دقائق وشكرني بابتسامة كبيرة."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "🐶",
+    "category": "Animals",
+    "color": "#ffe3f1",
+    "sourceData": {
+      "id": "s27",
+      "t": "The Lost Dog",
+      "l": "A2",
+      "g": "Animals",
+      "e": "🐶",
+      "c": "#ffe3f1",
+      "p": [
+        [
+          "I found a small brown dog in the park.",
+          "وجدت كلبًا بنيًا صغيرًا في الحديقة."
+        ],
+        [
+          "He looked tired and afraid.",
+          "بدا متعبًا وخائفًا."
+        ],
+        [
+          "I gave him some water and sat beside him.",
+          "أعطيته بعض الماء وجلست بجانبه."
+        ],
+        [
+          "Then I saw a name on his collar and called the number.",
+          "ثم رأيت اسمًا على طوقه واتصلت بالرقم."
+        ],
+        [
+          "His owner came in ten minutes and thanked me with a big smile.",
+          "جاء صاحبه بعد عشر دقائق وشكرني بابتسامة كبيرة."
+        ]
+      ]
+    }
+  }
+}

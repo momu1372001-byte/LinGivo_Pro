@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p47",
+  "title": "An Academic Discussion",
+  "level": "C1",
+  "order": 97,
+  "lines": [
+    {
+      "id": "p47-line-1",
+      "speaker": "Professor",
+      "english": "How would you defend your thesis?",
+      "translation": "كيف تدافع عن أطروحتك؟"
+    },
+    {
+      "id": "p47-line-2",
+      "speaker": "Professor",
+      "english": "It rests on the premise that environment shapes behaviour.",
+      "translation": "تقوم على أن البيئة تشكل السلوك."
+    },
+    {
+      "id": "p47-line-3",
+      "speaker": "Professor",
+      "english": "Is that not an oversimplification?",
+      "translation": "أليس هذا تبسيطًا مفرطًا؟"
+    },
+    {
+      "id": "p47-line-4",
+      "speaker": "Professor",
+      "english": "To a degree, which is why I address the exceptions.",
+      "translation": "إلى حد ما، ولذلك أتناول الاستثناءات."
+    },
+    {
+      "id": "p47-line-5",
+      "speaker": "Professor",
+      "english": "And what are the limitations?",
+      "translation": "وما أوجه القصور؟"
+    },
+    {
+      "id": "p47-line-6",
+      "speaker": "Professor",
+      "english": "The sample was small, so the findings are tentative.",
+      "translation": "العينة صغيرة، فالنتائج أولية."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "👨‍🎓",
+    "emoji": "🎓",
+    "arabicTitle": "نقاش أكاديمي",
+    "topicIndex": 1,
+    "topic": "Workplace Interactions",
+    "topicEmoji": "👔",
+    "topicColor": "#f5a800",
+    "topicBackground": "#fdeccf",
+    "sourceData": "p47|An Academic Discussion|نقاش أكاديمي|🎓|C1|1|Professor|👨‍🎓|How would you defend your thesis?=كيف تدافع عن أطروحتك؟|It rests on the premise that environment shapes behaviour.=تقوم على أن البيئة تشكل السلوك.|Is that not an oversimplification?=أليس هذا تبسيطًا مفرطًا؟|To a degree, which is why I address the exceptions.=إلى حد ما، ولذلك أتناول الاستثناءات.|And what are the limitations?=وما أوجه القصور؟|The sample was small, so the findings are tentative.=العينة صغيرة، فالنتائج أولية."
+  }
+}

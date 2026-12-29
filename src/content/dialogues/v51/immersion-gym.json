@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-gym",
+  "title": "🏋️ أول حصة رياضة مع المدرب ماكس",
+  "level": "A2",
+  "order": 1025,
+  "lines": [
+    {
+      "id": "gym-turn-1",
+      "speaker": "Coach Max",
+      "english": "Why do you want to join the gym?",
+      "translation": "لماذا تريد الانضمام للنادي؟"
+    },
+    {
+      "id": "gym-turn-2",
+      "speaker": "Coach Max",
+      "english": "Did you do any sport before?",
+      "translation": "مارست رياضة من قبل؟"
+    },
+    {
+      "id": "gym-turn-3",
+      "speaker": "Coach Max",
+      "english": "How often can you come?",
+      "translation": "كم مرة تستطيع الحضور؟"
+    },
+    {
+      "id": "gym-turn-4",
+      "speaker": "Coach Max",
+      "english": "How do you feel after warming up?",
+      "translation": "كيف تشعر بعد الإحماء؟"
+    },
+    {
+      "id": "gym-turn-5",
+      "speaker": "Coach Max",
+      "english": "What will you drink after training?",
+      "translation": "ماذا ستشرب بعد التمرين؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Coach Max",
+      "e": "🏋️",
+      "p": 1,
+      "t": "🏋️ أول حصة رياضة مع المدرب ماكس",
+      "d": "A2 · رياضة · 5 أسئلة",
+      "c": "#d7f3e6",
+      "ms": "ضع خطة تمرينك",
+      "g": "linear-gradient(#d7f3e6,#fff)",
+      "sc": [
+        "🏋️",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Great work. See you next week!",
+        "عمل رائع. أراك الأسبوع القادم!"
+      ],
+      "T": [
+        [
+          "Why do you want to join the gym?",
+          "لماذا تريد الانضمام للنادي؟",
+          [
+            [
+              "I want to get stronger.",
+              "أريد أن أصبح أقوى."
+            ],
+            [
+              "I want to feel healthy.",
+              "أريد الشعور بالصحة."
+            ]
+          ],
+          [
+            [
+              "strong|health",
+              "Good goal!"
+            ]
+          ]
+        ],
+        [
+          "Did you do any sport before?",
+          "مارست رياضة من قبل؟",
+          [
+            [
+              "I played football at school.",
+              "لعبت الكرة في المدرسة."
+            ],
+            [
+              "No, I did not.",
+              "لا."
+            ]
+          ],
+          [
+            [
+              "played|no|yes",
+              "No worries."
+            ]
+          ]
+        ],
+        [
+          "How often can you come?",
+          "كم مرة تستطيع الحضور؟",
+          [
+            [
+              "Twice a week.",
+              "مرتين أسبوعيًا."
+            ],
+            [
+              "Every Monday.",
+              "كل اثنين."
+            ]
+          ],
+          [
+            [
+              "week|every|twice",
+              "That works."
+            ]
+          ]
+        ],
+        [
+          "How do you feel after warming up?",
+          "كيف تشعر بعد الإحماء؟",
+          [
+            [
+              "I feel great.",
+              "أشعر بشعور رائع."
+            ],
+            [
+              "I am a bit tired.",
+              "متعب قليلًا."
+            ]
+          ],
+          [
+            [
+              "great|tired|good",
+              "Go at your pace."
+            ]
+          ]
+        ],
+        [
+          "What will you drink after training?",
+          "ماذا ستشرب بعد التمرين؟",
+          [
+            [
+              "I will drink water.",
+              "سأشرب الماء."
+            ],
+            [
+              "Maybe some juice.",
+              "ربما عصيرًا."
+            ]
+          ],
+          [
+            [
+              "water|juice",
+              "Smart."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

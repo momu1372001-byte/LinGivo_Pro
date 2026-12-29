@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p03",
+  "title": "Please and Thank You",
+  "level": "A1",
+  "order": 53,
+  "lines": [
+    {
+      "id": "p03-line-1",
+      "speaker": "Waiter",
+      "english": "Excuse me, can I have some water, please?",
+      "translation": "عفوًا، هل يمكنني الحصول على ماء من فضلك؟"
+    },
+    {
+      "id": "p03-line-2",
+      "speaker": "Waiter",
+      "english": "Sure! Here you are.",
+      "translation": "بالتأكيد! تفضل."
+    },
+    {
+      "id": "p03-line-3",
+      "speaker": "Waiter",
+      "english": "Thank you very much.",
+      "translation": "شكرًا جزيلًا."
+    },
+    {
+      "id": "p03-line-4",
+      "speaker": "Waiter",
+      "english": "You are welcome.",
+      "translation": "عفوًا، لا شكر على واجب."
+    },
+    {
+      "id": "p03-line-5",
+      "speaker": "Waiter",
+      "english": "Sorry, I did not hear you.",
+      "translation": "آسف، لم أسمعك."
+    },
+    {
+      "id": "p03-line-6",
+      "speaker": "Waiter",
+      "english": "No problem. I will say it again.",
+      "translation": "لا مشكلة. سأعيدها."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🧑‍🍳",
+    "emoji": "🙏",
+    "arabicTitle": "من فضلك وشكرًا",
+    "topicIndex": 0,
+    "topic": "Everyday Interactions",
+    "topicEmoji": "😄",
+    "topicColor": "#00d68f",
+    "topicBackground": "#cdf7e9",
+    "sourceData": "p03|Please and Thank You|من فضلك وشكرًا|🙏|A1|0|Waiter|🧑‍🍳|Excuse me, can I have some water, please?=عفوًا، هل يمكنني الحصول على ماء من فضلك؟|Sure! Here you are.=بالتأكيد! تفضل.|Thank you very much.=شكرًا جزيلًا.|You are welcome.=عفوًا، لا شكر على واجب.|Sorry, I did not hear you.=آسف، لم أسمعك.|No problem. I will say it again.=لا مشكلة. سأعيدها."
+  }
+}

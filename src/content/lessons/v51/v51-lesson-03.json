@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "id": "v51-lesson-03",
+  "title": "Basic 3: Food & drink",
+  "description": "أساسي 3: الطعام والشراب",
+  "unitId": "v51-basic",
+  "level": "A1",
+  "order": 3,
+  "steps": [
+    {
+      "id": "v51-lesson-03-vocabulary",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "v51-lesson-03-word-1",
+          "english": "water",
+          "translation": "ماء",
+          "emoji": "💧",
+          "pronunciation": {
+            "ipa": "/ˈwɔːtər/"
+          },
+          "metadata": {
+            "sourceKey": "water"
+          }
+        },
+        {
+          "id": "v51-lesson-03-word-2",
+          "english": "coffee",
+          "translation": "قهوة",
+          "emoji": "☕",
+          "pronunciation": {
+            "ipa": "/ˈkɔːfi/"
+          },
+          "metadata": {
+            "sourceKey": "coffee"
+          }
+        },
+        {
+          "id": "v51-lesson-03-word-3",
+          "english": "apple",
+          "translation": "تفاحة",
+          "emoji": "🍎",
+          "pronunciation": {
+            "ipa": "/ˈæpəl/"
+          },
+          "metadata": {
+            "sourceKey": "apple"
+          }
+        },
+        {
+          "id": "v51-lesson-03-word-4",
+          "english": "bread",
+          "translation": "خبز",
+          "emoji": "🍞",
+          "pronunciation": {
+            "ipa": "/brɛd/"
+          },
+          "metadata": {
+            "sourceKey": "bread"
+          }
+        },
+        {
+          "id": "v51-lesson-03-word-5",
+          "english": "want",
+          "translation": "يريد",
+          "emoji": "🙏",
+          "pronunciation": {
+            "ipa": "/wɑːnt/"
+          },
+          "metadata": {
+            "sourceKey": "want"
+          }
+        },
+        {
+          "id": "v51-lesson-03-word-6",
+          "english": "like",
+          "translation": "يحب",
+          "emoji": "❤️",
+          "pronunciation": {
+            "ipa": "/laɪk/"
+          },
+          "metadata": {
+            "sourceKey": "like"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-03-sentences",
+      "type": "sentences",
+      "items": [
+        {
+          "id": "v51-lesson-03-sentence-1",
+          "english": "I want water.",
+          "translation": "أريد ماءً.",
+          "metadata": {
+            "sourceWordTokens": [
+              "I",
+              "want",
+              "water"
+            ],
+            "sourceDistractors": [
+              "coffee",
+              "like"
+            ]
+          }
+        },
+        {
+          "id": "v51-lesson-03-sentence-2",
+          "english": "I like coffee.",
+          "translation": "أحب القهوة.",
+          "metadata": {
+            "sourceWordTokens": [
+              "I",
+              "like",
+              "coffee"
+            ],
+            "sourceDistractors": [
+              "bread",
+              "want"
+            ]
+          }
+        },
+        {
+          "id": "v51-lesson-03-sentence-3",
+          "english": "I want a cup of coffee.",
+          "translation": "أريد فنجان قهوة.",
+          "metadata": {
+            "sourceWordTokens": [
+              "I",
+              "want",
+              "a",
+              "cup",
+              "of",
+              "coffee"
+            ],
+            "sourceDistractors": [
+              "water",
+              "like"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-03-exercises",
+      "type": "exercises",
+      "items": [
+        {
+          "id": "v51-lesson-03-question-1",
+          "type": "reading",
+          "prompt": "What does my friend like?",
+          "answer": "coffee",
+          "options": [
+            "coffee",
+            "water",
+            "bread"
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reading",
+            "rawRow": "I want water and bread. My friend likes coffee and an apple.|أريد ماءً وخبزًا. صديقي يحب القهوة وتفاحة.|What does my friend like?|coffee;water;bread|0",
+            "passage": "I want water and bread. My friend likes coffee and an apple.",
+            "passageTranslation": "أريد ماءً وخبزًا. صديقي يحب القهوة وتفاحة."
+          }
+        },
+        {
+          "id": "v51-lesson-03-question-2",
+          "type": "fill-blank",
+          "prompt": "I ___ coffee.",
+          "answer": "like",
+          "options": [
+            "like",
+            "likes",
+            "liking"
+          ],
+          "correctIndex": 0,
+          "hint": "مع الضمير I يبقى الفعل بدون s.",
+          "metadata": {
+            "sourceKind": "fill",
+            "rawRow": "I ___ coffee.|like;likes;liking|0|مع الضمير I يبقى الفعل بدون s."
+          }
+        },
+        {
+          "id": "v51-lesson-03-question-3",
+          "type": "multiple-choice",
+          "prompt": "Do you want water?",
+          "answer": "Yes, please.",
+          "options": [
+            "Yes, please.",
+            "I am from Egypt.",
+            "She is a teacher."
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reply",
+            "rawRow": "Do you want water?|Yes, please.;I am from Egypt.;She is a teacher.|0"
+          }
+        },
+        {
+          "id": "v51-lesson-03-question-4",
+          "type": "multiple-choice",
+          "prompt": "I want a glass of ___.",
+          "answer": "water",
+          "options": [
+            "water",
+            "shoes",
+            "train"
+          ],
+          "correctIndex": 0,
+          "hint": "نشرب water أي ماء.",
+          "metadata": {
+            "sourceKind": "vocabulary",
+            "rawRow": "I want a glass of ___.|water;shoes;train|0|نشرب water أي ماء."
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceSection": "L",
+    "sourceIndex": 2,
+    "sourceData": {
+      "t": "Basic 3: Food & drink",
+      "a": "أساسي 3: الطعام والشراب",
+      "w": [
+        "water",
+        "coffee",
+        "apple",
+        "bread",
+        "want",
+        "like"
+      ],
+      "s": [
+        [
+          "I want water.",
+          "أريد ماءً.",
+          [
+            "I",
+            "want",
+            "water"
+          ],
+          [
+            "coffee",
+            "like"
+          ]
+        ],
+        [
+          "I like coffee.",
+          "أحب القهوة.",
+          [
+            "I",
+            "like",
+            "coffee"
+          ],
+          [
+            "bread",
+            "want"
+          ]
+        ],
+        [
+          "I want a cup of coffee.",
+          "أريد فنجان قهوة.",
+          [
+            "I",
+            "want",
+            "a",
+            "cup",
+            "of",
+            "coffee"
+          ],
+          [
+            "water",
+            "like"
+          ]
+        ]
+      ]
+    },
+    "sourceExerciseRows": [
+      "I want water and bread. My friend likes coffee and an apple.|أريد ماءً وخبزًا. صديقي يحب القهوة وتفاحة.|What does my friend like?|coffee;water;bread|0",
+      "I ___ coffee.|like;likes;liking|0|مع الضمير I يبقى الفعل بدون s.",
+      "Do you want water?|Yes, please.;I am from Egypt.;She is a teacher.|0",
+      "I want a glass of ___.|water;shoes;train|0|نشرب water أي ماء."
+    ]
+  }
+}

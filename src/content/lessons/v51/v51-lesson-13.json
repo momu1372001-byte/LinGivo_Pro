@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "id": "v51-lesson-13",
+  "title": "Unit 13: Feelings & hobbies",
+  "description": "الوحدة 13: المشاعر والهوايات",
+  "unitId": "v51-basic",
+  "level": "A1",
+  "order": 13,
+  "steps": [
+    {
+      "id": "v51-lesson-13-vocabulary",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "v51-lesson-13-word-1",
+          "english": "happy",
+          "translation": "سعيد",
+          "emoji": "😊",
+          "pronunciation": {
+            "ipa": "/ˈhæpi/"
+          },
+          "metadata": {
+            "sourceKey": "happy"
+          }
+        },
+        {
+          "id": "v51-lesson-13-word-2",
+          "english": "sad",
+          "translation": "حزين",
+          "emoji": "😢",
+          "pronunciation": {
+            "ipa": "/sæd/"
+          },
+          "metadata": {
+            "sourceKey": "sad"
+          }
+        },
+        {
+          "id": "v51-lesson-13-word-3",
+          "english": "tired",
+          "translation": "متعب",
+          "emoji": "🥱",
+          "pronunciation": {
+            "ipa": "/ˈtaɪərd/"
+          },
+          "metadata": {
+            "sourceKey": "tired"
+          }
+        },
+        {
+          "id": "v51-lesson-13-word-4",
+          "english": "music",
+          "translation": "موسيقى",
+          "emoji": "🎵",
+          "pronunciation": {
+            "ipa": "/ˈmjuːzɪk/"
+          },
+          "metadata": {
+            "sourceKey": "music"
+          }
+        },
+        {
+          "id": "v51-lesson-13-word-5",
+          "english": "movie",
+          "translation": "فيلم",
+          "emoji": "🎬",
+          "pronunciation": {
+            "ipa": "/ˈmuːvi/"
+          },
+          "metadata": {
+            "sourceKey": "movie"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-13-sentences",
+      "type": "sentences",
+      "items": [
+        {
+          "id": "v51-lesson-13-sentence-1",
+          "english": "I feel happy when music plays.",
+          "translation": "أشعر بالسعادة عندما تُعزف الموسيقى.",
+          "metadata": {
+            "sourceWordTokens": [
+              "I",
+              "feel",
+              "happy",
+              "when",
+              "music",
+              "plays"
+            ],
+            "sourceDistractors": [
+              "sad",
+              "movie"
+            ]
+          }
+        },
+        {
+          "id": "v51-lesson-13-sentence-2",
+          "english": "She is sad and very tired.",
+          "translation": "هي حزينة ومتعبة جدًا.",
+          "metadata": {
+            "sourceWordTokens": [
+              "She",
+              "is",
+              "sad",
+              "and",
+              "very",
+              "tired"
+            ],
+            "sourceDistractors": [
+              "happy",
+              "he"
+            ]
+          }
+        },
+        {
+          "id": "v51-lesson-13-sentence-3",
+          "english": "We watch a movie every weekend.",
+          "translation": "نشاهد فيلمًا كل نهاية أسبوع.",
+          "metadata": {
+            "sourceWordTokens": [
+              "We",
+              "watch",
+              "a",
+              "movie",
+              "every",
+              "weekend"
+            ],
+            "sourceDistractors": [
+              "music",
+              "tired"
+            ]
+          }
+        },
+        {
+          "id": "v51-lesson-13-sentence-4",
+          "english": "My brother plays music after school.",
+          "translation": "أخي يعزف الموسيقى بعد المدرسة.",
+          "metadata": {
+            "sourceWordTokens": [
+              "My",
+              "brother",
+              "plays",
+              "music",
+              "after",
+              "school"
+            ],
+            "sourceDistractors": [
+              "sister",
+              "movie"
+            ]
+          }
+        },
+        {
+          "id": "v51-lesson-13-sentence-5",
+          "english": "After a long day, I sleep early.",
+          "translation": "بعد يوم طويل، أنام مبكرًا.",
+          "metadata": {
+            "sourceWordTokens": [
+              "After",
+              "a",
+              "long",
+              "day",
+              "I",
+              "sleep",
+              "early"
+            ],
+            "sourceDistractors": [
+              "tired",
+              "late"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-13-exercises",
+      "type": "exercises",
+      "items": [
+        {
+          "id": "v51-lesson-13-question-1",
+          "type": "reading",
+          "prompt": "Who likes music?",
+          "answer": "my sister",
+          "options": [
+            "my sister",
+            "my brother",
+            "the teacher"
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reading",
+            "rawRow": "I am tired today, but my sister is happy. She likes music. I like movies.|أنا متعب اليوم لكن أختي سعيدة. هي تحب الموسيقى. أنا أحب الأفلام.|Who likes music?|my sister;my brother;the teacher|0",
+            "passage": "I am tired today, but my sister is happy. She likes music. I like movies.",
+            "passageTranslation": "أنا متعب اليوم لكن أختي سعيدة. هي تحب الموسيقى. أنا أحب الأفلام."
+          }
+        },
+        {
+          "id": "v51-lesson-13-question-2",
+          "type": "fill-blank",
+          "prompt": "She ___ music.",
+          "answer": "likes",
+          "options": [
+            "likes",
+            "like",
+            "liking"
+          ],
+          "correctIndex": 0,
+          "hint": "مع She نضيف s للفعل.",
+          "metadata": {
+            "sourceKind": "fill",
+            "rawRow": "She ___ music.|likes;like;liking|0|مع She نضيف s للفعل."
+          }
+        },
+        {
+          "id": "v51-lesson-13-question-3",
+          "type": "multiple-choice",
+          "prompt": "How do you feel?",
+          "answer": "I am happy.",
+          "options": [
+            "I am happy.",
+            "I am a student.",
+            "It is a train."
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reply",
+            "rawRow": "How do you feel?|I am happy.;I am a student.;It is a train.|0"
+          }
+        },
+        {
+          "id": "v51-lesson-13-question-4",
+          "type": "multiple-choice",
+          "prompt": "I listen to ___.",
+          "answer": "music",
+          "options": [
+            "music",
+            "school",
+            "bread"
+          ],
+          "correctIndex": 0,
+          "hint": "music = موسيقى.",
+          "metadata": {
+            "sourceKind": "vocabulary",
+            "rawRow": "I listen to ___.|music;school;bread|0|music = موسيقى."
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceSection": "L",
+    "sourceIndex": 12,
+    "sourceData": {
+      "t": "Unit 13: Feelings & hobbies",
+      "a": "الوحدة 13: المشاعر والهوايات",
+      "w": [
+        "happy",
+        "sad",
+        "tired",
+        "music",
+        "movie"
+      ],
+      "s": [
+        [
+          "I feel happy when music plays.",
+          "أشعر بالسعادة عندما تُعزف الموسيقى.",
+          [
+            "I",
+            "feel",
+            "happy",
+            "when",
+            "music",
+            "plays"
+          ],
+          [
+            "sad",
+            "movie"
+          ]
+        ],
+        [
+          "She is sad and very tired.",
+          "هي حزينة ومتعبة جدًا.",
+          [
+            "She",
+            "is",
+            "sad",
+            "and",
+            "very",
+            "tired"
+          ],
+          [
+            "happy",
+            "he"
+          ]
+        ],
+        [
+          "We watch a movie every weekend.",
+          "نشاهد فيلمًا كل نهاية أسبوع.",
+          [
+            "We",
+            "watch",
+            "a",
+            "movie",
+            "every",
+            "weekend"
+          ],
+          [
+            "music",
+            "tired"
+          ]
+        ],
+        [
+          "My brother plays music after school.",
+          "أخي يعزف الموسيقى بعد المدرسة.",
+          [
+            "My",
+            "brother",
+            "plays",
+            "music",
+            "after",
+            "school"
+          ],
+          [
+            "sister",
+            "movie"
+          ]
+        ],
+        [
+          "After a long day, I sleep early.",
+          "بعد يوم طويل، أنام مبكرًا.",
+          [
+            "After",
+            "a",
+            "long",
+            "day",
+            "I",
+            "sleep",
+            "early"
+          ],
+          [
+            "tired",
+            "late"
+          ]
+        ]
+      ]
+    },
+    "sourceExerciseRows": [
+      "I am tired today, but my sister is happy. She likes music. I like movies.|أنا متعب اليوم لكن أختي سعيدة. هي تحب الموسيقى. أنا أحب الأفلام.|Who likes music?|my sister;my brother;the teacher|0",
+      "She ___ music.|likes;like;liking|0|مع She نضيف s للفعل.",
+      "How do you feel?|I am happy.;I am a student.;It is a train.|0",
+      "I listen to ___.|music;school;bread|0|music = موسيقى."
+    ]
+  }
+}

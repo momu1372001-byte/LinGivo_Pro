@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p18",
+  "title": "My Last Holiday",
+  "level": "A2",
+  "order": 68,
+  "lines": [
+    {
+      "id": "p18-line-1",
+      "speaker": "Friend",
+      "english": "Where did you go on your last holiday?",
+      "translation": "أين ذهبت في عطلتك الأخيرة؟"
+    },
+    {
+      "id": "p18-line-2",
+      "speaker": "Friend",
+      "english": "I went to Alexandria with my family.",
+      "translation": "ذهبت إلى الإسكندرية مع عائلتي."
+    },
+    {
+      "id": "p18-line-3",
+      "speaker": "Friend",
+      "english": "How was the trip?",
+      "translation": "كيف كانت الرحلة؟"
+    },
+    {
+      "id": "p18-line-4",
+      "speaker": "Friend",
+      "english": "It was wonderful. We swam every day.",
+      "translation": "كانت رائعة. سبحنا كل يوم."
+    },
+    {
+      "id": "p18-line-5",
+      "speaker": "Friend",
+      "english": "Did you take many photos?",
+      "translation": "هل التقطت صورًا كثيرة؟"
+    },
+    {
+      "id": "p18-line-6",
+      "speaker": "Friend",
+      "english": "Yes, I took more than two hundred.",
+      "translation": "نعم، التقطت أكثر من مئتين."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🙂",
+    "emoji": "🏖️",
+    "arabicTitle": "عطلتي الماضية",
+    "topicIndex": 5,
+    "topic": "Travel",
+    "topicEmoji": "✈️",
+    "topicColor": "#e8369f",
+    "topicBackground": "#fadff0",
+    "sourceData": "p18|My Last Holiday|عطلتي الماضية|🏖️|A2|5|Friend|🙂|Where did you go on your last holiday?=أين ذهبت في عطلتك الأخيرة؟|I went to Alexandria with my family.=ذهبت إلى الإسكندرية مع عائلتي.|How was the trip?=كيف كانت الرحلة؟|It was wonderful. We swam every day.=كانت رائعة. سبحنا كل يوم.|Did you take many photos?=هل التقطت صورًا كثيرة؟|Yes, I took more than two hundred.=نعم، التقطت أكثر من مئتين."
+  }
+}

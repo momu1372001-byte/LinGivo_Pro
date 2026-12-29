@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p30",
+  "title": "Negotiating a Deal",
+  "level": "B2",
+  "order": 80,
+  "lines": [
+    {
+      "id": "p30-line-1",
+      "speaker": "Client",
+      "english": "We would like to discuss the terms of the contract.",
+      "translation": "نودّ مناقشة شروط العقد."
+    },
+    {
+      "id": "p30-line-2",
+      "speaker": "Client",
+      "english": "Of course. What are you hoping to change?",
+      "translation": "بالطبع. ما الذي تأملون في تغييره؟"
+    },
+    {
+      "id": "p30-line-3",
+      "speaker": "Client",
+      "english": "The price seems high compared with similar offers.",
+      "translation": "يبدو السعر مرتفعًا مقارنة بعروض مشابهة."
+    },
+    {
+      "id": "p30-line-4",
+      "speaker": "Client",
+      "english": "We could lower it by ten percent if you sign for two years.",
+      "translation": "يمكننا خفضه عشرة بالمئة إذا وقّعتم لعامين."
+    },
+    {
+      "id": "p30-line-5",
+      "speaker": "Client",
+      "english": "That is tempting, but we need a shorter commitment.",
+      "translation": "هذا مغرٍ، لكننا نحتاج التزامًا أقصر."
+    },
+    {
+      "id": "p30-line-6",
+      "speaker": "Client",
+      "english": "Let us meet halfway: eighteen months, with a five percent discount.",
+      "translation": "لنلتقِ في منتصف الطريق: ثمانية عشر شهرًا مع خصم خمسة بالمئة."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🧑‍💼",
+    "emoji": "🤝",
+    "arabicTitle": "التفاوض على صفقة",
+    "topicIndex": 1,
+    "topic": "Workplace Interactions",
+    "topicEmoji": "👔",
+    "topicColor": "#f5a800",
+    "topicBackground": "#fdeccf",
+    "sourceData": "p30|Negotiating a Deal|التفاوض على صفقة|🤝|B2|1|Client|🧑‍💼|We would like to discuss the terms of the contract.=نودّ مناقشة شروط العقد.|Of course. What are you hoping to change?=بالطبع. ما الذي تأملون في تغييره؟|The price seems high compared with similar offers.=يبدو السعر مرتفعًا مقارنة بعروض مشابهة.|We could lower it by ten percent if you sign for two years.=يمكننا خفضه عشرة بالمئة إذا وقّعتم لعامين.|That is tempting, but we need a shorter commitment.=هذا مغرٍ، لكننا نحتاج التزامًا أقصر.|Let us meet halfway: eighteen months, with a five percent discount.=لنلتقِ في منتصف الطريق: ثمانية عشر شهرًا مع خصم خمسة بالمئة."
+  }
+}

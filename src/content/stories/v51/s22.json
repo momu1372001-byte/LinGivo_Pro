@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s22",
+  "title": "Learning a New Language",
+  "level": "B2",
+  "order": 22,
+  "premium": false,
+  "pages": [
+    {
+      "id": "s22-page-1",
+      "text": "Many people believe that learning a foreign language is only for talented students.",
+      "translation": "يعتقد كثيرون أن تعلّم لغة أجنبية مخصص للطلاب الموهوبين فقط."
+    },
+    {
+      "id": "s22-page-2",
+      "text": "In reality, the most important factor is not talent but consistency.",
+      "translation": "في الواقع، العامل الأهم ليس الموهبة بل الاستمرارية."
+    },
+    {
+      "id": "s22-page-3",
+      "text": "When I started learning English, I could barely introduce myself.",
+      "translation": "عندما بدأت تعلّم الإنجليزية، كنت بالكاد أستطيع تقديم نفسي."
+    },
+    {
+      "id": "s22-page-4",
+      "text": "I made countless mistakes, and sometimes I felt embarrassed to speak.",
+      "translation": "ارتكبت أخطاء لا تحصى، وأحيانًا شعرت بالحرج من الكلام."
+    },
+    {
+      "id": "s22-page-5",
+      "text": "However, I decided to practice for twenty minutes every single day.",
+      "translation": "ومع ذلك، قررت أن أتدرب عشرين دقيقة كل يوم."
+    },
+    {
+      "id": "s22-page-6",
+      "text": "I listened to podcasts, read short stories, and wrote a small diary.",
+      "translation": "استمعت إلى البودكاست، وقرأت قصصًا قصيرة، وكتبت يوميات صغيرة."
+    },
+    {
+      "id": "s22-page-7",
+      "text": "Gradually, the words that once seemed strange became familiar.",
+      "translation": "تدريجيًا، أصبحت الكلمات التي بدت غريبة يومًا مألوفة."
+    },
+    {
+      "id": "s22-page-8",
+      "text": "After six months, I had my first real conversation with a foreigner.",
+      "translation": "بعد ستة أشهر، أجريت أول محادثة حقيقية مع أجنبي."
+    },
+    {
+      "id": "s22-page-9",
+      "text": "I realized that mistakes are not failures, but evidence that we are improving.",
+      "translation": "أدركت أن الأخطاء ليست فشلًا، بل دليل على أننا نتحسن."
+    },
+    {
+      "id": "s22-page-10",
+      "text": "Today, I believe anyone can master a language if they refuse to give up.",
+      "translation": "اليوم، أؤمن بأن أي شخص يستطيع إتقان لغة إذا رفض الاستسلام."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "🌍",
+    "category": "Education",
+    "color": "#d6e4ff",
+    "sourceData": {
+      "id": "s22",
+      "t": "Learning a New Language",
+      "l": "B2",
+      "g": "Education",
+      "e": "🌍",
+      "c": "#d6e4ff",
+      "p": [
+        [
+          "Many people believe that learning a foreign language is only for talented students.",
+          "يعتقد كثيرون أن تعلّم لغة أجنبية مخصص للطلاب الموهوبين فقط."
+        ],
+        [
+          "In reality, the most important factor is not talent but consistency.",
+          "في الواقع، العامل الأهم ليس الموهبة بل الاستمرارية."
+        ],
+        [
+          "When I started learning English, I could barely introduce myself.",
+          "عندما بدأت تعلّم الإنجليزية، كنت بالكاد أستطيع تقديم نفسي."
+        ],
+        [
+          "I made countless mistakes, and sometimes I felt embarrassed to speak.",
+          "ارتكبت أخطاء لا تحصى، وأحيانًا شعرت بالحرج من الكلام."
+        ],
+        [
+          "However, I decided to practice for twenty minutes every single day.",
+          "ومع ذلك، قررت أن أتدرب عشرين دقيقة كل يوم."
+        ],
+        [
+          "I listened to podcasts, read short stories, and wrote a small diary.",
+          "استمعت إلى البودكاست، وقرأت قصصًا قصيرة، وكتبت يوميات صغيرة."
+        ],
+        [
+          "Gradually, the words that once seemed strange became familiar.",
+          "تدريجيًا، أصبحت الكلمات التي بدت غريبة يومًا مألوفة."
+        ],
+        [
+          "After six months, I had my first real conversation with a foreigner.",
+          "بعد ستة أشهر، أجريت أول محادثة حقيقية مع أجنبي."
+        ],
+        [
+          "I realized that mistakes are not failures, but evidence that we are improving.",
+          "أدركت أن الأخطاء ليست فشلًا، بل دليل على أننا نتحسن."
+        ],
+        [
+          "Today, I believe anyone can master a language if they refuse to give up.",
+          "اليوم، أؤمن بأن أي شخص يستطيع إتقان لغة إذا رفض الاستسلام."
+        ]
+      ]
+    }
+  }
+}

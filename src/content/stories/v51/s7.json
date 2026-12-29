@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s7",
+  "title": "A Trip to London",
+  "level": "A2",
+  "order": 7,
+  "premium": true,
+  "pages": [
+    {
+      "id": "s7-page-1",
+      "text": "I am going to London next week.",
+      "translation": "سأسافر إلى لندن الأسبوع القادم."
+    },
+    {
+      "id": "s7-page-2",
+      "text": "I want to visit a famous museum.",
+      "translation": "أريد زيارة متحف مشهور."
+    },
+    {
+      "id": "s7-page-3",
+      "text": "My friend lives there.",
+      "translation": "صديقي يعيش هناك."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "🇬🇧",
+    "color": "#d6e4ff",
+    "sourceData": {
+      "id": "s7",
+      "t": "A Trip to London",
+      "l": "A2",
+      "e": "🇬🇧",
+      "c": "#d6e4ff",
+      "pr": 1,
+      "p": [
+        [
+          "I am going to London next week.",
+          "سأسافر إلى لندن الأسبوع القادم."
+        ],
+        [
+          "I want to visit a famous museum.",
+          "أريد زيارة متحف مشهور."
+        ],
+        [
+          "My friend lives there.",
+          "صديقي يعيش هناك."
+        ]
+      ]
+    }
+  }
+}

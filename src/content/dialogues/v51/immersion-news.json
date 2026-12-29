@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-news",
+  "title": "📰 مؤتمر صحفي مع دانا",
+  "level": "B2",
+  "order": 1040,
+  "lines": [
+    {
+      "id": "news-turn-1",
+      "speaker": "Reporter Dana",
+      "english": "Why has the project been delayed?",
+      "translation": "لماذا تأخر المشروع؟"
+    },
+    {
+      "id": "news-turn-2",
+      "speaker": "Reporter Dana",
+      "english": "Do you accept responsibility?",
+      "translation": "هل تتحمل المسؤولية؟"
+    },
+    {
+      "id": "news-turn-3",
+      "speaker": "Reporter Dana",
+      "english": "Critics say money was wasted. Your response?",
+      "translation": "يقول المنتقدون إن المال أهدر. ردك؟"
+    },
+    {
+      "id": "news-turn-4",
+      "speaker": "Reporter Dana",
+      "english": "What measures are you taking now?",
+      "translation": "ما الإجراءات الآن؟"
+    },
+    {
+      "id": "news-turn-5",
+      "speaker": "Reporter Dana",
+      "english": "When can the public expect results?",
+      "translation": "متى تظهر النتائج؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Reporter Dana",
+      "e": "📰",
+      "p": 1,
+      "t": "📰 مؤتمر صحفي مع دانا",
+      "d": "B2 · إعلام · 5 أسئلة",
+      "c": "#d6e4ff",
+      "ms": "أجب عن الأسئلة الصعبة بثقة",
+      "g": "linear-gradient(#d6e4ff,#fff)",
+      "sc": [
+        "📰",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Thank you for your openness.",
+        "شكرًا على صراحتك."
+      ],
+      "T": [
+        [
+          "Why has the project been delayed?",
+          "لماذا تأخر المشروع؟",
+          [
+            [
+              "We encountered unexpected technical issues.",
+              "واجهنا مشكلات تقنية مفاجئة."
+            ],
+            [
+              "We chose quality over speed.",
+              "فضلنا الجودة على السرعة."
+            ]
+          ],
+          [
+            [
+              "technical|quality",
+              "I see."
+            ]
+          ]
+        ],
+        [
+          "Do you accept responsibility?",
+          "هل تتحمل المسؤولية؟",
+          [
+            [
+              "Yes, the responsibility ultimately lies with me.",
+              "نعم، المسؤولية علي."
+            ],
+            [
+              "We all learned from this experience.",
+              "تعلمنا جميعًا من التجربة."
+            ]
+          ],
+          [
+            [
+              "responsib|learn",
+              "Candid answer."
+            ]
+          ]
+        ],
+        [
+          "Critics say money was wasted. Your response?",
+          "يقول المنتقدون إن المال أهدر. ردك؟",
+          [
+            [
+              "The figures tell a different story.",
+              "الأرقام تقول غير ذلك."
+            ],
+            [
+              "We will publish a full report.",
+              "سننشر تقريرًا كاملًا."
+            ]
+          ],
+          [
+            [
+              "figure|report",
+              "We look forward to it."
+            ]
+          ]
+        ],
+        [
+          "What measures are you taking now?",
+          "ما الإجراءات الآن؟",
+          [
+            [
+              "We have hired independent experts.",
+              "استعنا بخبراء مستقلين."
+            ],
+            [
+              "Progress is being reviewed weekly.",
+              "نراجع التقدم أسبوعيًا."
+            ]
+          ],
+          [
+            [
+              "expert|review",
+              "Good to hear."
+            ]
+          ]
+        ],
+        [
+          "When can the public expect results?",
+          "متى تظهر النتائج؟",
+          [
+            [
+              "By the end of the year, barring surprises.",
+              "بنهاية العام ما لم تحدث مفاجآت."
+            ],
+            [
+              "I would rather not promise a date.",
+              "أفضل ألا أعد بتاريخ."
+            ]
+          ],
+          [
+            [
+              "year|promise|date",
+              "Fair enough."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

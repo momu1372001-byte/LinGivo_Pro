@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s30",
+  "title": "The Desert Journey",
+  "level": "B2",
+  "order": 30,
+  "premium": false,
+  "pages": [
+    {
+      "id": "s30-page-1",
+      "text": "The caravan left the oasis before sunrise, hoping to cross the desert in three days.",
+      "translation": "غادرت القافلة الواحة قبل شروق الشمس على أمل عبور الصحراء في ثلاثة أيام."
+    },
+    {
+      "id": "s30-page-2",
+      "text": "During the day, the heat was almost unbearable, so the travelers rested under the shade of their camels.",
+      "translation": "نهارًا كانت الحرارة لا تُحتمل تقريبًا فاستراح المسافرون في ظل جمالهم."
+    },
+    {
+      "id": "s30-page-3",
+      "text": "At night, however, the sky filled with so many stars that nobody felt tired anymore.",
+      "translation": "أما ليلًا فامتلأت السماء بنجوم كثيرة حتى لم يشعر أحد بالتعب."
+    },
+    {
+      "id": "s30-page-4",
+      "text": "When a sandstorm suddenly appeared, the guide calmly ordered everyone to cover their faces and stay together.",
+      "translation": "عندما ظهرت عاصفة رملية فجأة، أمر الدليل الجميع بهدوء بتغطية وجوههم والبقاء معًا."
+    },
+    {
+      "id": "s30-page-5",
+      "text": "Although they arrived a day late, they understood that patience and teamwork matter more than speed.",
+      "translation": "ورغم أنهم وصلوا متأخرين يومًا، أدركوا أن الصبر والعمل الجماعي أهم من السرعة."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "🏜️",
+    "category": "Adventure",
+    "color": "#ffe7c9",
+    "sourceData": {
+      "id": "s30",
+      "t": "The Desert Journey",
+      "l": "B2",
+      "g": "Adventure",
+      "e": "🏜️",
+      "c": "#ffe7c9",
+      "p": [
+        [
+          "The caravan left the oasis before sunrise, hoping to cross the desert in three days.",
+          "غادرت القافلة الواحة قبل شروق الشمس على أمل عبور الصحراء في ثلاثة أيام."
+        ],
+        [
+          "During the day, the heat was almost unbearable, so the travelers rested under the shade of their camels.",
+          "نهارًا كانت الحرارة لا تُحتمل تقريبًا فاستراح المسافرون في ظل جمالهم."
+        ],
+        [
+          "At night, however, the sky filled with so many stars that nobody felt tired anymore.",
+          "أما ليلًا فامتلأت السماء بنجوم كثيرة حتى لم يشعر أحد بالتعب."
+        ],
+        [
+          "When a sandstorm suddenly appeared, the guide calmly ordered everyone to cover their faces and stay together.",
+          "عندما ظهرت عاصفة رملية فجأة، أمر الدليل الجميع بهدوء بتغطية وجوههم والبقاء معًا."
+        ],
+        [
+          "Although they arrived a day late, they understood that patience and teamwork matter more than speed.",
+          "ورغم أنهم وصلوا متأخرين يومًا، أدركوا أن الصبر والعمل الجماعي أهم من السرعة."
+        ]
+      ]
+    }
+  }
+}

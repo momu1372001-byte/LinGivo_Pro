@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "id": "v51-lesson-19",
+  "title": "Intermediate 6: Opinions",
+  "description": "متوسط 6: الآراء والمقارنة",
+  "unitId": "v51-intermediate",
+  "level": "A2",
+  "order": 19,
+  "steps": [
+    {
+      "id": "v51-lesson-19-vocabulary",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "v51-lesson-19-word-1",
+          "english": "better",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "better"
+          }
+        },
+        {
+          "id": "v51-lesson-19-word-2",
+          "english": "difficult",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "difficult"
+          }
+        },
+        {
+          "id": "v51-lesson-19-word-3",
+          "english": "important",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "important"
+          }
+        },
+        {
+          "id": "v51-lesson-19-word-4",
+          "english": "agree",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "agree"
+          }
+        },
+        {
+          "id": "v51-lesson-19-word-5",
+          "english": "opinion",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "opinion"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-19-sentences",
+      "type": "sentences",
+      "items": [
+        {
+          "id": "v51-lesson-19-sentence-1",
+          "english": "In my opinion, English is important.",
+          "translation": "في رأيي، اللغة الإنجليزية مهمة.",
+          "metadata": {}
+        },
+        {
+          "id": "v51-lesson-19-sentence-2",
+          "english": "I agree but this is difficult for me.",
+          "translation": "أوافق لكن هذا صعب عليّ.",
+          "metadata": {}
+        },
+        {
+          "id": "v51-lesson-19-sentence-3",
+          "english": "This book is better than that one.",
+          "translation": "هذا الكتاب أفضل من ذاك.",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-19-exercises",
+      "type": "exercises",
+      "items": [
+        {
+          "id": "v51-lesson-19-question-1",
+          "type": "reading",
+          "prompt": "What is the writer’s opinion?",
+          "answer": "a mix is best",
+          "options": [
+            "a mix is best",
+            "online is best",
+            "classrooms are best"
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reading",
+            "rawRow": "Some people think online lessons are better. Others say classrooms are more important. I agree with both, but in my opinion a mix is best.|يرى بعض الناس أن الدروس عبر الإنترنت أفضل. ويقول آخرون إن الفصول أهم. أوافق على الرأيين، لكن في رأيي المزج هو الأفضل.|What is the writer’s opinion?|a mix is best;online is best;classrooms are best|0",
+            "passage": "Some people think online lessons are better. Others say classrooms are more important. I agree with both, but in my opinion a mix is best.",
+            "passageTranslation": "يرى بعض الناس أن الدروس عبر الإنترنت أفضل. ويقول آخرون إن الفصول أهم. أوافق على الرأيين، لكن في رأيي المزج هو الأفضل."
+          }
+        },
+        {
+          "id": "v51-lesson-19-question-2",
+          "type": "fill-blank",
+          "prompt": "This phone is ___ than that one.",
+          "answer": "better",
+          "options": [
+            "better",
+            "good",
+            "best"
+          ],
+          "correctIndex": 0,
+          "hint": "المقارنة بين شيئين: better than.",
+          "metadata": {
+            "sourceKind": "fill",
+            "rawRow": "This phone is ___ than that one.|better;good;best|0|المقارنة بين شيئين: better than."
+          }
+        },
+        {
+          "id": "v51-lesson-19-question-3",
+          "type": "multiple-choice",
+          "prompt": "Do you agree with me?",
+          "answer": "Yes, I agree.",
+          "options": [
+            "Yes, I agree.",
+            "No, I am from Egypt.",
+            "It is difficult."
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reply",
+            "rawRow": "Do you agree with me?|Yes, I agree.;No, I am from Egypt.;It is difficult.|0"
+          }
+        },
+        {
+          "id": "v51-lesson-19-question-4",
+          "type": "multiple-choice",
+          "prompt": "English is ___ for my job.",
+          "answer": "important",
+          "options": [
+            "important",
+            "importance",
+            "import"
+          ],
+          "correctIndex": 0,
+          "hint": "بعد is نحتاج صفة: important.",
+          "metadata": {
+            "sourceKind": "vocabulary",
+            "rawRow": "English is ___ for my job.|important;importance;import|0|بعد is نحتاج صفة: important."
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceSection": "NU",
+    "sourceIndex": 5,
+    "sourceData": [
+      "Intermediate 6: Opinions",
+      "متوسط 6: الآراء والمقارنة",
+      [
+        "better|أفضل|👍|/ˈbɛtər/",
+        "difficult|صعب|😓|/ˈdɪfɪkəlt/",
+        "important|مهم|❗|/ɪmˈpɔːrtənt/",
+        "agree|يوافق|✅|/əˈɡriː/",
+        "opinion|رأي|💭|/əˈpɪnjən/"
+      ],
+      [
+        [
+          "In my opinion, English is important.",
+          "في رأيي، اللغة الإنجليزية مهمة."
+        ],
+        [
+          "I agree but this is difficult for me.",
+          "أوافق لكن هذا صعب عليّ."
+        ],
+        [
+          "This book is better than that one.",
+          "هذا الكتاب أفضل من ذاك."
+        ]
+      ]
+    ],
+    "sourceExerciseRows": [
+      "Some people think online lessons are better. Others say classrooms are more important. I agree with both, but in my opinion a mix is best.|يرى بعض الناس أن الدروس عبر الإنترنت أفضل. ويقول آخرون إن الفصول أهم. أوافق على الرأيين، لكن في رأيي المزج هو الأفضل.|What is the writer’s opinion?|a mix is best;online is best;classrooms are best|0",
+      "This phone is ___ than that one.|better;good;best|0|المقارنة بين شيئين: better than.",
+      "Do you agree with me?|Yes, I agree.;No, I am from Egypt.;It is difficult.|0",
+      "English is ___ for my job.|important;importance;import|0|بعد is نحتاج صفة: important."
+    ]
+  }
+}

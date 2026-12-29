@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p20",
+  "title": "Booking an Appointment",
+  "level": "A2",
+  "order": 70,
+  "lines": [
+    {
+      "id": "p20-line-1",
+      "speaker": "Receptionist",
+      "english": "Hello, I would like to make an appointment, please.",
+      "translation": "مرحبًا، أودّ حجز موعد من فضلك."
+    },
+    {
+      "id": "p20-line-2",
+      "speaker": "Receptionist",
+      "english": "Certainly. What day suits you?",
+      "translation": "بالتأكيد. أي يوم يناسبك؟"
+    },
+    {
+      "id": "p20-line-3",
+      "speaker": "Receptionist",
+      "english": "Is Thursday morning possible?",
+      "translation": "هل صباح الخميس ممكن؟"
+    },
+    {
+      "id": "p20-line-4",
+      "speaker": "Receptionist",
+      "english": "Let me check. Yes, ten o'clock is free.",
+      "translation": "دعني أتحقق. نعم، العاشرة متاحة."
+    },
+    {
+      "id": "p20-line-5",
+      "speaker": "Receptionist",
+      "english": "Could you give me your name and number?",
+      "translation": "هل يمكنك إعطائي اسمك ورقمك؟"
+    },
+    {
+      "id": "p20-line-6",
+      "speaker": "Receptionist",
+      "english": "Of course. It is Omar Hassan.",
+      "translation": "بالطبع. إنه عمر حسن."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🛎️",
+    "emoji": "☎️",
+    "arabicTitle": "حجز موعد",
+    "topicIndex": 9,
+    "topic": "Phone Calls",
+    "topicEmoji": "☎️",
+    "topicColor": "#00d68f",
+    "topicBackground": "#cdf7e9",
+    "sourceData": "p20|Booking an Appointment|حجز موعد|☎️|A2|9|Receptionist|🛎️|Hello, I would like to make an appointment, please.=مرحبًا، أودّ حجز موعد من فضلك.|Certainly. What day suits you?=بالتأكيد. أي يوم يناسبك؟|Is Thursday morning possible?=هل صباح الخميس ممكن؟|Let me check. Yes, ten o'clock is free.=دعني أتحقق. نعم، العاشرة متاحة.|Could you give me your name and number?=هل يمكنك إعطائي اسمك ورقمك؟|Of course. It is Omar Hassan.=بالطبع. إنه عمر حسن."
+  }
+}

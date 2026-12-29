@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-market",
+  "title": "🍎 سوق الفواكه مع سامي",
+  "level": "A1",
+  "order": 1018,
+  "lines": [
+    {
+      "id": "market-turn-1",
+      "speaker": "Sami",
+      "english": "Good morning! What do you want?",
+      "translation": "صباح الخير! ماذا تريد؟"
+    },
+    {
+      "id": "market-turn-2",
+      "speaker": "Sami",
+      "english": "How many do you need?",
+      "translation": "كم تحتاج؟"
+    },
+    {
+      "id": "market-turn-3",
+      "speaker": "Sami",
+      "english": "Do you want oranges too?",
+      "translation": "تريد برتقالًا أيضًا؟"
+    },
+    {
+      "id": "market-turn-4",
+      "speaker": "Sami",
+      "english": "Do you need a bag?",
+      "translation": "هل تحتاج كيسًا؟"
+    },
+    {
+      "id": "market-turn-5",
+      "speaker": "Sami",
+      "english": "That is three dollars.",
+      "translation": "الحساب ثلاثة دولارات."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Sami",
+      "e": "🍎",
+      "p": 1,
+      "t": "🍎 سوق الفواكه مع سامي",
+      "d": "A1 · تسوق · 5 أسئلة",
+      "c": "#d7f3e6",
+      "ms": "اشترِ فواكه لعائلتك",
+      "g": "linear-gradient(#d7f3e6,#fff)",
+      "sc": [
+        "🍎",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Enjoy your fruit. Goodbye!",
+        "بالهناء. مع السلامة!"
+      ],
+      "T": [
+        [
+          "Good morning! What do you want?",
+          "صباح الخير! ماذا تريد؟",
+          [
+            [
+              "I want apples.",
+              "أريد تفاحًا."
+            ],
+            [
+              "Bananas, please.",
+              "موز من فضلك."
+            ]
+          ],
+          [
+            [
+              "apple|banana",
+              "Fresh today!"
+            ]
+          ]
+        ],
+        [
+          "How many do you need?",
+          "كم تحتاج؟",
+          [
+            [
+              "I need four.",
+              "أحتاج أربعًا."
+            ],
+            [
+              "Six, please.",
+              "ست من فضلك."
+            ]
+          ],
+          [
+            [
+              "four|six",
+              "OK!"
+            ]
+          ]
+        ],
+        [
+          "Do you want oranges too?",
+          "تريد برتقالًا أيضًا؟",
+          [
+            [
+              "Yes, please.",
+              "نعم من فضلك."
+            ],
+            [
+              "No, thank you.",
+              "لا، شكرًا."
+            ]
+          ],
+          [
+            [
+              "yes|no",
+              "Sure."
+            ]
+          ]
+        ],
+        [
+          "Do you need a bag?",
+          "هل تحتاج كيسًا؟",
+          [
+            [
+              "Yes, a small bag.",
+              "نعم، كيسًا صغيرًا."
+            ],
+            [
+              "No, I have a bag.",
+              "لا، معي كيس."
+            ]
+          ],
+          [
+            [
+              "bag",
+              "Good."
+            ]
+          ]
+        ],
+        [
+          "That is three dollars.",
+          "الحساب ثلاثة دولارات.",
+          [
+            [
+              "Here you are.",
+              "تفضل."
+            ],
+            [
+              "Thank you very much.",
+              "شكرًا جزيلًا."
+            ]
+          ],
+          [
+            [
+              "here|thank",
+              "Thank you!"
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

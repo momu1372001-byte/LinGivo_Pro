@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-farm",
+  "title": "🚜 صباح في المزرعة مع بن",
+  "level": "A1",
+  "order": 1008,
+  "lines": [
+    {
+      "id": "farm-turn-1",
+      "speaker": "Farmer Ben",
+      "english": "Good morning! How are you today?",
+      "translation": "صباح الخير! كيف حالك اليوم؟"
+    },
+    {
+      "id": "farm-turn-2",
+      "speaker": "Farmer Ben",
+      "english": "Can you help me with the cows or the chickens?",
+      "translation": "تساعدني مع البقر أم الدجاج؟"
+    },
+    {
+      "id": "farm-turn-3",
+      "speaker": "Farmer Ben",
+      "english": "What do cows give us?",
+      "translation": "ماذا يعطينا البقر؟"
+    },
+    {
+      "id": "farm-turn-4",
+      "speaker": "Farmer Ben",
+      "english": "Where is the red barn?",
+      "translation": "أين الحظيرة الحمراء؟"
+    },
+    {
+      "id": "farm-turn-5",
+      "speaker": "Farmer Ben",
+      "english": "It is lunch time. What do you want to eat?",
+      "translation": "حان الغداء. ماذا تريد أن تأكل؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Farmer Ben",
+      "e": "🚜",
+      "p": 1,
+      "t": "🚜 صباح في المزرعة مع بن",
+      "d": "A1 · حياة ريفية · 5 أسئلة",
+      "c": "#fff3c4",
+      "ms": "أنجز مهام المزرعة",
+      "g": "linear-gradient(#fff3c4,#fff)",
+      "sc": [
+        "🚜",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "The farm work is done. Thank you!",
+        "انتهى عمل المزرعة. شكرًا!"
+      ],
+      "T": [
+        [
+          "Good morning! How are you today?",
+          "صباح الخير! كيف حالك اليوم؟",
+          [
+            [
+              "I am fine, thank you.",
+              "أنا بخير، شكرًا."
+            ],
+            [
+              "I am happy.",
+              "أنا سعيد."
+            ]
+          ],
+          [
+            [
+              "fine|happy|good",
+              "Wonderful!"
+            ]
+          ]
+        ],
+        [
+          "Can you help me with the cows or the chickens?",
+          "تساعدني مع البقر أم الدجاج؟",
+          [
+            [
+              "I can help with the cows.",
+              "أساعد مع البقر."
+            ],
+            [
+              "I like the chickens.",
+              "أحب الدجاج."
+            ]
+          ],
+          [
+            [
+              "cow|chicken",
+              "Let us go!"
+            ]
+          ]
+        ],
+        [
+          "What do cows give us?",
+          "ماذا يعطينا البقر؟",
+          [
+            [
+              "Cows give us milk.",
+              "البقر يعطينا الحليب."
+            ],
+            [
+              "Milk!",
+              "الحليب!"
+            ]
+          ],
+          [
+            [
+              "milk",
+              "Correct!"
+            ]
+          ]
+        ],
+        [
+          "Where is the red barn?",
+          "أين الحظيرة الحمراء؟",
+          [
+            [
+              "It is next to the tree.",
+              "بجانب الشجرة."
+            ],
+            [
+              "It is behind the house.",
+              "خلف المنزل."
+            ]
+          ],
+          [
+            [
+              "next|behind|near",
+              "I see it!"
+            ]
+          ]
+        ],
+        [
+          "It is lunch time. What do you want to eat?",
+          "حان الغداء. ماذا تريد أن تأكل؟",
+          [
+            [
+              "I want eggs and bread.",
+              "أريد بيضًا وخبزًا."
+            ],
+            [
+              "I want cheese.",
+              "أريد جبنًا."
+            ]
+          ],
+          [
+            [
+              "egg|bread|cheese",
+              "Fresh from the farm!"
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

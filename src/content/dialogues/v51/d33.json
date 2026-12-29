@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d33",
+  "title": "A Problem at the Hotel",
+  "level": "B1",
+  "order": 33,
+  "lines": [
+    {
+      "id": "d33-line-1",
+      "speaker": "Receptionist",
+      "english": "Good morning. How can I help you?",
+      "translation": "صباح الخير. كيف يمكنني مساعدتك؟"
+    },
+    {
+      "id": "d33-line-2",
+      "speaker": "Receptionist",
+      "english": "There is a problem with my room. The air conditioner does not work.",
+      "translation": "هناك مشكلة في غرفتي. المكيّف لا يعمل."
+    },
+    {
+      "id": "d33-line-3",
+      "speaker": "Receptionist",
+      "english": "I am very sorry. I will send someone to fix it immediately.",
+      "translation": "أنا آسف جدًا. سأرسل من يصلحه فورًا."
+    },
+    {
+      "id": "d33-line-4",
+      "speaker": "Receptionist",
+      "english": "How long will it take? I have a meeting in an hour.",
+      "translation": "كم سيستغرق ذلك؟ لدي اجتماع بعد ساعة."
+    },
+    {
+      "id": "d33-line-5",
+      "speaker": "Receptionist",
+      "english": "It should take about twenty minutes. Would you like another room?",
+      "translation": "يجب أن يستغرق نحو عشرين دقيقة. هل تريد غرفة أخرى؟"
+    },
+    {
+      "id": "d33-line-6",
+      "speaker": "Receptionist",
+      "english": "Yes, please. I prefer a room on a higher floor.",
+      "translation": "نعم من فضلك. أفضّل غرفة في طابق أعلى."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "N",
+    "speakerEmoji": "🛎️",
+    "emoji": "🏨",
+    "topicIndex": 5,
+    "topic": "Travel",
+    "topicEmoji": "✈️",
+    "topicColor": "#e8369f",
+    "topicBackground": "#fadff0",
+    "sourceData": [
+      "d33",
+      "A Problem at the Hotel",
+      "🏨",
+      "B1",
+      5,
+      "Receptionist",
+      "🛎️",
+      [
+        [
+          "Good morning. How can I help you?",
+          "صباح الخير. كيف يمكنني مساعدتك؟"
+        ],
+        [
+          "There is a problem with my room. The air conditioner does not work.",
+          "هناك مشكلة في غرفتي. المكيّف لا يعمل."
+        ],
+        [
+          "I am very sorry. I will send someone to fix it immediately.",
+          "أنا آسف جدًا. سأرسل من يصلحه فورًا."
+        ],
+        [
+          "How long will it take? I have a meeting in an hour.",
+          "كم سيستغرق ذلك؟ لدي اجتماع بعد ساعة."
+        ],
+        [
+          "It should take about twenty minutes. Would you like another room?",
+          "يجب أن يستغرق نحو عشرين دقيقة. هل تريد غرفة أخرى؟"
+        ],
+        [
+          "Yes, please. I prefer a room on a higher floor.",
+          "نعم من فضلك. أفضّل غرفة في طابق أعلى."
+        ]
+      ]
+    ]
+  }
+}

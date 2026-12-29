@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s3",
+  "title": "Mysterious School 1",
+  "level": "A1",
+  "order": 3,
+  "premium": false,
+  "pages": [
+    {
+      "id": "s3-page-1",
+      "text": "This is a very old school.",
+      "translation": "هذه مدرسة قديمة جدًا."
+    },
+    {
+      "id": "s3-page-2",
+      "text": "I hear a sound in the dark.",
+      "translation": "أسمع صوتًا في الظلام."
+    },
+    {
+      "id": "s3-page-3",
+      "text": "Who is there?",
+      "translation": "من هناك؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "🏫",
+    "color": "#ffd0d0",
+    "sourceData": {
+      "id": "s3",
+      "t": "Mysterious School 1",
+      "l": "A1",
+      "e": "🏫",
+      "c": "#ffd0d0",
+      "p": [
+        [
+          "This is a very old school.",
+          "هذه مدرسة قديمة جدًا."
+        ],
+        [
+          "I hear a sound in the dark.",
+          "أسمع صوتًا في الظلام."
+        ],
+        [
+          "Who is there?",
+          "من هناك؟"
+        ]
+      ]
+    }
+  }
+}

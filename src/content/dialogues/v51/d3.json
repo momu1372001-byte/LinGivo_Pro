@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d3",
+  "title": "Do you have an English name?",
+  "level": "A1",
+  "order": 3,
+  "lines": [
+    {
+      "id": "d3-line-1",
+      "speaker": "Alex",
+      "english": "What is your name?",
+      "translation": "ما اسمك؟"
+    },
+    {
+      "id": "d3-line-2",
+      "speaker": "Alex",
+      "english": "My name is Ali.",
+      "translation": "اسمي علي."
+    },
+    {
+      "id": "d3-line-3",
+      "speaker": "Alex",
+      "english": "Nice to meet you, Ali.",
+      "translation": "سررت بلقائك يا علي."
+    },
+    {
+      "id": "d3-line-4",
+      "speaker": "Alex",
+      "english": "Nice to meet you too.",
+      "translation": "وأنا كذلك."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "IMM",
+    "speakerEmoji": "🧑",
+    "emoji": "🧑",
+    "topicIndex": 0,
+    "topic": "Everyday Interactions",
+    "topicEmoji": "😄",
+    "topicColor": "#00d68f",
+    "topicBackground": "#cdf7e9",
+    "sourceData": {
+      "id": "d3",
+      "t": "Do you have an English name?",
+      "e": "🧑",
+      "d": [
+        [
+          "What is your name?",
+          "ما اسمك؟"
+        ],
+        [
+          "My name is Ali.",
+          "اسمي علي."
+        ],
+        [
+          "Nice to meet you, Ali.",
+          "سررت بلقائك يا علي."
+        ],
+        [
+          "Nice to meet you too.",
+          "وأنا كذلك."
+        ]
+      ]
+    }
+  }
+}

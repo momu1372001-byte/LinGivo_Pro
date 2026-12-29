@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": "units/family.json",
+      "id": "unit-family",
+      "type": "unit",
+      "order": 1
+    },
+    {
+      "path": "lessons/family-01.json",
+      "id": "lesson-family-01",
+      "type": "lesson",
+      "order": 1
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d23",
+  "title": "Renting an Apartment",
+  "level": "B1",
+  "order": 23,
+  "lines": [
+    {
+      "id": "d23-line-1",
+      "speaker": "Agent",
+      "english": "This apartment has two bedrooms and a balcony.",
+      "translation": "في هذه الشقة غرفتا نوم وشرفة."
+    },
+    {
+      "id": "d23-line-2",
+      "speaker": "Agent",
+      "english": "It looks nice. How much is the rent?",
+      "translation": "تبدو جميلة. كم الإيجار؟"
+    },
+    {
+      "id": "d23-line-3",
+      "speaker": "Agent",
+      "english": "It is four thousand pounds a month.",
+      "translation": "أربعة آلاف جنيه شهريًا."
+    },
+    {
+      "id": "d23-line-4",
+      "speaker": "Agent",
+      "english": "Does that include the bills?",
+      "translation": "هل يشمل ذلك الفواتير؟"
+    },
+    {
+      "id": "d23-line-5",
+      "speaker": "Agent",
+      "english": "No, water and electricity are separate.",
+      "translation": "لا، الماء والكهرباء منفصلان."
+    },
+    {
+      "id": "d23-line-6",
+      "speaker": "Agent",
+      "english": "Is it possible to lower the price a little?",
+      "translation": "هل يمكن خفض السعر قليلًا؟"
+    },
+    {
+      "id": "d23-line-7",
+      "speaker": "Agent",
+      "english": "I can offer you a discount if you sign for a year.",
+      "translation": "يمكنني منحك خصمًا إذا وقّعت لسنة."
+    },
+    {
+      "id": "d23-line-8",
+      "speaker": "Agent",
+      "english": "Let me think about it and call you tomorrow.",
+      "translation": "دعني أفكر وأتصل بك غدًا."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "ND",
+    "speakerEmoji": "👔",
+    "emoji": "🏢",
+    "topicIndex": 7,
+    "topic": "Home Life",
+    "topicEmoji": "🛏️",
+    "topicColor": "#ff6a1a",
+    "topicBackground": "#fde0cf",
+    "sourceData": [
+      "d23",
+      "Renting an Apartment",
+      "🏢",
+      "B1",
+      "Agent",
+      "👔",
+      [
+        [
+          "This apartment has two bedrooms and a balcony.",
+          "في هذه الشقة غرفتا نوم وشرفة."
+        ],
+        [
+          "It looks nice. How much is the rent?",
+          "تبدو جميلة. كم الإيجار؟"
+        ],
+        [
+          "It is four thousand pounds a month.",
+          "أربعة آلاف جنيه شهريًا."
+        ],
+        [
+          "Does that include the bills?",
+          "هل يشمل ذلك الفواتير؟"
+        ],
+        [
+          "No, water and electricity are separate.",
+          "لا، الماء والكهرباء منفصلان."
+        ],
+        [
+          "Is it possible to lower the price a little?",
+          "هل يمكن خفض السعر قليلًا؟"
+        ],
+        [
+          "I can offer you a discount if you sign for a year.",
+          "يمكنني منحك خصمًا إذا وقّعت لسنة."
+        ],
+        [
+          "Let me think about it and call you tomorrow.",
+          "دعني أفكر وأتصل بك غدًا."
+        ]
+      ]
+    ]
+  }
+}

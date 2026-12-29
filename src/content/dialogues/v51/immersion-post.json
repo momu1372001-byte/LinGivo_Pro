@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-post",
+  "title": "📮 إرسال طرد من البريد مع كلارا",
+  "level": "A2",
+  "order": 1024,
+  "lines": [
+    {
+      "id": "post-turn-1",
+      "speaker": "Clara",
+      "english": "What would you like to send?",
+      "translation": "ماذا تريد أن ترسل؟"
+    },
+    {
+      "id": "post-turn-2",
+      "speaker": "Clara",
+      "english": "Where is it going?",
+      "translation": "إلى أين؟"
+    },
+    {
+      "id": "post-turn-3",
+      "speaker": "Clara",
+      "english": "What is inside?",
+      "translation": "ماذا بداخله؟"
+    },
+    {
+      "id": "post-turn-4",
+      "speaker": "Clara",
+      "english": "Do you want fast or normal delivery?",
+      "translation": "توصيل سريع أم عادي؟"
+    },
+    {
+      "id": "post-turn-5",
+      "speaker": "Clara",
+      "english": "Can you write the phone number here?",
+      "translation": "تكتب رقم الهاتف هنا؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Clara",
+      "e": "📮",
+      "p": 1,
+      "t": "📮 إرسال طرد من البريد مع كلارا",
+      "d": "A2 · خدمات · 5 أسئلة",
+      "c": "#ffe7c9",
+      "ms": "أرسل هدية لصديق بعيد",
+      "g": "linear-gradient(#ffe7c9,#fff)",
+      "sc": [
+        "📮",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Your parcel is on its way!",
+        "طردك في الطريق!"
+      ],
+      "T": [
+        [
+          "What would you like to send?",
+          "ماذا تريد أن ترسل؟",
+          [
+            [
+              "I want to send a parcel.",
+              "أريد إرسال طرد."
+            ],
+            [
+              "I have a letter to send.",
+              "لدي رسالة."
+            ]
+          ],
+          [
+            [
+              "parcel|letter",
+              "Sure."
+            ]
+          ]
+        ],
+        [
+          "Where is it going?",
+          "إلى أين؟",
+          [
+            [
+              "It is going to Canada.",
+              "إلى كندا."
+            ],
+            [
+              "I am sending it to Dubai.",
+              "أرسله إلى دبي."
+            ]
+          ],
+          [
+            [
+              "canada|dubai|to",
+              "All right."
+            ]
+          ]
+        ],
+        [
+          "What is inside?",
+          "ماذا بداخله؟",
+          [
+            [
+              "There is a book inside.",
+              "بداخله كتاب."
+            ],
+            [
+              "It is a birthday present.",
+              "هدية عيد ميلاد."
+            ]
+          ],
+          [
+            [
+              "book|present|gift",
+              "Lovely."
+            ]
+          ]
+        ],
+        [
+          "Do you want fast or normal delivery?",
+          "توصيل سريع أم عادي؟",
+          [
+            [
+              "Fast delivery, please.",
+              "سريع من فضلك."
+            ],
+            [
+              "Normal is cheaper.",
+              "العادي أرخص."
+            ]
+          ],
+          [
+            [
+              "fast|normal|cheap",
+              "Good choice."
+            ]
+          ]
+        ],
+        [
+          "Can you write the phone number here?",
+          "تكتب رقم الهاتف هنا؟",
+          [
+            [
+              "Yes, no problem.",
+              "نعم، لا مشكلة."
+            ],
+            [
+              "Can I borrow your pen?",
+              "هل أستعير قلمك؟"
+            ]
+          ],
+          [
+            [
+              "yes|pen",
+              "Thank you."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-camp",
+  "title": "🏕️ التخييم في الغابة مع كيم",
+  "level": "A2",
+  "order": 1011,
+  "lines": [
+    {
+      "id": "camp-turn-1",
+      "speaker": "Ranger Kim",
+      "english": "Have you ever been camping?",
+      "translation": "هل جربت التخييم من قبل؟"
+    },
+    {
+      "id": "camp-turn-2",
+      "speaker": "Ranger Kim",
+      "english": "Where should we put the tent?",
+      "translation": "أين ننصب الخيمة؟"
+    },
+    {
+      "id": "camp-turn-3",
+      "speaker": "Ranger Kim",
+      "english": "What did you bring in your bag?",
+      "translation": "ماذا أحضرت في حقيبتك؟"
+    },
+    {
+      "id": "camp-turn-4",
+      "speaker": "Ranger Kim",
+      "english": "It looks like rain. What should we do?",
+      "translation": "يبدو أنها ستمطر. ماذا نفعل؟"
+    },
+    {
+      "id": "camp-turn-5",
+      "speaker": "Ranger Kim",
+      "english": "What did you enjoy most today?",
+      "translation": "ما أكثر ما استمتعت به اليوم؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Ranger Kim",
+      "e": "🏕️",
+      "p": 1,
+      "t": "🏕️ التخييم في الغابة مع كيم",
+      "d": "A2 · مغامرة · 5 أسئلة",
+      "c": "#d7f3e6",
+      "ms": "جهّز المخيم قبل الليل",
+      "g": "linear-gradient(#d7f3e6,#fff)",
+      "sc": [
+        "🏕️",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Our camp is ready. Good night!",
+        "مخيمنا جاهز. ليلة سعيدة!"
+      ],
+      "T": [
+        [
+          "Have you ever been camping?",
+          "هل جربت التخييم من قبل؟",
+          [
+            [
+              "Yes, I went last summer.",
+              "نعم، الصيف الماضي."
+            ],
+            [
+              "No, this is my first time.",
+              "لا، هذه أول مرة."
+            ]
+          ],
+          [
+            [
+              "yes|no|first",
+              "Great, let us start!"
+            ]
+          ]
+        ],
+        [
+          "Where should we put the tent?",
+          "أين ننصب الخيمة؟",
+          [
+            [
+              "Near the river.",
+              "قرب النهر."
+            ],
+            [
+              "Under that big tree.",
+              "تحت تلك الشجرة."
+            ]
+          ],
+          [
+            [
+              "river|tree",
+              "Good spot."
+            ]
+          ]
+        ],
+        [
+          "What did you bring in your bag?",
+          "ماذا أحضرت في حقيبتك؟",
+          [
+            [
+              "I brought a flashlight.",
+              "أحضرت مصباحًا."
+            ],
+            [
+              "I have food and water.",
+              "لدي طعام وماء."
+            ]
+          ],
+          [
+            [
+              "light|food|water",
+              "Very useful!"
+            ]
+          ]
+        ],
+        [
+          "It looks like rain. What should we do?",
+          "يبدو أنها ستمطر. ماذا نفعل؟",
+          [
+            [
+              "We should cover our things.",
+              "علينا تغطية أغراضنا."
+            ],
+            [
+              "Let us go inside the tent.",
+              "لندخل الخيمة."
+            ]
+          ],
+          [
+            [
+              "cover|tent",
+              "Smart thinking."
+            ]
+          ]
+        ],
+        [
+          "What did you enjoy most today?",
+          "ما أكثر ما استمتعت به اليوم؟",
+          [
+            [
+              "I enjoyed the walk.",
+              "استمتعت بالمشي."
+            ],
+            [
+              "I liked the campfire.",
+              "أعجبتني نار المخيم."
+            ]
+          ],
+          [
+            [
+              "walk|fire|view",
+              "Me too!"
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

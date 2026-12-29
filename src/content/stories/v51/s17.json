@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s17",
+  "title": "Lost in the City",
+  "level": "A2",
+  "order": 17,
+  "premium": false,
+  "pages": [
+    {
+      "id": "s17-page-1",
+      "text": "Yesterday I visited a big city for the first time.",
+      "translation": "بالأمس زرت مدينة كبيرة للمرة الأولى."
+    },
+    {
+      "id": "s17-page-2",
+      "text": "I wanted to find the train station.",
+      "translation": "أردت أن أجد محطة القطار."
+    },
+    {
+      "id": "s17-page-3",
+      "text": "But I could not find it, and I was lost.",
+      "translation": "لكنني لم أستطع إيجادها وكنت تائهًا."
+    },
+    {
+      "id": "s17-page-4",
+      "text": "I asked a woman in the street for help.",
+      "translation": "سألت امرأة في الشارع عن المساعدة."
+    },
+    {
+      "id": "s17-page-5",
+      "text": "She said, go straight and turn left at the bank.",
+      "translation": "قالت، اذهب مباشرة ثم انعطف يسارًا عند البنك."
+    },
+    {
+      "id": "s17-page-6",
+      "text": "I followed her words and found the station.",
+      "translation": "اتبعت كلامها ووجدت المحطة."
+    },
+    {
+      "id": "s17-page-7",
+      "text": "People in this city are really kind.",
+      "translation": "الناس في هذه المدينة لطفاء حقًا."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "🗺️",
+    "category": "Travel",
+    "color": "#e3d6ff",
+    "sourceData": {
+      "id": "s17",
+      "t": "Lost in the City",
+      "l": "A2",
+      "g": "Travel",
+      "e": "🗺️",
+      "c": "#e3d6ff",
+      "p": [
+        [
+          "Yesterday I visited a big city for the first time.",
+          "بالأمس زرت مدينة كبيرة للمرة الأولى."
+        ],
+        [
+          "I wanted to find the train station.",
+          "أردت أن أجد محطة القطار."
+        ],
+        [
+          "But I could not find it, and I was lost.",
+          "لكنني لم أستطع إيجادها وكنت تائهًا."
+        ],
+        [
+          "I asked a woman in the street for help.",
+          "سألت امرأة في الشارع عن المساعدة."
+        ],
+        [
+          "She said, go straight and turn left at the bank.",
+          "قالت، اذهب مباشرة ثم انعطف يسارًا عند البنك."
+        ],
+        [
+          "I followed her words and found the station.",
+          "اتبعت كلامها ووجدت المحطة."
+        ],
+        [
+          "People in this city are really kind.",
+          "الناس في هذه المدينة لطفاء حقًا."
+        ]
+      ]
+    }
+  }
+}

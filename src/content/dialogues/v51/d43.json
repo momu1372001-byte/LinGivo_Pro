@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d43",
+  "title": "Describing My Daily Routine",
+  "level": "B1",
+  "order": 43,
+  "lines": [
+    {
+      "id": "d43-line-1",
+      "speaker": "Colleague",
+      "english": "Tell me about your typical day.",
+      "translation": "حدّثني عن يومك المعتاد."
+    },
+    {
+      "id": "d43-line-2",
+      "speaker": "Colleague",
+      "english": "I usually get up at six and exercise for half an hour.",
+      "translation": "أستيقظ عادةً في السادسة وأتمرن نصف ساعة."
+    },
+    {
+      "id": "d43-line-3",
+      "speaker": "Colleague",
+      "english": "That is a healthy start. What happens next?",
+      "translation": "بداية صحية. ماذا يحدث بعد ذلك؟"
+    },
+    {
+      "id": "d43-line-4",
+      "speaker": "Colleague",
+      "english": "After breakfast, I commute to work, which takes about forty minutes.",
+      "translation": "بعد الفطور أذهب إلى العمل وتستغرق الرحلة نحو أربعين دقيقة."
+    },
+    {
+      "id": "d43-line-5",
+      "speaker": "Colleague",
+      "english": "How do you spend your lunch break?",
+      "translation": "كيف تقضي استراحة الغداء؟"
+    },
+    {
+      "id": "d43-line-6",
+      "speaker": "Colleague",
+      "english": "I often eat with colleagues, or I take a short walk if the weather is nice.",
+      "translation": "غالبًا آكل مع زملائي أو أمشي قليلًا إن كان الجو لطيفًا."
+    },
+    {
+      "id": "d43-line-7",
+      "speaker": "Colleague",
+      "english": "And how do you relax in the evening?",
+      "translation": "وكيف تسترخي في المساء؟"
+    },
+    {
+      "id": "d43-line-8",
+      "speaker": "Colleague",
+      "english": "I cook dinner, call my family, and read before I go to sleep.",
+      "translation": "أطبخ العشاء وأتصل بعائلتي وأقرأ قبل أن أنام."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-daily",
+    "speakerEmoji": "🧑‍💼",
+    "emoji": "⏰",
+    "topicIndex": 10,
+    "topic": "My Day",
+    "topicEmoji": "📅",
+    "topicColor": "#8a55d9",
+    "topicBackground": "#e6dcf8",
+    "sourceData": "d43|Describing My Daily Routine|⏰|B1|Colleague|🧑‍💼|Tell me about your typical day.=حدّثني عن يومك المعتاد.|I usually get up at six and exercise for half an hour.=أستيقظ عادةً في السادسة وأتمرن نصف ساعة.|That is a healthy start. What happens next?=بداية صحية. ماذا يحدث بعد ذلك؟|After breakfast, I commute to work, which takes about forty minutes.=بعد الفطور أذهب إلى العمل وتستغرق الرحلة نحو أربعين دقيقة.|How do you spend your lunch break?=كيف تقضي استراحة الغداء؟|I often eat with colleagues, or I take a short walk if the weather is nice.=غالبًا آكل مع زملائي أو أمشي قليلًا إن كان الجو لطيفًا.|And how do you relax in the evening?=وكيف تسترخي في المساء؟|I cook dinner, call my family, and read before I go to sleep.=أطبخ العشاء وأتصل بعائلتي وأقرأ قبل أن أنام."
+  }
+}

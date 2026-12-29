@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-pet",
+  "title": "🐶 متجر الحيوانات الأليفة مع نينا",
+  "level": "A1",
+  "order": 1022,
+  "lines": [
+    {
+      "id": "pet-turn-1",
+      "speaker": "Nina",
+      "english": "Hi! Do you like animals?",
+      "translation": "أهلًا! هل تحب الحيوانات؟"
+    },
+    {
+      "id": "pet-turn-2",
+      "speaker": "Nina",
+      "english": "Do you want a cat or a dog?",
+      "translation": "تريد قطة أم كلبًا؟"
+    },
+    {
+      "id": "pet-turn-3",
+      "speaker": "Nina",
+      "english": "What color do you want?",
+      "translation": "ما اللون الذي تريده؟"
+    },
+    {
+      "id": "pet-turn-4",
+      "speaker": "Nina",
+      "english": "What will you call it?",
+      "translation": "ماذا ستسميه؟"
+    },
+    {
+      "id": "pet-turn-5",
+      "speaker": "Nina",
+      "english": "Where will it sleep?",
+      "translation": "أين سينام؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Nina",
+      "e": "🐶",
+      "p": 1,
+      "t": "🐶 متجر الحيوانات الأليفة مع نينا",
+      "d": "A1 · حيوانات · 5 أسئلة",
+      "c": "#d6e4ff",
+      "ms": "اختر حيوانًا أليفًا",
+      "g": "linear-gradient(#d6e4ff,#fff)",
+      "sc": [
+        "🐶",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Take good care of your new friend!",
+        "اعتنِ جيدًا بصديقك الجديد!"
+      ],
+      "T": [
+        [
+          "Hi! Do you like animals?",
+          "أهلًا! هل تحب الحيوانات؟",
+          [
+            [
+              "Yes, I love animals.",
+              "نعم، أحبها."
+            ],
+            [
+              "Yes, very much.",
+              "نعم، كثيرًا."
+            ]
+          ],
+          [
+            [
+              "yes|love",
+              "Me too!"
+            ]
+          ]
+        ],
+        [
+          "Do you want a cat or a dog?",
+          "تريد قطة أم كلبًا؟",
+          [
+            [
+              "I want a cat.",
+              "أريد قطة."
+            ],
+            [
+              "A dog, please.",
+              "كلبًا من فضلك."
+            ]
+          ],
+          [
+            [
+              "cat|dog",
+              "Good choice!"
+            ]
+          ]
+        ],
+        [
+          "What color do you want?",
+          "ما اللون الذي تريده؟",
+          [
+            [
+              "I want a white one.",
+              "أريد أبيض."
+            ],
+            [
+              "Brown, please.",
+              "بني من فضلك."
+            ]
+          ],
+          [
+            [
+              "white|brown|black",
+              "Look at this one!"
+            ]
+          ]
+        ],
+        [
+          "What will you call it?",
+          "ماذا ستسميه؟",
+          [
+            [
+              "I will call it Max.",
+              "سأسميه ماكس."
+            ],
+            [
+              "Its name is Luna.",
+              "اسمه لونا."
+            ]
+          ],
+          [
+            [
+              "max|luna|name",
+              "Cute name!"
+            ]
+          ]
+        ],
+        [
+          "Where will it sleep?",
+          "أين سينام؟",
+          [
+            [
+              "In my room.",
+              "في غرفتي."
+            ],
+            [
+              "In a small bed.",
+              "في سرير صغير."
+            ]
+          ],
+          [
+            [
+              "room|bed",
+              "Perfect!"
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

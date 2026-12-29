@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s15",
+  "title": "The Birthday Party",
+  "level": "A2",
+  "order": 15,
+  "premium": false,
+  "pages": [
+    {
+      "id": "s15-page-1",
+      "text": "Today is my sister birthday.",
+      "translation": "اليوم عيد ميلاد أختي."
+    },
+    {
+      "id": "s15-page-2",
+      "text": "We make a big chocolate cake for her.",
+      "translation": "نصنع لها كعكة شوكولاتة كبيرة."
+    },
+    {
+      "id": "s15-page-3",
+      "text": "Her friends come to our house at five.",
+      "translation": "يأتي أصدقاؤها إلى بيتنا في الخامسة."
+    },
+    {
+      "id": "s15-page-4",
+      "text": "They bring gifts and balloons.",
+      "translation": "يحضرون هدايا وبالونات."
+    },
+    {
+      "id": "s15-page-5",
+      "text": "We sing a song and she blows out the candles.",
+      "translation": "نغني أغنية وتطفئ هي الشموع."
+    },
+    {
+      "id": "s15-page-6",
+      "text": "Everyone eats cake and plays games.",
+      "translation": "يأكل الجميع الكعكة ويلعبون الألعاب."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "🎂",
+    "category": "Celebrations",
+    "color": "#ffe3f1",
+    "sourceData": {
+      "id": "s15",
+      "t": "The Birthday Party",
+      "l": "A2",
+      "g": "Celebrations",
+      "e": "🎂",
+      "c": "#ffe3f1",
+      "p": [
+        [
+          "Today is my sister birthday.",
+          "اليوم عيد ميلاد أختي."
+        ],
+        [
+          "We make a big chocolate cake for her.",
+          "نصنع لها كعكة شوكولاتة كبيرة."
+        ],
+        [
+          "Her friends come to our house at five.",
+          "يأتي أصدقاؤها إلى بيتنا في الخامسة."
+        ],
+        [
+          "They bring gifts and balloons.",
+          "يحضرون هدايا وبالونات."
+        ],
+        [
+          "We sing a song and she blows out the candles.",
+          "نغني أغنية وتطفئ هي الشموع."
+        ],
+        [
+          "Everyone eats cake and plays games.",
+          "يأكل الجميع الكعكة ويلعبون الألعاب."
+        ]
+      ]
+    }
+  }
+}

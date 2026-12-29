@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-park",
+  "title": "🌳 يوم في الحديقة مع ليو",
+  "level": "A1",
+  "order": 1019,
+  "lines": [
+    {
+      "id": "park-turn-1",
+      "speaker": "Leo",
+      "english": "Hi! Do you want to play?",
+      "translation": "أهلًا! هل تريد اللعب؟"
+    },
+    {
+      "id": "park-turn-2",
+      "speaker": "Leo",
+      "english": "What game do you like?",
+      "translation": "ما اللعبة التي تحبها؟"
+    },
+    {
+      "id": "park-turn-3",
+      "speaker": "Leo",
+      "english": "Can you ride a bike?",
+      "translation": "هل تستطيع ركوب الدراجة؟"
+    },
+    {
+      "id": "park-turn-4",
+      "speaker": "Leo",
+      "english": "How is the weather?",
+      "translation": "كيف الطقس؟"
+    },
+    {
+      "id": "park-turn-5",
+      "speaker": "Leo",
+      "english": "Are you thirsty?",
+      "translation": "هل أنت عطشان؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Leo",
+      "e": "🌳",
+      "p": 1,
+      "t": "🌳 يوم في الحديقة مع ليو",
+      "d": "A1 · أصدقاء · 5 أسئلة",
+      "c": "#fff3c4",
+      "ms": "العب مع صديق جديد",
+      "g": "linear-gradient(#fff3c4,#fff)",
+      "sc": [
+        "🌳",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "That was fun. Bye, friend!",
+        "كان ممتعًا. وداعًا يا صديقي!"
+      ],
+      "T": [
+        [
+          "Hi! Do you want to play?",
+          "أهلًا! هل تريد اللعب؟",
+          [
+            [
+              "Yes, I do.",
+              "نعم."
+            ],
+            [
+              "Sure, let us play.",
+              "بالتأكيد، لنلعب."
+            ]
+          ],
+          [
+            [
+              "yes|sure|play",
+              "Great!"
+            ]
+          ]
+        ],
+        [
+          "What game do you like?",
+          "ما اللعبة التي تحبها؟",
+          [
+            [
+              "I like football.",
+              "أحب كرة القدم."
+            ],
+            [
+              "I like running.",
+              "أحب الجري."
+            ]
+          ],
+          [
+            [
+              "football|run",
+              "Cool!"
+            ]
+          ]
+        ],
+        [
+          "Can you ride a bike?",
+          "هل تستطيع ركوب الدراجة؟",
+          [
+            [
+              "Yes, I can.",
+              "نعم، أستطيع."
+            ],
+            [
+              "No, I cannot.",
+              "لا، لا أستطيع."
+            ]
+          ],
+          [
+            [
+              "yes|no|can",
+              "That is OK!"
+            ]
+          ]
+        ],
+        [
+          "How is the weather?",
+          "كيف الطقس؟",
+          [
+            [
+              "It is sunny.",
+              "مشمس."
+            ],
+            [
+              "It is hot today.",
+              "الجو حار اليوم."
+            ]
+          ],
+          [
+            [
+              "sunny|hot|cold",
+              "Yes, it is."
+            ]
+          ]
+        ],
+        [
+          "Are you thirsty?",
+          "هل أنت عطشان؟",
+          [
+            [
+              "Yes, I want water.",
+              "نعم، أريد ماءً."
+            ],
+            [
+              "No, I am fine.",
+              "لا، أنا بخير."
+            ]
+          ],
+          [
+            [
+              "water|fine",
+              "Alright!"
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

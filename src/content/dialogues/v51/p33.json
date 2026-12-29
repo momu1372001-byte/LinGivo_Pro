@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p33",
+  "title": "Technology and Society",
+  "level": "B2",
+  "order": 83,
+  "lines": [
+    {
+      "id": "p33-line-1",
+      "speaker": "Colleague",
+      "english": "Do you think technology has made us more isolated?",
+      "translation": "هل تظن أن التقنية جعلتنا أكثر عزلة؟"
+    },
+    {
+      "id": "p33-line-2",
+      "speaker": "Colleague",
+      "english": "In some ways, yes; we spend hours online instead of talking face to face.",
+      "translation": "من بعض الجوانب نعم، نقضي ساعات على الإنترنت بدل التحدث وجهًا لوجه."
+    },
+    {
+      "id": "p33-line-3",
+      "speaker": "Colleague",
+      "english": "On the other hand, it helps families stay in touch.",
+      "translation": "من جهة أخرى، هي تساعد العائلات على البقاء على تواصل."
+    },
+    {
+      "id": "p33-line-4",
+      "speaker": "Colleague",
+      "english": "That is undeniable, provided we use it wisely.",
+      "translation": "هذا لا يُنكر، بشرط أن نستخدمها بحكمة."
+    },
+    {
+      "id": "p33-line-5",
+      "speaker": "Colleague",
+      "english": "Many schools now limit phones in class.",
+      "translation": "كثير من المدارس تقيّد الهواتف في الصف الآن."
+    },
+    {
+      "id": "p33-line-6",
+      "speaker": "Colleague",
+      "english": "It is a reasonable step, as long as it is explained to students.",
+      "translation": "خطوة معقولة ما دامت تُشرح للطلاب."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🧑‍💼",
+    "emoji": "📱",
+    "arabicTitle": "التقنية والمجتمع",
+    "topicIndex": 8,
+    "topic": "Leisure & Entertainment",
+    "topicEmoji": "🎮",
+    "topicColor": "#f5a800",
+    "topicBackground": "#fdeccf",
+    "sourceData": "p33|Technology and Society|التقنية والمجتمع|📱|B2|8|Colleague|🧑‍💼|Do you think technology has made us more isolated?=هل تظن أن التقنية جعلتنا أكثر عزلة؟|In some ways, yes; we spend hours online instead of talking face to face.=من بعض الجوانب نعم، نقضي ساعات على الإنترنت بدل التحدث وجهًا لوجه.|On the other hand, it helps families stay in touch.=من جهة أخرى، هي تساعد العائلات على البقاء على تواصل.|That is undeniable, provided we use it wisely.=هذا لا يُنكر، بشرط أن نستخدمها بحكمة.|Many schools now limit phones in class.=كثير من المدارس تقيّد الهواتف في الصف الآن.|It is a reasonable step, as long as it is explained to students.=خطوة معقولة ما دامت تُشرح للطلاب."
+  }
+}

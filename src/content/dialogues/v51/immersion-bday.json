@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-bday",
+  "title": "🎂 حفلة عيد ميلاد مايا",
+  "level": "A1",
+  "order": 1020,
+  "lines": [
+    {
+      "id": "bday-turn-1",
+      "speaker": "Maya",
+      "english": "Welcome to my party! Who are you?",
+      "translation": "أهلًا في حفلتي! من أنت؟"
+    },
+    {
+      "id": "bday-turn-2",
+      "speaker": "Maya",
+      "english": "What do you say on my birthday?",
+      "translation": "ماذا تقول في عيد ميلادي؟"
+    },
+    {
+      "id": "bday-turn-3",
+      "speaker": "Maya",
+      "english": "Do you want some cake?",
+      "translation": "تريد بعض الكعك؟"
+    },
+    {
+      "id": "bday-turn-4",
+      "speaker": "Maya",
+      "english": "When is your birthday?",
+      "translation": "متى عيد ميلادك؟"
+    },
+    {
+      "id": "bday-turn-5",
+      "speaker": "Maya",
+      "english": "Can you sing a song?",
+      "translation": "هل تستطيع الغناء؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Maya",
+      "e": "🎂",
+      "p": 1,
+      "t": "🎂 حفلة عيد ميلاد مايا",
+      "d": "A1 · احتفال · 5 أسئلة",
+      "c": "#e3d6ff",
+      "ms": "شارك في الحفلة",
+      "g": "linear-gradient(#e3d6ff,#fff)",
+      "sc": [
+        "🎂",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Thank you for coming!",
+        "شكرًا لحضورك!"
+      ],
+      "T": [
+        [
+          "Welcome to my party! Who are you?",
+          "أهلًا في حفلتي! من أنت؟",
+          [
+            [
+              "I am your friend Ali.",
+              "أنا صديقك علي."
+            ],
+            [
+              "My name is Huda.",
+              "اسمي هدى."
+            ]
+          ],
+          [
+            [
+              "friend|name|am",
+              "So happy to see you!"
+            ]
+          ]
+        ],
+        [
+          "What do you say on my birthday?",
+          "ماذا تقول في عيد ميلادي؟",
+          [
+            [
+              "Happy birthday!",
+              "عيد ميلاد سعيد!"
+            ],
+            [
+              "Happy birthday, Maya!",
+              "عيد ميلاد سعيد يا مايا!"
+            ]
+          ],
+          [
+            [
+              "happy",
+              "Thank you!"
+            ]
+          ]
+        ],
+        [
+          "Do you want some cake?",
+          "تريد بعض الكعك؟",
+          [
+            [
+              "Yes, please.",
+              "نعم من فضلك."
+            ],
+            [
+              "Just a little.",
+              "قليلًا فقط."
+            ]
+          ],
+          [
+            [
+              "yes|little",
+              "Here you go."
+            ]
+          ]
+        ],
+        [
+          "When is your birthday?",
+          "متى عيد ميلادك؟",
+          [
+            [
+              "It is in May.",
+              "في مايو."
+            ],
+            [
+              "It is in July.",
+              "في يوليو."
+            ]
+          ],
+          [
+            [
+              "may|july|in",
+              "Nice month!"
+            ]
+          ]
+        ],
+        [
+          "Can you sing a song?",
+          "هل تستطيع الغناء؟",
+          [
+            [
+              "Yes, I can sing.",
+              "نعم، أستطيع الغناء."
+            ],
+            [
+              "No, but I can dance.",
+              "لا، لكني أرقص."
+            ]
+          ],
+          [
+            [
+              "sing|dance",
+              "Wonderful!"
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

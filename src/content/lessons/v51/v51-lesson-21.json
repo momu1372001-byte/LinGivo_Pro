@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "id": "v51-lesson-21",
+  "title": "Advanced 2: Education & career",
+  "description": "متقدم 2: التعليم والمسار المهني",
+  "unitId": "v51-advanced",
+  "level": "B1",
+  "order": 21,
+  "steps": [
+    {
+      "id": "v51-lesson-21-vocabulary",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "v51-lesson-21-word-1",
+          "english": "education",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "education"
+          }
+        },
+        {
+          "id": "v51-lesson-21-word-2",
+          "english": "career",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "career"
+          }
+        },
+        {
+          "id": "v51-lesson-21-word-3",
+          "english": "skill",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "skill"
+          }
+        },
+        {
+          "id": "v51-lesson-21-word-4",
+          "english": "experience",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "experience"
+          }
+        },
+        {
+          "id": "v51-lesson-21-word-5",
+          "english": "achieve",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "achieve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-21-sentences",
+      "type": "sentences",
+      "items": [
+        {
+          "id": "v51-lesson-21-sentence-1",
+          "english": "Good education opens many doors in life.",
+          "translation": "التعليم الجيد يفتح أبوابًا كثيرة في الحياة.",
+          "metadata": {}
+        },
+        {
+          "id": "v51-lesson-21-sentence-2",
+          "english": "She wants to build a successful career in medicine.",
+          "translation": "تريد أن تبني مسارًا مهنيًا ناجحًا في الطب.",
+          "metadata": {}
+        },
+        {
+          "id": "v51-lesson-21-sentence-3",
+          "english": "Skills and experience help you achieve your goals.",
+          "translation": "المهارات والخبرة تساعدك على تحقيق أهدافك.",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-21-exercises",
+      "type": "exercises",
+      "items": [
+        {
+          "id": "v51-lesson-21-question-1",
+          "type": "reading",
+          "prompt": "What gave Maya her skills?",
+          "answer": "education",
+          "options": [
+            "education",
+            "luck",
+            "money"
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reading",
+            "rawRow": "Maya studied medicine for six years. Education gave her the skills and experience she needed. Today she is a successful doctor and she helps many people.|درست مايا الطب ست سنوات. أعطاها التعليم المهارات والخبرة التي تحتاجها. اليوم هي طبيبة ناجحة وتساعد كثيرين.|What gave Maya her skills?|education;luck;money|0",
+            "passage": "Maya studied medicine for six years. Education gave her the skills and experience she needed. Today she is a successful doctor and she helps many people.",
+            "passageTranslation": "درست مايا الطب ست سنوات. أعطاها التعليم المهارات والخبرة التي تحتاجها. اليوم هي طبيبة ناجحة وتساعد كثيرين."
+          }
+        },
+        {
+          "id": "v51-lesson-21-question-2",
+          "type": "fill-blank",
+          "prompt": "She has ___ experience in teaching.",
+          "answer": "a lot of",
+          "options": [
+            "a lot of",
+            "a many",
+            "much of"
+          ],
+          "correctIndex": 0,
+          "hint": "a lot of تعني الكثير.",
+          "metadata": {
+            "sourceKind": "fill",
+            "rawRow": "She has ___ experience in teaching.|a lot of;a many;much of|0|a lot of تعني الكثير."
+          }
+        },
+        {
+          "id": "v51-lesson-21-question-3",
+          "type": "multiple-choice",
+          "prompt": "What is your career goal?",
+          "answer": "I want to become a doctor.",
+          "options": [
+            "I want to become a doctor.",
+            "I am fine, thank you.",
+            "I went there yesterday."
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reply",
+            "rawRow": "What is your career goal?|I want to become a doctor.;I am fine, thank you.;I went there yesterday.|0"
+          }
+        },
+        {
+          "id": "v51-lesson-21-question-4",
+          "type": "multiple-choice",
+          "prompt": "If you work hard, you can ___ your goals.",
+          "answer": "achieve",
+          "options": [
+            "achieve",
+            "achieved",
+            "achieving"
+          ],
+          "correctIndex": 0,
+          "hint": "بعد can يأتي الفعل الأساسي.",
+          "metadata": {
+            "sourceKind": "vocabulary",
+            "rawRow": "If you work hard, you can ___ your goals.|achieve;achieved;achieving|0|بعد can يأتي الفعل الأساسي."
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceSection": "NU",
+    "sourceIndex": 7,
+    "sourceData": [
+      "Advanced 2: Education & career",
+      "متقدم 2: التعليم والمسار المهني",
+      [
+        "education|التعليم|🎓|/ˌɛdʒuˈkeɪʃən/",
+        "career|مسار مهني|📈|/kəˈrɪr/",
+        "skill|مهارة|🛠️|/skɪl/",
+        "experience|خبرة|🏅|/ɪkˈspɪriəns/",
+        "achieve|يحقق|🏆|/əˈtʃiːv/"
+      ],
+      [
+        [
+          "Good education opens many doors in life.",
+          "التعليم الجيد يفتح أبوابًا كثيرة في الحياة."
+        ],
+        [
+          "She wants to build a successful career in medicine.",
+          "تريد أن تبني مسارًا مهنيًا ناجحًا في الطب."
+        ],
+        [
+          "Skills and experience help you achieve your goals.",
+          "المهارات والخبرة تساعدك على تحقيق أهدافك."
+        ]
+      ]
+    ],
+    "sourceExerciseRows": [
+      "Maya studied medicine for six years. Education gave her the skills and experience she needed. Today she is a successful doctor and she helps many people.|درست مايا الطب ست سنوات. أعطاها التعليم المهارات والخبرة التي تحتاجها. اليوم هي طبيبة ناجحة وتساعد كثيرين.|What gave Maya her skills?|education;luck;money|0",
+      "She has ___ experience in teaching.|a lot of;a many;much of|0|a lot of تعني الكثير.",
+      "What is your career goal?|I want to become a doctor.;I am fine, thank you.;I went there yesterday.|0",
+      "If you work hard, you can ___ your goals.|achieve;achieved;achieving|0|بعد can يأتي الفعل الأساسي."
+    ]
+  }
+}

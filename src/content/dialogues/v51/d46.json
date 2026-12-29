@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d46",
+  "title": "Planning Tomorrow",
+  "level": "B1",
+  "order": 46,
+  "lines": [
+    {
+      "id": "d46-line-1",
+      "speaker": "Partner",
+      "english": "What is on your schedule for tomorrow?",
+      "translation": "ما جدولك ليوم غد؟"
+    },
+    {
+      "id": "d46-line-2",
+      "speaker": "Partner",
+      "english": "I have a dentist appointment in the morning.",
+      "translation": "لدي موعد مع طبيب الأسنان صباحًا."
+    },
+    {
+      "id": "d46-line-3",
+      "speaker": "Partner",
+      "english": "Is that all?",
+      "translation": "هل هذا كل شيء؟"
+    },
+    {
+      "id": "d46-line-4",
+      "speaker": "Partner",
+      "english": "No, I also need to pick up my parcel and buy groceries.",
+      "translation": "لا، عليّ أيضًا استلام طردي وشراء البقالة."
+    },
+    {
+      "id": "d46-line-5",
+      "speaker": "Partner",
+      "english": "Would you like me to cook dinner?",
+      "translation": "هل تريدني أن أطبخ العشاء؟"
+    },
+    {
+      "id": "d46-line-6",
+      "speaker": "Partner",
+      "english": "That would be great, because I will be tired after running errands.",
+      "translation": "سيكون رائعًا لأنني سأكون متعبًا بعد قضاء المشاوير."
+    },
+    {
+      "id": "d46-line-7",
+      "speaker": "Partner",
+      "english": "Then I will prepare something light.",
+      "translation": "إذن سأحضّر شيئًا خفيفًا."
+    },
+    {
+      "id": "d46-line-8",
+      "speaker": "Partner",
+      "english": "Thanks. I really appreciate your help.",
+      "translation": "شكرًا. أقدّر مساعدتك حقًا."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-daily",
+    "speakerEmoji": "🙂",
+    "emoji": "📝",
+    "topicIndex": 10,
+    "topic": "My Day",
+    "topicEmoji": "📅",
+    "topicColor": "#8a55d9",
+    "topicBackground": "#e6dcf8",
+    "sourceData": "d46|Planning Tomorrow|📝|B1|Partner|🙂|What is on your schedule for tomorrow?=ما جدولك ليوم غد؟|I have a dentist appointment in the morning.=لدي موعد مع طبيب الأسنان صباحًا.|Is that all?=هل هذا كل شيء؟|No, I also need to pick up my parcel and buy groceries.=لا، عليّ أيضًا استلام طردي وشراء البقالة.|Would you like me to cook dinner?=هل تريدني أن أطبخ العشاء؟|That would be great, because I will be tired after running errands.=سيكون رائعًا لأنني سأكون متعبًا بعد قضاء المشاوير.|Then I will prepare something light.=إذن سأحضّر شيئًا خفيفًا.|Thanks. I really appreciate your help.=شكرًا. أقدّر مساعدتك حقًا."
+  }
+}

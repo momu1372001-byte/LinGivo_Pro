@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "type": "unit",
+  "id": "v51-basic",
+  "title": "Basic lessons",
+  "level": "A1",
+  "order": 1,
+  "lessons": [
+    "v51-lesson-01",
+    "v51-lesson-02",
+    "v51-lesson-03",
+    "v51-lesson-04",
+    "v51-lesson-05",
+    "v51-lesson-06",
+    "v51-lesson-07",
+    "v51-lesson-08",
+    "v51-lesson-09",
+    "v51-lesson-10",
+    "v51-lesson-11",
+    "v51-lesson-12",
+    "v51-lesson-13"
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "grouping": "derived from source lesson title prefixes"
+  }
+}

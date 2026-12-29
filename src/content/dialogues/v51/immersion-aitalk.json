@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-aitalk",
+  "title": "🤖 حوار حول الذكاء الاصطناعي",
+  "level": "B2",
+  "order": 1041,
+  "lines": [
+    {
+      "id": "aitalk-turn-1",
+      "speaker": "Dr. Iris",
+      "english": "How has AI affected your daily life?",
+      "translation": "كيف أثر الذكاء الاصطناعي على يومك؟"
+    },
+    {
+      "id": "aitalk-turn-2",
+      "speaker": "Dr. Iris",
+      "english": "Which jobs might change the most?",
+      "translation": "أي الوظائف ستتغير أكثر؟"
+    },
+    {
+      "id": "aitalk-turn-3",
+      "speaker": "Dr. Iris",
+      "english": "Should it be strictly regulated?",
+      "translation": "هل يجب تقنينه بصرامة؟"
+    },
+    {
+      "id": "aitalk-turn-4",
+      "speaker": "Dr. Iris",
+      "english": "Can a machine truly be creative?",
+      "translation": "هل تبدع الآلة حقًا؟"
+    },
+    {
+      "id": "aitalk-turn-5",
+      "speaker": "Dr. Iris",
+      "english": "What skills should students develop?",
+      "translation": "ما المهارات التي يحتاجها الطلاب؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Dr. Iris",
+      "e": "🤖",
+      "p": 1,
+      "t": "🤖 حوار حول الذكاء الاصطناعي",
+      "d": "B2 · تقنية · 5 أسئلة",
+      "c": "#e3d6ff",
+      "ms": "ناقش مستقبل التقنية",
+      "g": "linear-gradient(#e3d6ff,#fff)",
+      "sc": [
+        "🤖",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "A thought-provoking discussion!",
+        "نقاش مثير للتفكير!"
+      ],
+      "T": [
+        [
+          "How has AI affected your daily life?",
+          "كيف أثر الذكاء الاصطناعي على يومك؟",
+          [
+            [
+              "It saves me a great deal of time.",
+              "يوفر لي وقتًا كبيرًا."
+            ],
+            [
+              "I have become somewhat dependent on it.",
+              "صرت معتمدًا عليه نوعًا ما."
+            ]
+          ],
+          [
+            [
+              "time|depend",
+              "Many would agree."
+            ]
+          ]
+        ],
+        [
+          "Which jobs might change the most?",
+          "أي الوظائف ستتغير أكثر؟",
+          [
+            [
+              "Repetitive tasks are likely to be automated.",
+              "المهام المتكررة ستؤتمت."
+            ],
+            [
+              "Even creative fields will be affected.",
+              "حتى المجالات الإبداعية."
+            ]
+          ],
+          [
+            [
+              "repetitive|creative",
+              "Quite possibly."
+            ]
+          ]
+        ],
+        [
+          "Should it be strictly regulated?",
+          "هل يجب تقنينه بصرامة؟",
+          [
+            [
+              "Regulation is essential to protect privacy.",
+              "التنظيم ضروري لحماية الخصوصية."
+            ],
+            [
+              "Too many rules could slow innovation.",
+              "كثرة القوانين تبطئ الابتكار."
+            ]
+          ],
+          [
+            [
+              "regulat|rule|innovat",
+              "A key tension."
+            ]
+          ]
+        ],
+        [
+          "Can a machine truly be creative?",
+          "هل تبدع الآلة حقًا؟",
+          [
+            [
+              "It merely recombines existing ideas.",
+              "إنها تعيد تركيب أفكار موجودة."
+            ],
+            [
+              "It depends on how we define creativity.",
+              "يعتمد على تعريف الإبداع."
+            ]
+          ],
+          [
+            [
+              "idea|depend|defin",
+              "Interesting view."
+            ]
+          ]
+        ],
+        [
+          "What skills should students develop?",
+          "ما المهارات التي يحتاجها الطلاب؟",
+          [
+            [
+              "Critical thinking matters more than ever.",
+              "التفكير النقدي أهم من أي وقت."
+            ],
+            [
+              "They should learn to adapt quickly.",
+              "أن يتعلموا التكيف سريعًا."
+            ]
+          ],
+          [
+            [
+              "critical|adapt",
+              "Well said."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

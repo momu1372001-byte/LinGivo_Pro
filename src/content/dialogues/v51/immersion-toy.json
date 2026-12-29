@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-toy",
+  "title": "🧸 متجر الألعاب مع لوسي",
+  "level": "A1",
+  "order": 1007,
+  "lines": [
+    {
+      "id": "toy-turn-1",
+      "speaker": "Lucy",
+      "english": "Hi! Welcome. Who is the gift for?",
+      "translation": "أهلًا! لمن الهدية؟"
+    },
+    {
+      "id": "toy-turn-2",
+      "speaker": "Lucy",
+      "english": "Do you want a ball or a doll?",
+      "translation": "هل تريد كرة أم دمية؟"
+    },
+    {
+      "id": "toy-turn-3",
+      "speaker": "Lucy",
+      "english": "What color do you like?",
+      "translation": "ما اللون الذي تحبه؟"
+    },
+    {
+      "id": "toy-turn-4",
+      "speaker": "Lucy",
+      "english": "It is five dollars. Is that OK?",
+      "translation": "ثمنها خمسة دولارات. هل يناسبك؟"
+    },
+    {
+      "id": "toy-turn-5",
+      "speaker": "Lucy",
+      "english": "Do you want a gift bag?",
+      "translation": "هل تريد كيس هدايا؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Lucy",
+      "e": "🧸",
+      "p": 1,
+      "t": "🧸 متجر الألعاب مع لوسي",
+      "d": "A1 · تسوق · 5 أسئلة",
+      "c": "#ffe3f1",
+      "ms": "اشترِ هدية لصديقك",
+      "g": "linear-gradient(#ffe3f1,#fff)",
+      "sc": [
+        "🧸",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Your gift is ready. Bye!",
+        "هديتك جاهزة. وداعًا!"
+      ],
+      "T": [
+        [
+          "Hi! Welcome. Who is the gift for?",
+          "أهلًا! لمن الهدية؟",
+          [
+            [
+              "It is for my friend.",
+              "إنها لصديقي."
+            ],
+            [
+              "It is for my sister.",
+              "إنها لأختي."
+            ]
+          ],
+          [
+            [
+              "friend|sister|brother",
+              "How kind!"
+            ]
+          ]
+        ],
+        [
+          "Do you want a ball or a doll?",
+          "هل تريد كرة أم دمية؟",
+          [
+            [
+              "I want a ball.",
+              "أريد كرة."
+            ],
+            [
+              "A doll, please.",
+              "دمية من فضلك."
+            ]
+          ],
+          [
+            [
+              "ball|doll",
+              "Good idea!"
+            ]
+          ]
+        ],
+        [
+          "What color do you like?",
+          "ما اللون الذي تحبه؟",
+          [
+            [
+              "I like red.",
+              "أحب الأحمر."
+            ],
+            [
+              "Blue, please.",
+              "أزرق من فضلك."
+            ]
+          ],
+          [
+            [
+              "red|blue|green",
+              "Nice color!"
+            ]
+          ]
+        ],
+        [
+          "It is five dollars. Is that OK?",
+          "ثمنها خمسة دولارات. هل يناسبك؟",
+          [
+            [
+              "Yes, that is OK.",
+              "نعم، يناسبني."
+            ],
+            [
+              "Here is the money.",
+              "تفضل النقود."
+            ]
+          ],
+          [
+            [
+              "yes|ok|money",
+              "Thank you!"
+            ]
+          ]
+        ],
+        [
+          "Do you want a gift bag?",
+          "هل تريد كيس هدايا؟",
+          [
+            [
+              "Yes, please.",
+              "نعم من فضلك."
+            ],
+            [
+              "No, thank you.",
+              "لا، شكرًا."
+            ]
+          ],
+          [
+            [
+              "yes|no",
+              "Sure!"
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

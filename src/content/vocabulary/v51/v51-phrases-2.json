@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "type": "vocabulary-pack",
+  "id": "v51-phrases-2",
+  "title": "عبارات: 🍽️ المطعم",
+  "level": "A1",
+  "order": 4,
+  "words": [
+    {
+      "id": "v51-phrases-2-1",
+      "english": "A table for two, please.",
+      "translation": "طاولة لشخصين من فضلك."
+    },
+    {
+      "id": "v51-phrases-2-2",
+      "english": "Can I see the menu?",
+      "translation": "هل يمكنني رؤية القائمة؟"
+    },
+    {
+      "id": "v51-phrases-2-3",
+      "english": "The bill, please.",
+      "translation": "الحساب من فضلك."
+    },
+    {
+      "id": "v51-phrases-2-4",
+      "english": "It is delicious!",
+      "translation": "إنه لذيذ!"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "kind": "phrases",
+    "category": "🍽️ المطعم",
+    "sourceData": [
+      [
+        "A table for two, please.",
+        "طاولة لشخصين من فضلك."
+      ],
+      [
+        "Can I see the menu?",
+        "هل يمكنني رؤية القائمة؟"
+      ],
+      [
+        "The bill, please.",
+        "الحساب من فضلك."
+      ],
+      [
+        "It is delicious!",
+        "إنه لذيذ!"
+      ]
+    ]
+  }
+}

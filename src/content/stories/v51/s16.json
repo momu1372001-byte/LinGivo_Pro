@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s16",
+  "title": "A Day at School",
+  "level": "A2",
+  "order": 16,
+  "premium": false,
+  "pages": [
+    {
+      "id": "s16-page-1",
+      "text": "My school starts at eight in the morning.",
+      "translation": "تبدأ مدرستي في الثامنة صباحًا."
+    },
+    {
+      "id": "s16-page-2",
+      "text": "First, we have an English lesson.",
+      "translation": "أولًا، لدينا درس اللغة الإنجليزية."
+    },
+    {
+      "id": "s16-page-3",
+      "text": "Our teacher is kind and she explains every word.",
+      "translation": "معلمتنا لطيفة وتشرح كل كلمة."
+    },
+    {
+      "id": "s16-page-4",
+      "text": "At ten, we eat lunch in the garden.",
+      "translation": "في العاشرة، نتناول الغداء في الحديقة."
+    },
+    {
+      "id": "s16-page-5",
+      "text": "After lunch, I play football with my friends.",
+      "translation": "بعد الغداء، ألعب كرة القدم مع أصدقائي."
+    },
+    {
+      "id": "s16-page-6",
+      "text": "I go home at three and do my homework.",
+      "translation": "أعود إلى البيت في الثالثة وأحل واجبي."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "🎒",
+    "category": "School",
+    "color": "#d6e4ff",
+    "sourceData": {
+      "id": "s16",
+      "t": "A Day at School",
+      "l": "A2",
+      "g": "School",
+      "e": "🎒",
+      "c": "#d6e4ff",
+      "p": [
+        [
+          "My school starts at eight in the morning.",
+          "تبدأ مدرستي في الثامنة صباحًا."
+        ],
+        [
+          "First, we have an English lesson.",
+          "أولًا، لدينا درس اللغة الإنجليزية."
+        ],
+        [
+          "Our teacher is kind and she explains every word.",
+          "معلمتنا لطيفة وتشرح كل كلمة."
+        ],
+        [
+          "At ten, we eat lunch in the garden.",
+          "في العاشرة، نتناول الغداء في الحديقة."
+        ],
+        [
+          "After lunch, I play football with my friends.",
+          "بعد الغداء، ألعب كرة القدم مع أصدقائي."
+        ],
+        [
+          "I go home at three and do my homework.",
+          "أعود إلى البيت في الثالثة وأحل واجبي."
+        ]
+      ]
+    }
+  }
+}

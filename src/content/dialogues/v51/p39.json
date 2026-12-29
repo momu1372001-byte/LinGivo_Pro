@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p39",
+  "title": "Analyzing an Argument",
+  "level": "C1",
+  "order": 89,
+  "lines": [
+    {
+      "id": "p39-line-1",
+      "speaker": "Professor",
+      "english": "What is the main weakness in the author's argument?",
+      "translation": "ما نقطة الضعف الرئيسية في حجة المؤلفة؟"
+    },
+    {
+      "id": "p39-line-2",
+      "speaker": "Professor",
+      "english": "She relies heavily on anecdotes rather than solid evidence.",
+      "translation": "تعتمد كثيرًا على الحكايات بدل الأدلة القوية."
+    },
+    {
+      "id": "p39-line-3",
+      "speaker": "Professor",
+      "english": "Could her conclusions still be valid?",
+      "translation": "هل يمكن أن تظل استنتاجاتها صحيحة؟"
+    },
+    {
+      "id": "p39-line-4",
+      "speaker": "Professor",
+      "english": "Possibly, but the reasoning would need stronger support to be convincing.",
+      "translation": "ربما، لكن المنطق يحتاج دعمًا أقوى ليكون مقنعًا."
+    },
+    {
+      "id": "p39-line-5",
+      "speaker": "Professor",
+      "english": "How would you strengthen it?",
+      "translation": "كيف ستقوّيها؟"
+    },
+    {
+      "id": "p39-line-6",
+      "speaker": "Professor",
+      "english": "By including comparative data and addressing potential counterarguments.",
+      "translation": "بإضافة بيانات مقارنة ومعالجة الحجج المضادة المحتملة."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🧑‍🏫",
+    "emoji": "🔍",
+    "arabicTitle": "تحليل حجة",
+    "topicIndex": 8,
+    "topic": "Leisure & Entertainment",
+    "topicEmoji": "🎮",
+    "topicColor": "#f5a800",
+    "topicBackground": "#fdeccf",
+    "sourceData": "p39|Analyzing an Argument|تحليل حجة|🔍|C1|8|Professor|🧑‍🏫|What is the main weakness in the author's argument?=ما نقطة الضعف الرئيسية في حجة المؤلفة؟|She relies heavily on anecdotes rather than solid evidence.=تعتمد كثيرًا على الحكايات بدل الأدلة القوية.|Could her conclusions still be valid?=هل يمكن أن تظل استنتاجاتها صحيحة؟|Possibly, but the reasoning would need stronger support to be convincing.=ربما، لكن المنطق يحتاج دعمًا أقوى ليكون مقنعًا.|How would you strengthen it?=كيف ستقوّيها؟|By including comparative data and addressing potential counterarguments.=بإضافة بيانات مقارنة ومعالجة الحجج المضادة المحتملة."
+  }
+}

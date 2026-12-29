@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d39",
+  "title": "My Day at Work",
+  "level": "A2",
+  "order": 39,
+  "lines": [
+    {
+      "id": "d39-line-1",
+      "speaker": "Friend",
+      "english": "How was your day today?",
+      "translation": "كيف كان يومك اليوم؟"
+    },
+    {
+      "id": "d39-line-2",
+      "speaker": "Friend",
+      "english": "It was busy, but good.",
+      "translation": "كان مزدحمًا لكنه جيد."
+    },
+    {
+      "id": "d39-line-3",
+      "speaker": "Friend",
+      "english": "What did you do in the morning?",
+      "translation": "ماذا فعلت في الصباح؟"
+    },
+    {
+      "id": "d39-line-4",
+      "speaker": "Friend",
+      "english": "I had a meeting and answered emails.",
+      "translation": "حضرت اجتماعًا وأجبت عن الرسائل."
+    },
+    {
+      "id": "d39-line-5",
+      "speaker": "Friend",
+      "english": "Did you have lunch with your team?",
+      "translation": "هل تناولت الغداء مع فريقك؟"
+    },
+    {
+      "id": "d39-line-6",
+      "speaker": "Friend",
+      "english": "Yes, we ate at a small restaurant.",
+      "translation": "نعم، أكلنا في مطعم صغير."
+    },
+    {
+      "id": "d39-line-7",
+      "speaker": "Friend",
+      "english": "When did you finish work?",
+      "translation": "متى انتهيت من العمل؟"
+    },
+    {
+      "id": "d39-line-8",
+      "speaker": "Friend",
+      "english": "I finished at five and went home.",
+      "translation": "انتهيت في الخامسة وعدت إلى البيت."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-daily",
+    "speakerEmoji": "🧑",
+    "emoji": "💼",
+    "topicIndex": 10,
+    "topic": "My Day",
+    "topicEmoji": "📅",
+    "topicColor": "#8a55d9",
+    "topicBackground": "#e6dcf8",
+    "sourceData": "d39|My Day at Work|💼|A2|Friend|🧑|How was your day today?=كيف كان يومك اليوم؟|It was busy, but good.=كان مزدحمًا لكنه جيد.|What did you do in the morning?=ماذا فعلت في الصباح؟|I had a meeting and answered emails.=حضرت اجتماعًا وأجبت عن الرسائل.|Did you have lunch with your team?=هل تناولت الغداء مع فريقك؟|Yes, we ate at a small restaurant.=نعم، أكلنا في مطعم صغير.|When did you finish work?=متى انتهيت من العمل؟|I finished at five and went home.=انتهيت في الخامسة وعدت إلى البيت."
+  }
+}

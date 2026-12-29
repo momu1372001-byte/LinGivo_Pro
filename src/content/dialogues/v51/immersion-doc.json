@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-doc",
+  "title": "🩺 زيارة العيادة مع الدكتور آدم",
+  "level": "A2",
+  "order": 1010,
+  "lines": [
+    {
+      "id": "doc-turn-1",
+      "speaker": "Dr. Adam",
+      "english": "Hello. What seems to be the problem?",
+      "translation": "مرحبًا. ما المشكلة؟"
+    },
+    {
+      "id": "doc-turn-2",
+      "speaker": "Dr. Adam",
+      "english": "When did it start?",
+      "translation": "متى بدأ ذلك؟"
+    },
+    {
+      "id": "doc-turn-3",
+      "speaker": "Dr. Adam",
+      "english": "Do you have a fever?",
+      "translation": "هل لديك حمى؟"
+    },
+    {
+      "id": "doc-turn-4",
+      "speaker": "Dr. Adam",
+      "english": "How do you sleep these days?",
+      "translation": "كيف نومك هذه الأيام؟"
+    },
+    {
+      "id": "doc-turn-5",
+      "speaker": "Dr. Adam",
+      "english": "Please drink water and rest. Do you have any questions?",
+      "translation": "اشرب الماء وارتح. هل لديك أسئلة؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Dr. Adam",
+      "e": "🩺",
+      "p": 1,
+      "t": "🩺 زيارة العيادة مع الدكتور آدم",
+      "d": "A2 · صحة · 5 أسئلة",
+      "c": "#e3d6ff",
+      "ms": "اشرح حالتك واحصل على النصيحة",
+      "g": "linear-gradient(#e3d6ff,#fff)",
+      "sc": [
+        "🩺",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Get well soon!",
+        "أتمنى لك الشفاء العاجل!"
+      ],
+      "T": [
+        [
+          "Hello. What seems to be the problem?",
+          "مرحبًا. ما المشكلة؟",
+          [
+            [
+              "I have a headache.",
+              "لدي صداع."
+            ],
+            [
+              "My throat hurts.",
+              "حلقي يؤلمني."
+            ]
+          ],
+          [
+            [
+              "headache|throat|hurt",
+              "I understand."
+            ]
+          ]
+        ],
+        [
+          "When did it start?",
+          "متى بدأ ذلك؟",
+          [
+            [
+              "It started yesterday.",
+              "بدأ أمس."
+            ],
+            [
+              "Two days ago.",
+              "منذ يومين."
+            ]
+          ],
+          [
+            [
+              "yesterday|ago",
+              "Thank you."
+            ]
+          ]
+        ],
+        [
+          "Do you have a fever?",
+          "هل لديك حمى؟",
+          [
+            [
+              "Yes, a little.",
+              "نعم، قليلًا."
+            ],
+            [
+              "No, I do not.",
+              "لا."
+            ]
+          ],
+          [
+            [
+              "yes|no",
+              "Let me check."
+            ]
+          ]
+        ],
+        [
+          "How do you sleep these days?",
+          "كيف نومك هذه الأيام؟",
+          [
+            [
+              "I do not sleep well.",
+              "لا أنام جيدًا."
+            ],
+            [
+              "I sleep eight hours.",
+              "أنام ثماني ساعات."
+            ]
+          ],
+          [
+            [
+              "sleep",
+              "Rest is important."
+            ]
+          ]
+        ],
+        [
+          "Please drink water and rest. Do you have any questions?",
+          "اشرب الماء وارتح. هل لديك أسئلة؟",
+          [
+            [
+              "Should I take medicine?",
+              "هل آخذ دواء؟"
+            ],
+            [
+              "Can I go to work?",
+              "هل أذهب للعمل؟"
+            ]
+          ],
+          [
+            [
+              "medicine|work",
+              "Rest today, and call me if it gets worse."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

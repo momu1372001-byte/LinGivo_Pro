@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p05",
+  "title": "Numbers and Phone",
+  "level": "A1",
+  "order": 55,
+  "lines": [
+    {
+      "id": "p05-line-1",
+      "speaker": "Friend",
+      "english": "What is your phone number?",
+      "translation": "ما رقم هاتفك؟"
+    },
+    {
+      "id": "p05-line-2",
+      "speaker": "Friend",
+      "english": "It is zero one two, three four five.",
+      "translation": "إنه صفر واحد اثنان، ثلاثة أربعة خمسة."
+    },
+    {
+      "id": "p05-line-3",
+      "speaker": "Friend",
+      "english": "Can you say it again, please?",
+      "translation": "هل يمكنك إعادته من فضلك؟"
+    },
+    {
+      "id": "p05-line-4",
+      "speaker": "Friend",
+      "english": "Zero one two, three four five.",
+      "translation": "صفر واحد اثنان، ثلاثة أربعة خمسة."
+    },
+    {
+      "id": "p05-line-5",
+      "speaker": "Friend",
+      "english": "How many brothers do you have?",
+      "translation": "كم أخًا لديك؟"
+    },
+    {
+      "id": "p05-line-6",
+      "speaker": "Friend",
+      "english": "I have three brothers.",
+      "translation": "لدي ثلاثة إخوة."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🙂",
+    "emoji": "🔢",
+    "arabicTitle": "الأرقام والهاتف",
+    "topicIndex": 9,
+    "topic": "Phone Calls",
+    "topicEmoji": "☎️",
+    "topicColor": "#00d68f",
+    "topicBackground": "#cdf7e9",
+    "sourceData": "p05|Numbers and Phone|الأرقام والهاتف|🔢|A1|9|Friend|🙂|What is your phone number?=ما رقم هاتفك؟|It is zero one two, three four five.=إنه صفر واحد اثنان، ثلاثة أربعة خمسة.|Can you say it again, please?=هل يمكنك إعادته من فضلك؟|Zero one two, three four five.=صفر واحد اثنان، ثلاثة أربعة خمسة.|How many brothers do you have?=كم أخًا لديك؟|I have three brothers.=لدي ثلاثة إخوة."
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p13",
+  "title": "Weather and Seasons",
+  "level": "A2",
+  "order": 63,
+  "lines": [
+    {
+      "id": "p13-line-1",
+      "speaker": "Neighbor",
+      "english": "What is the weather like today?",
+      "translation": "كيف الطقس اليوم؟"
+    },
+    {
+      "id": "p13-line-2",
+      "speaker": "Neighbor",
+      "english": "It is cloudy and a little cold.",
+      "translation": "الجو غائم وبارد قليلًا."
+    },
+    {
+      "id": "p13-line-3",
+      "speaker": "Neighbor",
+      "english": "Is it going to rain?",
+      "translation": "هل ستمطر؟"
+    },
+    {
+      "id": "p13-line-4",
+      "speaker": "Neighbor",
+      "english": "Yes, I think it will rain this afternoon.",
+      "translation": "نعم، أظن أنها ستمطر بعد الظهر."
+    },
+    {
+      "id": "p13-line-5",
+      "speaker": "Neighbor",
+      "english": "Which season do you like best?",
+      "translation": "أي فصل تحب أكثر؟"
+    },
+    {
+      "id": "p13-line-6",
+      "speaker": "Neighbor",
+      "english": "I like spring because it is warm and green.",
+      "translation": "أحب الربيع لأنه دافئ وأخضر."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🧑",
+    "emoji": "⛅",
+    "arabicTitle": "الطقس والفصول",
+    "topicIndex": 0,
+    "topic": "Everyday Interactions",
+    "topicEmoji": "😄",
+    "topicColor": "#00d68f",
+    "topicBackground": "#cdf7e9",
+    "sourceData": "p13|Weather and Seasons|الطقس والفصول|⛅|A2|0|Neighbor|🧑|What is the weather like today?=كيف الطقس اليوم؟|It is cloudy and a little cold.=الجو غائم وبارد قليلًا.|Is it going to rain?=هل ستمطر؟|Yes, I think it will rain this afternoon.=نعم، أظن أنها ستمطر بعد الظهر.|Which season do you like best?=أي فصل تحب أكثر؟|I like spring because it is warm and green.=أحب الربيع لأنه دافئ وأخضر."
+  }
+}

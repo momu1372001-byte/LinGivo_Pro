@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s11",
+  "title": "The Long Trip",
+  "level": "B1",
+  "order": 11,
+  "premium": false,
+  "pages": [
+    {
+      "id": "s11-page-1",
+      "text": "Last summer, my family took a long trip.",
+      "translation": "في الصيف الماضي، قامت عائلتي برحلة طويلة."
+    },
+    {
+      "id": "s11-page-2",
+      "text": "We went to the airport very early in the morning.",
+      "translation": "ذهبنا إلى المطار مبكرًا جدًا في الصباح."
+    },
+    {
+      "id": "s11-page-3",
+      "text": "The flight was long, but everyone was happy.",
+      "translation": "كانت الرحلة طويلة، لكن الجميع كان سعيدًا."
+    },
+    {
+      "id": "s11-page-4",
+      "text": "Our hotel was near the beach, and the weather was hot.",
+      "translation": "كان فندقنا قرب الشاطئ، وكان الطقس حارًا."
+    },
+    {
+      "id": "s11-page-5",
+      "text": "Every evening we walked and ate fresh fish.",
+      "translation": "كل مساء كنا نتمشى ونأكل السمك الطازج."
+    },
+    {
+      "id": "s11-page-6",
+      "text": "It was the best holiday of my life.",
+      "translation": "كانت أفضل عطلة في حياتي."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "✈️",
+    "color": "#fff0c9",
+    "sourceData": {
+      "id": "s11",
+      "t": "The Long Trip",
+      "l": "B1",
+      "e": "✈️",
+      "c": "#fff0c9",
+      "p": [
+        [
+          "Last summer, my family took a long trip.",
+          "في الصيف الماضي، قامت عائلتي برحلة طويلة."
+        ],
+        [
+          "We went to the airport very early in the morning.",
+          "ذهبنا إلى المطار مبكرًا جدًا في الصباح."
+        ],
+        [
+          "The flight was long, but everyone was happy.",
+          "كانت الرحلة طويلة، لكن الجميع كان سعيدًا."
+        ],
+        [
+          "Our hotel was near the beach, and the weather was hot.",
+          "كان فندقنا قرب الشاطئ، وكان الطقس حارًا."
+        ],
+        [
+          "Every evening we walked and ate fresh fish.",
+          "كل مساء كنا نتمشى ونأكل السمك الطازج."
+        ],
+        [
+          "It was the best holiday of my life.",
+          "كانت أفضل عطلة في حياتي."
+        ]
+      ]
+    }
+  }
+}

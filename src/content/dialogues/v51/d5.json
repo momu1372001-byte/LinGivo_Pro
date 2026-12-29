@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d5",
+  "title": "At the doctor",
+  "level": "A1",
+  "order": 5,
+  "lines": [
+    {
+      "id": "d5-line-1",
+      "speaker": "Dr. Sara",
+      "english": "Hello. What is the problem?",
+      "translation": "مرحبًا. ما المشكلة؟"
+    },
+    {
+      "id": "d5-line-2",
+      "speaker": "Dr. Sara",
+      "english": "I have a headache and I feel tired.",
+      "translation": "عندي صداع وأشعر بالتعب."
+    },
+    {
+      "id": "d5-line-3",
+      "speaker": "Dr. Sara",
+      "english": "Since when do you feel like this?",
+      "translation": "منذ متى تشعر بهذا؟"
+    },
+    {
+      "id": "d5-line-4",
+      "speaker": "Dr. Sara",
+      "english": "Since yesterday morning.",
+      "translation": "منذ صباح أمس."
+    },
+    {
+      "id": "d5-line-5",
+      "speaker": "Dr. Sara",
+      "english": "Drink water and rest today.",
+      "translation": "اشرب الماء وارتح اليوم."
+    },
+    {
+      "id": "d5-line-6",
+      "speaker": "Dr. Sara",
+      "english": "Thank you, doctor. I feel better now.",
+      "translation": "شكرًا يا دكتور. أشعر بتحسن الآن."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "IMM",
+    "speakerEmoji": "👩‍⚕️",
+    "emoji": "🩺",
+    "topicIndex": 6,
+    "topic": "Health & Sickness",
+    "topicEmoji": "❤️",
+    "topicColor": "#8a55d9",
+    "topicBackground": "#e6dcf8",
+    "sourceData": {
+      "id": "d5",
+      "t": "At the doctor",
+      "e": "🩺",
+      "d": [
+        [
+          "Hello. What is the problem?",
+          "مرحبًا. ما المشكلة؟"
+        ],
+        [
+          "I have a headache and I feel tired.",
+          "عندي صداع وأشعر بالتعب."
+        ],
+        [
+          "Since when do you feel like this?",
+          "منذ متى تشعر بهذا؟"
+        ],
+        [
+          "Since yesterday morning.",
+          "منذ صباح أمس."
+        ],
+        [
+          "Drink water and rest today.",
+          "اشرب الماء وارتح اليوم."
+        ],
+        [
+          "Thank you, doctor. I feel better now.",
+          "شكرًا يا دكتور. أشعر بتحسن الآن."
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p21",
+  "title": "Giving Your Opinion",
+  "level": "B1",
+  "order": 71,
+  "lines": [
+    {
+      "id": "p21-line-1",
+      "speaker": "Friend",
+      "english": "What do you think about online learning?",
+      "translation": "ما رأيك في التعلم عبر الإنترنت؟"
+    },
+    {
+      "id": "p21-line-2",
+      "speaker": "Friend",
+      "english": "In my opinion, it is very convenient, but it needs discipline.",
+      "translation": "في رأيي إنه مريح جدًا لكنه يحتاج إلى انضباط."
+    },
+    {
+      "id": "p21-line-3",
+      "speaker": "Friend",
+      "english": "I agree, although I miss the classroom atmosphere.",
+      "translation": "أوافقك، رغم أنني أفتقد أجواء الفصل."
+    },
+    {
+      "id": "p21-line-4",
+      "speaker": "Friend",
+      "english": "That is true. Maybe a mix of both is the best solution.",
+      "translation": "هذا صحيح. ربما المزج بينهما هو الحل الأفضل."
+    },
+    {
+      "id": "p21-line-5",
+      "speaker": "Friend",
+      "english": "Do you think teachers will become less important?",
+      "translation": "هل تظن أن المعلمين سيصبحون أقل أهمية؟"
+    },
+    {
+      "id": "p21-line-6",
+      "speaker": "Friend",
+      "english": "Not at all. Students still need guidance and motivation.",
+      "translation": "إطلاقًا. الطلاب ما زالوا بحاجة إلى التوجيه والتحفيز."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🙂",
+    "emoji": "💭",
+    "arabicTitle": "إبداء الرأي",
+    "topicIndex": 8,
+    "topic": "Leisure & Entertainment",
+    "topicEmoji": "🎮",
+    "topicColor": "#f5a800",
+    "topicBackground": "#fdeccf",
+    "sourceData": "p21|Giving Your Opinion|إبداء الرأي|💭|B1|8|Friend|🙂|What do you think about online learning?=ما رأيك في التعلم عبر الإنترنت؟|In my opinion, it is very convenient, but it needs discipline.=في رأيي إنه مريح جدًا لكنه يحتاج إلى انضباط.|I agree, although I miss the classroom atmosphere.=أوافقك، رغم أنني أفتقد أجواء الفصل.|That is true. Maybe a mix of both is the best solution.=هذا صحيح. ربما المزج بينهما هو الحل الأفضل.|Do you think teachers will become less important?=هل تظن أن المعلمين سيصبحون أقل أهمية؟|Not at all. Students still need guidance and motivation.=إطلاقًا. الطلاب ما زالوا بحاجة إلى التوجيه والتحفيز."
+  }
+}

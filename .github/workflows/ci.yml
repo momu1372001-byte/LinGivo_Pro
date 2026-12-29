@@ -1,0 +1,104 @@
+name: Lingivo CI
+
+on:
+  pull_request:
+    branches:
+      - main
+      - phase-2/architecture-foundation
+      - phase-3/dynamic-json-content
+      - phase-4/v51-content-extraction
+      - phase-5/lesson-exercise-engine
+      - phase-6/feature-reconstruction
+      - phase-7/cross-platform-audio
+      - phase-8/authentication-supabase
+      - phase-9/ai-integration
+      - phase-10/performance-security-compatibility
+      - phase-11/quality-assurance-comparison
+  push:
+    branches:
+      - main
+      - "phase-2/**"
+      - "phase-3/**"
+      - "phase-4/**"
+      - "phase-5/**"
+      - "phase-6/**"
+      - "phase-7/**"
+      - "phase-8/**"
+      - "phase-9/**"
+      - "phase-10/**"
+      - "phase-11/**"
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    name: Extract, verify, typecheck, lint and build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Refresh lockfile for declared Capacitor dependencies
+        run: npm install --package-lock-only --ignore-scripts
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Extract approved v51 content
+        run: npm run extract-content
+
+      - name: Verify extracted content
+        run: npm run verify-content
+
+      - name: Commit deterministic extraction outputs
+        run: |
+          git add data/source/lingivo-v51/source-catalog.json
+          git add src/content/units/v51 src/content/lessons/v51
+          git add src/content/stories/v51 src/content/dialogues/v51
+          git add src/content/vocabulary/v51 scripts/extraction-report.json
+          git add package-lock.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "data: extract approved Lingivo v51 content"
+            git push origin "HEAD:${{ github.head_ref || github.ref_name }}"
+          fi
+
+      - name: Verify lesson engine
+        run: npm run verify-lesson-engine
+
+      - name: Verify audio services
+        run: npm run verify-audio-services
+
+      - name: Verify authentication integration
+        run: npm run verify-auth
+
+      - name: Verify AI integration
+        run: npm run verify-ai
+
+      - name: Verify performance and security hardening
+        run: npm run verify-platform-hardening
+
+      - name: Verify Phase 11 source integrity and extraction regression
+        run: npm run verify-phase11-regression
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: TypeScript
+        run: npm run typecheck
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Production build
+        run: npm run build

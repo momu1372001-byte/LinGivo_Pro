@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "id": "v51-lesson-23",
+  "title": "Advanced 4: Media & society",
+  "description": "متقدم 4: الإعلام والمجتمع",
+  "unitId": "v51-advanced",
+  "level": "B1",
+  "order": 23,
+  "steps": [
+    {
+      "id": "v51-lesson-23-vocabulary",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "v51-lesson-23-word-1",
+          "english": "news",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "news"
+          }
+        },
+        {
+          "id": "v51-lesson-23-word-2",
+          "english": "society",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "society"
+          }
+        },
+        {
+          "id": "v51-lesson-23-word-3",
+          "english": "media",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "media"
+          }
+        },
+        {
+          "id": "v51-lesson-23-word-4",
+          "english": "influence",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "influence"
+          }
+        },
+        {
+          "id": "v51-lesson-23-word-5",
+          "english": "information",
+          "translation": "",
+          "metadata": {
+            "sourceKey": "information"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-23-sentences",
+      "type": "sentences",
+      "items": [
+        {
+          "id": "v51-lesson-23-sentence-1",
+          "english": "The media has a strong influence on society.",
+          "translation": "وسائل الإعلام لها تأثير قوي على المجتمع.",
+          "metadata": {}
+        },
+        {
+          "id": "v51-lesson-23-sentence-2",
+          "english": "We should check information before we share the news.",
+          "translation": "يجب أن نتحقق من المعلومات قبل أن نشارك الأخبار.",
+          "metadata": {}
+        },
+        {
+          "id": "v51-lesson-23-sentence-3",
+          "english": "Not everything we read online is true.",
+          "translation": "ليس كل ما نقرأه على الإنترنت صحيحًا.",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-23-exercises",
+      "type": "exercises",
+      "items": [
+        {
+          "id": "v51-lesson-23-question-1",
+          "type": "reading",
+          "prompt": "What should we do before we believe news?",
+          "answer": "check the information",
+          "options": [
+            "check the information",
+            "share it fast",
+            "ignore it"
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reading",
+            "rawRow": "Many people read the news on their phones. The media can influence how we think about society. So it is important to check information before we believe it.|يقرأ كثيرون الأخبار على هواتفهم. يمكن لوسائل الإعلام أن تؤثر في طريقة تفكيرنا في المجتمع. لذا من المهم التحقق من المعلومات قبل تصديقها.|What should we do before we believe news?|check the information;share it fast;ignore it|0",
+            "passage": "Many people read the news on their phones. The media can influence how we think about society. So it is important to check information before we believe it.",
+            "passageTranslation": "يقرأ كثيرون الأخبار على هواتفهم. يمكن لوسائل الإعلام أن تؤثر في طريقة تفكيرنا في المجتمع. لذا من المهم التحقق من المعلومات قبل تصديقها."
+          }
+        },
+        {
+          "id": "v51-lesson-23-question-2",
+          "type": "fill-blank",
+          "prompt": "The news ___ not always true.",
+          "answer": "is",
+          "options": [
+            "is",
+            "are",
+            "am"
+          ],
+          "correctIndex": 0,
+          "hint": "news اسم غير معدود فنستخدم is.",
+          "metadata": {
+            "sourceKind": "fill",
+            "rawRow": "The news ___ not always true.|is;are;am|0|news اسم غير معدود فنستخدم is."
+          }
+        },
+        {
+          "id": "v51-lesson-23-question-3",
+          "type": "multiple-choice",
+          "prompt": "Did you see the news today?",
+          "answer": "Yes, it was shocking.",
+          "options": [
+            "Yes, it was shocking.",
+            "Yes, I am a teacher.",
+            "No, it is a chair."
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reply",
+            "rawRow": "Did you see the news today?|Yes, it was shocking.;Yes, I am a teacher.;No, it is a chair.|0"
+          }
+        },
+        {
+          "id": "v51-lesson-23-question-4",
+          "type": "multiple-choice",
+          "prompt": "Social media has a strong ___ on teenagers.",
+          "answer": "influence",
+          "options": [
+            "influence",
+            "influences",
+            "influencing"
+          ],
+          "correctIndex": 0,
+          "hint": "a strong influence = تأثير قوي.",
+          "metadata": {
+            "sourceKind": "vocabulary",
+            "rawRow": "Social media has a strong ___ on teenagers.|influence;influences;influencing|0|a strong influence = تأثير قوي."
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceSection": "NU",
+    "sourceIndex": 9,
+    "sourceData": [
+      "Advanced 4: Media & society",
+      "متقدم 4: الإعلام والمجتمع",
+      [
+        "news|أخبار|📰|/nuːz/",
+        "society|المجتمع|🏘️|/səˈsaɪəti/",
+        "media|وسائل الإعلام|📡|/ˈmiːdiə/",
+        "influence|تأثير|🌟|/ˈɪnfluəns/",
+        "information|معلومات|ℹ️|/ˌɪnfərˈmeɪʃən/"
+      ],
+      [
+        [
+          "The media has a strong influence on society.",
+          "وسائل الإعلام لها تأثير قوي على المجتمع."
+        ],
+        [
+          "We should check information before we share the news.",
+          "يجب أن نتحقق من المعلومات قبل أن نشارك الأخبار."
+        ],
+        [
+          "Not everything we read online is true.",
+          "ليس كل ما نقرأه على الإنترنت صحيحًا."
+        ]
+      ]
+    ],
+    "sourceExerciseRows": [
+      "Many people read the news on their phones. The media can influence how we think about society. So it is important to check information before we believe it.|يقرأ كثيرون الأخبار على هواتفهم. يمكن لوسائل الإعلام أن تؤثر في طريقة تفكيرنا في المجتمع. لذا من المهم التحقق من المعلومات قبل تصديقها.|What should we do before we believe news?|check the information;share it fast;ignore it|0",
+      "The news ___ not always true.|is;are;am|0|news اسم غير معدود فنستخدم is.",
+      "Did you see the news today?|Yes, it was shocking.;Yes, I am a teacher.;No, it is a chair.|0",
+      "Social media has a strong ___ on teenagers.|influence;influences;influencing|0|a strong influence = تأثير قوي."
+    ]
+  }
+}

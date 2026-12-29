@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s14",
+  "title": "At the Market",
+  "level": "A1",
+  "order": 14,
+  "premium": false,
+  "pages": [
+    {
+      "id": "s14-page-1",
+      "text": "I go to the market with my mother.",
+      "translation": "أذهب إلى السوق مع أمي."
+    },
+    {
+      "id": "s14-page-2",
+      "text": "We buy apples and bread.",
+      "translation": "نشتري التفاح والخبز."
+    },
+    {
+      "id": "s14-page-3",
+      "text": "The apples are red and fresh.",
+      "translation": "التفاح أحمر وطازج."
+    },
+    {
+      "id": "s14-page-4",
+      "text": "How much is this?",
+      "translation": "كم سعر هذا؟"
+    },
+    {
+      "id": "s14-page-5",
+      "text": "It is five pounds. Thank you!",
+      "translation": "سعره خمسة جنيهات. شكرًا لك!"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "🛒",
+    "category": "Shopping",
+    "color": "#d7f3e6",
+    "sourceData": {
+      "id": "s14",
+      "t": "At the Market",
+      "l": "A1",
+      "g": "Shopping",
+      "e": "🛒",
+      "c": "#d7f3e6",
+      "p": [
+        [
+          "I go to the market with my mother.",
+          "أذهب إلى السوق مع أمي."
+        ],
+        [
+          "We buy apples and bread.",
+          "نشتري التفاح والخبز."
+        ],
+        [
+          "The apples are red and fresh.",
+          "التفاح أحمر وطازج."
+        ],
+        [
+          "How much is this?",
+          "كم سعر هذا؟"
+        ],
+        [
+          "It is five pounds. Thank you!",
+          "سعره خمسة جنيهات. شكرًا لك!"
+        ]
+      ]
+    }
+  }
+}

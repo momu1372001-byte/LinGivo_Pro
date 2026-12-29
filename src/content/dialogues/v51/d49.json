@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d49",
+  "title": "An Unexpected Day",
+  "level": "B2",
+  "order": 49,
+  "lines": [
+    {
+      "id": "d49-line-1",
+      "speaker": "Colleague",
+      "english": "I heard your day did not go as planned.",
+      "translation": "سمعت أن يومك لم يسر كما خُطّط."
+    },
+    {
+      "id": "d49-line-2",
+      "speaker": "Colleague",
+      "english": "That is an understatement. My flight was cancelled, so I had to rebook everything.",
+      "translation": "هذا وصف خفيف. أُلغيت رحلتي فاضطررت لإعادة حجز كل شيء."
+    },
+    {
+      "id": "d49-line-3",
+      "speaker": "Colleague",
+      "english": "How did you deal with it?",
+      "translation": "كيف تعاملت مع الأمر؟"
+    },
+    {
+      "id": "d49-line-4",
+      "speaker": "Colleague",
+      "english": "I called the airline, explained my situation, and they offered me a seat on the next flight.",
+      "translation": "اتصلت بالشركة وشرحت وضعي فعرضوا عليّ مقعدًا في الرحلة التالية."
+    },
+    {
+      "id": "d49-line-5",
+      "speaker": "Colleague",
+      "english": "Did you lose any money?",
+      "translation": "هل خسرت أي مال؟"
+    },
+    {
+      "id": "d49-line-6",
+      "speaker": "Colleague",
+      "english": "Fortunately not, although I missed an important meeting.",
+      "translation": "لحسن الحظ لا، رغم أنني فوّتّ اجتماعًا مهمًا."
+    },
+    {
+      "id": "d49-line-7",
+      "speaker": "Colleague",
+      "english": "Were you able to join online?",
+      "translation": "هل استطعت الانضمام عبر الإنترنت؟"
+    },
+    {
+      "id": "d49-line-8",
+      "speaker": "Colleague",
+      "english": "Yes, I connected from the airport, which saved the situation.",
+      "translation": "نعم، اتصلت من المطار وهذا أنقذ الموقف."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-daily",
+    "speakerEmoji": "🧑‍💼",
+    "emoji": "🌪️",
+    "topicIndex": 10,
+    "topic": "My Day",
+    "topicEmoji": "📅",
+    "topicColor": "#8a55d9",
+    "topicBackground": "#e6dcf8",
+    "sourceData": "d49|An Unexpected Day|🌪️|B2|Colleague|🧑‍💼|I heard your day did not go as planned.=سمعت أن يومك لم يسر كما خُطّط.|That is an understatement. My flight was cancelled, so I had to rebook everything.=هذا وصف خفيف. أُلغيت رحلتي فاضطررت لإعادة حجز كل شيء.|How did you deal with it?=كيف تعاملت مع الأمر؟|I called the airline, explained my situation, and they offered me a seat on the next flight.=اتصلت بالشركة وشرحت وضعي فعرضوا عليّ مقعدًا في الرحلة التالية.|Did you lose any money?=هل خسرت أي مال؟|Fortunately not, although I missed an important meeting.=لحسن الحظ لا، رغم أنني فوّتّ اجتماعًا مهمًا.|Were you able to join online?=هل استطعت الانضمام عبر الإنترنت؟|Yes, I connected from the airport, which saved the situation.=نعم، اتصلت من المطار وهذا أنقذ الموقف."
+  }
+}

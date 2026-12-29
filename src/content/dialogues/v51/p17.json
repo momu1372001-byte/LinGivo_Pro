@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p17",
+  "title": "Comparing Things",
+  "level": "A2",
+  "order": 67,
+  "lines": [
+    {
+      "id": "p17-line-1",
+      "speaker": "Salesperson",
+      "english": "Which phone is better?",
+      "translation": "أي هاتف أفضل؟"
+    },
+    {
+      "id": "p17-line-2",
+      "speaker": "Salesperson",
+      "english": "This one is faster, but that one is cheaper.",
+      "translation": "هذا أسرع، لكن ذاك أرخص."
+    },
+    {
+      "id": "p17-line-3",
+      "speaker": "Salesperson",
+      "english": "Which one has a bigger screen?",
+      "translation": "أيهما شاشته أكبر؟"
+    },
+    {
+      "id": "p17-line-4",
+      "speaker": "Salesperson",
+      "english": "The black one has the biggest screen.",
+      "translation": "الأسود له أكبر شاشة."
+    },
+    {
+      "id": "p17-line-5",
+      "speaker": "Salesperson",
+      "english": "Is it more expensive than the white one?",
+      "translation": "هل هو أغلى من الأبيض؟"
+    },
+    {
+      "id": "p17-line-6",
+      "speaker": "Salesperson",
+      "english": "Yes, but it is also more powerful.",
+      "translation": "نعم، لكنه أيضًا أقوى."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🧑‍💼",
+    "emoji": "⚖️",
+    "arabicTitle": "المقارنة بين الأشياء",
+    "topicIndex": 2,
+    "topic": "Shopping",
+    "topicEmoji": "🛍️",
+    "topicColor": "#e8369f",
+    "topicBackground": "#fadff0",
+    "sourceData": "p17|Comparing Things|المقارنة بين الأشياء|⚖️|A2|2|Salesperson|🧑‍💼|Which phone is better?=أي هاتف أفضل؟|This one is faster, but that one is cheaper.=هذا أسرع، لكن ذاك أرخص.|Which one has a bigger screen?=أيهما شاشته أكبر؟|The black one has the biggest screen.=الأسود له أكبر شاشة.|Is it more expensive than the white one?=هل هو أغلى من الأبيض؟|Yes, but it is also more powerful.=نعم، لكنه أيضًا أقوى."
+  }
+}

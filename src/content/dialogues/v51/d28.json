@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "d28",
+  "title": "Giving an Opinion in a Debate",
+  "level": "B2",
+  "order": 28,
+  "lines": [
+    {
+      "id": "d28-line-1",
+      "speaker": "Moderator",
+      "english": "Today we are discussing whether schools should ban phones. What is your view?",
+      "translation": "نناقش اليوم هل ينبغي أن تحظر المدارس الهواتف. ما رأيك؟"
+    },
+    {
+      "id": "d28-line-2",
+      "speaker": "Moderator",
+      "english": "In my opinion, a total ban is not realistic, but limits are necessary.",
+      "translation": "في رأيي، الحظر التام غير واقعي، لكن وضع حدود ضروري."
+    },
+    {
+      "id": "d28-line-3",
+      "speaker": "Moderator",
+      "english": "Some argue that phones distract students. Do you agree?",
+      "translation": "يرى البعض أن الهواتف تشتت الطلاب. هل توافق؟"
+    },
+    {
+      "id": "d28-line-4",
+      "speaker": "Moderator",
+      "english": "To some extent, yes. However, they can also be powerful learning tools.",
+      "translation": "إلى حد ما، نعم. لكنها قد تكون أيضًا أدوات تعلم قوية."
+    },
+    {
+      "id": "d28-line-5",
+      "speaker": "Moderator",
+      "english": "How would you balance the two?",
+      "translation": "كيف توازن بين الأمرين؟"
+    },
+    {
+      "id": "d28-line-6",
+      "speaker": "Moderator",
+      "english": "Teachers could allow phones only for specific activities.",
+      "translation": "يمكن للمعلمين السماح بها لأنشطة محددة فقط."
+    },
+    {
+      "id": "d28-line-7",
+      "speaker": "Moderator",
+      "english": "That is a reasonable compromise. Thank you for your perspective.",
+      "translation": "هذا حل وسط معقول. شكرًا على وجهة نظرك."
+    },
+    {
+      "id": "d28-line-8",
+      "speaker": "Moderator",
+      "english": "My pleasure. Thank you for having me.",
+      "translation": "تشرفت. شكرًا لاستضافتي."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "ND",
+    "speakerEmoji": "🧑‍🏫",
+    "emoji": "🎙️",
+    "topicIndex": 1,
+    "topic": "Workplace Interactions",
+    "topicEmoji": "👔",
+    "topicColor": "#f5a800",
+    "topicBackground": "#fdeccf",
+    "sourceData": [
+      "d28",
+      "Giving an Opinion in a Debate",
+      "🎙️",
+      "B2",
+      "Moderator",
+      "🧑‍🏫",
+      [
+        [
+          "Today we are discussing whether schools should ban phones. What is your view?",
+          "نناقش اليوم هل ينبغي أن تحظر المدارس الهواتف. ما رأيك؟"
+        ],
+        [
+          "In my opinion, a total ban is not realistic, but limits are necessary.",
+          "في رأيي، الحظر التام غير واقعي، لكن وضع حدود ضروري."
+        ],
+        [
+          "Some argue that phones distract students. Do you agree?",
+          "يرى البعض أن الهواتف تشتت الطلاب. هل توافق؟"
+        ],
+        [
+          "To some extent, yes. However, they can also be powerful learning tools.",
+          "إلى حد ما، نعم. لكنها قد تكون أيضًا أدوات تعلم قوية."
+        ],
+        [
+          "How would you balance the two?",
+          "كيف توازن بين الأمرين؟"
+        ],
+        [
+          "Teachers could allow phones only for specific activities.",
+          "يمكن للمعلمين السماح بها لأنشطة محددة فقط."
+        ],
+        [
+          "That is a reasonable compromise. Thank you for your perspective.",
+          "هذا حل وسط معقول. شكرًا على وجهة نظرك."
+        ],
+        [
+          "My pleasure. Thank you for having me.",
+          "تشرفت. شكرًا لاستضافتي."
+        ]
+      ]
+    ]
+  }
+}

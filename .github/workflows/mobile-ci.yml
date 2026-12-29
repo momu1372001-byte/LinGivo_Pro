@@ -1,0 +1,89 @@
+name: Lingivo Native Mobile CI
+
+on:
+  pull_request:
+    branches:
+      - phase-7/cross-platform-audio
+      - phase-8/authentication-supabase
+      - phase-9/ai-integration
+      - phase-10/performance-security-compatibility
+      - phase-11/quality-assurance-comparison
+  push:
+    branches:
+      - "phase-7/**"
+      - "phase-8/**"
+      - "phase-9/**"
+      - "phase-10/**"
+      - "phase-11/**"
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    name: Android native shell and plugin build
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Install Android SDK packages
+        run: |
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort | tail -n 1)"
+          yes | "$SDKMANAGER" --licenses >/dev/null
+          "$SDKMANAGER" "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+      - name: Resolve Capacitor lockfile
+        run: npm install --package-lock-only --ignore-scripts
+      - name: Install JavaScript dependencies
+        run: npm ci
+      - name: Build web assets
+        run: npm run build
+      - name: Generate Android project
+        run: npx cap add android
+      - name: Sync native plugins
+        run: npx cap sync android
+      - name: Compile Android debug app
+        working-directory: android
+        run: ./gradlew assembleDebug
+
+  ios:
+    name: iOS native shell and plugin build
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Resolve Capacitor lockfile
+        run: npm install --package-lock-only --ignore-scripts
+      - name: Install JavaScript dependencies
+        run: npm ci
+      - name: Build web assets
+        run: npm run build
+      - name: Generate iOS project
+        run: npx cap add ios
+      - name: Configure iOS microphone and speech privacy descriptions
+        run: npm run cap:configure:ios
+      - name: Sync native plugins
+        run: npx cap sync ios
+      - name: Compile iOS simulator app
+        run: |
+          if [ -d ios/App/App.xcworkspace ]; then
+            xcodebuild -workspace ios/App/App.xcworkspace -scheme App -sdk iphonesimulator -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+          elif [ -d ios/App/App.xcodeproj ]; then
+            xcodebuild -project ios/App/App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+          else
+            echo "Capacitor iOS project was not generated"
+            find ios -maxdepth 4 \( -name '*.xcworkspace' -o -name '*.xcodeproj' \) -print
+            exit 1
+          fi

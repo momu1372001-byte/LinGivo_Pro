@@ -1,77 +1,273 @@
+import { lazy, Suspense, useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { RouterProvider } from './router/RouterProvider';
 import { useRouter } from './router/useRouter';
+import { appConfig } from '@/app/configuration/appConfig';
 import { ContentProvider, useContent } from '@/content/manifest/ContentProvider';
+import type { WordItem } from '@/content/schemas/types';
+import type { FeatureRoute } from '@/features/workspace/FeatureWorkspace';
+import { AuthProvider } from '@/features/auth/AuthProvider';
+import { useAuth } from '@/features/auth/AuthProvider';
+import { saveLessonProgress, syncLessonProgress } from '@/services/supabase/learningData';
+import { persistV51Profile, readV51Profile, V51BootScreen, V51Onboarding, type V51Profile } from './V51Chrome';
+import { V51LearnHome } from '@/features/learning/V51LearnHome';
+
+const LessonBrowser = lazy(() => import('@/features/learning/LessonExperience').then((module) => ({ default: module.LessonBrowser })));
+const LessonPlayer = lazy(() => import('@/features/learning/LessonExperience').then((module) => ({ default: module.LessonPlayer })));
+const FeatureWorkspace = lazy(() => import('@/features/workspace/FeatureWorkspace').then((module) => ({ default: module.FeatureWorkspace })));
+const AuthPage = lazy(() => import('@/features/auth/AuthPage').then((module) => ({ default: module.AuthPage })));
+const AiTutorPage = lazy(() => import('@/features/ai/AiTutorPage').then((module) => ({ default: module.AiTutorPage })));
+
+const PROGRESS_KEY = 'lingivo.lesson-progress.v1';
+type LessonProgress = Record<string, { percentage: number; completedAt: string }>;
+type PrimaryTab = 'learn' | 'immerse' | 'stories' | 'train' | 'me';
+
+function readProgress(storageKey = PROGRESS_KEY): LessonProgress {
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem(storageKey) ?? '{}');
+    if (!stored || typeof stored !== 'object' || Array.isArray(stored)) return {};
+    return Object.fromEntries(Object.entries(stored).filter((entry): entry is [string, { percentage: number; completedAt: string }] => {
+      const value = entry[1];
+      return !!value && typeof value === 'object'
+        && typeof value.percentage === 'number' && Number.isFinite(value.percentage)
+        && value.percentage >= 0 && value.percentage <= 100
+        && typeof value.completedAt === 'string' && !Number.isNaN(Date.parse(value.completedAt));
+    }));
+  } catch {
+    return {};
+  }
+}
 
 function ContentBrowser() {
-  const { status, unitsGroupedByLevel, result } = useContent();
-  const { navigate } = useRouter();
+  const { status, units, result } = useContent();
+  const { location, navigate } = useRouter();
+  const { user } = useAuth();
+  const userId = user?.id;
+  const progressKey = userId ? `${PROGRESS_KEY}.user.${userId}` : PROGRESS_KEY;
+  const [progressState, setProgressState] = useState<{ storageKey: string; value: LessonProgress }>(() => ({ storageKey: PROGRESS_KEY, value: readProgress() }));
+  const progress = progressState.storageKey === progressKey ? progressState.value : readProgress(progressKey);
+  const [syncedUserId, setSyncedUserId] = useState<string | null>(null);
+  const updateProgress = (updater: (previous: LessonProgress) => LessonProgress) => {
+    setProgressState({ storageKey: progressKey, value: updater(progress) });
+  };
 
-  if (status === 'loading') {
-    return <p className="p-6 text-gray-500">جارٍ تحميل المحتوى…</p>;
-  }
-  if (status === 'error') {
-    return <p className="p-6 text-red-600">تعذّر تحميل المحتوى.</p>;
+  useEffect(() => {
+    try { localStorage.setItem(progressKey, JSON.stringify(progress)); }
+    catch { /* Progress remains available for the current session if storage is blocked. */ }
+  }, [progress, progressKey]);
+
+  useEffect(() => {
+    if (!userId) {
+      setSyncedUserId(null);
+      return;
+    }
+    let active = true;
+    setSyncedUserId(null);
+    void syncLessonProgress(userId, readProgress(progressKey)).then((merged) => {
+      if (!active) return;
+      setProgressState({ storageKey: progressKey, value: merged });
+      setSyncedUserId(userId);
+    }).catch((error: unknown) => {
+      console.error('Could not synchronize lesson progress:', error);
+    });
+    return () => { active = false; };
+  }, [userId, progressKey]);
+
+  useEffect(() => {
+    if (userId && syncedUserId === userId) {
+      void saveLessonProgress(userId, progress).catch((error: unknown) => {
+        console.error('Could not save lesson progress:', error);
+      });
+    }
+  }, [progress, progressKey, userId, syncedUserId]);
+
+  const registry = result?.registry;
+  const dictionary = useMemo(() => {
+    const words = new Map<string, WordItem>();
+    for (const pack of registry?.vocabulary ?? []) {
+      if (pack.type !== 'vocabulary-pack') continue;
+      for (const word of pack.words) {
+        const key = typeof word.metadata?.sourceKey === 'string' ? word.metadata.sourceKey : word.english.toLocaleLowerCase();
+        words.set(key, word);
+      }
+    }
+    return words;
+  }, [registry?.vocabulary]);
+
+  if (status === 'loading') return <p className="p-6 text-gray-500">جارٍ تحميل المحتوى…</p>;
+  if (status === 'error' || !registry) return <p className="p-6 text-red-600">تعذّر تحميل المحتوى. حاول إعادة تحميل الصفحة.</p>;
+
+  const completedLessonIds = new Set(Object.keys(progress));
+  const lessonId = location.params.lessonId;
+  if (location.name === 'learning' && lessonId) {
+    const lesson = registry.lessons.find((item) => item.id === lessonId);
+    if (!lesson) return <p className="p-6 text-rose-700">لم يتم العثور على هذا الدرس.</p>;
+    return (
+      <LessonPlayer
+        lesson={lesson}
+        dictionary={dictionary}
+        onBack={() => navigate('lessons', { unitId: lesson.unitId })}
+        onComplete={(id, percentage) => {
+          updateProgress((previous) => ({ ...previous, [id]: { percentage, completedAt: new Date().toISOString() } }));
+          const sourceNodeIndex = Number(location.params.sourceNodeIndex);
+          if (Number.isInteger(sourceNodeIndex) && sourceNodeIndex >= 0) {
+            try {
+              const raw: unknown = JSON.parse(localStorage.getItem('he1') ?? '{}');
+              const state = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw as Record<string, unknown> : {};
+              const current = typeof state.p === 'number' ? state.p : 0;
+              const stars = state.stars && typeof state.stars === 'object' && !Array.isArray(state.stars) ? state.stars as Record<string, unknown> : {};
+              const nextStars = Math.max(typeof stars[String(sourceNodeIndex)] === 'number' ? stars[String(sourceNodeIndex)] as number : 0, percentage >= 100 ? 3 : percentage >= 80 ? 2 : 1);
+              localStorage.setItem('he1', JSON.stringify({ ...state, p: sourceNodeIndex === current ? current + 1 : current, stars: { ...stars, [String(sourceNodeIndex)]: nextStars } }));
+            } catch { /* The lesson completion remains saved in the React progress store. */ }
+          }
+        }}
+      />
+    );
   }
 
-  const issues = result?.registry.issues ?? [];
-  const levels = Object.keys(unitsGroupedByLevel).sort();
+  const selectedUnitId = location.params.unitId;
+  if (location.name === 'lessons' && selectedUnitId) {
+    const unit = units.find((node) => node.unit.id === selectedUnitId);
+    if (!unit) return <p className="p-6 text-rose-700">لم يتم العثور على هذه الوحدة.</p>;
+    return (
+      <LessonBrowser
+        unit={unit}
+        completedLessonIds={completedLessonIds}
+        onSelectLesson={(id) => navigate('learning', { lessonId: id })}
+        onBack={() => navigate('home')}
+      />
+    );
+  }
 
   return (
-    <div className="p-4">
-      {levels.length === 0 && <p className="text-gray-500">لا يوجد محتوى مسجل بعد.</p>}
-      {levels.map((level) => (
-        <section key={level} className="mb-6">
-          <h2 className="mb-2 text-lg font-bold">{level}</h2>
-          <ul className="space-y-2">
-            {unitsGroupedByLevel[level].map(({ unit, lessons }) => (
-              <li key={unit.id} className="rounded-card border p-3">
-                <button
-                  type="button"
-                  onClick={() => navigate('lessons', { unitId: unit.id })}
-                  className="w-full text-right"
-                >
-                  <span className="mr-2">{unit.icon?.type === 'emoji' ? unit.icon.value : '📘'}</span>
-                  <span className="font-semibold">{unit.title}</span>
-                  <span className="block text-sm text-gray-500">{lessons.length} دروس</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-      {issues.length > 0 && (
-        <section className="mt-6 rounded-card border border-amber-300 bg-amber-50 p-3 text-sm">
-          <h3 className="font-semibold">تنبيهات المحتوى ({issues.length})</h3>
-          <ul className="mt-1 list-inside list-disc">
-            {issues.map((iss, i) => (
-              <li key={i}>{iss.message}</li>
-            ))}
-          </ul>
-        </section>
-      )}
-    </div>
+    <V51LearnHome registry={registry} onNavigate={(route, params) => navigate(route, params)} />
   );
 }
 
+const featureRoutes: FeatureRoute[] = [
+  'vocabulary', 'stories', 'dialogues', 'speaking', 'listening', 'pronunciation',
+  'review', 'practice', 'progress', 'achievements', 'rewards', 'profile', 'settings', 'premium',
+];
+
+const tabs: Array<{ id: PrimaryTab; label: string; color: string }> = [
+  { id: 'learn', label: 'تعلَّم', color: '#8a55d9' },
+  { id: 'immerse', label: 'انغمس', color: '#e8369f' },
+  { id: 'stories', label: 'القصص', color: '#1e7bff' },
+  { id: 'train', label: 'تدرّب', color: '#ffa200' },
+  { id: 'me', label: 'أنا', color: '#2bc48a' },
+];
+
+function tabForRoute(route: string): PrimaryTab {
+  if (route === 'stories') return 'stories';
+  if (route === 'dialogues' || route === 'tutor') return 'immerse';
+  if (['practice', 'review', 'listening', 'pronunciation', 'speaking'].includes(route)) return 'train';
+  if (['progress', 'achievements', 'rewards', 'profile', 'settings', 'account', 'premium'].includes(route)) return 'me';
+  return 'learn';
+}
+
 function CurrentScreen() {
-  const { location } = useRouter();
+  const { location, navigate } = useRouter();
+  const { result, status } = useContent();
+  const { passwordRecovery, user } = useAuth();
+  const lessonProgressKey = user?.id ? `${PROGRESS_KEY}.user.${user.id}` : PROGRESS_KEY;
+  const lessonProgress = readProgress(lessonProgressKey);
+  const [profile, setProfile] = useState<V51Profile>(() => readV51Profile());
+  const [activeTab, setActiveTab] = useState<PrimaryTab>(() => tabForRoute(location.name));
+  const [booting, setBooting] = useState(true);
+  const [bootVisible, setBootVisible] = useState(true);
+
+  useEffect(() => {
+    if (passwordRecovery && location.name !== 'account') navigate('account');
+  }, [passwordRecovery, location.name, navigate]);
+
+  useEffect(() => {
+    setActiveTab(tabForRoute(location.name));
+  }, [location.name]);
+
+  useEffect(() => {
+    if (status === 'loading') return;
+    let removeTimer = 0;
+    const timer = window.setTimeout(() => {
+      setBootVisible(false);
+      removeTimer = window.setTimeout(() => setBooting(false), 500);
+    }, 850);
+    return () => { window.clearTimeout(timer); window.clearTimeout(removeTimer); };
+  }, [status]);
+
+  useEffect(() => {
+    const theme = profile.theme;
+    const root = document.documentElement;
+    if (theme === 'dark' || theme === 'light') root.dataset.theme = theme;
+    else delete root.dataset.theme;
+    const palettes: Record<string, [string, string]> = {
+      g: ['#00d68f', '#00b878'], p: ['#8a55d9', '#6a3fb5'], b: ['#1e9bff', '#1478cc'],
+      o: ['#ff8a1a', '#cc6a0a'], y: ['#f5a800', '#c98200'],
+    };
+    const colors = palettes[theme] ?? palettes.g;
+    root.style.setProperty('--v51-green', colors[0]);
+    root.style.setProperty('--v51-green-dark', colors[1]);
+  }, [profile.theme]);
+
+  const completeOnboarding = (input: { name: string; goal: number; level: number }) => {
+    const next = persistV51Profile(input);
+    setProfile(next);
+  };
+
+  const isFeatureRoute = featureRoutes.some((route) => route === location.name);
+  const selectTab = (tab: PrimaryTab) => {
+    setActiveTab(tab);
+    const destinations: Record<PrimaryTab, 'home' | 'dialogues' | 'stories' | 'practice' | 'progress'> = {
+      learn: 'home', immerse: 'dialogues', stories: 'stories', train: 'practice', me: 'progress',
+    };
+    navigate(destinations[tab]);
+  };
+
+  if (booting) return <V51BootScreen exiting={!bootVisible} />;
+  if (!profile.name) return <V51Onboarding onComplete={completeOnboarding} />;
+
   return (
-    <div dir="rtl" className="font-app min-h-screen bg-white text-gray-900">
-      <main className="mx-auto max-w-3xl p-6">
-        <p className="text-sm text-gray-500">Lingivo</p>
-        <h1 className="mt-2 mb-4 text-2xl font-bold">{location.name}</h1>
-        <ContentBrowser />
+    <div className="v51-app" dir="rtl">
+      <main className="v51-scroll" key={location.name}>
+        <Suspense fallback={<p role="status" className="rounded-2xl bg-white p-6 text-center text-sm text-slate-500">جارٍ تحميل القسم…</p>}>
+          {location.name === 'account' ? <AuthPage onBack={() => navigate('home')} />
+            : location.name === 'tutor' ? <AiTutorPage onBack={() => navigate('home')} />
+            : isFeatureRoute && result ? (
+              <FeatureWorkspace route={location.name as FeatureRoute} params={location.params} registry={result.registry} lessonProgress={lessonProgress}
+                onNavigate={(route, params) => navigate(route, params)} />
+            ) : <ContentBrowser />}
+        </Suspense>
       </main>
+      <nav className="v51-nav" aria-label="التنقل الرئيسي">
+        {tabs.map((tab) => (
+          <button key={tab.id} type="button" className={activeTab === tab.id ? 'active' : ''}
+            style={{ '--tab-color': tab.color } as CSSProperties}
+            aria-current={activeTab === tab.id ? 'page' : undefined}
+            onClick={() => selectTab(tab.id)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              {tab.id === 'learn' ? <path d="M2 9l10-5 10 5-10 5zM6 12v5c3 3 9 3 12 0v-5" />
+                : tab.id === 'train' ? <path d="M3 8v8M7 5v14M17 5v14M21 8v8M7 12h10" />
+                  : tab.id === 'stories' ? <path d="M6 3h12v16H6zM6 19c0 2 12 2 12 0" />
+                    : tab.id === 'immerse' ? <path d="M4 5h16v11H10l-5 4v-4H4z" />
+                      : <><circle cx="12" cy="8" r="4" /><path d="M4 21c0-5 16-5 16 0" /></>}
+            </svg>
+            <span>{tab.label}</span>
+          </button>
+        ))}
+      </nav>
     </div>
   );
 }
 
 export default function AppShell() {
+  const remote = appConfig.content.remoteBaseUrl
+    ? { baseUrl: appConfig.content.remoteBaseUrl }
+    : undefined;
   return (
-    <RouterProvider>
-      <ContentProvider>
-        <CurrentScreen />
-      </ContentProvider>
-    </RouterProvider>
+    <ContentProvider remote={remote}>
+      <AuthProvider>
+        <RouterProvider>
+          <CurrentScreen />
+        </RouterProvider>
+      </AuthProvider>
+    </ContentProvider>
   );
 }

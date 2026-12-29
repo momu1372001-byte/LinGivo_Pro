@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s8",
+  "title": "The Lost Phone",
+  "level": "A2",
+  "order": 8,
+  "premium": true,
+  "pages": [
+    {
+      "id": "s8-page-1",
+      "text": "I cannot find my phone.",
+      "translation": "لا أستطيع إيجاد هاتفي."
+    },
+    {
+      "id": "s8-page-2",
+      "text": "Maybe it is in the car.",
+      "translation": "ربما هو في السيارة."
+    },
+    {
+      "id": "s8-page-3",
+      "text": "Oh, it is in my bag!",
+      "translation": "آه، إنه في حقيبتي!"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "📱",
+    "color": "#e3d6ff",
+    "sourceData": {
+      "id": "s8",
+      "t": "The Lost Phone",
+      "l": "A2",
+      "e": "📱",
+      "c": "#e3d6ff",
+      "pr": 1,
+      "p": [
+        [
+          "I cannot find my phone.",
+          "لا أستطيع إيجاد هاتفي."
+        ],
+        [
+          "Maybe it is in the car.",
+          "ربما هو في السيارة."
+        ],
+        [
+          "Oh, it is in my bag!",
+          "آه، إنه في حقيبتي!"
+        ]
+      ]
+    }
+  }
+}

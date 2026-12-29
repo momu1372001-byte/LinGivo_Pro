@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p35",
+  "title": "Looking Back",
+  "level": "B2",
+  "order": 85,
+  "lines": [
+    {
+      "id": "p35-line-1",
+      "speaker": "Friend",
+      "english": "Do you ever regret leaving your old job?",
+      "translation": "هل تندم أحيانًا على ترك عملك القديم؟"
+    },
+    {
+      "id": "p35-line-2",
+      "speaker": "Friend",
+      "english": "Sometimes. If I had stayed, I might have been promoted.",
+      "translation": "أحيانًا. لو بقيت لربما رُقّيت."
+    },
+    {
+      "id": "p35-line-3",
+      "speaker": "Friend",
+      "english": "But you would not have started your own business.",
+      "translation": "لكنك لم تكن لتؤسس عملك الخاص."
+    },
+    {
+      "id": "p35-line-4",
+      "speaker": "Friend",
+      "english": "That is true. I wish I had had more courage earlier.",
+      "translation": "هذا صحيح. ليتني كنت أكثر شجاعة في وقت أبكر."
+    },
+    {
+      "id": "p35-line-5",
+      "speaker": "Friend",
+      "english": "At least you learned a great deal from the experience.",
+      "translation": "على الأقل تعلمت الكثير من التجربة."
+    },
+    {
+      "id": "p35-line-6",
+      "speaker": "Friend",
+      "english": "Exactly, and I would not change it now.",
+      "translation": "تمامًا، ولن أغيّره الآن."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🙂",
+    "emoji": "⏪",
+    "arabicTitle": "النظر إلى الماضي",
+    "topicIndex": 10,
+    "topic": "My Day",
+    "topicEmoji": "📅",
+    "topicColor": "#8a55d9",
+    "topicBackground": "#e6dcf8",
+    "sourceData": "p35|Looking Back|النظر إلى الماضي|⏪|B2|10|Friend|🙂|Do you ever regret leaving your old job?=هل تندم أحيانًا على ترك عملك القديم؟|Sometimes. If I had stayed, I might have been promoted.=أحيانًا. لو بقيت لربما رُقّيت.|But you would not have started your own business.=لكنك لم تكن لتؤسس عملك الخاص.|That is true. I wish I had had more courage earlier.=هذا صحيح. ليتني كنت أكثر شجاعة في وقت أبكر.|At least you learned a great deal from the experience.=على الأقل تعلمت الكثير من التجربة.|Exactly, and I would not change it now.=تمامًا، ولن أغيّره الآن."
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "type": "lesson",
+  "id": "v51-lesson-05",
+  "title": "Unit 5: Colors",
+  "description": "الوحدة 5: الألوان",
+  "unitId": "v51-basic",
+  "level": "A1",
+  "order": 5,
+  "steps": [
+    {
+      "id": "v51-lesson-05-vocabulary",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "v51-lesson-05-word-1",
+          "english": "red",
+          "translation": "أحمر",
+          "emoji": "🔴",
+          "pronunciation": {
+            "ipa": "/rɛd/"
+          },
+          "metadata": {
+            "sourceKey": "red"
+          }
+        },
+        {
+          "id": "v51-lesson-05-word-2",
+          "english": "blue",
+          "translation": "أزرق",
+          "emoji": "🔵",
+          "pronunciation": {
+            "ipa": "/bluː/"
+          },
+          "metadata": {
+            "sourceKey": "blue"
+          }
+        },
+        {
+          "id": "v51-lesson-05-word-3",
+          "english": "green",
+          "translation": "أخضر",
+          "emoji": "🟢",
+          "pronunciation": {
+            "ipa": "/ɡriːn/"
+          },
+          "metadata": {
+            "sourceKey": "green"
+          }
+        },
+        {
+          "id": "v51-lesson-05-word-4",
+          "english": "yellow",
+          "translation": "أصفر",
+          "emoji": "🟡",
+          "pronunciation": {
+            "ipa": "/ˈjɛloʊ/"
+          },
+          "metadata": {
+            "sourceKey": "yellow"
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-05-sentences",
+      "type": "sentences",
+      "items": [
+        {
+          "id": "v51-lesson-05-sentence-1",
+          "english": "The apple is red.",
+          "translation": "التفاحة حمراء.",
+          "metadata": {
+            "sourceWordTokens": [
+              "The",
+              "apple",
+              "is",
+              "red"
+            ],
+            "sourceDistractors": [
+              "blue",
+              "a"
+            ]
+          }
+        },
+        {
+          "id": "v51-lesson-05-sentence-2",
+          "english": "I like blue.",
+          "translation": "أحب الأزرق.",
+          "metadata": {
+            "sourceWordTokens": [
+              "I",
+              "like",
+              "blue"
+            ],
+            "sourceDistractors": [
+              "red",
+              "is"
+            ]
+          }
+        },
+        {
+          "id": "v51-lesson-05-sentence-3",
+          "english": "The sky is blue today.",
+          "translation": "السماء زرقاء اليوم.",
+          "metadata": {
+            "sourceWordTokens": [
+              "The",
+              "sky",
+              "is",
+              "blue",
+              "today"
+            ],
+            "sourceDistractors": [
+              "red",
+              "green"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "v51-lesson-05-exercises",
+      "type": "exercises",
+      "items": [
+        {
+          "id": "v51-lesson-05-question-1",
+          "type": "reading",
+          "prompt": "What color are the shoes?",
+          "answer": "blue",
+          "options": [
+            "blue",
+            "red",
+            "green"
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reading",
+            "rawRow": "My shirt is red. My shoes are blue. The apple is green.|قميصي أحمر. حذائي أزرق. التفاحة خضراء.|What color are the shoes?|blue;red;green|0",
+            "passage": "My shirt is red. My shoes are blue. The apple is green.",
+            "passageTranslation": "قميصي أحمر. حذائي أزرق. التفاحة خضراء."
+          }
+        },
+        {
+          "id": "v51-lesson-05-question-2",
+          "type": "fill-blank",
+          "prompt": "The sky is ___.",
+          "answer": "blue",
+          "options": [
+            "blue",
+            "eat",
+            "home"
+          ],
+          "correctIndex": 0,
+          "hint": "blue صفة لون وهي الأنسب.",
+          "metadata": {
+            "sourceKind": "fill",
+            "rawRow": "The sky is ___.|blue;eat;home|0|blue صفة لون وهي الأنسب."
+          }
+        },
+        {
+          "id": "v51-lesson-05-question-3",
+          "type": "multiple-choice",
+          "prompt": "What color is it?",
+          "answer": "It is yellow.",
+          "options": [
+            "It is yellow.",
+            "I am fine.",
+            "Yes, I do."
+          ],
+          "correctIndex": 0,
+          "metadata": {
+            "sourceKind": "reply",
+            "rawRow": "What color is it?|It is yellow.;I am fine.;Yes, I do.|0"
+          }
+        },
+        {
+          "id": "v51-lesson-05-question-4",
+          "type": "multiple-choice",
+          "prompt": "A banana is ___.",
+          "answer": "yellow",
+          "options": [
+            "yellow",
+            "blue",
+            "cold"
+          ],
+          "correctIndex": 0,
+          "hint": "yellow = أصفر.",
+          "metadata": {
+            "sourceKind": "vocabulary",
+            "rawRow": "A banana is ___.|yellow;blue;cold|0|yellow = أصفر."
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceSection": "L",
+    "sourceIndex": 4,
+    "sourceData": {
+      "t": "Unit 5: Colors",
+      "a": "الوحدة 5: الألوان",
+      "w": [
+        "red",
+        "blue",
+        "green",
+        "yellow"
+      ],
+      "s": [
+        [
+          "The apple is red.",
+          "التفاحة حمراء.",
+          [
+            "The",
+            "apple",
+            "is",
+            "red"
+          ],
+          [
+            "blue",
+            "a"
+          ]
+        ],
+        [
+          "I like blue.",
+          "أحب الأزرق.",
+          [
+            "I",
+            "like",
+            "blue"
+          ],
+          [
+            "red",
+            "is"
+          ]
+        ],
+        [
+          "The sky is blue today.",
+          "السماء زرقاء اليوم.",
+          [
+            "The",
+            "sky",
+            "is",
+            "blue",
+            "today"
+          ],
+          [
+            "red",
+            "green"
+          ]
+        ]
+      ]
+    },
+    "sourceExerciseRows": [
+      "My shirt is red. My shoes are blue. The apple is green.|قميصي أحمر. حذائي أزرق. التفاحة خضراء.|What color are the shoes?|blue;red;green|0",
+      "The sky is ___.|blue;eat;home|0|blue صفة لون وهي الأنسب.",
+      "What color is it?|It is yellow.;I am fine.;Yes, I do.|0",
+      "A banana is ___.|yellow;blue;cold|0|yellow = أصفر."
+    ]
+  }
+}

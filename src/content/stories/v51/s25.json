@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "type": "story",
+  "id": "s25",
+  "title": "The Little Bakery",
+  "level": "A1",
+  "order": 25,
+  "premium": false,
+  "pages": [
+    {
+      "id": "s25-page-1",
+      "text": "There is a small bakery near my house.",
+      "translation": "يوجد مخبز صغير قرب بيتي."
+    },
+    {
+      "id": "s25-page-2",
+      "text": "The baker wakes up at four.",
+      "translation": "يستيقظ الخباز في الرابعة."
+    },
+    {
+      "id": "s25-page-3",
+      "text": "He makes fresh bread every morning.",
+      "translation": "يصنع خبزًا طازجًا كل صباح."
+    },
+    {
+      "id": "s25-page-4",
+      "text": "I buy two loaves and say hello.",
+      "translation": "أشتري رغيفين وألقي التحية."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "emoji": "🥐",
+    "category": "Food",
+    "color": "#ffe7c9",
+    "sourceData": {
+      "id": "s25",
+      "t": "The Little Bakery",
+      "l": "A1",
+      "g": "Food",
+      "e": "🥐",
+      "c": "#ffe7c9",
+      "p": [
+        [
+          "There is a small bakery near my house.",
+          "يوجد مخبز صغير قرب بيتي."
+        ],
+        [
+          "The baker wakes up at four.",
+          "يستيقظ الخباز في الرابعة."
+        ],
+        [
+          "He makes fresh bread every morning.",
+          "يصنع خبزًا طازجًا كل صباح."
+        ],
+        [
+          "I buy two loaves and say hello.",
+          "أشتري رغيفين وألقي التحية."
+        ]
+      ]
+    }
+  }
+}

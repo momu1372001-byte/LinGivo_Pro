@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-phone",
+  "title": "📱 إصلاح الهاتف مع تيم",
+  "level": "A2",
+  "order": 1029,
+  "lines": [
+    {
+      "id": "phone-turn-1",
+      "speaker": "Agent Tim",
+      "english": "What is wrong with your phone?",
+      "translation": "ما مشكلة هاتفك؟"
+    },
+    {
+      "id": "phone-turn-2",
+      "speaker": "Agent Tim",
+      "english": "When did this happen?",
+      "translation": "متى حدث ذلك؟"
+    },
+    {
+      "id": "phone-turn-3",
+      "speaker": "Agent Tim",
+      "english": "How old is the phone?",
+      "translation": "كم عمر الهاتف؟"
+    },
+    {
+      "id": "phone-turn-4",
+      "speaker": "Agent Tim",
+      "english": "The repair costs forty dollars. Is that all right?",
+      "translation": "الإصلاح بأربعين دولارًا. موافق؟"
+    },
+    {
+      "id": "phone-turn-5",
+      "speaker": "Agent Tim",
+      "english": "Can you come back this afternoon?",
+      "translation": "تعود بعد الظهر؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Agent Tim",
+      "e": "📱",
+      "p": 1,
+      "t": "📱 إصلاح الهاتف مع تيم",
+      "d": "A2 · تقنية · 5 أسئلة",
+      "c": "#e3d6ff",
+      "ms": "أصلح هاتفك المعطل",
+      "g": "linear-gradient(#e3d6ff,#fff)",
+      "sc": [
+        "📱",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Your phone works again!",
+        "هاتفك يعمل من جديد!"
+      ],
+      "T": [
+        [
+          "What is wrong with your phone?",
+          "ما مشكلة هاتفك؟",
+          [
+            [
+              "The screen is broken.",
+              "الشاشة مكسورة."
+            ],
+            [
+              "The battery dies quickly.",
+              "البطارية تنفد بسرعة."
+            ]
+          ],
+          [
+            [
+              "screen|battery",
+              "Let me see."
+            ]
+          ]
+        ],
+        [
+          "When did this happen?",
+          "متى حدث ذلك؟",
+          [
+            [
+              "I dropped it yesterday.",
+              "أسقطته أمس."
+            ],
+            [
+              "It started last week.",
+              "بدأ الأسبوع الماضي."
+            ]
+          ],
+          [
+            [
+              "yesterday|week|drop",
+              "I understand."
+            ]
+          ]
+        ],
+        [
+          "How old is the phone?",
+          "كم عمر الهاتف؟",
+          [
+            [
+              "It is two years old.",
+              "عمره سنتان."
+            ],
+            [
+              "I bought it last month.",
+              "اشتريته الشهر الماضي."
+            ]
+          ],
+          [
+            [
+              "year|month",
+              "Okay."
+            ]
+          ]
+        ],
+        [
+          "The repair costs forty dollars. Is that all right?",
+          "الإصلاح بأربعين دولارًا. موافق؟",
+          [
+            [
+              "Yes, please fix it.",
+              "نعم، أصلحه."
+            ],
+            [
+              "That is a bit expensive.",
+              "هذا غالٍ قليلًا."
+            ]
+          ],
+          [
+            [
+              "yes|fix|expensive",
+              "It includes a warranty."
+            ]
+          ]
+        ],
+        [
+          "Can you come back this afternoon?",
+          "تعود بعد الظهر؟",
+          [
+            [
+              "Yes, I will come at four.",
+              "نعم، في الرابعة."
+            ],
+            [
+              "Can you call me instead?",
+              "هل تتصل بي بدلًا من ذلك؟"
+            ]
+          ],
+          [
+            [
+              "come|call|four",
+              "No problem."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

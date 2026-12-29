@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "p04",
+  "title": "Where Are You From?",
+  "level": "A1",
+  "order": 54,
+  "lines": [
+    {
+      "id": "p04-line-1",
+      "speaker": "Carlos",
+      "english": "Where are you from?",
+      "translation": "من أين أنت؟"
+    },
+    {
+      "id": "p04-line-2",
+      "speaker": "Carlos",
+      "english": "I am from Egypt. And you?",
+      "translation": "أنا من مصر. وأنت؟"
+    },
+    {
+      "id": "p04-line-3",
+      "speaker": "Carlos",
+      "english": "I am from Spain.",
+      "translation": "أنا من إسبانيا."
+    },
+    {
+      "id": "p04-line-4",
+      "speaker": "Carlos",
+      "english": "Do you speak English?",
+      "translation": "هل تتحدث الإنجليزية؟"
+    },
+    {
+      "id": "p04-line-5",
+      "speaker": "Carlos",
+      "english": "Yes, a little. I am learning.",
+      "translation": "نعم، قليلًا. أنا أتعلّم."
+    },
+    {
+      "id": "p04-line-6",
+      "speaker": "Carlos",
+      "english": "That is great! Keep going.",
+      "translation": "هذا رائع! واصل."
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html",
+    "sourceKind": "D-immersion",
+    "speakerEmoji": "🧑",
+    "emoji": "🌍",
+    "arabicTitle": "من أين أنت؟",
+    "topicIndex": 0,
+    "topic": "Everyday Interactions",
+    "topicEmoji": "😄",
+    "topicColor": "#00d68f",
+    "topicBackground": "#cdf7e9",
+    "sourceData": "p04|Where Are You From?|من أين أنت؟|🌍|A1|0|Carlos|🧑|Where are you from?=من أين أنت؟|I am from Egypt. And you?=أنا من مصر. وأنت؟|I am from Spain.=أنا من إسبانيا.|Do you speak English?=هل تتحدث الإنجليزية؟|Yes, a little. I am learning.=نعم، قليلًا. أنا أتعلّم.|That is great! Keep going.=هذا رائع! واصل."
+  }
+}

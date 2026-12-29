@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-nova",
+  "title": "🚀 مهمة الفضاء مع الكابتن نوفا",
+  "level": "A2",
+  "order": 1003,
+  "lines": [
+    {
+      "id": "nova-turn-1",
+      "speaker": "Captain Nova",
+      "english": "Welcome aboard, rookie! I am Captain Nova. Our station has a problem. What is your name?",
+      "translation": "مرحبًا بك على متن المحطة! أنا الكابتن نوفا. محطتنا لديها مشكلة. ما اسمك؟"
+    },
+    {
+      "id": "nova-turn-2",
+      "speaker": "Captain Nova",
+      "english": "The oxygen machine is broken. We have only one hour of air! Where should we look first?",
+      "translation": "جهاز الأكسجين معطل! لدينا ساعة هواء فقط! أين ننظر أولًا؟"
+    },
+    {
+      "id": "nova-turn-3",
+      "speaker": "Captain Nova",
+      "english": "Look, a red light is blinking on the panel! What do you think it means?",
+      "translation": "انظر، ضوء أحمر يومض على اللوحة! ماذا يعني برأيك؟"
+    },
+    {
+      "id": "nova-turn-4",
+      "speaker": "Captain Nova",
+      "english": "We need a new battery from the storage room, but there is a strange noise there. Are you brave enough to go?",
+      "translation": "نحتاج بطارية جديدة من المخزن، لكن هناك صوتًا غريبًا. هل أنت شجاع بما يكفي؟"
+    },
+    {
+      "id": "nova-turn-5",
+      "speaker": "Captain Nova",
+      "english": "You found the battery! It was only a small robot making the noise. How do you feel now?",
+      "translation": "وجدت البطارية! كان مجرد روبوت صغير يصدر الصوت. كيف تشعر الآن؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Captain Nova",
+      "e": "🧑‍🚀",
+      "p": 0.9,
+      "t": "🚀 مهمة الفضاء مع الكابتن نوفا",
+      "d": "A2 · خيال علمي · 5 أسئلة",
+      "c": "#d6d0ff",
+      "ms": "أنقذ المحطة الفضائية قبل نفاد الأكسجين",
+      "g": "linear-gradient(#0b1030,#2b1a63)",
+      "dk": 1,
+      "sc": [
+        "⭐",
+        "🪐",
+        "🚀",
+        "☄️"
+      ],
+      "end": [
+        "Mission complete! You saved the station. You are a real hero!",
+        "اكتملت المهمة! أنقذت المحطة. أنت بطل حقيقي!"
+      ],
+      "T": [
+        [
+          "Welcome aboard, rookie! I am Captain Nova. Our station has a problem. What is your name?",
+          "مرحبًا بك على متن المحطة! أنا الكابتن نوفا. محطتنا لديها مشكلة. ما اسمك؟",
+          [
+            [
+              "My name is Sam, and I am ready.",
+              "اسمي سام وأنا مستعد."
+            ],
+            [
+              "I am Sam. What is the problem?",
+              "أنا سام. ما المشكلة؟"
+            ],
+            [
+              "Hello Captain, I am Sam.",
+              "مرحبًا كابتن، أنا سام."
+            ]
+          ],
+          [
+            [
+              "ready",
+              "Great attitude!"
+            ],
+            [
+              "problem",
+              "Straight to the point. I like that."
+            ]
+          ]
+        ],
+        [
+          "The oxygen machine is broken. We have only one hour of air! Where should we look first?",
+          "جهاز الأكسجين معطل! لدينا ساعة هواء فقط! أين ننظر أولًا؟",
+          [
+            [
+              "Let us check the engine room.",
+              "لنفحص غرفة المحركات."
+            ],
+            [
+              "I think we should check the power cable.",
+              "أظن أن نفحص كابل الطاقة."
+            ],
+            [
+              "Can you show me the machine?",
+              "هل تريني الجهاز؟"
+            ]
+          ],
+          [
+            [
+              "engine",
+              "Smart! The engine room is on the left."
+            ],
+            [
+              "cable|power",
+              "Good thinking! Power problems are common."
+            ],
+            [
+              "show|machine",
+              "Follow me, the machine is this way."
+            ]
+          ]
+        ],
+        [
+          "Look, a red light is blinking on the panel! What do you think it means?",
+          "انظر، ضوء أحمر يومض على اللوحة! ماذا يعني برأيك؟",
+          [
+            [
+              "I think the battery is empty.",
+              "أظن أن البطارية فارغة."
+            ],
+            [
+              "It means there is a danger.",
+              "يعني أن هناك خطرًا."
+            ],
+            [
+              "I do not know. What do you think?",
+              "لا أعرف. ماذا تظن أنت؟"
+            ]
+          ],
+          [
+            [
+              "battery",
+              "Yes! The battery is almost dead."
+            ],
+            [
+              "danger|problem",
+              "Correct, it is an emergency light."
+            ],
+            [
+              "know|think",
+              "Do not worry. It is a battery warning."
+            ]
+          ]
+        ],
+        [
+          "We need a new battery from the storage room, but there is a strange noise there. Are you brave enough to go?",
+          "نحتاج بطارية جديدة من المخزن، لكن هناك صوتًا غريبًا. هل أنت شجاع بما يكفي؟",
+          [
+            [
+              "Yes, I am brave. I will go now.",
+              "نعم، أنا شجاع. سأذهب الآن."
+            ],
+            [
+              "I am a little scared, but I will try.",
+              "أنا خائف قليلًا لكنني سأحاول."
+            ],
+            [
+              "Can you come with me, please?",
+              "هل تأتي معي من فضلك؟"
+            ]
+          ],
+          [
+            [
+              "brave|yes",
+              "That is the spirit of an astronaut!"
+            ],
+            [
+              "scared|afraid",
+              "Being scared is normal. Brave people go anyway."
+            ],
+            [
+              "come|with",
+              "Of course, I will be right behind you."
+            ]
+          ]
+        ],
+        [
+          "You found the battery! It was only a small robot making the noise. How do you feel now?",
+          "وجدت البطارية! كان مجرد روبوت صغير يصدر الصوت. كيف تشعر الآن؟",
+          [
+            [
+              "I feel proud and happy.",
+              "أشعر بالفخر والسعادة."
+            ],
+            [
+              "I feel tired, but excited.",
+              "أشعر بالتعب لكن بالحماس."
+            ],
+            [
+              "I want another adventure!",
+              "أريد مغامرة أخرى!"
+            ]
+          ],
+          [
+            [
+              "proud|happy",
+              "You should be proud!"
+            ],
+            [
+              "tired|excited",
+              "Even heroes need rest."
+            ],
+            [
+              "adventure|another",
+              "Ha ha, I like your energy!"
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}
