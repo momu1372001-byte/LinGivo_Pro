@@ -571,11 +571,6 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
         <button type="button" onClick={() => submit(draft)} disabled={thinking || !draft.trim()} aria-label="إرسال الرد">&#x27A4;</button>
       </div>
     </>}
-  </section>;utton>
-        <button type="button" onClick={() => submit(draft)} disabled={thinking || !draft.trim()} className="rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white disabled:opacity-40">➤</button>
-      </div>
-      <label className="flex items-center gap-2 text-xs text-slate-600"><input type="checkbox" checked={session.call} onChange={(event) => update({ ...sessionRef.current, call: event.target.checked })} /> وضع المكالمة: استمع تلقائيًا بعد رد الشخصية</label>
-    </div>}
   </section>;
 }
 
