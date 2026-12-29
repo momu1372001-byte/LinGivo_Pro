@@ -323,11 +323,13 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
         w: typeof value.w === 'number' ? value.w : 0, mine, mood: typeof value.mood === 'string' ? value.mood : '',
         call: value.call === true, done: false, hint: false };
     }
-    return { i: 0, m: [{ b: 1, t: source.T[0][0], ar: source.T[0][1] }], tr: 0, xp: 0, w: 0, mine: [], mood: '', call: false, done: false, hint: false };
+    return { i: 0, m: [], tr: 0, xp: 0, w: 0, mine: [], mood: '', call: false, done: false, hint: false };
   };
   const [session, setSession] = useState<RoleplaySession>(initialSession);
   const [draft, setDraft] = useState('');
   const [listening, setListening] = useState(false);
+  const [thinking, setThinking] = useState(false);
+  const botTimerRef = useRef<number | null>(null);
   const [slowSpeech, setSlowSpeech] = useState(() => readHe1().sl === true);
   const [resumed] = useState(() => {
     const root = readHe1().chp;
@@ -347,17 +349,20 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
       const speechState = readHe1();
-      const normalRates = [0.65, 0.8, 0.9];
-      const paceIndex = typeof speechState.ps === 'number' ? Math.max(0, Math.min(2, Math.floor(speechState.ps))) : 0;
-      utterance.lang = 'en-US'; utterance.rate = speechState.sl === true ? 0.65 : normalRates[paceIndex]; utterance.pitch = source.p;
-      utterance.onend = () => { if (autoListen && sessionRef.current.call && !sessionRef.current.done) micRef.current(); };
+      utterance.lang = 'en-US'; utterance.rate = speechState.sl === true ? 0.65 : 0.92; utterance.pitch = source.p;
+      let completed = false;
+      const onSpeechEnd = () => { if (completed) return; completed = true; if (autoListen && sessionRef.current.call && !sessionRef.current.done) micRef.current(); };
+      utterance.onend = onSpeechEnd;
+      utterance.onerror = onSpeechEnd;
       window.speechSynthesis.speak(utterance);
+      if (autoListen) window.setTimeout(onSpeechEnd, Math.max(3000, text.length * 130) + 2500);
     } catch { /* Text remains available when speech synthesis is unavailable. */ }
   };
   const speakRef = useRef(speak);
   speakRef.current = speak;
   const initialSpeechRef = useRef({
-    text: session.m.slice().reverse().find((message) => message.b && message.t)?.t,
+    text: resumed ? session.m.slice().reverse().find((message) => message.b && message.t)?.t : source.T[0][0],
+    translation: source.T[0][1],
     delay: resumed ? 0 : 900,
   });
   const finish = (completed: RoleplaySession) => {
@@ -393,8 +398,21 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
       chp: saved,
     };
     try { localStorage.setItem('he1', JSON.stringify(result)); } catch { /* Completion stays visible in this session. */ }
+    setThinking(false);
     update({ ...completed, done: true, hint: false, mood: '😍' });
     try { window.speechSynthesis?.cancel(); } catch { /* optional */ }
+  };
+  const deliverBotReply = (base: RoleplaySession, botText: string, translation?: string, completed = false) => {
+    update(base);
+    setThinking(true);
+    if (botTimerRef.current !== null) window.clearTimeout(botTimerRef.current);
+    botTimerRef.current = window.setTimeout(() => {
+      botTimerRef.current = null;
+      const delivered: RoleplaySession = { ...sessionRef.current, m: [...sessionRef.current.m, { b: 1, t: botText, ...(translation ? { ar: translation } : {}) }] };
+      setThinking(false);
+      if (completed) finish(delivered); else update(delivered);
+      speakRef.current(botText);
+    }, 900);
   };
   const submit = (rawText: string, fromHint = false) => {
     const current = sessionRef.current;
@@ -404,17 +422,17 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     const messages: RoleplayMessage[] = [...current.m, { u: 1, t: text }];
     if (/[\u0600-\u06FF]/.test(text)) {
       const response = 'Please try in English. Tap the lightbulb for ideas!';
-      update({ ...current, hint: false, m: [...messages, { b: 1, t: response }] }); speak(response); return;
+      deliverBotReply({ ...current, hint: false, m: messages }, response); return;
     }
     const turn = source.T[current.i];
     const count = text.split(/\s+/).filter(Boolean).length;
     if (count <= 4 && /repeat|again|pardon|what\?|sorry\?/i.test(text)) {
       const response = 'Sure, I will say it again. ' + turn[0];
-      update({ ...current, hint: false, m: [...messages, { b: 1, t: response, ar: turn[1] }] }); speak(response); return;
+      deliverBotReply({ ...current, hint: false, m: messages }, response, turn[1]); return;
     }
     if (count <= 4 && /don.?t know|help|idea/i.test(text)) {
       const response = 'No problem! Look at the ideas below.';
-      update({ ...current, hint: true, m: [...messages, { b: 1, t: response }] }); speak(response); return;
+      deliverBotReply({ ...current, hint: true, m: messages }, response); return;
     }
     if (count < 3 && !fromHint) messages.push({ tip: '💡 جرّب جملة كاملة، مثل: ' + (turn[2][0]?.[0] ?? ''), t: '' });
     let matched = turn[3].find((item) => { try { return new RegExp(item[0], 'i').test(text); } catch { return false; } });
@@ -435,10 +453,9 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     const botText = completed ? reply + ' ' + source.end[0] : reply + ' ' + source.T[nextIndex][0];
     const botTranslation = completed ? source.end[1] : source.T[nextIndex][1];
     const next: RoleplaySession = { ...current, i: completed ? current.i : nextIndex,
-      m: [...messages, { b: 1, t: botText, ar: botTranslation }], tr: nextTrust, xp: nextXp,
+      m: messages, tr: nextTrust, xp: nextXp,
       w: nextWords, mine, mood: matched ? '😍' : '🤔', hint: false, done: false };
-    if (completed) finish(next); else update(next);
-    speak(botText);
+    deliverBotReply(next, botText, botTranslation, completed);
   };
   submitRef.current = submit;
   const startMic = () => {
@@ -460,16 +477,28 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     const initial = initialSpeechRef.current;
     const text = initial.text;
     if (!text) return;
-    const timer = window.setTimeout(() => speakRef.current(text, !resumed), initial.delay);
+    if (!resumed) setThinking(true);
+    const timer = window.setTimeout(() => {
+      if (!resumed) {
+        update({ ...sessionRef.current, m: [...sessionRef.current.m, { b: 1, t: text, ar: initial.translation }] });
+        setThinking(false);
+      }
+      speakRef.current(text, !resumed);
+    }, initial.delay);
     return () => window.clearTimeout(timer);
   }, []);
-  useEffect(() => () => { recognitionRef.current?.stop(); try { window.speechSynthesis?.cancel(); } catch { /* optional */ } }, []);
+  useEffect(() => () => {
+    if (botTimerRef.current !== null) window.clearTimeout(botTimerRef.current);
+    recognitionRef.current?.stop();
+    try { window.speechSynthesis?.cancel(); } catch { /* optional */ }
+  }, []);
   const toggleSpeechSpeed = () => {
     const next = readHe1().sl !== true;
     persist({ sl: next });
     setSlowSpeech(next);
   };
   const pause = () => {
+    if (thinking) return;
     const current = sessionRef.current, root = readHe1();
     const old = root.chp && typeof root.chp === 'object' && !Array.isArray(root.chp) ? root.chp as Record<string, unknown> : {};
     persist({ chp: { ...old, [dialogue.id]: { i: current.i, m: current.m, tr: current.tr, xp: current.xp, w: current.w, mine: current.mine, mood: current.mood, call: current.call } } });
@@ -483,8 +512,8 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
       <button type="button" onClick={onBack} aria-label="إغلاق المحادثة" className="rounded-xl bg-white px-3 py-2 font-bold">✕</button>
       <button type="button" onClick={toggleSpeechSpeed} aria-label={slowSpeech ? 'إلغاء إبطاء النطق' : 'إبطاء النطق'} className="rounded-xl bg-white px-3 py-2">{slowSpeech ? '🐢' : '🐇'}</button>
       <span className="text-3xl">{source.e}</span>
-      <div className="min-w-0 flex-1"><b className="block">{source.n} {session.mood}</b><span className="text-xs text-slate-600">{source.d} · سؤال {Math.min(session.i + 1, source.T.length)} / {source.T.length}</span></div>
-      {!session.done && <button type="button" onClick={pause} className="rounded-xl bg-white px-3 py-2 text-sm font-bold">إيقاف مؤقت</button>}
+      <div className="min-w-0 flex-1"><b className="block">{source.n} {session.mood}</b><span className="text-xs text-slate-600">{thinking ? 'يكتب الرد…' : source.d} · سؤال {Math.min(session.i + 1, source.T.length)} / {source.T.length}</span></div>
+      {!session.done && <button type="button" onClick={pause} disabled={thinking} className="rounded-xl bg-white px-3 py-2 text-sm font-bold disabled:opacity-40">إيقاف مؤقت</button>}
     </header>
     <div className="space-y-2 bg-white/60 px-4 py-3">
       <p className="text-sm font-semibold text-slate-800">🎯 {mission}</p>
@@ -504,6 +533,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
             </div>
             {message.show && message.ar && <p className="mt-2 border-t border-slate-100 pt-2 text-sm text-slate-600">{message.ar}</p>}
           </article>)}
+      {thinking && <div className="ml-auto max-w-[92%] rounded-2xl bg-white px-4 py-3 text-sm text-slate-500 shadow-sm">• • •</div>}
       {session.done && <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-center">
         <div className="text-3xl">🎉</div><h3 className="mt-2 font-black text-emerald-900">أحسنت! اكتملت المهمة</h3>
         <p className="my-2 text-3xl">{'⭐'.repeat(stars)}{'☆'.repeat(3 - stars)}</p>
@@ -523,10 +553,10 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
           <span dir="ltr" className="block text-left">{item[0]}</span><span className="mt-1 block text-xs font-normal">{item[1]}</span>
         </button>)}</div>}
       <div className="flex gap-2">
-        <button type="button" onClick={() => update({ ...sessionRef.current, hint: !sessionRef.current.hint })} className="rounded-xl bg-amber-100 px-3 py-3" aria-label="عرض التلميحات">💡</button>
-        <input value={draft} onChange={(event) => setDraft(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter') submit(draft); }} placeholder="اكتب ردك بالإنجليزية…" dir="auto" className="min-w-0 flex-1 rounded-xl border border-slate-200 px-3 py-3 text-sm outline-none focus:border-indigo-400" />
-        <button type="button" onClick={startMic} className={listening ? 'rounded-xl bg-rose-100 px-3 py-3 text-rose-700' : 'rounded-xl bg-slate-100 px-3 py-3'} aria-label="التحدث بالميكروفون">{listening ? '🔴' : '🎤'}</button>
-        <button type="button" onClick={() => submit(draft)} disabled={!draft.trim()} className="rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white disabled:opacity-40">➤</button>
+        <button type="button" disabled={thinking} onClick={() => update({ ...sessionRef.current, hint: !sessionRef.current.hint })} className="rounded-xl bg-amber-100 px-3 py-3 disabled:opacity-40" aria-label="عرض التلميحات">💡</button>
+        <input value={draft} disabled={thinking} onChange={(event) => setDraft(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter') submit(draft); }} placeholder="اكتب ردك بالإنجليزية…" dir="auto" className="min-w-0 flex-1 rounded-xl border border-slate-200 px-3 py-3 text-sm outline-none focus:border-indigo-400 disabled:opacity-50" />
+        <button type="button" onClick={startMic} disabled={thinking} className={listening ? 'rounded-xl bg-rose-100 px-3 py-3 text-rose-700' : 'rounded-xl bg-slate-100 px-3 py-3 disabled:opacity-40'} aria-label="التحدث بالميكروفون">{listening ? '🔴' : '🎤'}</button>
+        <button type="button" onClick={() => submit(draft)} disabled={thinking || !draft.trim()} className="rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white disabled:opacity-40">➤</button>
       </div>
       <label className="flex items-center gap-2 text-xs text-slate-600"><input type="checkbox" checked={session.call} onChange={(event) => update({ ...sessionRef.current, call: event.target.checked })} /> وضع المكالمة: استمع تلقائيًا بعد رد الشخصية</label>
     </div>}
