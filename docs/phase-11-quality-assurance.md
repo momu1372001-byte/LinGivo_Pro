@@ -18,15 +18,16 @@ A passing CI run establishes that those automated checks passed for its exact co
 
 ## Latest verified implementation evidence
 
-- Latest inspected application/code branch commit: `c5b9f5856d680e4e60bbf95c57f1453029bea5e5`.
-- Latest parity-matrix documentation commit at this inspection: `8d6bbdd5b8b1da420854e3b0032b7282950e5363`.
+- Latest inspected application implementation commit: `87ce82788e1326595be4fe4e740ee65e1d66ee6e`.
+- Latest branch documentation commit at this inspection: `15379a3755e439f0c918c421b770b5701952dba9`.
+- Manual acceptance protocol update: `da648042de3b1c6d0ec7bc5c74dbb0312963f139`.
 - Approved reference SHA remains `ba988599b094d9c22c65daeed22fd15316a1e312`.
 - Web CI push run [52573246258](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52573246258) for code commit `16151094a997f8884cd08760dcaff71d74c3d27d`: **success**. Extraction, content verification, regression checks, dependency audit, TypeScript, ESLint and production build passed.
 - Web CI pull-request run [52573256100](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52573256100) for code commit `16151094a997f8884cd08760dcaff71d74c3d27d`: **success**. The same Web CI job passed.
-- Web CI push run [52580960721](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52580960721) and Web CI pull-request run [52580972040](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52580972040), both for application commit `c5b9f58`: **success**. Source extraction, content validation, lesson/audio/auth/AI/platform checks, Phase 11 source-integrity regression (56 roleplay worlds, 11 topics and all 100 dialogue-topic mappings), dependency audit, TypeScript, ESLint and production build all passed.
-- Extraction inventory at `c5b9f58`: 56 interactive immersion worlds; 156 dialogue JSON files (100 standard + 56 interactive); 11 source topics; all 100 standard dialogues carry topic metadata; 227 generated content JSON files; 229 total generated JSON artifacts including source catalog and extraction report; 6,874 source strings.
-- Vercel deployment check for `c5b9f58`: **success** (preview deployment completed).
-- Native Mobile CI push run [52580960674](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52580960674) and pull-request run [52580972183](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52580972183): Android completed web asset build, Android project generation and plugin sync and was still in debug compilation; iOS remained queued at the last inspection. Do not claim native success for this branch head until both jobs report completion.
+- Web CI push run [52581809469](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52581809469) and Web CI pull-request run [52581821209](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52581821209), both for implementation commit `87ce827`: **success**. Content extraction, regression validation, dependency audit, TypeScript, ESLint and production build passed.
+- Extraction inventory at implementation commit `87ce827`: 56 interactive immersion worlds; 156 dialogue JSON files (100 standard + 56 interactive); 11 source topics; all 100 standard dialogues carry topic metadata; 227 generated content JSON files; 229 total generated JSON artifacts including source catalog and extraction report; 6,874 source strings.
+- Vercel deployment check for the latest documentation branch head `15379a3`: **success** (preview deployment completed).
+- Native Mobile CI push run [52581809500](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52581809500) and pull-request run [52581821245](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52581821245): Android was still progressing through native project generation/debug compilation and iOS remained queued at the last inspection. Do not claim native success for the current branch head until both jobs report completion.
 - Native CI results are simulator/debug build evidence only, not physical-device certification.
 
 ## Stories implementation update
@@ -44,13 +45,13 @@ This remains **PARTIAL**, not EXACT. Source scene artwork, exact reader/playback
 
 The extraction pipeline now preserves all **56** source-backed `CHATS` worlds, including the three base worlds, three explicit assignments and the six data-builder blocks. Each world is emitted as its own JSON content file with the original `sourceData`, including turns, translations, suggestions, response patterns, mission, character, speech pitch, colors and completion text.
 
-The React Immerse workspace now presents the source's **11 topic categories**, including the later-added “My Day” topic, with a lessons home, continue-learning card, first-three-per-topic previews and grouped dialogue browsing. Topic names, emoji and colors are carried through the JSON content files. It separately presents the 56 interactive worlds.
+The React Immerse workspace now presents the source's **four main tabs** (lessons, paused, favorites and review), the **11 topic categories** including the later-added “My Day”, a lessons home with continue-learning and first-three-per-topic previews, all 56 interactive worlds, and the daily challenge progress/reward card. Topic names, emoji and colors are carried through the JSON content files. The paused tab restores lesson and world conversations and supports deleting an individual paused record; favorites and learned-word review are also wired to source state.
 
-Each standard dialogue now opens a source-backed lesson detail with favorites/rating and five steps: scene/video, key phrases, audio, interactive lesson chat and quiz. The generated lesson chat follows the source partner mapping, five-color palette, alternating turns, keyword-overlap scoring, lesson progress and once-per-day reward rules. The quiz draws distractors only from other standard dialogue response lines and preserves first-try scoring and completion rewards.
+Each standard dialogue opens a source-backed lesson detail with favorites/rating and five steps: scene/video, key phrases, audio, interactive lesson chat and quiz. The generated lesson chat follows the source partner mapping, five-color palette, alternating turns, keyword-overlap scoring, lesson progress and once-per-day reward rules. The quiz draws distractors only from other standard dialogue response lines and preserves first-try scoring and completion rewards.
 
 The 56-world interactive chat view implements typed replies, source regex response matching, source generic replies, hints, speech input where browser-supported, speech output, translation reveal, trust progress, pause/resume in `he1.chp`, source star thresholds, and XP/coin/word/conversation counters. World cards display paused state and best stars and are ordered by proficiency level.
 
-This remains **PARTIAL**, not EXACT. Exact source autoplay/500ms timing, C3 character animation, overlay styling, paused/favorites/review tabs, conversation management/deletion, separate `rpHTML()` roleplay exercise engine, daily challenge, and visual/browser acceptance are not complete. The 56-world chat runtime and lesson-generated chats are not substitutes for the separate source roleplay exercise system.
+This remains **PARTIAL**, not EXACT. Exact source autoplay/500ms timing, C3 character animation, overlay styling, complete source-equivalent review/favorite/paused visuals, conversation lifecycle edge cases, the separate `rpHTML()` exercise path (whose source entry point is not exposed in the inspected UI), and visual/browser acceptance remain incomplete. The 56-world chat runtime and lesson-generated chats are not substitutes for that separate dormant roleplay helper set.
 
 ## Manual visual and functional acceptance
 
@@ -62,7 +63,7 @@ The reproducible procedures and evidence fields are in `docs/phase-11-manual-acc
 | Navigation | five tabs, nested routes, back navigation, selected states | NOT RUN — browser acceptance required |
 | Learning | source path, node states, lesson lifecycle, every exercise type, rewards and resume | NOT RUN — browser acceptance required |
 | Stories | home/My Space, levels, favorites, recent list, detail, reader, translation, font size, audio, completion rewards, quiz | Code subset implemented; full manual acceptance NOT RUN |
-| Immerse/dialogues | 11 topics, lessons home, five-step lessons, 56 interactive worlds, lesson chats, quiz, voice, hints, pause/resume, progress and rewards | Code subset implemented; full manual acceptance NOT RUN |
+| Immerse/dialogues | four tabs, 11 topics, lessons home, five-step lessons, 56 interactive worlds, lesson chats, quiz, voice, hints, pause/resume, favorites, review and daily challenge | Code subset implemented; full manual acceptance NOT RUN |
 | Train/review | training catalog, flashcards, spaced repetition, due queue and mastery | NOT RUN — browser acceptance required |
 | Me/rewards | profile, stats, streak, achievements, coins, shop and chest | NOT RUN — browser acceptance required |
 | Account | sign-up, sign-in, verification, reset, logout and session expiry | BLOCKED until Supabase is configured |
