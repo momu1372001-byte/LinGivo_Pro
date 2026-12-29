@@ -765,9 +765,11 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
         <h2 dir="ltr" className="mt-3 text-2xl font-black text-slate-900">{dialogue.title}</h2>
         <div className="mt-3 flex flex-wrap justify-center gap-2"><span className="rounded-full px-3 py-1 text-xs font-bold text-white" style={{ background: topicColor }}>{topicEmoji} {topicTitle}</span><span className="rounded-full bg-white/80 px-3 py-1 text-xs font-bold">{dialogue.level}</span></div>
       </div>
-      <div className="flex items-center justify-between rounded-2xl bg-white/80 p-3">
-        <div className="flex items-center gap-3"><span className="text-3xl">{speakerEmoji}</span><div><b className="block text-sm">تحدّث مع {speaker}</b><span className="text-xs text-slate-500">موقف حقيقي · {'⭐'.repeat(bestStars)}{'☆'.repeat(3 - bestStars)}</span></div></div>
-        <button type="button" onClick={() => setView('chat')} className="rounded-xl bg-indigo-600 px-3 py-2 text-xs font-bold text-white">{paused ? '▶ أكمل المحادثة' : '🎭 ابدأ المحادثة'}</button>
+      <div className="rounded-2xl bg-white/80 p-3">
+        <div className="flex items-center gap-3"><span className="text-3xl">{speakerEmoji}</span><div className="min-w-0 flex-1"><b className="block text-sm">تحدّث مع {speaker}</b><span className="text-xs text-slate-500">موقف حقيقي · {'⭐'.repeat(bestStars)}{'☆'.repeat(3 - bestStars)}</span></div>
+          <button type="button" onClick={() => setView('chat')} className="rounded-xl bg-indigo-600 px-3 py-2 text-xs font-bold text-white">{paused ? '▶ أكمل المحادثة' : '🎭 ابدأ المحادثة'}</button>
+        </div>
+        <p className="mt-3 text-xs leading-6 text-slate-600">في هذا الدرس ستتحدث مع {speaker} في موقف حقيقي: ستشاهد المشهد، وتتعلم العبارات، وتستمع، ثم تتدرب على الحوار وتختم بتمرين. نص الحوار مخفي عمدًا أثناء التمرين حتى تستمع وتتحدث بنفسك.</p>
       </div>
     </header>
     <div className="flex items-center justify-between"><div><h3 className="font-black">مراحل الدرس</h3><p className="text-xs text-slate-500">{progress}/5 خطوات مكتملة</p></div><span className="text-sm font-bold text-indigo-700">{Math.round(progress / 5 * 100)}%</span></div>
