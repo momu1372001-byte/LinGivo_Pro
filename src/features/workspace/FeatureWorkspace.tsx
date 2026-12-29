@@ -1255,7 +1255,7 @@ function ProgressView({ registry, lessonProgress }: { registry: ContentRegistry;
   const streak = typeof state.streak === 'number' && Number.isFinite(state.streak) ? state.streak : 0;
   return <section className="space-y-4" dir="rtl">
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      {[['إجمالي XP', String(totalXp)], ['XP اليوم', `${todayXp} / ${goal}`], ['سلسلة الأيام', String(streak)], ['القصص المكتملة', String(storiesRead)]].map(([label, value]) => <article key={label} className="rounded-2xl border border-slate-200 bg-white p-5"><p className="text-sm text-slate-500">{label}</p><p className="mt-2 text-2xl font-black text-indigo-700">{value}</p></article>)}
+      {[['إجمالي XP', String(totalXp)], ['XP اليوم', `${todayXp} / ${goal}`], ['دروس مكتملة', String(completedLessons)], ['متوسط النتائج', averageScore + '%']].map(([label, value]) => <article key={label} className="rounded-2xl border border-slate-200 bg-white p-5"><p className="text-sm text-slate-500">{label}</p><p className="mt-2 text-2xl font-black text-indigo-700">{value}</p></article>)}
     </div>
     <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5">
       <h3 className="font-black text-slate-900">مسار التعلّم</h3>
