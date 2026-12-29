@@ -1,89 +1,80 @@
-# Phase 11 — Quality assurance and comparison
+# Phase 11 — Quality assurance and source comparison
 
-## Purpose
+## Purpose and safety rules
 
-This phase adds repeatable regression checks and a truthful acceptance record. It does not claim visual parity merely because CI passes. The approved source remains `public/Lingivo-v51.html`; its Git blob is `ba988599b094d9c22c65daeed22fd15316a1e312`.
+This phase records repeatable regression evidence and the remaining acceptance gaps. The sole approved visual and behavioral reference remains `public/Lingivo-v51.html`, whose Git blob SHA is `ba988599b094d9c22c65daeed22fd15316a1e312`.
+
+- Do not modify the approved reference file.
+- Do not claim pixel parity or full functional equivalence from a successful build.
+- Keep the Phase 11 pull request open as Draft until the repository owner explicitly approves a status change.
+- Do not merge this PR or modify `main`.
+- Do not invent missing source content or silently replace source behavior with a simplified substitute.
 
 ## Automated checks
 
-The Phase 11 regression check verifies:
+The Phase 11 regression pipeline verifies the reference blob, extraction report, lossless source catalog, stable source counts, generated JSON totals and selected regression contracts. The Web CI also runs content extraction/validation, lesson-engine checks, audio/auth/AI/platform-hardening checks, production dependency audit, TypeScript, ESLint and production build.
 
-- The approved v51 HTML is byte-for-byte unchanged.
-- The extraction report and lossless source catalog point to that exact source.
-- Established extraction counts remain stable across lessons, exercises, stories, dialogues, vocabulary and related datasets.
-- The source catalog retains the expected arrays and counts.
-- The generated JSON file count agrees with the extraction report.
+A passing CI run establishes that those automated checks passed for its exact commit. It does not prove browser interaction, visual parity, microphone/audio behavior on devices, or end-to-end service configuration.
 
-The CI pipeline also runs content validation, lesson-engine, audio/auth/AI/platform-hardening checks, production dependency audit, TypeScript, ESLint and production build.
+## Latest verified implementation evidence
 
-These checks establish source integrity and selected code/data contracts. They do **not** prove every UI flow works or that the React UI is pixel-identical to the HTML reference.
+- Latest inspected code commit: `64cd1db28785a0d1f13a8f77b246e2e66a7e397c`.
+- Latest parity-matrix documentation commit: `6efc4342922fdee2d88b4d19040207306962c098`.
+- Web CI push run [52573246258](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52573246258) for code commit `16151094a997f8884cd08760dcaff71d74c3d27d`: **success**. Extraction, content verification, regression checks, dependency audit, TypeScript, ESLint and production build passed.
+- Web CI pull-request run [52573256100](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52573256100) for code commit `16151094a997f8884cd08760dcaff71d74c3d27d`: **success**. The same Web CI job passed.
+- The subsequent small premium-story navigation change (`64cd1db`) and documentation updates are newer than those successful Web CI runs; their own CI results must be checked before acceptance.
+- Native Mobile CI runs [52573246253](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52573246253) (push) and [52573255979](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52573255979) (pull request), for `16151094`, had Android progressing through native project generation/plugin sync while iOS remained queued at the last inspection. No Android/iOS build success is claimed from those incomplete runs.
+- These CI results are simulator/debug build evidence only, not physical-device certification.
 
-## Latest verified CI evidence
+## Stories implementation update
 
-Latest verified Phase 11 head for this report: `b64b2d1dbc93ed20017698b347e5bb2d965c1baa`.
+The Stories workspace now includes:
+- Source-backed story home and “My Space” tabs, A1–B2 filters, featured ordering and per-level completion progress.
+- Story favorites and recently-read collections persisted in the existing `he1` state object without replacing unrelated fields.
+- Story detail metadata, paragraph reading, translation visibility, font-size controls and paragraph audio actions.
+- One-time reading completion reward of +15 XP and +5 coins.
+- Premium story navigation to the existing premium screen.
 
-- Web CI pull-request run [52477290262](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52477290262): **success**. Content extraction and verification, lesson/audio/auth/AI/platform checks, Phase 11 source-integrity regression, production dependency audit, TypeScript, ESLint and production build all passed.
-- Native Mobile CI pull-request run [52477290282](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52477290282): **success**. Android debug compilation and iOS simulator compilation both passed, including Capacitor project generation, native plugin sync and iOS privacy descriptions.
-- Web CI push run [52477281493](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52477281493): **success**.
-- Native Mobile CI push run [52477281503](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52477281503): **success**. Android and iOS simulator build jobs passed.
-
-The PR-triggered iOS job that had previously been queued/cancelled is now confirmed successful in run `52477290282`. This is a simulator build result, not physical-device certification.
+This remains **PARTIAL**, not EXACT. Source scene artwork, exact reader/playback behavior and screenshot parity remain unverified. The source's `squiz()` handler dynamically derives build/listen exercises from story paragraph tokens; there are no static story `quiz` arrays. The dynamic source algorithm is not yet ported into the React session engine, so no quiz implementation or acceptance is claimed.
 
 ## Manual visual and functional acceptance
 
-The reproducible execution template is `docs/phase-11-manual-acceptance-protocol.md`. It contains test procedures, expected outcomes and evidence fields. At this report update, those manual cases remain **NOT RUN** unless explicitly marked blocked below. No screenshot comparison or end-to-end browser session has been claimed.
+The reproducible procedures and evidence fields are in `docs/phase-11-manual-acceptance-protocol.md`. Unless evidence is attached and a case is explicitly marked PASS, the case remains NOT RUN.
 
 | Area | Required checks | Current status |
 |---|---|---|
-| Startup | splash, loading, first render, error state | Not run — requires deployed/test build |
-| Navigation | all tabs, back navigation, deep links, selected states | Not run — requires deployed/test build |
-| Learning and lesson player | units, lesson order, every step type, correct/incorrect answers, resume and completion | Not run — requires deployed/test build |
-| Stories | list, pages, translations and available audio | Not run — source v51 has no quiz records |
-| Dialogues | categories, conversation lines, translations, audio and navigation | Not run — requires deployed/test build |
-| Practice/review | visible tools, favorites, difficult/error words and review behavior | Not run — requires deployed/test build |
-| Progress/rewards | XP, streak, achievements, rewards and persistence | Not run — requires deployed/test build |
-| Account | sign-up, sign-in, verification, reset, logout and session expiry | Blocked until Supabase is configured |
-| AI tutor | authenticated request, quota and service-error states | Blocked until Edge Function and secrets are configured |
-| Audio | supported desktop browsers and native permission/recognition flows | Browser checks not run; physical device checks deferred |
-| Responsive/RTL/accessibility | phone, tablet, desktop, keyboard, focus and safe areas | Not run — requires deployed/test build |
-| JSON extension | new lesson/unit, optional media and invalid-file isolation | Automated contracts pass; manual UI verification not run |
-
-## Content integrity finding
-
-The extracted v51 story JSON files contain no source-backed `quiz` records. The temporary UI-only quiz integration was removed rather than shipping an untestable feature or inventing questions and attributing them to v51. Story quizzes remain a content/product gap until approved quiz data is supplied.
+| Startup | splash, loading, first render, error state | NOT RUN — browser acceptance required |
+| Navigation | five tabs, nested routes, back navigation, selected states | NOT RUN — browser acceptance required |
+| Learning | source path, node states, lesson lifecycle, every exercise type, rewards and resume | NOT RUN — browser acceptance required |
+| Stories | home/My Space, levels, favorites, recent list, detail, reader, translation, font size, audio, completion rewards, quiz | Code subset implemented; full manual acceptance NOT RUN |
+| Immerse/dialogues | topics, dialogue catalog, conversation turns, voice, hints, pause/resume, progress and rewards | NOT RUN — browser acceptance required |
+| Train/review | training catalog, flashcards, spaced repetition, due queue and mastery | NOT RUN — browser acceptance required |
+| Me/rewards | profile, stats, streak, achievements, coins, shop and chest | NOT RUN — browser acceptance required |
+| Account | sign-up, sign-in, verification, reset, logout and session expiry | BLOCKED until Supabase is configured |
+| AI tutor | authenticated request, quota and service-error states | BLOCKED until Edge Function and secrets are configured |
+| Audio | supported desktop browsers and native permission/recognition flows | NOT RUN — physical-device checks deferred |
+| Responsive/RTL/accessibility | phone, tablet, desktop, keyboard, focus, safe areas and reduced motion | NOT RUN — paired viewport checks required |
+| JSON extension | add new content files, invalid-file isolation and ordering | Automated contracts pass; manual UI verification NOT RUN |
 
 ## Remaining acceptance work
 
-The following items are not proven by CI and must not be represented as passing:
-
-- Open the current Phase 11 preview deployment and execute the manual protocol in a real browser; a successful Vercel deployment check alone is not browser acceptance.
-- Capture equivalent v51/reference and rebuilt-app screenshots at matching viewport sizes; log and fix visual/interaction mismatches.
-- Complete physical Android and iPhone testing. Native CI verifies simulator/debug builds, not hands-on device behavior.
-- Configure Supabase and the AI Edge Function before live account and AI acceptance.
-- Resolve the story-quiz content gap only through an approved source-backed content specification.
-- Re-run CI after any fixes and preserve the v51 source hash.
+1. Check Web CI and Native Mobile CI for the exact latest branch head after the latest code and documentation commits.
+2. Deploy a preview from the current Phase 11 branch and run the manual acceptance protocol in a real browser.
+3. Capture paired screenshots from the approved v51 reference and React implementation at matching viewport, scale, theme and app state; record and repair every material mismatch.
+4. Test all tab navigation and state transitions end to end.
+5. Port the source story quiz generation algorithm and connect it to the React session engine without changing source question semantics.
+6. Complete physical Android and iPhone testing. Native CI builds do not replace hands-on device testing.
+7. Configure Supabase and the AI Edge Function before live account and AI acceptance.
+8. Re-run the complete CI suite after every repair batch and verify the reference SHA remains unchanged.
 
 ## Acceptance rules
 
-1. Do not mark a manual case complete without evidence from the target build.
-2. Log every mismatch with case ID, screen, viewport/device, reproduction steps, expected v51 behavior, actual behavior and evidence.
-3. Fix regressions on this phase branch and rerun the complete CI suite.
-4. Keep simulator build evidence separate from physical-device evidence.
-5. Do not modify the v51 reference file to make comparisons pass.
-6. Keep Phase 10 and earlier PRs unmerged unless the repository owner explicitly approves merging.
+- Do not mark a manual case complete without reproducible evidence from the target build.
+- Record case ID, screen, viewport/device, reproduction steps, expected v51 behavior, actual behavior and evidence.
+- Keep simulator-build evidence separate from physical-device evidence.
+- Keep all parity rows PARTIAL, BLOCKED or UNVERIFIED until the relevant evidence supports a status change.
+- Do not merge this PR, change it from Draft, or modify `main` without explicit approval.
 
+## Full source-to-React inventory
 
-## Full v51 parity inventory
-
-The detailed source-to-React discrepancy inventory and screen/feature acceptance gates are maintained in [`docs/phase-11-v51-parity-matrix.md`](./phase-11-v51-parity-matrix.md). It is based on direct inspection of the approved `public/Lingivo-v51.html` source and the React implementation at the inspected Phase 11 baseline. No row is marked exact; visual and end-to-end acceptance remain unverified until paired browser/device evidence is recorded.
-
-
-## Latest v51 shell implementation
-
-- Latest commit at this update: `d1288438215d89b655f8b3343e1541951118c83c` (Phase 11 branch only).
-- Implemented the five-tab shell, boot/wordmark, owl SVG states, three-step onboarding, `he1` profile persistence, and the source-backed Learn landing/path.
-- The Learn path uses all 13 verified source-section L lesson records (`sourceIndex` 0–12) and all 65 dictionary words (`sourceOrder` 0–64); the day-indexed daily-word selection follows the v51 source rule.
-- Web CI push run `52570635454`: **success**; Web CI PR run `52570642618`: **success** (content extraction/verification, TypeScript, ESLint and production build).
-- Vercel check on this commit: **success**.
-- Native Android/iOS acceptance is tracked separately; CI builds do not replace physical-device testing.
-- Pixel parity and end-to-end screen acceptance remain **NOT RUN**; shell and Learn rows remain PARTIAL, not EXACT.
+The detailed discrepancy inventory and acceptance gates are maintained in [`docs/phase-11-v51-parity-matrix.md`](./phase-11-v51-parity-matrix.md). It is based on direct inspection of the approved HTML source and current React implementation. No parity row is marked EXACT.
