@@ -508,6 +508,15 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   </section>;
 }
 
+const SOURCE_LESSON_PARTNERS: Record<string, [string, string]> = {
+  d1: ['Barista', '🧑‍🍳'], d2: ['Driver', '🚕'], d3: ['Alex', '🧑'],
+  d4: ['Ticket Agent', '🎫'], d5: ['Dr. Sara', '👩‍⚕️'], d6: ['Waiter', '🍽️'],
+  d7: ['Local', '🧭'], d8: ['Receptionist', '🛎️'], d9: ['Your Friend', '📱'],
+};
+function sourceLessonPartner(dialogue: DialogueContent): [string, string] {
+  return SOURCE_LESSON_PARTNERS[dialogue.id] ?? ['Partner', '🙂'];
+}
+
 function sourceLessonWorld(dialogue: DialogueContent, dialogues: DialogueContent[]): RoleplaySource {
   const meta = dialogue.metadata ?? {};
   const lines = dialogue.lines;
@@ -527,8 +536,8 @@ function sourceLessonWorld(dialogue: DialogueContent, dialogues: DialogueContent
   const lessonIndex = Math.max(0, orderedLessons.findIndex((item) => item.id === dialogue.id));
   const color = lessonPalette[lessonIndex % lessonPalette.length];
   return {
-    n: lines[0]?.speaker ?? 'Partner',
-    e: typeof meta.speakerEmoji === 'string' ? meta.speakerEmoji : '🙂',
+    n: sourceLessonPartner(dialogue)[0],
+    e: sourceLessonPartner(dialogue)[1],
     p: 0.95,
     t: dialogue.title,
     d: 'درس تفاعلي',
@@ -601,8 +610,7 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
   const topicEmoji = typeof meta.topicEmoji === 'string' ? meta.topicEmoji : '💬';
   const topicColor = typeof meta.topicColor === 'string' ? meta.topicColor : '#6366f1';
   const topicBackground = typeof meta.topicBackground === 'string' ? meta.topicBackground : '#eef2ff';
-  const speaker = dialogue.lines[0]?.speaker ?? 'Partner';
-  const speakerEmoji = typeof meta.speakerEmoji === 'string' ? meta.speakerEmoji : '🙂';
+  const [speaker, speakerEmoji] = sourceLessonPartner(dialogue);
   const userAvatar = typeof state.av === 'string' ? state.av : '🙂';
   const phrases = dialogue.lines.filter((_, index) => index % 2 === 1).slice(0, 6);
   const totalQuizQuestions = Math.floor(dialogue.lines.length / 2);
