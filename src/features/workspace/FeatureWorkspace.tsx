@@ -341,7 +341,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   const persist = (patch: Record<string, unknown>) => {
     try { localStorage.setItem('he1', JSON.stringify({ ...readHe1(), ...patch })); } catch { /* Local session remains available. */ }
   };
-  const speak = (text: string) => {
+  const speak = (text: string, autoListen = true) => {
     try {
       if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
       window.speechSynthesis.cancel();
@@ -350,7 +350,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
       const normalRates = [0.65, 0.8, 0.9];
       const paceIndex = typeof speechState.ps === 'number' ? Math.max(0, Math.min(2, Math.floor(speechState.ps))) : 0;
       utterance.lang = 'en-US'; utterance.rate = speechState.sl === true ? 0.65 : normalRates[paceIndex]; utterance.pitch = source.p;
-      utterance.onend = () => { if (sessionRef.current.call && !sessionRef.current.done) micRef.current(); };
+      utterance.onend = () => { if (autoListen && sessionRef.current.call && !sessionRef.current.done) micRef.current(); };
       window.speechSynthesis.speak(utterance);
     } catch { /* Text remains available when speech synthesis is unavailable. */ }
   };
@@ -446,6 +446,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     const Recognition = speechWindow.SpeechRecognition ?? speechWindow.webkitSpeechRecognition;
     if (!Recognition) { update({ ...sessionRef.current, m: [...sessionRef.current.m, { tip: '🎤 المتصفح لا يدعم التعرف على الكلام. يمكنك كتابة ردك.', t: '🎤 المتصفح لا يدعم التعرف على الكلام. يمكنك كتابة ردك.' }] }); return; }
     try {
+      window.speechSynthesis?.cancel();
       const recognition = new Recognition(); recognition.lang = 'en-US';
       recognition.onresult = (event) => { setListening(false); submitRef.current(event.results[0]?.[0]?.transcript ?? ''); };
       recognition.onend = () => setListening(false);
@@ -459,7 +460,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     const initial = initialSpeechRef.current;
     const text = initial.text;
     if (!text) return;
-    const timer = window.setTimeout(() => speakRef.current(text), initial.delay);
+    const timer = window.setTimeout(() => speakRef.current(text, !resumed), initial.delay);
     return () => window.clearTimeout(timer);
   }, []);
   useEffect(() => () => { recognitionRef.current?.stop(); try { window.speechSynthesis?.cancel(); } catch { /* optional */ } }, []);
