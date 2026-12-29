@@ -55,7 +55,7 @@ assert.match(workspace, /function ProgressView\(\{ registry, lessonProgress \}/,
   'Progress must be rendered from the active content registry and v51 state');
 assert.match(workspace, /function RewardsView\(\)/,
   'Rewards must display persisted user balances rather than static placeholders');
-assert.match(workspace, /function AchievementsView\(\{ data \}/,
+assert.match(workspace, /function AchievementsView\(\{ data, registry, lessonProgress \}/,
   'Achievements must be evaluated from the source-defined achievement list');
 assert.match(workspace, /const unsupported = new Set\(\['cw3', 'sp10', 'tm60'\]\)/,
   'Achievements without runtime tracking must remain explicitly unverified');
@@ -65,6 +65,8 @@ assert.match(workspace, /function SourceLessonPracticeView\(\{ lesson, onBack, o
   'Unit practice must have a dedicated source-backed exercise view');
 assert.match(workspace, /step\.type === 'exercises' \|\| step\.type === 'review'/,
   'Unit practice must consume only exercise and review rows already present in lesson JSON');
+assert.match(workspace, /exercise\.audio && <div className=/,
+  'Source-backed listening exercises must expose their stored audio asset when present');
 assert.match(workspace, /unitPractice && scopedLesson \? <SourceLessonPracticeView/,
   'The learning path practice node must open its selected lesson exercises');
 assert.match(workspace, /unitReview && scopedLesson \? <PracticeView/,
