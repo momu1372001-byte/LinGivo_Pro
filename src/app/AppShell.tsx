@@ -139,8 +139,7 @@ function ContentBrowser() {
   }
 
   return (
-    <V51LearnHome registry={registry} completedLessonIds={completedLessonIds}
-      onNavigate={(route, params) => navigate(route, params)} />
+    <V51LearnHome registry={registry} onNavigate={(route, params) => navigate(route, params)} />
   );
 }
 

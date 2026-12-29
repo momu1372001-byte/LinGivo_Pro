@@ -26,7 +26,6 @@ interface LessonSource {
 
 interface Props {
   registry: ContentRegistry;
-  completedLessonIds: Set<string>;
   onNavigate: (route: 'lessons' | 'learning' | 'practice' | 'review' | 'rewards' | 'progress', params?: Record<string, string>) => void;
 }
 
@@ -90,7 +89,7 @@ const UNIT_MASCOTS: Array<[string, string]> = [
   ['🛍️', '💳'], ['✈️', '🌍'], ['🥰', '🎸'],
 ];
 
-export function V51LearnHome({ registry, completedLessonIds, onNavigate }: Props) {
+export function V51LearnHome({ registry, onNavigate }: Props) {
   const [game, setGame] = useState<GameState>(() => readGameState());
   const [audioError, setAudioError] = useState('');
   const today = new Date().toDateString();
@@ -136,8 +135,6 @@ export function V51LearnHome({ registry, completedLessonIds, onNavigate }: Props
   }
 
   const firstUnitId = registry.units[0]?.unit.id;
-  const completedCount = completedLessonIds.size;
-  const totalLessons = registry.lessons.length;
 
   return (
     <div className="v51-learn-home" dir="rtl">
@@ -171,12 +168,6 @@ export function V51LearnHome({ registry, completedLessonIds, onNavigate }: Props
         </button>
       )}
       {audioError && <p className="v51-audio-error" role="status">{audioError}</p>}
-
-      <div className="v51-course-progress" aria-label="تقدم الدروس">
-        <span>تقدمك في الكورس</span>
-        <b>{completedCount}/{totalLessons}</b>
-      </div>
-      <div className="v51-course-progress-bar"><i style={{ width: `${totalLessons ? completedCount / totalLessons * 100 : 0}%` }} /></div>
 
       {sourceLessons.map(({ lesson, source }, index) => {
         const firstNode = index * 3;

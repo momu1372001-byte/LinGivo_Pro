@@ -114,7 +114,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--v51-purple)
 .v51-app .v51-scroll .text-indigo-700 { color: var(--v51-purple); }
 .v51-app .v51-scroll .bg-indigo-700, .v51-app .v51-scroll .bg-indigo-600 { background-color: var(--v51-purple); }
 .v51-app .v51-scroll .from-indigo-700 { --tw-gradient-from: var(--v51-purple) var(--tw-gradient-from-position); --tw-gradient-to: rgb(138 85 217 / 0%) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
-@keyframes v51-float { 50% { transform: translateY(-8px); } }
+@keyframes v51-float { 50% { transform: translateX(var(--mascot-offset, 0px)) translateY(-8px); } }
 @keyframes v51-boot-pop { from { transform: scale(.92); } }
 @keyframes v51-rise { from { transform: translateY(8px); } }
 @keyframes v51-progress { 0% { margin-inline-start: -40%; } 100% { margin-inline-start: 100%; } }
@@ -173,25 +173,24 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--v51-purple)
 .v51-unit-path { display: flex; flex-direction: column; align-items: center; padding: 12px 0 30px; }
 .v51-unit-mascot { position: relative; display: flex; width: 100px; height: 78px; align-items: center; justify-content: center; margin-bottom: 4px; font-size: 48px; perspective: 180px; animation: v51-float 3.2s ease-in-out infinite; }
 .v51-unit-mascot b { position: absolute; right: 4px; bottom: 0; font-size: 24px; }
-.v51-unit-mascot.left { transform: translateX(-16px); }
-.v51-unit-mascot.right { transform: translateX(16px); }
+.v51-unit-mascot.left { --mascot-offset: -16px; }
+.v51-unit-mascot.right { --mascot-offset: 16px; }
 .v51-path-node { position: relative; display: grid; width: 92px; height: 92px; flex: 0 0 92px; place-items: center; margin: 14px 0; border-radius: 50%; font-size: 38px; font-weight: 800; transition: transform .12s, filter .2s; }
-.v51-path-node:active:not(:disabled) { transform: scale(.94); }
+.v51-path-node:active:not(:disabled) { scale: .94; }
 .v51-path-node.done { background: radial-gradient(circle at 35% 30%, #7bf0c4, var(--v51-green)); color: #fff; box-shadow: 0 8px 0 var(--v51-green-dark); }
 .v51-path-node.current { background: radial-gradient(circle at 35% 30%, #ff8fd0, var(--v51-pink)); color: #fff; box-shadow: 0 8px 0 #b3236f; animation: v51-node-bounce 1.3s ease-in-out infinite, v51-node-pulse 1.6s infinite; }
 .v51-path-node.locked { background: radial-gradient(circle at 35% 30%, #fff, #d4d4d4); color: #9a9a9a; box-shadow: 0 8px 0 #bdbdbd; cursor: not-allowed; }
 .v51-path-node small { position: absolute; bottom: -7px; font-size: 14px; }
-.v51-node-n0 { transform: translateX(0); }
-.v51-node-n1 { transform: translateX(-70px); }
-.v51-node-n2 { transform: translateX(0); }
-.v51-node-n3 { transform: translateX(70px); }
+.v51-node-n0, .v51-node-n2 { --node-offset: 0px; }
+.v51-node-n1 { --node-offset: -70px; }
+.v51-node-n3 { --node-offset: 70px; }
 .v51-skip-tip { position: absolute; top: -52px; padding: 6px 12px; border: 2px solid var(--v51-pink); border-radius: 10px; background: var(--v51-card); color: var(--v51-pink); font-size: 16px; white-space: nowrap; }
-.v51-floating-gift { position: absolute; z-index: 5; bottom: 18px; inset-inline-start: 0; font-size: 44px; }
-@keyframes v51-node-bounce { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-12px) scale(1.07); } }
+.v51-floating-gift { position: absolute; z-index: 5; bottom: 110px; inset-inline-start: 12px; font-size: 44px; }
+@keyframes v51-node-bounce { 0%,100% { transform: translateX(var(--node-offset, 0px)) translateY(0) scale(1); } 50% { transform: translateX(var(--node-offset, 0px)) translateY(-12px) scale(1.07); } }
 @keyframes v51-node-pulse { 50% { box-shadow: 0 8px 0 #b3236f, 0 0 0 12px #e8369f33; } }
 @media (max-width: 360px) {
-  .v51-node-n1 { transform: translateX(-48px); }
-  .v51-node-n3 { transform: translateX(48px); }
+  .v51-node-n1 { --node-offset: -48px; }
+  .v51-node-n3 { --node-offset: 48px; }
   .v51-daily-translation { font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) {

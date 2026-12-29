@@ -59,7 +59,7 @@ The original tab set is not equivalent to the React navigation list. Do not pres
 
 ### B. Learn tab and lesson engine
 
-**Implementation update:** the Learn landing screen now reads source-section `L` lesson metadata in original `sourceIndex` order, the source course dictionary in `sourceOrder` order, the source daily-word day-index rule, and the original `he1` progression fields. It renders the five-part top stats/greeting/daily-word/path structure and routes each of the three path-node modes to the current available React destination. This is still PARTIAL: the practice/review nodes do not yet share the original v51 session engine, source mascot animation composition is simplified, and screenshot/interaction parity has not been accepted.
+**Implementation update:** the Learn landing screen now reads source-section `L` lesson metadata in original `sourceIndex` order, the source course dictionary in `sourceOrder` order, the source daily-word day-index rule, and the original `he1` progression fields. It renders the top stats/greeting/daily-word/path structure and routes each of the three path-node modes to the current available React destination. This is still PARTIAL: the practice/review nodes do not yet share the original v51 session engine, source mascot animation composition is simplified, and screenshot/interaction parity has not been accepted.
 
 | ID | v51 requirement / source evidence | React location inspected | Status | Required work / acceptance evidence |
 |---|---|---|---|---|
