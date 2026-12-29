@@ -22,9 +22,10 @@ A passing CI run establishes that those automated checks passed for its exact co
 - Latest parity-matrix documentation commit: `6efc4342922fdee2d88b4d19040207306962c098`.
 - Web CI push run [52573246258](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52573246258) for code commit `16151094a997f8884cd08760dcaff71d74c3d27d`: **success**. Extraction, content verification, regression checks, dependency audit, TypeScript, ESLint and production build passed.
 - Web CI pull-request run [52573256100](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52573256100) for code commit `16151094a997f8884cd08760dcaff71d74c3d27d`: **success**. The same Web CI job passed.
-- The subsequent small premium-story navigation change (`64cd1db`) and documentation updates are newer than those successful Web CI runs; their own CI results must be checked before acceptance.
-- Native Mobile CI runs [52573246253](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52573246253) (push) and [52573255979](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52573255979) (pull request), for `16151094`, had Android progressing through native project generation/plugin sync while iOS remained queued at the last inspection. No Android/iOS build success is claimed from those incomplete runs.
-- These CI results are simulator/debug build evidence only, not physical-device certification.
+- Web CI push run [52573591505](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52573591505) and Web CI pull-request run [52573598128](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52573598128), both for the current QA-document predecessor commit `aec6cfa`: **success**. The full extraction, regression, dependency audit, TypeScript, ESLint and production-build jobs passed.
+- Native Mobile CI push run [52573416773](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52573416773) for code commit `64cd1db`: Android debug build **success**; iOS remained queued. Native Mobile CI pull-request run [52573425715](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52573425715): Android compilation step **success** and cleanup was still running; iOS remained queued.
+- For the later QA-document predecessor commit `aec6cfa`, Native Mobile CI push run [52573591410](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52573591410) and pull-request run [52573597912](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52573597912) had Android at the debug compilation step and iOS queued at the last inspection. These jobs are not yet recorded as complete.
+- Native CI results are simulator/debug build evidence only, not physical-device certification.
 
 ## Stories implementation update
 
