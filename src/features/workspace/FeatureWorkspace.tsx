@@ -328,6 +328,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   const [session, setSession] = useState<RoleplaySession>(initialSession);
   const [draft, setDraft] = useState('');
   const [listening, setListening] = useState(false);
+  const [slowSpeech, setSlowSpeech] = useState(() => readHe1().sl === true);
   const [resumed] = useState(() => {
     const root = readHe1().chp;
     return !!root && typeof root === 'object' && !Array.isArray(root) && !!(root as Record<string, unknown>)[dialogue.id];
@@ -345,11 +346,20 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
       if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = 'en-US'; utterance.rate = readHe1().sl === true ? 0.65 : 0.92; utterance.pitch = source.p;
+      const speechState = readHe1();
+      const normalRates = [0.65, 0.8, 0.9];
+      const paceIndex = typeof speechState.ps === 'number' ? Math.max(0, Math.min(2, Math.floor(speechState.ps))) : 0;
+      utterance.lang = 'en-US'; utterance.rate = speechState.sl === true ? 0.65 : normalRates[paceIndex]; utterance.pitch = source.p;
       utterance.onend = () => { if (sessionRef.current.call && !sessionRef.current.done) micRef.current(); };
       window.speechSynthesis.speak(utterance);
     } catch { /* Text remains available when speech synthesis is unavailable. */ }
   };
+  const speakRef = useRef(speak);
+  speakRef.current = speak;
+  const initialSpeechRef = useRef({
+    text: session.m.slice().reverse().find((message) => message.b && message.t)?.t,
+    delay: resumed ? 0 : 900,
+  });
   const finish = (completed: RoleplaySession) => {
     const state = readHe1();
     const stars = 1 + Number(completed.tr >= 40) + Number(completed.tr >= 75);
@@ -444,7 +454,19 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   };
   micRef.current = startMic;
   useEffect(() => { sessionRef.current = session; }, [session]);
+  useEffect(() => {
+    const initial = initialSpeechRef.current;
+    const text = initial.text;
+    if (!text) return;
+    const timer = window.setTimeout(() => speakRef.current(text), initial.delay);
+    return () => window.clearTimeout(timer);
+  }, []);
   useEffect(() => () => { recognitionRef.current?.stop(); try { window.speechSynthesis?.cancel(); } catch { /* optional */ } }, []);
+  const toggleSpeechSpeed = () => {
+    const next = readHe1().sl !== true;
+    persist({ sl: next });
+    setSlowSpeech(next);
+  };
   const pause = () => {
     const current = sessionRef.current, root = readHe1();
     const old = root.chp && typeof root.chp === 'object' && !Array.isArray(root.chp) ? root.chp as Record<string, unknown> : {};
@@ -457,6 +479,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   return <section className="overflow-hidden rounded-3xl border border-slate-200 shadow-sm" dir="rtl" style={{ background: source.g ?? source.c, color: source.dk ? "#fff" : "#222" }}>
     <header className="flex items-center gap-3 border-b border-black/10 bg-white/70 p-4">
       <button type="button" onClick={onBack} aria-label="إغلاق المحادثة" className="rounded-xl bg-white px-3 py-2 font-bold">✕</button>
+      <button type="button" onClick={toggleSpeechSpeed} aria-label={slowSpeech ? 'إلغاء إبطاء النطق' : 'إبطاء النطق'} className="rounded-xl bg-white px-3 py-2">{slowSpeech ? '🐢' : '🐇'}</button>
       <span className="text-3xl">{source.e}</span>
       <div className="min-w-0 flex-1"><b className="block">{source.n} {session.mood}</b><span className="text-xs text-slate-600">{source.d} · سؤال {Math.min(session.i + 1, source.T.length)} / {source.T.length}</span></div>
       {!session.done && <button type="button" onClick={pause} className="rounded-xl bg-white px-3 py-2 text-sm font-bold">إيقاف مؤقت</button>}
