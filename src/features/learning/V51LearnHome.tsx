@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import type { ContentRegistry } from '@/content/manifest/registry';
 import type { LessonContent, WordItem } from '@/content/schemas/types';
 import { audioService } from '@/services/audio/audioService';
@@ -148,7 +148,7 @@ export function V51LearnHome({ registry, completedLessonIds, onNavigate }: Props
       </div>
 
       <section className="v51-greeting-card" aria-label="ملخص هدف اليوم">
-        <div className="v51-goal-ring" style={{ '--goal-percent': goalPercent } as React.CSSProperties}>
+        <div className="v51-goal-ring" style={{ '--goal-percent': goalPercent } as CSSProperties}>
           <span>{game.av}</span>
         </div>
         <div className="v51-greeting-copy">
