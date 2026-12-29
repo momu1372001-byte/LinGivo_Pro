@@ -845,14 +845,14 @@ function DialogueView({ dialogues, selectedId, onSelect }: { dialogues: Dialogue
       <button type="button" onClick={() => setSection('worlds')} className={section === 'worlds' ? 'rounded-xl bg-white px-2 py-3 text-xs font-bold text-indigo-700 shadow-sm' : 'rounded-xl px-2 py-3 text-xs font-semibold text-slate-600'}>عوالم الانغماس</button>
     </div>
     {section === 'lessons' ? <>
-      {continueLesson && <section className="space-y-2">
+      {continueLesson ? <section className="space-y-2">
         <h3 className="font-black text-slate-900">▶ تابع من حيث توقفت</h3>
         <button type="button" onClick={() => onSelect(continueLesson.id)} className="flex w-full items-center gap-3 rounded-2xl border border-indigo-200 bg-indigo-50 p-4 text-right">
           <span className="text-3xl">{typeof continueLesson.metadata?.emoji === 'string' ? continueLesson.metadata.emoji : '💬'}</span>
           <span className="min-w-0 flex-1"><b className="block text-slate-900">{continueLesson.title}</b><span className="text-xs text-slate-600">{continueLesson.level} · {typeof lessonProgress[continueLesson.id] === 'number' ? lessonProgress[continueLesson.id] : 0}/5 خطوات</span></span>
           <span className="font-bold text-indigo-700">متابعة ←</span>
         </button>
-      </section>}
+      </section> : null}
       {orderedTopics.map(([index, group]) => {
         const previews = [...group.items].sort((a, b) => a.level.localeCompare(b.level) || a.lines.length - b.lines.length).slice(0, 3);
         return <section key={index} className="space-y-3">
