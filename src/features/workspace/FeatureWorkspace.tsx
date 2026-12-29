@@ -508,7 +508,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   </section>;
 }
 
-function sourceLessonWorld(dialogue: DialogueContent): RoleplaySource {
+function sourceLessonWorld(dialogue: DialogueContent, dialogues: DialogueContent[]): RoleplaySource {
   const meta = dialogue.metadata ?? {};
   const lines = dialogue.lines;
   const turns: RoleplayTurn[] = [];
@@ -522,7 +522,10 @@ function sourceLessonWorld(dialogue: DialogueContent): RoleplaySource {
     ]);
   }
   const lastLine = lines.length % 2 === 1 ? lines[lines.length - 1] : undefined;
-  const color = typeof meta.topicBackground === 'string' ? meta.topicBackground : '#e3d6ff';
+  const lessonPalette = ['#ffe7c9', '#d6f3ff', '#e3d6ff', '#ffe3f1', '#d7f3e6'];
+  const orderedLessons = dialogues.filter((item) => !roleplaySource(item)).sort((a, b) => a.level.localeCompare(b.level));
+  const lessonIndex = Math.max(0, orderedLessons.findIndex((item) => item.id === dialogue.id));
+  const color = lessonPalette[lessonIndex % lessonPalette.length];
   return {
     n: lines[0]?.speaker ?? 'Partner',
     e: typeof meta.speakerEmoji === 'string' ? meta.speakerEmoji : '🙂',
@@ -672,7 +675,7 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
 
   if (view === 'chat') {
     const chatDialogue: DialogueContent = { ...dialogue, id: 'L_' + dialogue.id };
-    return <ImmersionRoleplayView key={chatDialogue.id} dialogue={chatDialogue} source={sourceLessonWorld(dialogue)} onBack={() => { setView('detail'); refresh((value) => value + 1); }} />;
+    return <ImmersionRoleplayView key={chatDialogue.id} dialogue={chatDialogue} source={sourceLessonWorld(dialogue, dialogues)} onBack={() => { setView('detail'); refresh((value) => value + 1); }} />;
   }
 
   if (view === 'video' || view === 'audio') {
