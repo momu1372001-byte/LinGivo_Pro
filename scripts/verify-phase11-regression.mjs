@@ -61,7 +61,7 @@ assert.match(workspace, /const unsupported = new Set\(\['cw3', 'sp10', 'tm60'\]\
   'Achievements without runtime tracking must remain explicitly unverified');
 assert.match(workspace, /function readHe1\(\)/,
   'Progress and rewards must share the existing v51 local state record');
-assert.match(workspace, /function SourceLessonPracticeView\(\{ lesson, onBack \}/,
+assert.match(workspace, /function SourceLessonPracticeView\(\{ lesson, onBack, onComplete \}/,
   'Unit practice must have a dedicated source-backed exercise view');
 assert.match(workspace, /step\.type === 'exercises' \|\| step\.type === 'review'/,
   'Unit practice must consume only exercise and review rows already present in lesson JSON');
