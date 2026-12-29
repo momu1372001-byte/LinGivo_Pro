@@ -10,6 +10,21 @@ This phase records repeatable regression evidence and the remaining acceptance g
 - Do not merge this PR or modify `main`.
 - Do not invent missing source content or silently replace source behavior with a simplified substitute.
 
+## Release acceleration checkpoint — 2026-12-29
+
+The inspected application head for this checkpoint is `eb63eb977e5498011c5db76693023fc0086f3ba4` on `phase-11/quality-assurance-comparison`.
+
+Latest CI evidence for this exact head:
+- Web CI push run [52597057022](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52597057022): **success**.
+- Web CI pull-request run [52597068301](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52597068301): **success**.
+- Android debug build in push run [52597057051](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52597057051): **success**.
+- Android debug build in pull-request run [52597068318](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52597068318): **success**.
+- iOS simulator jobs in both native runs remain **queued** at this checkpoint. No iOS result is inferred from earlier runs.
+
+The current implementation has meaningful Immersion code-level parity work, including source-backed 56-world content, lesson flows, audio/speech service adapters and lifecycle regression guards. This does not close the broader release gaps: several Train and Me experiences remain incomplete, story quiz generation is not ported, and manual browser/device acceptance has not been recorded.
+
+**Release decision:** do not describe this head as a finished public release. Prioritize a bounded release-candidate pass: resolve CI, run the manual acceptance protocol on the deployed preview, fix only reproducible launch-blocking defects, and explicitly defer non-blocking parity work to post-launch updates. Keep this PR Draft and unmerged until owner approval.
+
 ## Automated checks
 
 The Phase 11 regression pipeline verifies the reference blob, extraction report, lossless source catalog, stable source counts, generated JSON totals and selected regression contracts. The Web CI also runs content extraction/validation, lesson-engine checks, audio/auth/AI/platform-hardening checks, production dependency audit, TypeScript, ESLint and production build.
@@ -19,7 +34,7 @@ A passing CI run establishes that those automated checks passed for its exact co
 ## Latest verified implementation evidence
 
 - Latest application implementation commit: `a9f0a352b418d053ddcf7ab800c4842c5f7b6186` (source-aligned immersion completion and daily XP accounting).
-- Latest inspected branch head and parity-matrix baseline: `07ee53b1b61757d8d3c03c6aadb3430c1168d284`.
+- Latest inspected branch head for the release acceleration checkpoint: `eb63eb977e5498011c5db76693023fc0086f3ba4`. The parity matrix still requires a full re-audit before any final percentage is published.
 - Manual acceptance protocol remains `da648042de3b1c6d0ec7bc5c74dbb0312963f139`; no manual browser or physical-device acceptance is claimed.
 - Approved reference SHA remains `ba988599b094d9c22c65daeed22fd15316a1e312`.
 - Latest Web CI push run [52591221612](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52591221612) and pull-request run [52591229893](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52591229893), both for `07ee53b`: **success**. Extraction, regression guard, dependency audit, TypeScript, ESLint and production build passed.
