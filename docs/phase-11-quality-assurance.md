@@ -71,3 +71,8 @@ The following items are not proven by CI and must not be represented as passing:
 4. Keep simulator build evidence separate from physical-device evidence.
 5. Do not modify the v51 reference file to make comparisons pass.
 6. Keep Phase 10 and earlier PRs unmerged unless the repository owner explicitly approves merging.
+
+
+## Full v51 parity inventory
+
+The detailed source-to-React discrepancy inventory and screen/feature acceptance gates are maintained in [`docs/phase-11-v51-parity-matrix.md`](./phase-11-v51-parity-matrix.md). It is based on direct inspection of the approved `public/Lingivo-v51.html` source and the React implementation at the inspected Phase 11 baseline. No row is marked exact; visual and end-to-end acceptance remain unverified until paired browser/device evidence is recorded.
