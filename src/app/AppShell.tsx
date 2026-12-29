@@ -9,6 +9,7 @@ import { AuthProvider } from '@/features/auth/AuthProvider';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { saveLessonProgress, syncLessonProgress } from '@/services/supabase/learningData';
 import { persistV51Profile, readV51Profile, V51BootScreen, V51Onboarding, type V51Profile } from './V51Chrome';
+import { V51LearnHome } from '@/features/learning/V51LearnHome';
 
 const LessonBrowser = lazy(() => import('@/features/learning/LessonExperience').then((module) => ({ default: module.LessonBrowser })));
 const LessonPlayer = lazy(() => import('@/features/learning/LessonExperience').then((module) => ({ default: module.LessonPlayer })));
@@ -105,10 +106,20 @@ function ContentBrowser() {
         lesson={lesson}
         dictionary={dictionary}
         onBack={() => navigate('lessons', { unitId: lesson.unitId })}
-        onComplete={(id, percentage) => updateProgress((previous) => ({
-          ...previous,
-          [id]: { percentage, completedAt: new Date().toISOString() },
-        }))}
+        onComplete={(id, percentage) => {
+          updateProgress((previous) => ({ ...previous, [id]: { percentage, completedAt: new Date().toISOString() } }));
+          const sourceNodeIndex = Number(location.params.sourceNodeIndex);
+          if (Number.isInteger(sourceNodeIndex) && sourceNodeIndex >= 0) {
+            try {
+              const raw: unknown = JSON.parse(localStorage.getItem('he1') ?? '{}');
+              const state = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw as Record<string, unknown> : {};
+              const current = typeof state.p === 'number' ? state.p : 0;
+              const stars = state.stars && typeof state.stars === 'object' && !Array.isArray(state.stars) ? state.stars as Record<string, unknown> : {};
+              const nextStars = Math.max(typeof stars[String(sourceNodeIndex)] === 'number' ? stars[String(sourceNodeIndex)] as number : 0, percentage >= 100 ? 3 : percentage >= 80 ? 2 : 1);
+              localStorage.setItem('he1', JSON.stringify({ ...state, p: sourceNodeIndex === current ? current + 1 : current, stars: { ...stars, [String(sourceNodeIndex)]: nextStars } }));
+            } catch { /* The lesson completion remains saved in the React progress store. */ }
+          }
+        }}
       />
     );
   }
@@ -127,41 +138,9 @@ function ContentBrowser() {
     );
   }
 
-  const totalLessons = units.reduce((sum, node) => sum + node.lessons.length, 0);
-  const completedCount = completedLessonIds.size;
   return (
-    <div className="space-y-6 v51-screen-content" dir="rtl">
-      <header className="rounded-3xl bg-gradient-to-br from-indigo-700 to-violet-700 p-6 text-white">
-        <p className="text-sm text-indigo-100">مسارك لتعلم الإنجليزية</p>
-        <h2 className="mt-2 text-2xl font-black">ابدأ التعلم خطوة بخطوة</h2>
-        <p className="mt-2 text-sm text-indigo-100">اختر وحدتك، تعلم الكلمات والجمل، ثم اختبر فهمك.</p>
-        <div className="mt-5 flex items-center justify-between text-sm">
-          <span>تقدمك في الكورس</span>
-          <strong>{completedCount} / {totalLessons} درس</strong>
-        </div>
-        <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/20">
-          <div className="h-full rounded-full bg-white" style={{ width: `${totalLessons ? completedCount / totalLessons * 100 : 0}%` }} />
-        </div>
-      </header>
-      <div className="grid gap-3">
-        {units.map((node) => {
-          const complete = node.lessons.filter((lesson) => completedLessonIds.has(lesson.id)).length;
-          return (
-            <button key={node.unit.id} type="button" onClick={() => navigate('lessons', { unitId: node.unit.id })} className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 text-right transition hover:border-indigo-300 hover:bg-indigo-50">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-indigo-50 text-2xl">
-                {typeof node.unit.icon === 'object' && node.unit.icon?.type === 'emoji' ? node.unit.icon.value : '📘'}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block font-bold text-slate-900">{node.unit.title}</span>
-                <span className="mt-1 block text-sm text-slate-500">{node.unit.level} · {node.lessons.length} دروس</span>
-                <span className="mt-2 block text-xs text-slate-500">{complete} مكتمل</span>
-              </span>
-              <span className="text-xl text-slate-400">‹</span>
-            </button>
-          );
-        })}
-      </div>
-    </div>
+    <V51LearnHome registry={registry} completedLessonIds={completedLessonIds}
+      onNavigate={(route, params) => navigate(route, params)} />
   );
 }
 
