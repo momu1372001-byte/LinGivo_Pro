@@ -86,7 +86,7 @@ for (const fileName of roleplayFiles) {
 }
 
 const catalogTopics = catalog.dialogueLookups?.topics ?? [];
-assert.equal(catalogTopics.length, 10, 'The approved v51 topic catalog must retain all ten topics');
+assert.equal(catalogTopics.length, 11, 'The approved v51 topic catalog must retain all eleven topics, including My Day');
 const regularDialogueFiles = readdirSync(join(root, dialogueDirectory))
   .filter((name) => name.endsWith('.json') && !name.startsWith('immersion-'));
 let topicTaggedCount = 0;
