@@ -728,7 +728,11 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
   useEffect(() => {
     if ((view !== 'video' && view !== 'audio') || !isPlaying || playbackDone) return;
     const line = dialogue.lines[lineIndex];
-    if (!line) { completeVideoOrAudio(); return; }
+    if (!line) {
+      updateLessonProgress(dialogue.id, view === 'video' ? 1 : 3);
+      setIsPlaying(false); setPlaybackDone(true); setLineIndex(dialogue.lines.length);
+      return;
+    }
     let settled = false;
     let fallbackTimer: number | null = null;
     let speakTimer: number | null = null;
@@ -738,8 +742,10 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
       settled = true;
       if (fallbackTimer !== null) window.clearTimeout(fallbackTimer);
       advanceTimer = window.setTimeout(() => {
-        if (lineIndex + 1 >= dialogue.lines.length) completeVideoOrAudio();
-        else setLineIndex((value) => value + 1);
+        if (lineIndex + 1 >= dialogue.lines.length) {
+          updateLessonProgress(dialogue.id, view === 'video' ? 1 : 3);
+          setIsPlaying(false); setPlaybackDone(true); setLineIndex(dialogue.lines.length);
+        } else setLineIndex((value) => value + 1);
       }, 500);
     };
     try {
@@ -805,8 +811,8 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
       <div className="h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-indigo-500" style={{ width: (lineIndex / dialogue.lines.length * 100) + '%' }} /></div>
       {view === 'video' ? <div className="rounded-3xl p-5" style={{ background: 'linear-gradient(135deg,' + topicBackground + ',#fff)' }}>
         <div className="v51-lesson-scene">
-          <div className="v51-lesson-character"><span className="v51-c3b" style={{ animationName: line ? (isCharacter ? 'v51-c3-bounce' : 'v51-c3-float') : 'v51-c3-float' }}><b>{speakerEmoji}</b></span><small>{speaker}</small></div>
-          <div className="v51-lesson-character"><span className="v51-c3b" style={{ animationName: line && !isCharacter ? 'v51-c3-hop' : 'v51-c3-float' }}><b>{userAvatar}</b></span><small>أنت</small></div>
+          <div className="v51-lesson-character"><span className="v51-c3b" style={{ animation: (line && isCharacter ? 'v51-c3-bounce' : 'v51-c3-float') + ' 3s ease-in-out infinite' }}><b>{speakerEmoji}</b></span><small>{speaker}</small></div>
+          <div className="v51-lesson-character"><span className="v51-c3b" style={{ animation: (line && !isCharacter ? 'v51-c3-hop' : 'v51-c3-float') + ' 3s ease-in-out infinite' }}><b>{userAvatar}</b></span><small>أنت</small></div>
         </div>
         <div className="v51-lesson-caption">
           {line ? <><b dir="ltr">{line.english}</b>{line.translation && <small>{line.translation}</small>}</> : <b>🎉 انتهى المشهد</b>}
