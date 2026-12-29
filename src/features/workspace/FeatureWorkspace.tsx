@@ -408,7 +408,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     }
     let matched = turn[3].find((item) => { try { return new RegExp(item[0], 'i').test(text); } catch { return false; } });
     if (dialogue.id.startsWith('L_')) {
-      const expectedWords = turn[2][0]?.[0].toLowerCase().match(/[a-z']+/g) ?? [];
+      const expectedWords: string[] = turn[2][0]?.[0].toLowerCase().match(/[a-z']+/g) ?? [];
       const userWords = text.toLowerCase().match(/[a-z']+/g) ?? [];
       const percentage = expectedWords.length ? Math.round(expectedWords.filter((word) => userWords.includes(word)).length / expectedWords.length * 100) : 0;
       matched = percentage >= 50 ? ['', 'Perfect!'] : undefined;
