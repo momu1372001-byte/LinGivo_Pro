@@ -197,6 +197,38 @@ const TP = parseData('const TP=');
 const TPM = parseData('TPM=');
 const LVN = parseData('LVN=');
 const CHATS = parseData('const CHATS=');
+for (const id of ['nova', 'holmes', 'red']) {
+  CHATS[id] = parseData(`CHATS.${id}=`);
+}
+for (const id of ['emma', 'jack', 'brown']) {
+  Object.assign(CHATS[id], parseData(`Object.assign(CHATS.${id},`));
+}
+
+// The approved source appends roleplay worlds through isolated, data-only IIFEs.
+// Evaluate only these six literal-data builders with the CHATS object injected;
+// no application runtime, DOM, timers, storage, or network APIs are available.
+let chatBuilderCount = 0;
+let chatBuilderFrom = 0;
+while (true) {
+  const at = html.indexOf(';(function(){const add=', chatBuilderFrom);
+  if (at < 0) break;
+  const expression = readExpression(at + 1, 'literal');
+  if (!expression.startsWith('(function(){const add=') || !expression.includes('CHATS[k]=')) {
+    throw new Error(`Unexpected immersion data builder at source offset ${at}`);
+  }
+  vm.runInNewContext(expression + '()', { CHATS }, {
+    timeout: 1000,
+    contextCodeGeneration: { strings: false, wasm: false },
+  });
+  chatBuilderCount++;
+  chatBuilderFrom = at + 1 + expression.length;
+}
+if (chatBuilderCount !== 6) {
+  throw new Error(`Expected six isolated immersion data builders, found ${chatBuilderCount}`);
+}
+if (Object.keys(CHATS).length !== 56) {
+  throw new Error(`Immersion world inventory mismatch: expected 56, found ${Object.keys(CHATS).length}`);
+}
 const GEN = parseData('const GEN=');
 const GR = parseData('const GR=');
 const PH = parseData('const PH=');
