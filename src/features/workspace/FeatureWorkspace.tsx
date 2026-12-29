@@ -19,6 +19,7 @@ interface FeatureWorkspaceProps {
   route: FeatureRoute;
   params: Record<string, string>;
   registry: ContentRegistry;
+  lessonProgress: Record<string, { percentage: number; completedAt: string }>;
   onNavigate: (route: 'home' | 'lessons' | 'learning' | FeatureRoute, params?: Record<string, string>) => void;
 }
 
@@ -1103,7 +1104,7 @@ function ListeningView({ stories, dialogues }: { stories: StoryContent[]; dialog
   </section>;
 }
 
-export function FeatureWorkspace({ route, params, registry, onNavigate }: FeatureWorkspaceProps) {
+export function FeatureWorkspace({ route, params, registry, lessonProgress, onNavigate }: FeatureWorkspaceProps) {
   const [profile, setProfile] = useState(() => readJson(PROFILE_KEY, { displayName: '', dailyGoal: '15' }));
   const [settings, setSettings] = useState(() => readJson(SETTINGS_KEY, { fontScale: 'normal', reduceMotion: false, showTranslations: true, playbackRate: 1, volume: 1 }));
   const stories = registry.stories.filter((item): item is StoryContent => item.type === 'story');
@@ -1140,7 +1141,7 @@ export function FeatureWorkspace({ route, params, registry, onNavigate }: Featur
     {route === 'listening' && <ListeningView stories={stories} dialogues={dialogues} />}
     {(route === 'speaking' || route === 'pronunciation') && <SpeechPracticePanel />}
     {route === 'practice' && <PracticeView packs={vocabulary} />}
-    {route === 'progress' && <ProgressView registry={registry} />}
+    {route === 'progress' && <ProgressView registry={registry} lessonProgress={lessonProgress} />}
     {route === 'achievements' && <AchievementsView data={achievements} />}
     {route === 'rewards' && <RewardsView />}
     {route === 'profile' && <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5" dir="rtl">
@@ -1236,13 +1237,15 @@ function PracticeView({ packs }: { packs: VocabularyPackContent[] }) {
   </section>;
 }
 
-function ProgressView({ registry }: { registry: ContentRegistry }) {
+function ProgressView({ registry, lessonProgress }: { registry: ContentRegistry; lessonProgress: Record<string, { percentage: number; completedAt: string }> }) {
   const state = readHe1();
   const pathLessons = registry.lessons.filter((lesson) => lesson.metadata?.sourceSection === 'L');
   const pathTotal = pathLessons.length * 3;
   const pathCompleted = Math.min(pathTotal, Math.max(0, typeof state.p === 'number' ? Math.floor(state.p) : 0));
-  const lessonProgress = state.lp && typeof state.lp === 'object' && !Array.isArray(state.lp) ? state.lp as Record<string, unknown> : {};
-  const dialogueCompleted = Object.values(lessonProgress).filter((value) => typeof value === 'number' && value >= 5).length;
+  const immersionProgress = state.lp && typeof state.lp === 'object' && !Array.isArray(state.lp) ? state.lp as Record<string, unknown> : {};
+  const dialogueCompleted = Object.values(immersionProgress).filter((value) => typeof value === 'number' && value >= 5).length;
+  const completedLessons = Object.values(lessonProgress).filter((item) => item.percentage >= 100).length;
+  const averageScore = Object.keys(lessonProgress).length ? Math.round(Object.values(lessonProgress).reduce((sum, item) => sum + item.percentage, 0) / Object.keys(lessonProgress).length) : 0;
   const storiesRead = Array.isArray(state.rd2) ? state.rd2.filter((id): id is string => typeof id === 'string').length : 0;
   const totalXp = typeof state.xp === 'number' && Number.isFinite(state.xp) ? state.xp : 0;
   const today = new Date().toDateString();
@@ -1258,7 +1261,9 @@ function ProgressView({ registry }: { registry: ContentRegistry }) {
       <h3 className="font-black text-slate-900">مسار التعلّم</h3>
       <div className="flex items-center justify-between text-sm"><span>عُقد المسار المكتملة</span><b>{pathCompleted} / {pathTotal}</b></div>
       <div className="h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-indigo-600" style={{ width: pathTotal ? pathCompleted / pathTotal * 100 + '%' : '0%' }} /></div>
+      <div className="flex items-center justify-between text-sm"><span>متوسط نتائج الدروس</span><b>{averageScore}%</b></div>
       <div className="flex items-center justify-between text-sm"><span>حوارات الانغماس المكتملة</span><b>{dialogueCompleted} / {registry.dialogues.filter((item) => !item.id.startsWith('immersion-')).length}</b></div>
+      <div className="flex items-center justify-between text-sm"><span>القصص المقروءة</span><b>{storiesRead}</b></div>
     </section>
     <p className="text-xs leading-6 text-slate-500">تعرض هذه الصفحة سجلات v51 المحلية: نقاط XP، الهدف اليومي، سلسلة الأيام، مسار التعلّم والقصص. قد تختلف بعض أعداد الحوارات حسب بيانات المقرر، ولا توجد مزامنة سحابية مؤكدة لهذه الأرقام.</p>
   </section>;
