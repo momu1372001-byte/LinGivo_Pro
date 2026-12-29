@@ -40,18 +40,18 @@ Run on deployed/test builds and record screenshots or screen recordings for each
 
 ## Verification evidence and remaining limitations
 
-Latest Phase 11 pull-request workflow results for head commit `45023c1fe421dc3dda462dfce514a1230fcdc324`:
+Latest completed Phase 11 pull-request workflow results for head commit `d84f8e7a33a32fb833a9fe53986a6a5065350fb8`:
 
-- Web CI run `52461167978`: **success**. Extraction, content verification, all existing phase checks, Phase 11 source-integrity regression, dependency audit, TypeScript, ESLint and production build all passed.
-- Native Mobile CI run `52461167979`: **success**. Android native shell/plugin build passed, and the iOS native shell/plugin build passed on the macOS runner.
-- The earlier push-triggered Mobile CI run `52461162445` failed, but the pull-request-triggered run above completed successfully on the same head commit. The pull-request result is the acceptance evidence; the earlier failure is retained as historical run data.
+- Web CI run `52464638737`: **success**. Extraction, content verification, lesson/audio/auth/AI/platform checks, Phase 11 source-integrity regression, dependency audit, TypeScript, ESLint and production build passed.
+- Native Mobile CI run `52464638759`: **success**. Android native shell/plugin build and iOS native shell/plugin build both passed.
+
+The story quiz UI is connected to the shared lesson exercise correctness and scoring functions. An additional automated regression check is now being added to the lesson-engine verification script to validate all source story quiz records, answer compatibility, selectable correct options and score calculation. That new check must pass in CI before this updated acceptance claim is complete.
 
 The following items remain unverified by CI and must not be represented as passing:
 
-- Story quiz rendering has now been connected to the shared lesson exercise correctness and scoring functions. The UI change is awaiting its new CI run and still requires manual browser/device acceptance.
-- Browser-based screenshot comparison and end-to-end manual acceptance have not been performed by this CI workflow.
-- No physical Android or iPhone device test is evidenced by these simulator/build jobs.
-- Account and AI end-to-end checks still require the configured Supabase project, deployed Edge Function and secrets.
+- Browser-based screenshot comparison and end-to-end manual acceptance, including story quiz selection, feedback, progression, final score and retry.
+- Physical Android or iPhone device testing (the jobs above verify native builds, not hands-on device behavior).
+- Account and AI end-to-end acceptance still require the configured Supabase project, deployed Edge Function and secrets.
 
 ## Acceptance rules
 
