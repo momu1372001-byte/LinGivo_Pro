@@ -825,9 +825,12 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
   if (view === 'video' || view === 'audio') {
     const line = dialogue.lines[lineIndex];
     const isCharacter = lineIndex % 2 === 0;
-    return <section className="space-y-4" dir="rtl">
-      <div className="flex items-center justify-between"><button type="button" onClick={() => { setIsPlaying(false); setView('detail'); }} className="text-sm font-semibold text-indigo-700">← تفاصيل الدرس</button><span className="text-xs text-slate-500">{view === 'video' ? '🎬 شاهد المشهد' : '🎧 الدرس الصوتي'}</span></div>
-      <div className="h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-indigo-500" style={{ width: (lineIndex / dialogue.lines.length * 100) + '%' }} /></div>
+    return <section className="v51-lesson-overlay" dir="rtl">
+      <div className="v51-lesson-header">
+        <button type="button" onClick={() => { setIsPlaying(false); setView('detail'); }} aria-label="إغلاق الخطوة">&#x2715;</button>
+        <div><b>{dialogue.title}</b><small>{view === 'video' ? 'شاهد المشهد' : 'الدرس الصوتي'}</small></div>
+      </div>
+      <div className="v51-lesson-progress"><i style={{ width: (lineIndex / dialogue.lines.length * 100) + '%' }} /></div>
       {view === 'video' ? <div className="rounded-3xl p-5" style={{ background: 'linear-gradient(135deg,' + topicBackground + ',#fff)' }}>
         <div className="v51-lesson-scene">
           <div className="v51-lesson-character"><span className="v51-c3b" style={{ animation: (line && isCharacter ? 'v51-c3-bounce' : 'v51-c3-float') + ' 3s ease-in-out infinite' }}><b>{speakerEmoji}</b></span><small>{speaker}</small></div>
@@ -836,14 +839,17 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
         <div className="v51-lesson-caption">
           {line ? <><b dir="ltr">{line.english}</b>{line.translation && <small>{line.translation}</small>}</> : <b>🎉 انتهى المشهد</b>}
         </div>
-      </div> : <div className="rounded-3xl border border-slate-200 bg-white p-6 text-center">
-        <div className="mx-auto mb-4 flex h-28 items-center justify-center gap-2 text-indigo-400">{Array.from({ length: 14 }, (_, index) => <span key={index} className="v51-audio-wave" style={{ animationDelay: (index % 3 === 0 ? '0.6s' : index % 2 === 0 ? '0.3s' : '0s') }} />)}</div>
-        <p className="font-bold">{line ? 'استمع بتركيز… بدون نص' : '🎉 انتهى المقطع الصوتي'}</p>
+      </div> : <div className="v51-lesson-audio">
+        <div className="v51-audio-bars">{Array.from({ length: 14 }, (_, index) => <span key={index} className="v51-audio-wave" />)}</div>
+        {!line && <p>انتهى المقطع الصوتي</p>}
       </div>}
-      {playbackDone ? <div className="flex gap-3"><button type="button" onClick={() => { setIsPlaying(false); setView('detail'); }} className="flex-1 rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">✓ أحسنت، تابع</button><button type="button" onClick={() => { setLineIndex(0); setPlaybackDone(false); setIsPlaying(true); }} className="flex-1 rounded-xl bg-slate-100 px-4 py-3 font-bold">↻ أعد المشاهدة</button></div> : <div className="flex items-center gap-3">
-        <button type="button" disabled={lineIndex === 0} onClick={previousLine} className="flex-1 rounded-xl bg-slate-100 px-4 py-3 font-bold disabled:opacity-40">السابق</button>
-        <button type="button" onClick={() => setIsPlaying((value) => !value)} className="flex-1 rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">{isPlaying ? 'إيقاف مؤقت ⏸' : 'استئناف ▶'}</button>
-        <button type="button" onClick={nextLine} className="flex-1 rounded-xl bg-slate-100 px-4 py-3 font-bold">التالي</button>
+      {playbackDone ? <div className="v51-lesson-actions">
+        <button type="button" onClick={() => { setIsPlaying(false); setView('detail'); }}>أحسنت، تابع &#x2713;</button>
+        <button type="button" onClick={() => { setLineIndex(0); setPlaybackDone(false); setIsPlaying(true); }}>أعد المشاهدة &#x21BB;</button>
+      </div> : <div className="v51-lesson-controls">
+        <button type="button" disabled={lineIndex === 0} onClick={previousLine} aria-label="السطر السابق">&#x23EE;</button>
+        <button type="button" onClick={() => setIsPlaying((value) => !value)} aria-label={isPlaying ? 'إيقاف مؤقت' : 'استئناف'}>{isPlaying ? String.fromCodePoint(0x23F8) : String.fromCodePoint(0x25B6)}</button>
+        <button type="button" onClick={nextLine} aria-label="السطر التالي">&#x23ED;</button>
       </div>}
     </section>;
   }
