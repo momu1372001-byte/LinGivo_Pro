@@ -56,7 +56,7 @@ The extracted v51 story JSON files contain no source-backed `quiz` records. The 
 
 The following items are not proven by CI and must not be represented as passing:
 
-- Deploy the current Phase 11 branch to a preview URL and execute the manual protocol in a real browser.
+- Open the current Phase 11 preview deployment and execute the manual protocol in a real browser; a successful Vercel deployment check alone is not browser acceptance.
 - Capture equivalent v51/reference and rebuilt-app screenshots at matching viewport sizes; log and fix visual/interaction mismatches.
 - Complete physical Android and iPhone testing. Native CI verifies simulator/debug builds, not hands-on device behavior.
 - Configure Supabase and the AI Edge Function before live account and AI acceptance.
@@ -80,9 +80,10 @@ The detailed source-to-React discrepancy inventory and screen/feature acceptance
 
 ## Latest v51 shell implementation
 
-- Commit: `d03bbe0b3c8fc494ebed4e27b3dfb1d200b59b24` (Phase 11 branch only).
-- Added the five-tab v51 shell, animated boot/wordmark, owl SVG, three-step onboarding and `he1` profile persistence.
-- Web CI PR run `52568991110`: **success** (content extraction/verification, TypeScript, ESLint and production build).
+- Latest commit at this update: `d1288438215d89b655f8b3343e1541951118c83c` (Phase 11 branch only).
+- Implemented the five-tab shell, boot/wordmark, owl SVG states, three-step onboarding, `he1` profile persistence, and the source-backed Learn landing/path.
+- The Learn path uses all 13 verified source-section L lesson records (`sourceIndex` 0–12) and all 65 dictionary words (`sourceOrder` 0–64); the day-indexed daily-word selection follows the v51 source rule.
+- Web CI push run `52570635454`: **success**; Web CI PR run `52570642618`: **success** (content extraction/verification, TypeScript, ESLint and production build).
 - Vercel check on this commit: **success**.
-- Native Android/iOS CI was still running at the time of this update; simulator builds are not physical-device acceptance.
-- Pixel parity and end-to-end screen acceptance remain **NOT RUN**; the shell is recorded as PARTIAL, not EXACT.
+- Native Android/iOS acceptance is tracked separately; CI builds do not replace physical-device testing.
+- Pixel parity and end-to-end screen acceptance remain **NOT RUN**; shell and Learn rows remain PARTIAL, not EXACT.
