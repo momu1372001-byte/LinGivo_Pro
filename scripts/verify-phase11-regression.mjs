@@ -77,8 +77,10 @@ assert.match(workspace, /boundedSession onComplete=\{\(\) => \{ completeSourcePa
   'Unit review must finish as a bounded session before unlocking the next path node');
 
 const appShell = readFileSync(join(root, 'src/app/AppShell.tsx'), 'utf8');
-assert.match(appShell, /lessonProgress=\{progress\}/,
+assert.match(appShell, /lessonProgress=\{lessonProgress\}/,
   'The progress page must receive the same synchronized lesson results used by the lesson browser');
+assert.match(appShell, /const lessonProgressKey = user\?\.id \?/, 
+  'The progress page must read the signed-in user-specific progress record when available');
 
 
 const report = readJson('scripts/extraction-report.json');
