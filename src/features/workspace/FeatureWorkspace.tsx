@@ -364,9 +364,12 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     const progressBonus = lessonId && progress < 4 ? 10 : 0;
     const today = new Date().toDateString();
     const dailyCoinBonus = lessonId && state.imd !== today ? 10 : 0;
+    const todayBase = state.td === today ? (typeof state.today === 'number' ? state.today : 0)
+      : !state.td && state.last === today ? (typeof state.today === 'number' ? state.today : 0) : 0;
     const result = { ...state,
       xp: (typeof state.xp === 'number' ? state.xp : 0) + completed.xp + 20 + progressBonus,
-      today: (typeof state.today === 'number' ? state.today : 0) + completed.xp + 20 + progressBonus,
+      today: todayBase + completed.xp + 20 + progressBonus,
+      td: today,
       coins: (typeof state.coins === 'number' ? state.coins : 0) + stars * 3 + 5 + dailyCoinBonus,
       sw: (typeof state.sw === 'number' ? state.sw : 0) + completed.w,
       cn: (typeof state.cn === 'number' ? state.cn : 0) + 1,
@@ -540,11 +543,15 @@ function updateLessonProgress(id: string, target: number) {
   const old = state.lp && typeof state.lp === 'object' && !Array.isArray(state.lp) ? state.lp as Record<string, unknown> : {};
   const current = typeof old[id] === 'number' ? old[id] as number : 0;
   if (target <= current) return;
+  const today = new Date().toDateString();
+  const todayBase = state.td === today ? (typeof state.today === 'number' ? state.today : 0)
+    : !state.td && state.last === today ? (typeof state.today === 'number' ? state.today : 0) : 0;
   const next = {
     ...state,
     lp: { ...old, [id]: target },
     xp: (typeof state.xp === 'number' ? state.xp : 0) + 10,
-    today: (typeof state.today === 'number' ? state.today : 0) + 10,
+    today: todayBase + 10,
+    td: today,
   };
   try { localStorage.setItem('he1', JSON.stringify(next)); } catch { /* The lesson remains usable without persistence. */ }
 }
