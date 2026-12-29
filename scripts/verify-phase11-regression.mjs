@@ -84,6 +84,25 @@ for (const fileName of roleplayFiles) {
   }
 }
 
+const catalogTopics = catalog.dialogueLookups?.topics ?? [];
+assert.equal(catalogTopics.length, 10, 'The approved v51 topic catalog must retain all ten topics');
+const regularDialogueFiles = readdirSync(join(root, dialogueDirectory))
+  .filter((name) => name.endsWith('.json') && !name.startsWith('immersion-'));
+let topicTaggedCount = 0;
+for (const fileName of regularDialogueFiles) {
+  const dialogue = readJson(join(dialogueDirectory, fileName));
+  const meta = dialogue.metadata ?? {};
+  if (typeof meta.topicIndex !== 'number') continue;
+  topicTaggedCount++;
+  const topic = catalogTopics[meta.topicIndex];
+  assert.ok(topic, `Unknown source topic index in ${fileName}`);
+  assert.equal(meta.topic, topic[0], `Topic name mismatch: ${fileName}`);
+  assert.equal(meta.topicEmoji, topic[1], `Topic emoji mismatch: ${fileName}`);
+  assert.equal(meta.topicColor, topic[2], `Topic color mismatch: ${fileName}`);
+  assert.equal(meta.topicBackground, topic[3], `Topic background mismatch: ${fileName}`);
+}
+assert.equal(topicTaggedCount, 84, 'All source-topic dialogues must retain their topic presentation metadata');
+
 function countJsonFiles(directory) {
   let count = 0;
   for (const entry of readdirSync(join(root, directory))) {
