@@ -618,7 +618,7 @@ const expected = {
   storiesBase: 11, storiesAdded: 19, stories: 30,
   dialoguesIMM: 9, dialoguesND: 20, dialoguesN: 5,
   dialoguesDaily: 16, dialoguesImmersion: 50, dialogues: 100,
-  immersionWorlds: 3, grammarRules: 10, phraseCategories: 4,
+  immersionWorlds: 56, grammarRules: 10, phraseCategories: 4,
   irregularVerbs: 24, idioms: 5, alphabet: 26, achievements: 13,
 };
 for (const [key, value] of Object.entries(expected)) {
