@@ -58,6 +58,32 @@ for (const [name, actual, expected] of requiredCatalogCounts) {
   assert.equal(actual, expected, `Source catalog count changed or section missing: ${name}`);
 }
 
+const dialogueDirectory = 'src/content/dialogues/v51';
+const roleplayFiles = readdirSync(join(root, dialogueDirectory))
+  .filter((name) => name.startsWith('immersion-') && name.endsWith('.json')).sort();
+assert.equal(roleplayFiles.length, 56, 'Every source CHATS world must have an independent JSON file');
+const roleplayIds = new Set();
+for (const fileName of roleplayFiles) {
+  const world = readJson(join(dialogueDirectory, fileName));
+  assert.equal(world.type, 'dialogue', fileName);
+  assert.equal(world.metadata?.kind, 'interactive-roleplay', fileName);
+  assert.ok(world.id.startsWith('immersion-'), fileName);
+  assert.ok(!roleplayIds.has(world.id), `Duplicate roleplay world id: ${world.id}`);
+  roleplayIds.add(world.id);
+  const sourceData = world.metadata?.sourceData;
+  assert.ok(sourceData && typeof sourceData === 'object', `Missing sourceData: ${fileName}`);
+  assert.ok(Array.isArray(sourceData.T) && sourceData.T.length > 0, `Missing turns: ${fileName}`);
+  assert.ok(Array.isArray(sourceData.end) && typeof sourceData.end[0] === 'string' && typeof sourceData.end[1] === 'string', `Missing completion text: ${fileName}`);
+  assert.equal(world.lines.length, sourceData.T.length, `Turn/line count mismatch: ${fileName}`);
+  for (const [index, turn] of sourceData.T.entries()) {
+    assert.ok(Array.isArray(turn) && typeof turn[0] === 'string' && typeof turn[1] === 'string', `Malformed prompt/translation: ${fileName} turn ${index + 1}`);
+    assert.ok(Array.isArray(turn[2]) && turn[2].length > 0, `Missing suggestions: ${fileName} turn ${index + 1}`);
+    assert.ok(Array.isArray(turn[3]), `Missing response patterns: ${fileName} turn ${index + 1}`);
+    assert.equal(world.lines[index].english, turn[0], `Prompt changed during extraction: ${fileName} turn ${index + 1}`);
+    assert.equal(world.lines[index].translation, turn[1], `Translation changed during extraction: ${fileName} turn ${index + 1}`);
+  }
+}
+
 function countJsonFiles(directory) {
   let count = 0;
   for (const entry of readdirSync(join(root, directory))) {
