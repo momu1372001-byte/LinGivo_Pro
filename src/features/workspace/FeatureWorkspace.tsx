@@ -1110,7 +1110,7 @@ export function FeatureWorkspace({ route, params, registry, onNavigate }: Featur
   const dialogues = registry.dialogues.filter((item): item is DialogueContent => item.type === 'dialogue');
   const vocabulary = registry.vocabulary.filter((item): item is VocabularyPackContent => item.type === 'vocabulary-pack');
   const achievements = registry.vocabulary.find((item) => item.id === 'v51-achievements');
-  const progress = readJson<Record<string, { percentage: number; completedAt: string }>>(PROGRESS_KEY, {});
+
 
   const titles: Record<FeatureRoute, [string, string, string]> = {
     vocabulary: ['المفردات', 'قاموس المفردات', 'تصفح كلمات v51 وابحث عنها واحفظ الكلمات المهمة.'],
@@ -1140,9 +1140,9 @@ export function FeatureWorkspace({ route, params, registry, onNavigate }: Featur
     {route === 'listening' && <ListeningView stories={stories} dialogues={dialogues} />}
     {(route === 'speaking' || route === 'pronunciation') && <SpeechPracticePanel />}
     {route === 'practice' && <PracticeView packs={vocabulary} />}
-    {route === 'progress' && <ProgressView progress={progress} lessonCount={registry.lessons.length} />}
-    {route === 'achievements' && <DataView data={achievements} emptyTitle="بيانات الإنجازات غير متاحة" emptyDescription="لم يتم العثور على ملف إنجازات صالح في سجل المحتوى." />}
-    {route === 'rewards' && <DataView data={registry.vocabulary.find((item) => item.id === 'v51-motivation')} emptyTitle="لا توجد بيانات مكافآت" emptyDescription="لا توجد بيانات مكافآت مسجلة في ملف المصدر الحالي؛ لن ننشئ أرصدة أو قواعد غير موجودة." />}
+    {route === 'progress' && <ProgressView registry={registry} />}
+    {route === 'achievements' && <AchievementsView data={achievements} />}
+    {route === 'rewards' && <RewardsView />}
     {route === 'profile' && <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5" dir="rtl">
       <label className="block text-sm font-semibold">اسم العرض<input value={profile.displayName} onChange={(event) => setProfile((p) => ({ ...p, displayName: event.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-3 py-3" placeholder="اكتب اسمك" /></label>
       <label className="block text-sm font-semibold">هدف التعلم اليومي<select value={profile.dailyGoal} onChange={(event) => setProfile((p) => ({ ...p, dailyGoal: event.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-3 py-3"><option value="5">5 دقائق</option><option value="10">10 دقائق</option><option value="15">15 دقيقة</option><option value="20">20 دقيقة</option><option value="30">30 دقيقة</option></select></label>
@@ -1236,21 +1236,92 @@ function PracticeView({ packs }: { packs: VocabularyPackContent[] }) {
   </section>;
 }
 
-function ProgressView({ progress, lessonCount }: { progress: Record<string, { percentage: number; completedAt: string }>; lessonCount: number }) {
-  const entries = Object.entries(progress);
-  const completed = entries.length;
-  const average = completed ? Math.round(entries.reduce((sum, [, item]) => sum + item.percentage, 0) / completed) : 0;
-  return <section className="grid gap-3 sm:grid-cols-3" dir="rtl">
-    {[['الدروس المكتملة', `${completed} / ${lessonCount}`], ['متوسط النتائج', `${average}%`], ['المتبقي', String(Math.max(0, lessonCount - completed))]].map(([label, value]) => <article key={label} className="rounded-2xl border border-slate-200 bg-white p-5"><p className="text-sm text-slate-500">{label}</p><p className="mt-2 text-2xl font-black text-indigo-700">{value}</p></article>)}
-    <p className="text-xs leading-6 text-slate-500 sm:col-span-3">تُقرأ هذه الأرقام من سجل إكمال الدروس المحلي الحالي. لا تتضمن مزامنة بين الأجهزة حتى تنفيذ المرحلة الثامنة.</p>
+function ProgressView({ registry }: { registry: ContentRegistry }) {
+  const state = readHe1();
+  const pathLessons = registry.lessons.filter((lesson) => lesson.metadata?.sourceSection === 'L');
+  const pathTotal = pathLessons.length * 3;
+  const pathCompleted = Math.min(pathTotal, Math.max(0, typeof state.p === 'number' ? Math.floor(state.p) : 0));
+  const lessonProgress = state.lp && typeof state.lp === 'object' && !Array.isArray(state.lp) ? state.lp as Record<string, unknown> : {};
+  const dialogueEntries = Object.entries(lessonProgress).filter(([id, value]) => id.startsWith('D_') && typeof value === 'number');
+  const dialogueCompleted = dialogueEntries.filter(([, value]) => (value as number) >= 5).length;
+  const storiesRead = Array.isArray(state.rd2) ? state.rd2.filter((id): id is string => typeof id === 'string').length : 0;
+  const totalXp = typeof state.xp === 'number' && Number.isFinite(state.xp) ? state.xp : 0;
+  const today = new Date().toDateString();
+  const todayXp = state.td === today || (!state.td && state.last === today)
+    ? (typeof state.today === 'number' && Number.isFinite(state.today) ? state.today : 0) : 0;
+  const goal = typeof state.goal === 'number' && state.goal > 0 ? state.goal : 50;
+  const streak = typeof state.streak === 'number' && Number.isFinite(state.streak) ? state.streak : 0;
+  return <section className="space-y-4" dir="rtl">
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {[['إجمالي XP', String(totalXp)], ['XP اليوم', `${todayXp} / ${goal}`], ['سلسلة الأيام', String(streak)], ['القصص المكتملة', String(storiesRead)]].map(([label, value]) => <article key={label} className="rounded-2xl border border-slate-200 bg-white p-5"><p className="text-sm text-slate-500">{label}</p><p className="mt-2 text-2xl font-black text-indigo-700">{value}</p></article>)}
+    </div>
+    <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5">
+      <h3 className="font-black text-slate-900">مسار التعلّم</h3>
+      <div className="flex items-center justify-between text-sm"><span>عُقد المسار المكتملة</span><b>{pathCompleted} / {pathTotal}</b></div>
+      <div className="h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-indigo-600" style={{ width: pathTotal ? pathCompleted / pathTotal * 100 + '%' : '0%' }} /></div>
+      <div className="flex items-center justify-between text-sm"><span>حوارات الانغماس المكتملة</span><b>{dialogueCompleted} / {registry.dialogues.filter((item) => !item.id.startsWith('immersion-')).length}</b></div>
+    </section>
+    <p className="text-xs leading-6 text-slate-500">تعرض هذه الصفحة سجلات v51 المحلية: نقاط XP، الهدف اليومي، سلسلة الأيام، مسار التعلّم والقصص. قد تختلف بعض أعداد الحوارات حسب بيانات المقرر، ولا توجد مزامنة سحابية مؤكدة لهذه الأرقام.</p>
   </section>;
 }
 
-function DataView({ data, emptyTitle, emptyDescription }: { data?: unknown; emptyTitle: string; emptyDescription: string }) {
-  if (!data) return <EmptyState title={emptyTitle} description={emptyDescription} />;
-  const record = data as Record<string, unknown>;
-  const rows = Object.entries(record).filter(([key]) => key !== 'metadata' && key !== 'schemaVersion' && key !== 'type');
-  return <section className="grid gap-3 sm:grid-cols-2" dir="rtl">{rows.map(([key, value]) => <article key={key} className="rounded-xl border border-slate-200 bg-white p-4"><p className="text-xs text-slate-400">{key}</p><p className="mt-1 break-words text-sm font-semibold text-slate-800">{typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean' ? String(value) : Array.isArray(value) ? `${value.length} عناصر` : 'بيانات منظمة'}</p></article>)}</section>;
+function RewardsView() {
+  const state = readHe1();
+  const today = new Date().toDateString();
+  const todayXp = state.td === today || (!state.td && state.last === today)
+    ? (typeof state.today === 'number' && Number.isFinite(state.today) ? state.today : 0) : 0;
+  const goal = typeof state.goal === 'number' && state.goal > 0 ? state.goal : 50;
+  const xp = typeof state.xp === 'number' && Number.isFinite(state.xp) ? state.xp : 0;
+  const coins = typeof state.coins === 'number' && Number.isFinite(state.coins) ? state.coins : 0;
+  const streak = typeof state.streak === 'number' && Number.isFinite(state.streak) ? state.streak : 0;
+  const chestClaimed = state.chest === today;
+  return <section className="space-y-4" dir="rtl">
+    <div className="grid gap-3 sm:grid-cols-2">
+      {[['رصيد الخبرة XP', xp, '⭐'], ['رصيد العملات', coins, '🪙'], ['خبرة اليوم', todayXp, '📅'], ['سلسلة الأيام', streak, '🔥']].map(([label, value, icon]) => <article key={String(label)} className="rounded-2xl border border-slate-200 bg-white p-5"><p className="text-sm text-slate-500">{String(icon)} {String(label)}</p><p className="mt-2 text-3xl font-black text-indigo-700">{String(value)}</p></article>)}
+    </div>
+    <section className="rounded-2xl border border-slate-200 bg-white p-5">
+      <div className="flex items-center justify-between gap-3"><div><h3 className="font-black">🎁 الصندوق اليومي</h3><p className="mt-1 text-xs text-slate-500">{chestClaimed ? 'تم تسجيل استلامه اليوم.' : 'حالة الصندوق محفوظة في سجل v51.'}</p></div><span className="text-3xl">{chestClaimed ? '✅' : '🎁'}</span></div>
+      <div className="mt-3 flex items-center justify-between text-sm"><span>التقدم نحو هدف اليوم</span><b>{todayXp} / {goal} XP</b></div>
+      <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-emerald-500" style={{ width: Math.min(100, todayXp / goal * 100) + '%' }} /></div>
+    </section>
+    <p className="text-xs leading-6 text-slate-500">هذه أرصدة محفوظة محليًا كما سجلها التطبيق. عرض الرصيد لا ينشئ عملات جديدة، ولا يخصمها، ولا يفترض وجود متجر أو عملية دفع غير مهيأة.</p>
+  </section>;
+}
+
+function AchievementsView({ data }: { data?: unknown }) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return <EmptyState title="بيانات الإنجازات غير متاحة" description="لم يتم العثور على ملف إنجازات صالح في سجل المحتوى." />;
+  const metadata = (data as Record<string, unknown>).metadata;
+  const achievements = metadata && typeof metadata === 'object' && !Array.isArray(metadata)
+    ? (metadata as Record<string, unknown>).achievements : undefined;
+  if (!Array.isArray(achievements)) return <EmptyState title="بيانات الإنجازات غير مكتملة" description="لا يحتوي ملف المصدر على قائمة إنجازات قابلة للعرض." />;
+  const state = readHe1();
+  const reviews = readVocabularyReviews();
+  const reviewCount = Object.keys(reviews).length;
+  const learnedCount = Array.isArray(state.learned) ? state.learned.length : 0;
+  const xp = typeof state.xp === 'number' ? state.xp : 0;
+  const coins = typeof state.coins === 'number' ? state.coins : 0;
+  const streak = typeof state.streak === 'number' ? state.streak : 0;
+  const supported: Record<string, boolean> = {
+    xp100: xp >= 100, xp500: xp >= 500, xp1000: xp >= 1000,
+    st3: streak >= 3, st7: streak >= 7, st30: streak >= 30,
+    lw10: learnedCount >= 10, lw25: learnedCount >= 25,
+    c100: coins >= 100, cd10: reviewCount >= 10,
+  };
+  const unsupported = new Set(['cw3', 'sp10', 'tm60']);
+  return <section className="grid gap-3 sm:grid-cols-2" dir="rtl">
+    {achievements.map((item) => {
+      if (!item || typeof item !== 'object' || Array.isArray(item)) return null;
+      const achievement = item as Record<string, unknown>;
+      if (typeof achievement.id !== 'string' || typeof achievement.title !== 'string') return null;
+      const available = Object.prototype.hasOwnProperty.call(supported, achievement.id);
+      const unlocked = available && supported[achievement.id];
+      const notTracked = unsupported.has(achievement.id);
+      return <article key={achievement.id} className="rounded-2xl border border-slate-200 bg-white p-4">
+        <div className="flex items-center gap-3"><span className="text-2xl">{typeof achievement.icon === 'string' ? achievement.icon : '🏅'}</span><div className="min-w-0 flex-1"><b className="block text-sm text-slate-900">{achievement.title}</b><span className="text-xs text-slate-500">{unlocked ? 'تم فتح الإنجاز' : notTracked ? 'يتطلب تفعيل مقياسه' : 'لم يتحقق الشرط بعد'}</span></div><span>{unlocked ? '✓' : notTracked ? '—' : '🔒'}</span></div>
+      </article>;
+    })}
+    <p className="text-xs leading-6 text-slate-500 sm:col-span-2">شروط الإنجازات مأخوذة من قائمة v51. لا نعرض الإنجازات غير المدعومة على أنها مكتملة؛ بعض المقاييس مثل تحدّي السرعة ووقت الدراسة لم تُفعّل بعد.</p>
+  </section>;
 }
 
 export type { FeatureRoute };
