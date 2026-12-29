@@ -14,6 +14,8 @@ interface GameState {
   chest: string;
   wd: string;
   mute: boolean;
+  ps: number;
+  sl: boolean;
   stars: Record<string, number>;
 }
 
@@ -52,6 +54,8 @@ function readGameState(): GameState {
       chest: typeof value.chest === 'string' ? value.chest : '',
       wd: typeof value.wd === 'string' ? value.wd : '',
       mute: value.mute === true,
+      ps: [0, 1, 2].includes(Number(value.ps)) ? Number(value.ps) : 0,
+      sl: value.sl === true,
       stars: Object.fromEntries(Object.entries(stars).filter(([, score]) => typeof score === 'number' && Number.isFinite(score))) as Record<string, number>,
     };
   } catch {
@@ -132,7 +136,7 @@ export function V51LearnHome({ registry, onNavigate }: Props) {
       saveGameState(next);
     }
     try {
-      await audioService.play({ text: dailyWord.english, options: { language: 'en-US', dialect: 'US' } });
+      await audioService.play({ text: dailyWord.english, options: { language: 'en-US', dialect: 'US', rate: game.sl ? 0.65 : [0.65, 0.8, 0.9][game.ps] } });
     } catch {
       setAudioError('تعذّر تشغيل النطق على هذا الجهاز.');
     }
@@ -180,7 +184,7 @@ export function V51LearnHome({ registry, onNavigate }: Props) {
         return (
           <section key={lesson.id} className="v51-unit-section">
             <div className="v51-unit-banner" style={{ opacity: lockedSection ? .6 : 1 }}>
-              {lockedSection ? '🔒' : '✅'} {source.a}
+              {lockedSection ? '🔒' : '✅'} الوحدة {index + 1} · {source.a}
             </div>
             <div className="v51-unit-path">
               <button type="button" className={`v51-c3 ${index % 2 ? 'l' : 'r'} ${mascot[2]}`}
