@@ -3,7 +3,7 @@
 ## Authority and non-negotiable acceptance rule
 
 - Sole approved behavioral and visual reference: `public/Lingivo-v51.html`.
-- Reference Git blob at the inspected Phase 11 head: `ba988599b094d9c22c65daeed22fd15316a1e312` (9,936,740? no: 993,674 UTF-8 characters; 5,024 lines).
+- Reference Git blob at the inspected Phase 11 head: `ba988599b094d9c22c65daeed22fd15316a1e312` (993,674 characters; 5,024 lines).
 - Inspected Phase 11 head: `8e2408f7c56b2d5deade2f0ac305e51b2f699072`.
 - This document records a source/code inspection baseline. It is not a claim of pixel parity, browser acceptance, or completed implementation.
 - Do not modify the approved HTML reference to make the React implementation appear to pass.
