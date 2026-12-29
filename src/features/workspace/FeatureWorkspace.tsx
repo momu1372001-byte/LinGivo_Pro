@@ -25,7 +25,6 @@ interface FeatureWorkspaceProps {
 const FAVORITES_KEY = 'lingivo.vocabulary-favorites.v1';
 const SETTINGS_KEY = 'lingivo.user-settings.v1';
 const PROFILE_KEY = 'lingivo.user-profile.v1';
-const PROGRESS_KEY = 'lingivo.lesson-progress.v1';
 
 function readJson<T>(key: string, fallback: T): T {
   try {
@@ -809,7 +808,8 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
     if (!quizAnswered) return;
     if (quizIndex + 1 >= totalQuizQuestions) {
       updateLessonProgress(dialogue.id, 5);
-      addLessonCoins(5);
+      // Award the source +5 coin completion reward only on the first completion.
+      if (progress < 5) addLessonCoins(5);
       setQuizDone(true);
       return;
     }
@@ -1242,8 +1242,7 @@ function ProgressView({ registry }: { registry: ContentRegistry }) {
   const pathTotal = pathLessons.length * 3;
   const pathCompleted = Math.min(pathTotal, Math.max(0, typeof state.p === 'number' ? Math.floor(state.p) : 0));
   const lessonProgress = state.lp && typeof state.lp === 'object' && !Array.isArray(state.lp) ? state.lp as Record<string, unknown> : {};
-  const dialogueEntries = Object.entries(lessonProgress).filter(([id, value]) => id.startsWith('D_') && typeof value === 'number');
-  const dialogueCompleted = dialogueEntries.filter(([, value]) => (value as number) >= 5).length;
+  const dialogueCompleted = Object.values(lessonProgress).filter((value) => typeof value === 'number' && value >= 5).length;
   const storiesRead = Array.isArray(state.rd2) ? state.rd2.filter((id): id is string => typeof id === 'string').length : 0;
   const totalXp = typeof state.xp === 'number' && Number.isFinite(state.xp) ? state.xp : 0;
   const today = new Date().toDateString();
