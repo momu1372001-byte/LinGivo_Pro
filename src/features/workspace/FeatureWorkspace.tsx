@@ -170,7 +170,7 @@ function StoryView({ stories, selectedId, onSelect }: { stories: StoryContent[];
     setReading(false);
   };
   const visibleStories = stories.filter((story) => {
-    const matchesLevel = level === 'all' || story.level === level;
+    const matchesLevel = section === 'mine' || level === 'all' || story.level === level;
     const matchesSection = section === 'home' || sourceState.fav.includes('st' + story.id) || sourceState.read.includes(story.id);
     return matchesLevel && matchesSection;
   });
@@ -260,7 +260,10 @@ function StoryView({ stories, selectedId, onSelect }: { stories: StoryContent[];
       {['all', ...levels].map((item) => <button key={item} type="button" onClick={() => setLevel(item)} className={level === item ? 'rounded-full bg-blue-600 px-4 py-2 text-sm font-bold text-white' : 'rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-600'}>{item === 'all' ? 'الكل' : item}</button>)}
     </div>}
     {section === 'home' && level === 'all' && <div className="grid gap-3 sm:grid-cols-3">{stories.slice(0, 3).map(storyCard)}</div>}
-    {levels.filter((item) => level === 'all' || level === item).map((item) => {
+    {section === 'mine' ? <>
+      <section className="space-y-3"><h3 className="text-lg font-black text-slate-900">المفضلة</h3><div className="grid gap-3 sm:grid-cols-2">{visibleStories.filter((story) => sourceState.fav.includes('st' + story.id)).map(storyCard)}</div>{!visibleStories.some((story) => sourceState.fav.includes('st' + story.id)) && <p className="text-center text-sm text-slate-500">يمكنك حفظ قصة في المفضلة لقراءتها لاحقًا.</p>}</section>
+      <section className="space-y-3"><h3 className="text-lg font-black text-slate-900">قُرئت مؤخرًا</h3><div className="grid gap-3 sm:grid-cols-2">{visibleStories.filter((story) => sourceState.read.includes(story.id)).map(storyCard)}</div>{!visibleStories.some((story) => sourceState.read.includes(story.id)) && <p className="text-center text-sm text-slate-500">لم تقرأ أي قصة بعد.</p>}</section>
+    </> : levels.filter((item) => level === 'all' || level === item).map((item) => {
       const group = visibleStories.filter((story) => story.level === item);
       if (!group.length) return null;
       const completed = group.filter((story) => sourceState.rd2.includes(story.id)).length;
@@ -270,7 +273,7 @@ function StoryView({ stories, selectedId, onSelect }: { stories: StoryContent[];
         <div className="grid gap-3 sm:grid-cols-2">{group.map(storyCard)}</div>
       </section>;
     })}
-    {visibleStories.length === 0 && <EmptyState title={section === 'mine' ? 'مساحتك فارغة' : 'لا توجد قصص في هذا المستوى'} description={section === 'mine' ? 'احفظ قصة في المفضلة أو أكمل قراءتها لتظهر هنا.' : 'اختر مستوى آخر لعرض القصص المتاحة.'} />}
+    {section === 'home' && visibleStories.length === 0 && <EmptyState title="لا توجد قصص في هذا المستوى" description="اختر مستوى آخر لعرض القصص المتاحة." />}
     <p className="text-xs leading-6 text-slate-500">المحتوى مأخوذ من ملفات القصص المستخرجة من Lingivo v51. لا تُنشأ أسئلة اختبار غير موجودة في المصدر.</p>
   </section>;
 }
