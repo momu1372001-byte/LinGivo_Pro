@@ -416,6 +416,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
       const response = 'No problem! Look at the ideas below.';
       update({ ...current, hint: true, m: [...messages, { b: 1, t: response }] }); speak(response); return;
     }
+    if (count < 3 && !fromHint) messages.push({ tip: '💡 جرّب جملة كاملة، مثل: ' + (turn[2][0]?.[0] ?? ''), t: '' });
     let matched = turn[3].find((item) => { try { return new RegExp(item[0], 'i').test(text); } catch { return false; } });
     if (dialogue.id.startsWith('L_')) {
       const expectedWords: string[] = turn[2][0]?.[0].toLowerCase().match(/[a-z']+/g) ?? [];
