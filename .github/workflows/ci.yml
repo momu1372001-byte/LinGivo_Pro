@@ -13,6 +13,7 @@ on:
       - phase-8/authentication-supabase
       - phase-9/ai-integration
       - phase-10/performance-security-compatibility
+      - phase-11/quality-assurance-comparison
   push:
     branches:
       - main
@@ -25,6 +26,7 @@ on:
       - "phase-8/**"
       - "phase-9/**"
       - "phase-10/**"
+      - "phase-11/**"
 
 permissions:
   contents: write
@@ -57,20 +59,6 @@ jobs:
       - name: Verify extracted content
         run: npm run verify-content
 
-      - name: Commit deterministic extraction outputs
-        run: |
-          git add data/source/lingivo-v51/source-catalog.json
-          git add src/content/units/v51 src/content/lessons/v51
-          git add src/content/stories/v51 src/content/dialogues/v51
-          git add src/content/vocabulary/v51 scripts/extraction-report.json
-          git add package-lock.json
-          if ! git diff --cached --quiet; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "data: extract approved Lingivo v51 content"
-            git push origin "HEAD:${{ github.head_ref || github.ref_name }}"
-          fi
-
       - name: Verify lesson engine
         run: npm run verify-lesson-engine
 
@@ -85,6 +73,9 @@ jobs:
 
       - name: Verify performance and security hardening
         run: npm run verify-platform-hardening
+
+      - name: Verify Phase 11 source integrity and extraction regression
+        run: npm run verify-phase11-regression
 
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
