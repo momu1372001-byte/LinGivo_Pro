@@ -646,6 +646,8 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
   type LessonView = 'detail' | 'video' | 'phrases' | 'audio' | 'chat' | 'quiz';
   const [view, setView] = useState<LessonView>('detail');
   const [lineIndex, setLineIndex] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [playbackDone, setPlaybackDone] = useState(false);
   const [quizIndex, setQuizIndex] = useState(0);
   const [quizOptions, setQuizOptions] = useState<string[]>([]);
   const [quizWrong, setQuizWrong] = useState(false);
@@ -685,9 +687,9 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
   };
   const beginStep = (step: number) => {
     if (progress < step) return;
-    if (step === 0) { setLineIndex(0); setView('video'); }
+    if (step === 0) { setLineIndex(0); setPlaybackDone(false); setIsPlaying(true); setView('video'); }
     else if (step === 1) setView('phrases');
-    else if (step === 2) { setLineIndex(0); setView('audio'); }
+    else if (step === 2) { setLineIndex(0); setPlaybackDone(false); setIsPlaying(true); setView('audio'); }
     else if (step === 3) setView('chat');
     else {
       setQuizIndex(0); setQuizOptions(makeQuizOptions(0)); setQuizWrong(false); setQuizSelected(null);
@@ -709,13 +711,60 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
   };
   const completeVideoOrAudio = () => {
     updateLessonProgress(dialogue.id, view === 'video' ? 1 : 3);
-    setView('detail');
+    setIsPlaying(false);
+    setPlaybackDone(true);
+    setLineIndex(dialogue.lines.length);
   };
   const nextLine = () => {
     if (lineIndex + 1 >= dialogue.lines.length) { completeVideoOrAudio(); return; }
     setLineIndex((value) => value + 1);
+    setIsPlaying(true);
   };
-  const previousLine = () => setLineIndex((value) => Math.max(0, value - 1));
+  const previousLine = () => {
+    setLineIndex((value) => Math.max(0, Math.min(dialogue.lines.length - 1, value - 1)));
+    setPlaybackDone(false);
+    setIsPlaying(true);
+  };
+  useEffect(() => {
+    if ((view !== 'video' && view !== 'audio') || !isPlaying || playbackDone) return;
+    const line = dialogue.lines[lineIndex];
+    if (!line) { completeVideoOrAudio(); return; }
+    let settled = false;
+    let fallbackTimer: number | null = null;
+    let speakTimer: number | null = null;
+    let advanceTimer: number | null = null;
+    const advance = () => {
+      if (settled) return;
+      settled = true;
+      if (fallbackTimer !== null) window.clearTimeout(fallbackTimer);
+      advanceTimer = window.setTimeout(() => {
+        if (lineIndex + 1 >= dialogue.lines.length) completeVideoOrAudio();
+        else setLineIndex((value) => value + 1);
+      }, 500);
+    };
+    try {
+      if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) throw new Error('Speech synthesis unavailable');
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(line.english);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.92;
+      utterance.pitch = lineIndex % 2 ? 1.35 : 0.8;
+      utterance.onend = advance;
+      utterance.onerror = advance;
+      speakTimer = window.setTimeout(() => {
+        try { window.speechSynthesis.speak(utterance); } catch { advance(); }
+      }, 60);
+      fallbackTimer = window.setTimeout(advance, Math.max(2500, line.english.length * 120) + 2000);
+    } catch {
+      fallbackTimer = window.setTimeout(advance, Math.max(1800, line.english.length * 80));
+    }
+    return () => {
+      if (fallbackTimer !== null) window.clearTimeout(fallbackTimer);
+      if (speakTimer !== null) window.clearTimeout(speakTimer);
+      if (advanceTimer !== null) window.clearTimeout(advanceTimer);
+      try { window.speechSynthesis?.cancel(); } catch { /* optional */ }
+    };
+  }, [view, isPlaying, playbackDone, lineIndex, dialogue.id, dialogue.lines]);
   const answerQuiz = (answer: string) => {
     if (quizAnswered || quizDone) return;
     const correct = dialogue.lines[quizIndex * 2 + 1]?.english;
@@ -752,30 +801,25 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
     const line = dialogue.lines[lineIndex];
     const isCharacter = lineIndex % 2 === 0;
     return <section className="space-y-4" dir="rtl">
-      <div className="flex items-center justify-between"><button type="button" onClick={() => setView('detail')} className="text-sm font-semibold text-indigo-700">← تفاصيل الدرس</button><span className="text-xs text-slate-500">{view === 'video' ? '🎬 شاهد المشهد' : '🎧 الدرس الصوتي'}</span></div>
-      <div className="h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-indigo-500" style={{ width: ((lineIndex + 1) / dialogue.lines.length * 100) + '%' }} /></div>
+      <div className="flex items-center justify-between"><button type="button" onClick={() => { setIsPlaying(false); setView('detail'); }} className="text-sm font-semibold text-indigo-700">← تفاصيل الدرس</button><span className="text-xs text-slate-500">{view === 'video' ? '🎬 شاهد المشهد' : '🎧 الدرس الصوتي'}</span></div>
+      <div className="h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-indigo-500" style={{ width: (lineIndex / dialogue.lines.length * 100) + '%' }} /></div>
       {view === 'video' ? <div className="rounded-3xl p-5" style={{ background: 'linear-gradient(135deg,' + topicBackground + ',#fff)' }}>
-        <div className="flex items-center justify-around py-4">
-          <div className="text-center"><div className="animate-bounce text-6xl">{isCharacter ? speakerEmoji : '🙂'}</div><p className="mt-2 text-xs font-bold">{isCharacter ? speaker : 'أنت'}</p></div>
-          <div className="text-2xl text-slate-300">↔</div>
-          <div className="text-center"><div className="text-6xl">{isCharacter ? userAvatar : speakerEmoji}</div><p className="mt-2 text-xs font-bold">{isCharacter ? 'أنت' : speaker}</p></div>
+        <div className="v51-lesson-scene">
+          <div className="v51-lesson-character"><span className="v51-c3b" style={{ animationName: line ? (isCharacter ? 'v51-c3-bounce' : 'v51-c3-float') : 'v51-c3-float' }}><b>{speakerEmoji}</b></span><small>{speaker}</small></div>
+          <div className="v51-lesson-character"><span className="v51-c3b" style={{ animationName: line && !isCharacter ? 'v51-c3-hop' : 'v51-c3-float' }}><b>{userAvatar}</b></span><small>أنت</small></div>
         </div>
-        <div className="rounded-2xl bg-white p-5 shadow-sm">
-          <p className="text-xs text-indigo-600">{isCharacter ? speaker : 'أنت'} · {lineIndex + 1}/{dialogue.lines.length}</p>
-          <p dir="ltr" className="mt-2 text-left text-lg font-bold text-slate-900">{line.english}</p>
-          {line.translation && <p className="mt-2 text-sm leading-7 text-slate-600">{line.translation}</p>}
-          <div className="mt-3"><AudioActionButton text={line.english} audio={line.audio} options={{ language: 'en', dialect: 'US' }} /></div>
+        <div className="v51-lesson-caption">
+          {line ? <><b dir="ltr">{line.english}</b>{line.translation && <small>{line.translation}</small>}</> : <b>🎉 انتهى المشهد</b>}
         </div>
       </div> : <div className="rounded-3xl border border-slate-200 bg-white p-6 text-center">
-        <div className="mx-auto mb-4 flex h-28 items-center justify-center gap-2 text-indigo-400">{Array.from({ length: 12 }, (_, index) => <span key={index} className="w-1.5 rounded-full bg-indigo-300" style={{ height: (18 + (index % 4) * 13) + 'px' }} />)}</div>
-        <p className="font-bold">المقطع الصوتي {lineIndex + 1} من {dialogue.lines.length}</p>
-        <p className="mt-1 text-xs text-slate-500">استمع إلى الجملة دون عرض نص الحوار.</p>
-        <div className="mt-4"><AudioActionButton text={line.english} audio={line.audio} options={{ language: 'en', dialect: 'US' }} /></div>
+        <div className="mx-auto mb-4 flex h-28 items-center justify-center gap-2 text-indigo-400">{Array.from({ length: 14 }, (_, index) => <span key={index} className="v51-audio-wave" style={{ animationDelay: (index % 3 === 0 ? '0.6s' : index % 2 === 0 ? '0.3s' : '0s') }} />)}</div>
+        <p className="font-bold">{line ? 'استمع بتركيز… بدون نص' : '🎉 انتهى المقطع الصوتي'}</p>
       </div>}
-      <div className="flex items-center gap-3">
+      {playbackDone ? <div className="flex gap-3"><button type="button" onClick={() => { setIsPlaying(false); setView('detail'); }} className="flex-1 rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">✓ أحسنت، تابع</button><button type="button" onClick={() => { setLineIndex(0); setPlaybackDone(false); setIsPlaying(true); }} className="flex-1 rounded-xl bg-slate-100 px-4 py-3 font-bold">↻ أعد المشاهدة</button></div> : <div className="flex items-center gap-3">
         <button type="button" disabled={lineIndex === 0} onClick={previousLine} className="flex-1 rounded-xl bg-slate-100 px-4 py-3 font-bold disabled:opacity-40">السابق</button>
-        <button type="button" onClick={nextLine} className="flex-1 rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">{lineIndex + 1 >= dialogue.lines.length ? 'إكمال الخطوة ✓' : 'التالي ←'}</button>
-      </div>
+        <button type="button" onClick={() => setIsPlaying((value) => !value)} className="flex-1 rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">{isPlaying ? 'إيقاف مؤقت ⏸' : 'استئناف ▶'}</button>
+        <button type="button" onClick={nextLine} className="flex-1 rounded-xl bg-slate-100 px-4 py-3 font-bold">التالي</button>
+      </div>}
     </section>;
   }
 
