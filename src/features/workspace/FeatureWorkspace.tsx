@@ -359,7 +359,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     delete saved[dialogue.id];
     const result = { ...state,
       xp: (typeof state.xp === 'number' ? state.xp : 0) + completed.xp + 20,
-      today: (typeof state.today === 'number' ? state.today : 0) + completed.xp,
+      today: (typeof state.today === 'number' ? state.today : 0) + completed.xp + 20,
       coins: (typeof state.coins === 'number' ? state.coins : 0) + stars * 3 + 5,
       sw: (typeof state.sw === 'number' ? state.sw : 0) + completed.w,
       cn: (typeof state.cn === 'number' ? state.cn : 0) + 1,
