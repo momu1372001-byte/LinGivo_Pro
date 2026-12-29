@@ -1247,6 +1247,10 @@ function ProgressView({ registry, lessonProgress }: { registry: ContentRegistry;
   const completedLessons = Object.values(lessonProgress).filter((item) => item.percentage >= 100).length;
   const averageScore = Object.keys(lessonProgress).length ? Math.round(Object.values(lessonProgress).reduce((sum, item) => sum + item.percentage, 0) / Object.keys(lessonProgress).length) : 0;
   const storiesRead = Array.isArray(state.rd2) ? state.rd2.filter((id): id is string => typeof id === 'string').length : 0;
+  const reviewRecords = readVocabularyReviews();
+  const vocabularyWords = registry.vocabulary.flatMap((pack) => pack.words);
+  const reviewedWords = vocabularyWords.filter((word) => !!reviewRecords[word.id]).length;
+  const dueWords = vocabularyWords.filter((word) => !reviewRecords[word.id] || reviewRecords[word.id].nextReviewAt <= Date.now()).length;
   const totalXp = typeof state.xp === 'number' && Number.isFinite(state.xp) ? state.xp : 0;
   const today = new Date().toDateString();
   const todayXp = state.td === today || (!state.td && state.last === today)
@@ -1263,6 +1267,8 @@ function ProgressView({ registry, lessonProgress }: { registry: ContentRegistry;
       <div className="flex items-center justify-between text-sm"><span>متوسط نتائج الدروس</span><b>{averageScore}%</b></div>
       <div className="flex items-center justify-between text-sm"><span>حوارات الانغماس المكتملة</span><b>{dialogueCompleted} / {registry.dialogues.filter((item) => !item.id.startsWith('immersion-')).length}</b></div>
       <div className="flex items-center justify-between text-sm"><span>القصص المقروءة</span><b>{storiesRead}</b></div>
+      <div className="flex items-center justify-between text-sm"><span>بطاقات تمت مراجعتها</span><b>{reviewedWords} / {vocabularyWords.length}</b></div>
+      <div className="flex items-center justify-between text-sm"><span>بطاقات مستحقة الآن</span><b>{dueWords}</b></div>
     </section>
     <p className="text-xs leading-6 text-slate-500">تعرض هذه الصفحة سجلات v51 المحلية: نقاط XP، الهدف اليومي، سلسلة الأيام، مسار التعلّم والقصص. قد تختلف بعض أعداد الحوارات حسب بيانات المقرر، ولا توجد مزامنة سحابية مؤكدة لهذه الأرقام.</p>
   </section>;
