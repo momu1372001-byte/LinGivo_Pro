@@ -18,9 +18,9 @@ A passing CI run establishes that those automated checks passed for its exact co
 
 ## Latest verified implementation evidence
 
-- Latest inspected application implementation commit: `1ea10c8017ebcb0b6ac288f255f8740215e12738` (restores automatic initial/resumed roleplay speech and the source-backed speech-speed toggle).
-- Latest inspected branch head before this QA documentation refresh: `1ea10c8017ebcb0b6ac288f255f8740215e12738`.
-- Latest parity-matrix baseline before this refresh: `48025e58500679da755415daa75be5865a7cc431`.
+- Latest inspected application implementation commit: `25ebff1a4414dce82872a9110fe079c9bf94d78e` (roleplay speech, coaching, microphone and lesson-palette parity follow-ups).
+- Latest inspected branch head before this QA documentation refresh: `25ebff1a4414dce82872a9110fe079c9bf94d78e`.
+- Latest parity-matrix baseline before this refresh: `929600a148db008b8b07d13ed4d9cdd305f5b0ad`.
 - Manual acceptance protocol update: `da648042de3b1c6d0ec7bc5c74dbb0312963f139`.
 - Approved reference SHA remains `ba988599b094d9c22c65daeed22fd15316a1e312`.
 - Web CI push run [52573246258](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52573246258) for code commit `16151094a997f8884cd08760dcaff71d74c3d27d`: **success**. Extraction, content verification, regression checks, dependency audit, TypeScript, ESLint and production build passed.
@@ -28,9 +28,9 @@ A passing CI run establishes that those automated checks passed for its exact co
 - Web CI push run [52582588440](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52582588440) and Web CI pull-request run [52582599793](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52582599793), both for branch head `15e080e`: **success**. Content extraction, source-integrity regression, dependency audit, TypeScript, ESLint and production build passed.
 - Extraction inventory at implementation commit `87ce827`: 56 interactive immersion worlds; 156 dialogue JSON files (100 standard + 56 interactive); 11 source topics; all 100 standard dialogues carry topic metadata; 227 generated content JSON files; 229 total generated JSON artifacts including source catalog and extraction report; 6,874 source strings.
 - Vercel deployment check for branch head `15e080e`: **success** (preview deployment completed).
-- Web CI push run [52584375503](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52584375503) and pull-request run [52584388056](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52584388056), both for `1ea10c8`: **success**. Extraction, content verification, source-integrity regression, dependency audit, TypeScript, ESLint and production build all passed.
-- The Vercel Preview Comments check for `1ea10c8` reports **success**; this check is not a substitute for visual or manual browser acceptance.
-- Native Mobile CI push run [52584375562](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52584375562) and pull-request run [52584387956](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52584387956), both for `1ea10c8`: Android debug compilation was **in progress** and iOS was **queued** at the last inspection. No native success is claimed for this commit.
+- Web CI push run [52585055523](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52585055523) and pull-request run [52585063030](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52585063030), both for `25ebff1`: **success**. Extraction, content verification, source-integrity regression, dependency audit, TypeScript, ESLint and production build all passed.
+- The earlier Vercel Preview Comments check for `1ea10c8` reports **success**; this check is not a substitute for visual or manual browser acceptance.
+- Native Mobile CI push run [52585054941](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52585054941) and pull-request run [52585063069](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52585063069), both for `25ebff1`: Android debug compilation was **in progress** and iOS was **queued** at the last inspection. No native success is claimed for this commit.
 - Native CI results are simulator/debug build evidence only, not physical-device certification.
 
 ## Stories implementation update
@@ -54,7 +54,12 @@ Each standard dialogue opens a source-backed lesson detail with favorites/rating
 
 The 56-world interactive chat view implements typed replies, source regex response matching, source generic replies, hints, speech input where browser-supported, speech output, translation reveal, trust progress, pause/resume in `he1.chp`, source star thresholds, and XP/coin/word/conversation counters. World cards display paused state and best stars and are ordered by proficiency level.
 
-A follow-up in `1ea10c8` restores automatic speech for the first bot prompt (source-like 900 ms initial delay) and for the last bot message when resuming a saved chat. It also adds the source's slow-speech toggle, persists it through `he1.sl`, and reads the normal speech rate from the source pace setting `he1.ps`. These are code-level parity improvements only; browser speech and microphone behavior have not been manually accepted.
+Follow-up source-parity corrections through `25ebff1`:
+- Restore automatic speech for the first bot prompt (source-like 900 ms initial delay) and for the last bot message when resuming a saved chat. Resume speech does not automatically start microphone capture, matching the source flow.
+- Add the source slow-speech toggle, persist it through `he1.sl`, and read normal speech rate from the source pace setting `he1.ps`.
+- Restore the source coaching tip for replies shorter than three words, and cancel active speech when the user starts microphone recognition.
+- Derive the generated lesson-chat palette from the original dialogue order (`dialogue.order`), matching the source `IMM.indexOf(d)` ordering rather than a level-sorted list.
+These are code-level parity improvements only; browser speech and microphone behavior have not been manually accepted.
 This remains **PARTIAL**, not EXACT. Exact per-reply timing, C3 character animation, overlay styling, remaining saved-state edge cases and visual/browser acceptance are incomplete. The separate `rpHTML()` helper set is present in the reference source but its `rpstart` action has no visible caller in the inspected UI; it is tracked as UNVERIFIED rather than inventing a new navigation entry point. The 56-world chat runtime and lesson-generated chats are not substitutes for that separate dormant helper set.
 
 ## Manual visual and functional acceptance
