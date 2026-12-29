@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import type { ExerciseItem, LessonContent } from '../src/content/schemas/types.ts';
+import type { ExerciseItem, LessonContent, StoryContent } from '../src/content/schemas/types.ts';
 import {
   calculateLessonScore,
   collectLessonExercises,
@@ -72,6 +72,40 @@ test('step labels cover the core lesson sections', () => {
   assert.equal(getLessonStepLabel(lesson.steps[0]), 'المفردات');
   assert.equal(getLessonStepLabel(lesson.steps[1]), 'الجمل');
   assert.equal(getLessonStepLabel(lesson.steps[2]), 'التدريبات');
+});
+
+test('all story quiz datasets are valid and compatible with the shared scoring engine', () => {
+  const storiesDirectory = new URL('../src/content/stories/v51/', import.meta.url);
+  const storyFiles = readdirSync(fileURLToPath(storiesDirectory)).filter((name) => name.endsWith('.json'));
+  const stories = storyFiles.map((name) => JSON.parse(
+    readFileSync(new URL(name, storiesDirectory), 'utf8')
+  ) as StoryContent);
+  const storiesWithQuiz = stories.filter((story) => (story.quiz?.length ?? 0) > 0);
+
+  assert.ok(storiesWithQuiz.length > 0, 'Expected source stories to include quiz data');
+  for (const story of storiesWithQuiz) {
+    const exercises = story.quiz ?? [];
+    const ids = new Set<string>();
+    for (const exercise of exercises) {
+      assert.ok(exercise.id.trim(), `Story ${story.id} contains an exercise without an id`);
+      assert.ok(!ids.has(exercise.id), `Story ${story.id} contains duplicate exercise id ${exercise.id}`);
+      ids.add(exercise.id);
+      assert.ok(exercise.prompt.trim(), `Story ${story.id} exercise ${exercise.id} has no prompt`);
+      assert.ok(exercise.answer.trim(), `Story ${story.id} exercise ${exercise.id} has no answer`);
+      assert.equal(isExerciseCorrect(exercise, exercise.answer), true,
+        `Story ${story.id} exercise ${exercise.id} answer is rejected by the shared engine`);
+      if (exercise.options?.length) {
+        assert.ok(exercise.options.some((option) => isExerciseCorrect(exercise, option)),
+          `Story ${story.id} exercise ${exercise.id} has no selectable correct option`);
+      }
+    }
+    const responses = Object.fromEntries(exercises.map((exercise) => [exercise.id, exercise.answer]));
+    assert.deepEqual(calculateLessonScore(exercises, responses), {
+      correct: exercises.length,
+      total: exercises.length,
+      percentage: 100,
+    }, `Story ${story.id} does not score correctly through the shared engine`);
+  }
 });
 
 console.log(`\\n${passed} lesson engine checks passed`);
