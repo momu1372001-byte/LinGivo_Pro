@@ -100,7 +100,7 @@ function VocabularyView({ packs, favoritesOnly = false }: { packs: VocabularyPac
   );
 }
 
-function StoryView({ stories, selectedId, onSelect }: { stories: StoryContent[]; selectedId?: string; onSelect: (id: string) => void }) {
+function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: StoryContent[]; selectedId?: string; onSelect: (id: string) => void; onPremium: () => void }) {
   type V51StoryState = { fav: string[]; read: string[]; rd2: string[]; xp: number; today: number; coins: number; last: string; td: string };
   const readState = (): V51StoryState => {
     const fallback: V51StoryState = { fav: [], read: [], rd2: [], xp: 0, today: 0, coins: 0, last: '', td: '' };
@@ -145,7 +145,7 @@ function StoryView({ stories, selectedId, onSelect }: { stories: StoryContent[];
     persist({ ...sourceState, fav });
   };
   const openStory = (story: StoryContent) => {
-    if (story.premium) return;
+    if (story.premium) { onPremium(); return; }
     const read = sourceState.read.includes(story.id) ? sourceState.read : [...sourceState.read, story.id];
     persist({ ...sourceState, read });
     setReading(false);
@@ -343,7 +343,7 @@ export function FeatureWorkspace({ route, params, registry, onNavigate }: Featur
     <PageHeading eyebrow={eyebrow} title={title} description={description} onBack={back} />
     {route === 'vocabulary' && <VocabularyView packs={vocabulary} />}
     {route === 'review' && <VocabularyView packs={vocabulary} favoritesOnly />}
-    {route === 'stories' && <StoryView stories={stories} selectedId={params.storyId} onSelect={(id) => onNavigate('stories', id ? { storyId: id } : {})} />}
+    {route === 'stories' && <StoryView stories={stories} selectedId={params.storyId} onSelect={(id) => onNavigate('stories', id ? { storyId: id } : {})} onPremium={() => onNavigate('premium')} />}
     {route === 'dialogues' && <DialogueView dialogues={dialogues} selectedId={params.dialogueId} onSelect={(id) => onNavigate('dialogues', id ? { dialogueId: id } : {})} />}
     {route === 'listening' && <ListeningView stories={stories} dialogues={dialogues} />}
     {(route === 'speaking' || route === 'pronunciation') && <SpeechPracticePanel />}
