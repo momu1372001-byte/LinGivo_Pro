@@ -223,3 +223,16 @@ button.v51-c3.l { left: 2px; }
 @media (prefers-reduced-motion: reduce) {
   .v51-c3b, .v51-c3a, .v51-c3sh, .v51-c3b i, .v51-c3b b, .v51-chest-button.ready, .v51-path-node.current { animation: none !important; }
 }
+
+/* v51 lesson scene and audio playback */
+.v51-lesson-scene { display: flex; justify-content: space-around; align-items: flex-end; height: 210px; border-radius: 24px; perspective: 300px; padding-bottom: 20px; }
+.v51-lesson-character { text-align: center; }
+.v51-lesson-character .v51-c3b { width: 80px; height: 80px; margin: 0 auto 6px; }
+.v51-lesson-character .v51-c3b b { font-size: 68px; }
+.v51-lesson-caption { min-height: 90px; text-align: center; padding: 14px; font-size: 20px; }
+.v51-lesson-caption small { display: block; margin-top: 6px; opacity: .7; }
+.v51-audio-wave { width: 8px; height: 20px; border-radius: 5px; background: #e8369f; animation: v51-audio-wave 1s ease-in-out infinite; }
+.v51-audio-wave:nth-child(odd) { animation-delay: .3s; background: #8a55d9; }
+.v51-audio-wave:nth-child(3n) { animation-delay: .6s; }
+@keyframes v51-audio-wave { 50% { height: 90px; } }
+@media (prefers-reduced-motion: reduce) { .v51-lesson-scene .v51-c3b, .v51-audio-wave { animation: none !important; } }
