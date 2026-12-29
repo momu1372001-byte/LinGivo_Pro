@@ -18,11 +18,13 @@ A passing CI run establishes that those automated checks passed for its exact co
 
 ## Latest verified implementation evidence
 
-- Latest inspected application implementation commit: `5b9f30838e3ef8b8084b51e647b57a0c36552c80` (source-timed chat, lesson autoplay, full-screen overlays and safe call-mode teardown).
-- Latest inspected branch head before this QA documentation refresh: `5b9f30838e3ef8b8084b51e647b57a0c36552c80`.
-- Latest parity-matrix baseline before this refresh: `d42592cee0b14686ef1a4646f2af7db11d91e2d0`.
-- Manual acceptance protocol update: `da648042de3b1c6d0ec7bc5c74dbb0312963f139`.
+- Latest application implementation commit: `a9f0a352b418d053ddcf7ab800c4842c5f7b6186` (source-aligned immersion completion and daily XP accounting).
+- Latest inspected branch head and parity-matrix baseline: `07ee53b1b61757d8d3c03c6aadb3430c1168d284`.
+- Manual acceptance protocol remains `da648042de3b1c6d0ec7bc5c74dbb0312963f139`; no manual browser or physical-device acceptance is claimed.
 - Approved reference SHA remains `ba988599b094d9c22c65daeed22fd15316a1e312`.
+- Latest Web CI push run [52591221612](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52591221612) and pull-request run [52591229893](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52591229893), both for `07ee53b`: **success**. Extraction, regression guard, dependency audit, TypeScript, ESLint and production build passed.
+- Latest Native Mobile CI push run [52591221540](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52591221540) and pull-request run [52591229917](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52591229917), both for `07ee53b`: Android debug build **success**; iOS remained **queued** at the latest inspection. No iOS build success is claimed.
+- The current PR remains open as Draft and unmerged.
 - Web CI push run [52573246258](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52573246258) for code commit `16151094a997f8884cd08760dcaff71d74c3d27d`: **success**. Extraction, content verification, regression checks, dependency audit, TypeScript, ESLint and production build passed.
 - Web CI pull-request run [52573256100](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52573256100) for code commit `16151094a997f8884cd08760dcaff71d74c3d27d`: **success**. The same Web CI job passed.
 - Web CI push run [52582588440](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52582588440) and Web CI pull-request run [52582599793](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/52582599793), both for branch head `15e080e`: **success**. Content extraction, source-integrity regression, dependency audit, TypeScript, ESLint and production build passed.
