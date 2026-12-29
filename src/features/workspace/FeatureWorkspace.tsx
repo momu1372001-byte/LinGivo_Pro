@@ -157,7 +157,7 @@ function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: Stor
     if (!selected) return;
     if (!sourceState.rd2.includes(selected.id)) {
       const today = new Date().toDateString();
-      const todayXp = sourceState.td === today ? sourceState.today : 0;
+      const todayXp = sourceState.td === today ? sourceState.today : !sourceState.td && sourceState.last === today ? sourceState.today : 0;
       persist({
         ...sourceState,
         rd2: [...sourceState.rd2, selected.id],
