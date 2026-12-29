@@ -357,14 +357,26 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     const oldCounts = state.cc && typeof state.cc === 'object' && !Array.isArray(state.cc) ? state.cc as Record<string, unknown> : {};
     const saved = state.chp && typeof state.chp === 'object' && !Array.isArray(state.chp) ? { ...(state.chp as Record<string, unknown>) } : {};
     delete saved[dialogue.id];
+    const lessonId = dialogue.id.startsWith('L_') ? dialogue.id.slice(2) : null;
+    const oldProgress = state.lp && typeof state.lp === 'object' && !Array.isArray(state.lp) ? state.lp as Record<string, unknown> : {};
+    const oldMastery = state.dm && typeof state.dm === 'object' && !Array.isArray(state.dm) ? state.dm as Record<string, unknown> : {};
+    const progress = lessonId && typeof oldProgress[lessonId] === 'number' ? oldProgress[lessonId] as number : 0;
+    const progressBonus = lessonId && progress < 4 ? 10 : 0;
+    const today = new Date().toDateString();
+    const dailyCoinBonus = lessonId && state.imd !== today ? 10 : 0;
     const result = { ...state,
-      xp: (typeof state.xp === 'number' ? state.xp : 0) + completed.xp + 20,
-      today: (typeof state.today === 'number' ? state.today : 0) + completed.xp + 20,
-      coins: (typeof state.coins === 'number' ? state.coins : 0) + stars * 3 + 5,
+      xp: (typeof state.xp === 'number' ? state.xp : 0) + completed.xp + 20 + progressBonus,
+      today: (typeof state.today === 'number' ? state.today : 0) + completed.xp + 20 + progressBonus,
+      coins: (typeof state.coins === 'number' ? state.coins : 0) + stars * 3 + 5 + dailyCoinBonus,
       sw: (typeof state.sw === 'number' ? state.sw : 0) + completed.w,
       cn: (typeof state.cn === 'number' ? state.cn : 0) + 1,
       cs: { ...oldStars, [dialogue.id]: Math.max(typeof oldStars[dialogue.id] === 'number' ? oldStars[dialogue.id] as number : 0, stars) },
       cc: { ...oldCounts, [dialogue.id]: (typeof oldCounts[dialogue.id] === 'number' ? oldCounts[dialogue.id] as number : 0) + 1 },
+      ...(lessonId ? {
+        lp: { ...oldProgress, [lessonId]: Math.max(progress, 4) },
+        dm: { ...oldMastery, [lessonId]: Math.max(typeof oldMastery[lessonId] === 'number' ? oldMastery[lessonId] as number : 0, stars) },
+        imd: dailyCoinBonus ? today : state.imd,
+      } : {}),
       chp: saved,
     };
     try { localStorage.setItem('he1', JSON.stringify(result)); } catch { /* Completion stays visible in this session. */ }
@@ -391,7 +403,14 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
       const response = 'No problem! Look at the ideas below.';
       update({ ...current, hint: true, m: [...messages, { b: 1, t: response }] }); speak(response); return;
     }
-    const matched = turn[3].find((item) => { try { return new RegExp(item[0], 'i').test(text); } catch { return false; } });
+    let matched = turn[3].find((item) => { try { return new RegExp(item[0], 'i').test(text); } catch { return false; } });
+    if (dialogue.id.startsWith('L_')) {
+      const expectedWords = turn[2][0]?.[0].toLowerCase().match(/[a-z']+/g) ?? [];
+      const userWords = text.toLowerCase().match(/[a-z']+/g) ?? [];
+      const percentage = expectedWords.length ? Math.round(expectedWords.filter((word) => userWords.includes(word)).length / expectedWords.length * 100) : 0;
+      matched = percentage >= 50 ? ['', 'Perfect!'] : undefined;
+      messages.push({ tip: '🎯 تطابق جملتك مع النموذج: ' + percentage + '%' + (percentage < 50 ? ' — النموذج: ' + (turn[2][0]?.[0] ?? '') : ''), t: '' });
+    }
     const reply = matched ? matched[1] : ROLEPLAY_GENERIC_REPLIES[Math.floor(Math.random() * ROLEPLAY_GENERIC_REPLIES.length)];
     const nextTrust = Math.min(100, current.tr + (matched ? 18 : 6) + (count >= 4 ? 6 : 0) - (fromHint ? 3 : 0));
     const nextXp = current.xp + (fromHint ? 4 : count >= 3 ? 8 : 3);
