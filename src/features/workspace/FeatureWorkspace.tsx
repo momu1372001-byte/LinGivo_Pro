@@ -521,8 +521,12 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     try { window.speechSynthesis?.cancel(); } catch { /* optional */ }
     onBack();
   };
+  const currentTurn = source.T[Math.min(session.i, source.T.length - 1)];
+  const stars = 1 + Number(session.tr >= 40) + Number(session.tr >= 75);
+  const mission = source.ms ?? source.t;
+  const sceneIcons = source.sc?.length ? source.sc : [source.e, '💬', '✨'];
   return <section className={`chov ${source.dk ? 'dk' : 'chlt'}`} dir="rtl" style={{ background: source.g ?? source.c, color: source.dk ? '#fff' : '#222' }}>
-    <div className="chsc">{Array.from({ length: 5 }, (_, index) => <span key={index} style={{ left: (index * 22 + 4) + '%', animationDelay: (index * 1.6) + 's' }}>{source.sc[index % source.sc.length] ?? '✨'}</span>)}</div>
+    <div className="chsc">{Array.from({ length: 5 }, (_, index) => <span key={index} style={{ left: (index * 22 + 4) + '%', animationDelay: (index * 1.6) + 's' }}>{sceneIcons[index % sceneIcons.length]}</span>)}</div>
     <header className="chhd">
       <button type="button" onClick={onBack} aria-label="إغلاق المحادثة">&#x2715;</button>
       <span className={`cav ${thinking ? 'tk' : ''}`}>{source.e}<i>{session.mood}</i></span>
