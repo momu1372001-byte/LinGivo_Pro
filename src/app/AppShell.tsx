@@ -8,6 +8,7 @@ import type { FeatureRoute } from '@/features/workspace/FeatureWorkspace';
 import { AuthProvider } from '@/features/auth/AuthProvider';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { saveLessonProgress, syncLessonProgress } from '@/services/supabase/learningData';
+import { persistV51Profile, readV51Profile, V51BootScreen, V51Onboarding, type V51Profile } from './V51Chrome';
 
 const LessonBrowser = lazy(() => import('@/features/learning/LessonExperience').then((module) => ({ default: module.LessonBrowser })));
 const LessonPlayer = lazy(() => import('@/features/learning/LessonExperience').then((module) => ({ default: module.LessonPlayer })));
@@ -17,6 +18,7 @@ const AiTutorPage = lazy(() => import('@/features/ai/AiTutorPage').then((module)
 
 const PROGRESS_KEY = 'lingivo.lesson-progress.v1';
 type LessonProgress = Record<string, { percentage: number; completedAt: string }>;
+type PrimaryTab = 'learn' | 'immerse' | 'stories' | 'train' | 'me';
 
 function readProgress(storageKey = PROGRESS_KEY): LessonProgress {
   try {
@@ -128,7 +130,7 @@ function ContentBrowser() {
   const totalLessons = units.reduce((sum, node) => sum + node.lessons.length, 0);
   const completedCount = completedLessonIds.size;
   return (
-    <div className="space-y-6" dir="rtl">
+    <div className="space-y-6 v51-screen-content" dir="rtl">
       <header className="rounded-3xl bg-gradient-to-br from-indigo-700 to-violet-700 p-6 text-white">
         <p className="text-sm text-indigo-100">مسارك لتعلم الإنجليزية</p>
         <h2 className="mt-2 text-2xl font-black">ابدأ التعلم خطوة بخطوة</h2>
@@ -168,45 +170,78 @@ const featureRoutes: FeatureRoute[] = [
   'review', 'practice', 'progress', 'achievements', 'rewards', 'profile', 'settings', 'premium',
 ];
 
+const tabs: Array<{ id: PrimaryTab; label: string; color: string }> = [
+  { id: 'learn', label: 'تعلَّم', color: '#8a55d9' },
+  { id: 'immerse', label: 'انغمس', color: '#e8369f' },
+  { id: 'stories', label: 'القصص', color: '#1e7bff' },
+  { id: 'train', label: 'تدرّب', color: '#ffa200' },
+  { id: 'me', label: 'أنا', color: '#2bc48a' },
+];
+
+function tabForRoute(route: string): PrimaryTab {
+  if (route === 'stories') return 'stories';
+  if (route === 'dialogues' || route === 'tutor') return 'immerse';
+  if (['practice', 'review', 'listening', 'pronunciation', 'speaking'].includes(route)) return 'train';
+  if (['progress', 'achievements', 'rewards', 'profile', 'settings', 'account', 'premium'].includes(route)) return 'me';
+  return 'learn';
+}
+
 function CurrentScreen() {
   const { location, navigate } = useRouter();
-  const { result } = useContent();
+  const { result, status } = useContent();
   const { passwordRecovery } = useAuth();
+  const [profile, setProfile] = useState<V51Profile>(() => readV51Profile());
+  const [activeTab, setActiveTab] = useState<PrimaryTab>(() => tabForRoute(location.name));
+  const [booting, setBooting] = useState(true);
 
   useEffect(() => {
     if (passwordRecovery && location.name !== 'account') navigate('account');
   }, [passwordRecovery, location.name, navigate]);
+
+  useEffect(() => {
+    setActiveTab(tabForRoute(location.name));
+  }, [location.name]);
+
+  useEffect(() => {
+    if (status === 'loading') return;
+    const timer = window.setTimeout(() => setBooting(false), 850);
+    return () => window.clearTimeout(timer);
+  }, [status]);
+
+  useEffect(() => {
+    const theme = profile.theme;
+    const root = document.documentElement;
+    if (theme === 'dark' || theme === 'light') root.dataset.theme = theme;
+    else delete root.dataset.theme;
+    const palettes: Record<string, [string, string]> = {
+      g: ['#00d68f', '#00b878'], p: ['#8a55d9', '#6a3fb5'], b: ['#1e9bff', '#1478cc'],
+      o: ['#ff8a1a', '#cc6a0a'], y: ['#f5a800', '#c98200'],
+    };
+    const colors = palettes[theme] ?? palettes.g;
+    root.style.setProperty('--v51-green', colors[0]);
+    root.style.setProperty('--v51-green-dark', colors[1]);
+  }, [profile.theme]);
+
+  const completeOnboarding = (input: { name: string; goal: number; level: number }) => {
+    const next = persistV51Profile(input);
+    setProfile(next);
+  };
+
   const isFeatureRoute = featureRoutes.some((route) => route === location.name);
-  const title = location.name === 'account' ? 'الحساب'
-    : location.name === 'tutor' ? 'المدرّس الذكي'
-    : location.name === 'learning' ? 'الدرس'
-    : location.name === 'lessons' ? 'دروس الوحدة'
-    : location.name === 'home' ? 'الرئيسية' : 'Lingivo';
+  const selectTab = (tab: PrimaryTab) => {
+    setActiveTab(tab);
+    const destinations: Record<PrimaryTab, 'home' | 'dialogues' | 'stories' | 'practice' | 'progress'> = {
+      learn: 'home', immerse: 'dialogues', stories: 'stories', train: 'practice', me: 'progress',
+    };
+    navigate(destinations[tab]);
+  };
+
+  if (booting) return <V51BootScreen />;
+  if (!profile.name) return <V51Onboarding onComplete={completeOnboarding} />;
 
   return (
-    <div dir="rtl" className="min-h-screen bg-slate-50 font-app text-slate-900">
-      <main className="mx-auto max-w-4xl space-y-5 p-4 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <p className="text-sm font-semibold text-indigo-700">Lingivo</p>
-            <h1 className="mt-1 text-2xl font-black">{title}</h1>
-          </div>
-          <span className="rounded-full bg-white px-3 py-1 text-xs text-slate-500">مرجع المحتوى v51</span>
-        </div>
-        <nav aria-label="التنقل الرئيسي" className="flex flex-wrap gap-2 rounded-2xl border border-slate-200 bg-white p-3">
-          {[
-            ['home', 'الرئيسية'], ['vocabulary', 'المفردات'], ['stories', 'القصص'],
-            ['dialogues', 'الحوارات'], ['listening', 'الاستماع'], ['speaking', 'التحدث'], ['pronunciation', 'النطق'], ['practice', 'التدريب'], ['review', 'المراجعة'],
-            ['progress', 'التقدم'], ['achievements', 'الإنجازات'], ['profile', 'الملف الشخصي'],
-            ['settings', 'الإعدادات'], ['rewards', 'المكافآت'], ['premium', 'Plus'], ['account', 'الحساب'], ['tutor', 'المدرّس الذكي'],
-          ].map(([route, label]) => (
-            <button key={route} type="button" onClick={() => navigate(route as FeatureRoute | 'home' | 'account' | 'tutor')}
-              aria-current={location.name === route ? 'page' : undefined}
-              className={`rounded-xl px-3 py-2 text-xs font-semibold transition ${location.name === route ? 'bg-indigo-600 text-white' : 'bg-slate-50 text-slate-600 hover:bg-indigo-50'}`}>
-              {label}
-            </button>
-          ))}
-        </nav>
+    <div className="v51-app" dir="rtl">
+      <main className="v51-scroll" key={location.name}>
         <Suspense fallback={<p role="status" className="rounded-2xl bg-white p-6 text-center text-sm text-slate-500">جارٍ تحميل القسم…</p>}>
           {location.name === 'account' ? <AuthPage onBack={() => navigate('home')} />
             : location.name === 'tutor' ? <AiTutorPage onBack={() => navigate('home')} />
@@ -216,6 +251,23 @@ function CurrentScreen() {
             ) : <ContentBrowser />}
         </Suspense>
       </main>
+      <nav className="v51-nav" aria-label="التنقل الرئيسي">
+        {tabs.map((tab) => (
+          <button key={tab.id} type="button" className={activeTab === tab.id ? 'active' : ''}
+            style={{ '--tab-color': tab.color } as React.CSSProperties}
+            aria-current={activeTab === tab.id ? 'page' : undefined}
+            onClick={() => selectTab(tab.id)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              {tab.id === 'learn' ? <path d="M2 9l10-5 10 5-10 5zM6 12v5c3 3 9 3 12 0v-5" />
+                : tab.id === 'train' ? <path d="M3 8v8M7 5v14M17 5v14M21 8v8M7 12h10" />
+                  : tab.id === 'stories' ? <path d="M6 3h12v16H6zM6 19c0 2 12 2 12 0" />
+                    : tab.id === 'immerse' ? <path d="M4 5h16v11H10l-5 4v-4H4z" />
+                      : <><circle cx="12" cy="8" r="4" /><path d="M4 21c0-5 16-5 16 0" /></>}
+            </svg>
+            <span>{tab.label}</span>
+          </button>
+        ))}
+      </nav>
     </div>
   );
 }
