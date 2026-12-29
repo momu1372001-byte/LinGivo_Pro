@@ -789,8 +789,8 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
   </section>;
 }
 
-function DialogueView({ dialogues, selectedId, onSelect }: { dialogues: DialogueContent[]; selectedId?: string; onSelect: (id: string) => void }) {
-  const [section, setSection] = useState<'lessons' | 'topics' | 'worlds'>('lessons');
+function DialogueView({ dialogues, vocabulary, selectedId, onSelect }: { dialogues: DialogueContent[]; vocabulary: VocabularyPackContent[]; selectedId?: string; onSelect: (id: string) => void }) {
+  const [section, setSection] = useState<'lessons' | 'paused' | 'favorites' | 'review' | 'topics' | 'worlds'>('lessons');
   const [topicIndex, setTopicIndex] = useState<number | null>(null);
   const selected = dialogues.find((dialogue) => dialogue.id === selectedId);
   if (selected) {
@@ -954,7 +954,7 @@ export function FeatureWorkspace({ route, params, registry, onNavigate }: Featur
     {route === 'vocabulary' && <VocabularyView packs={vocabulary} />}
     {route === 'review' && <VocabularyView packs={vocabulary} favoritesOnly />}
     {route === 'stories' && <StoryView stories={stories} selectedId={params.storyId} onSelect={(id) => onNavigate('stories', id ? { storyId: id } : {})} onPremium={() => onNavigate('premium')} />}
-    {route === 'dialogues' && <DialogueView dialogues={dialogues} selectedId={params.dialogueId} onSelect={(id) => onNavigate('dialogues', id ? { dialogueId: id } : {})} />}
+    {route === 'dialogues' && <DialogueView dialogues={dialogues} vocabulary={vocabulary} selectedId={params.dialogueId} onSelect={(id) => onNavigate('dialogues', id ? { dialogueId: id } : {})} />}
     {route === 'listening' && <ListeningView stories={stories} dialogues={dialogues} />}
     {(route === 'speaking' || route === 'pronunciation') && <SpeechPracticePanel />}
     {route === 'practice' && <PracticeView packs={vocabulary} />}
