@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-pitch",
+  "title": "💡 اعرض مشروعك على المستثمرة نورا",
+  "level": "B2",
+  "order": 1014,
+  "lines": [
+    {
+      "id": "pitch-turn-1",
+      "speaker": "Investor Nora",
+      "english": "What problem does your idea solve?",
+      "translation": "ما المشكلة التي تحلها فكرتك؟"
+    },
+    {
+      "id": "pitch-turn-2",
+      "speaker": "Investor Nora",
+      "english": "What makes you different from competitors?",
+      "translation": "ما الذي يميزك عن المنافسين؟"
+    },
+    {
+      "id": "pitch-turn-3",
+      "speaker": "Investor Nora",
+      "english": "How do you plan to make money?",
+      "translation": "كيف تخطط للربح؟"
+    },
+    {
+      "id": "pitch-turn-4",
+      "speaker": "Investor Nora",
+      "english": "What is the biggest risk?",
+      "translation": "ما أكبر مخاطرة؟"
+    },
+    {
+      "id": "pitch-turn-5",
+      "speaker": "Investor Nora",
+      "english": "If I invested, how would you spend the money?",
+      "translation": "لو استثمرت، كيف ستنفق المال؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Investor Nora",
+      "e": "💡",
+      "p": 1,
+      "t": "💡 اعرض مشروعك على المستثمرة نورا",
+      "d": "B2 · ريادة أعمال · 5 أسئلة",
+      "c": "#fff3c4",
+      "ms": "أقنعها بتمويل فكرتك",
+      "g": "linear-gradient(#fff3c4,#fff)",
+      "sc": [
+        "💡",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "You have convinced me. Let us work together.",
+        "لقد أقنعتني. لنعمل معًا."
+      ],
+      "T": [
+        [
+          "What problem does your idea solve?",
+          "ما المشكلة التي تحلها فكرتك؟",
+          [
+            [
+              "It helps small shops manage their stock.",
+              "تساعد المتاجر على إدارة مخزونها."
+            ],
+            [
+              "It makes learning languages less stressful.",
+              "تجعل تعلم اللغات أقل توترًا."
+            ]
+          ],
+          [
+            [
+              "help|make|solve",
+              "That is a real need."
+            ]
+          ]
+        ],
+        [
+          "What makes you different from competitors?",
+          "ما الذي يميزك عن المنافسين؟",
+          [
+            [
+              "Our product is far easier to use.",
+              "منتجنا أسهل استخدامًا بكثير."
+            ],
+            [
+              "We focus on a neglected market.",
+              "نركز على سوق مهمل."
+            ]
+          ],
+          [
+            [
+              "easier|market|price",
+              "Interesting angle."
+            ]
+          ]
+        ],
+        [
+          "How do you plan to make money?",
+          "كيف تخطط للربح؟",
+          [
+            [
+              "Through a monthly subscription.",
+              "باشتراك شهري."
+            ],
+            [
+              "We will charge a small fee per sale.",
+              "برسم صغير على كل عملية."
+            ]
+          ],
+          [
+            [
+              "subscription|fee",
+              "That could scale."
+            ]
+          ]
+        ],
+        [
+          "What is the biggest risk?",
+          "ما أكبر مخاطرة؟",
+          [
+            [
+              "Growth might be slower than expected.",
+              "قد يكون النمو أبطأ من المتوقع."
+            ],
+            [
+              "A larger company could copy us.",
+              "قد تقلدنا شركة أكبر."
+            ]
+          ],
+          [
+            [
+              "growth|copy|risk|compan",
+              "I appreciate your honesty."
+            ]
+          ]
+        ],
+        [
+          "If I invested, how would you spend the money?",
+          "لو استثمرت، كيف ستنفق المال؟",
+          [
+            [
+              "I would hire two developers.",
+              "سأوظف مطورين."
+            ],
+            [
+              "Most of it would go into marketing.",
+              "معظمه للتسويق."
+            ]
+          ],
+          [
+            [
+              "hire|marketing",
+              "A sensible plan."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

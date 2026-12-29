@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-zoo",
+  "title": "🦁 يوم في حديقة الحيوان مع توم",
+  "level": "A1",
+  "order": 1006,
+  "lines": [
+    {
+      "id": "zoo-turn-1",
+      "speaker": "Zookeeper Tom",
+      "english": "Hello! I am Tom. What is your name?",
+      "translation": "مرحبًا! أنا توم. ما اسمك؟"
+    },
+    {
+      "id": "zoo-turn-2",
+      "speaker": "Zookeeper Tom",
+      "english": "What animal do you like?",
+      "translation": "ما الحيوان الذي تحبه؟"
+    },
+    {
+      "id": "zoo-turn-3",
+      "speaker": "Zookeeper Tom",
+      "english": "The monkey is hungry. What do we give it?",
+      "translation": "القرد جائع. ماذا نعطيه؟"
+    },
+    {
+      "id": "zoo-turn-4",
+      "speaker": "Zookeeper Tom",
+      "english": "How many birds can you see: two or three?",
+      "translation": "كم طائرًا ترى: اثنين أم ثلاثة؟"
+    },
+    {
+      "id": "zoo-turn-5",
+      "speaker": "Zookeeper Tom",
+      "english": "Is the giraffe tall or short?",
+      "translation": "هل الزرافة طويلة أم قصيرة؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Zookeeper Tom",
+      "e": "🦁",
+      "p": 1,
+      "t": "🦁 يوم في حديقة الحيوان مع توم",
+      "d": "A1 · مغامرة لطيفة · 5 أسئلة",
+      "c": "#d7f3e6",
+      "ms": "ساعد توم في إطعام الحيوانات",
+      "g": "linear-gradient(#d7f3e6,#fff)",
+      "sc": [
+        "🦁",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Great job! All the animals are happy.",
+        "أحسنت! كل الحيوانات سعيدة."
+      ],
+      "T": [
+        [
+          "Hello! I am Tom. What is your name?",
+          "مرحبًا! أنا توم. ما اسمك؟",
+          [
+            [
+              "My name is Omar.",
+              "اسمي عمر."
+            ],
+            [
+              "I am Sara.",
+              "أنا سارة."
+            ]
+          ],
+          [
+            [
+              "name|am",
+              "Nice to meet you!"
+            ]
+          ]
+        ],
+        [
+          "What animal do you like?",
+          "ما الحيوان الذي تحبه؟",
+          [
+            [
+              "I like lions.",
+              "أحب الأسود."
+            ],
+            [
+              "I love elephants.",
+              "أحب الفيلة."
+            ]
+          ],
+          [
+            [
+              "lion|elephant",
+              "Great choice!"
+            ]
+          ]
+        ],
+        [
+          "The monkey is hungry. What do we give it?",
+          "القرد جائع. ماذا نعطيه؟",
+          [
+            [
+              "A banana.",
+              "موزة."
+            ],
+            [
+              "Some apples.",
+              "بعض التفاح."
+            ]
+          ],
+          [
+            [
+              "banana|apple",
+              "Yummy! The monkey is happy."
+            ]
+          ]
+        ],
+        [
+          "How many birds can you see: two or three?",
+          "كم طائرًا ترى: اثنين أم ثلاثة؟",
+          [
+            [
+              "I see two birds.",
+              "أرى طائرين."
+            ],
+            [
+              "I see three birds.",
+              "أرى ثلاثة طيور."
+            ]
+          ],
+          [
+            [
+              "two|three",
+              "Good counting!"
+            ]
+          ]
+        ],
+        [
+          "Is the giraffe tall or short?",
+          "هل الزرافة طويلة أم قصيرة؟",
+          [
+            [
+              "It is very tall.",
+              "إنها طويلة جدًا."
+            ],
+            [
+              "The giraffe is tall.",
+              "الزرافة طويلة."
+            ]
+          ],
+          [
+            [
+              "tall",
+              "Yes, very tall!"
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

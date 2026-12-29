@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-c1_critic",
+  "title": "🎬 نقد فيلم مع جوليان",
+  "level": "C1",
+  "order": 1051,
+  "lines": [
+    {
+      "id": "c1_critic-turn-1",
+      "speaker": "Critic Julian",
+      "english": "What did you make of the film?",
+      "translation": "ما رأيك في الفيلم؟"
+    },
+    {
+      "id": "c1_critic-turn-2",
+      "speaker": "Critic Julian",
+      "english": "Was the pacing effective?",
+      "translation": "هل كان الإيقاع موفقًا؟"
+    },
+    {
+      "id": "c1_critic-turn-3",
+      "speaker": "Critic Julian",
+      "english": "How about the lead performance?",
+      "translation": "ماذا عن أداء البطل؟"
+    },
+    {
+      "id": "c1_critic-turn-4",
+      "speaker": "Critic Julian",
+      "english": "What was the underlying theme?",
+      "translation": "ما الفكرة العميقة؟"
+    },
+    {
+      "id": "c1_critic-turn-5",
+      "speaker": "Critic Julian",
+      "english": "Would you recommend it?",
+      "translation": "توصي به؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Critic Julian",
+      "e": "🎬",
+      "p": 1,
+      "t": "🎬 نقد فيلم مع جوليان",
+      "d": "C1 · ثقافة · 5 أسئلة",
+      "c": "#ffe3f1",
+      "ms": "حلّل العمل بعمق",
+      "g": "linear-gradient(#ffe3f1,#fff)",
+      "sc": [
+        "🎬",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "A most perceptive review!",
+        "نقد ثاقب جدًا!"
+      ],
+      "T": [
+        [
+          "What did you make of the film?",
+          "ما رأيك في الفيلم؟",
+          [
+            [
+              "It was visually stunning but shallow.",
+              "مبهر بصريًا لكنه سطحي."
+            ],
+            [
+              "I found it deeply moving.",
+              "وجدته مؤثرًا جدًا."
+            ]
+          ],
+          [
+            [
+              "stunning|moving",
+              "Interesting."
+            ]
+          ]
+        ],
+        [
+          "Was the pacing effective?",
+          "هل كان الإيقاع موفقًا؟",
+          [
+            [
+              "It dragged somewhat in the middle.",
+              "تباطأ في المنتصف."
+            ],
+            [
+              "The slow build-up paid off.",
+              "التصاعد البطيء أثمر."
+            ]
+          ],
+          [
+            [
+              "drag|paid",
+              "I wondered that."
+            ]
+          ]
+        ],
+        [
+          "How about the lead performance?",
+          "ماذا عن أداء البطل؟",
+          [
+            [
+              "It was understated yet compelling.",
+              "هادئ لكنه آسر."
+            ],
+            [
+              "It bordered on exaggeration.",
+              "كاد يكون مبالغًا."
+            ]
+          ],
+          [
+            [
+              "compelling|exaggerat",
+              "Quite."
+            ]
+          ]
+        ],
+        [
+          "What was the underlying theme?",
+          "ما الفكرة العميقة؟",
+          [
+            [
+              "It explores the price of ambition.",
+              "يستكشف ثمن الطموح."
+            ],
+            [
+              "It is essentially about belonging.",
+              "جوهره الانتماء."
+            ]
+          ],
+          [
+            [
+              "ambition|belonging",
+              "Well read."
+            ]
+          ]
+        ],
+        [
+          "Would you recommend it?",
+          "توصي به؟",
+          [
+            [
+              "Wholeheartedly, despite its flaws.",
+              "من كل قلبي رغم عيوبه."
+            ],
+            [
+              "Only to patient viewers.",
+              "للصبورين فقط."
+            ]
+          ],
+          [
+            [
+              "despite|only",
+              "Fair verdict."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-c1_idiom",
+  "title": "☕ دردشة بالتعابير الاصطلاحية مع ليام",
+  "level": "C1",
+  "order": 1049,
+  "lines": [
+    {
+      "id": "c1_idiom-turn-1",
+      "speaker": "Barista Liam",
+      "english": "You look a bit under the weather. All good?",
+      "translation": "تبدو متعبًا. كل شيء بخير؟"
+    },
+    {
+      "id": "c1_idiom-turn-2",
+      "speaker": "Barista Liam",
+      "english": "How did the big interview go?",
+      "translation": "كيف كانت المقابلة؟"
+    },
+    {
+      "id": "c1_idiom-turn-3",
+      "speaker": "Barista Liam",
+      "english": "Fancy joining us this weekend?",
+      "translation": "تنضم إلينا في العطلة؟"
+    },
+    {
+      "id": "c1_idiom-turn-4",
+      "speaker": "Barista Liam",
+      "english": "Did you hear Sam quit out of the blue?",
+      "translation": "سمعت أن سام استقال فجأة؟"
+    },
+    {
+      "id": "c1_idiom-turn-5",
+      "speaker": "Barista Liam",
+      "english": "That coffee costs more now. Sorry!",
+      "translation": "القهوة غلت. آسف!"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Barista Liam",
+      "e": "☕",
+      "p": 1,
+      "t": "☕ دردشة بالتعابير الاصطلاحية مع ليام",
+      "d": "C1 · تعابير · 5 أسئلة",
+      "c": "#ffe7c9",
+      "ms": "تحدث كأهل اللغة",
+      "g": "linear-gradient(#ffe7c9,#fff)",
+      "sc": [
+        "☕",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Great chatting. Take it easy!",
+        "سعدت بالحديث. على مهلك!"
+      ],
+      "T": [
+        [
+          "You look a bit under the weather. All good?",
+          "تبدو متعبًا. كل شيء بخير؟",
+          [
+            [
+              "I am just run down.",
+              "أنا منهك فقط."
+            ],
+            [
+              "I have had a lot on my plate.",
+              "لدي مشاغل كثيرة."
+            ]
+          ],
+          [
+            [
+              "run|plate",
+              "Been there."
+            ]
+          ]
+        ],
+        [
+          "How did the big interview go?",
+          "كيف كانت المقابلة؟",
+          [
+            [
+              "It went down really well.",
+              "لاقت استحسانًا."
+            ],
+            [
+              "I think I blew it.",
+              "أظن أني أفسدتها."
+            ]
+          ],
+          [
+            [
+              "well|blew",
+              "Fingers crossed anyway."
+            ]
+          ]
+        ],
+        [
+          "Fancy joining us this weekend?",
+          "تنضم إلينا في العطلة؟",
+          [
+            [
+              "I will take a rain check.",
+              "أؤجلها لمرة أخرى."
+            ],
+            [
+              "Count me in.",
+              "احسبني معكم."
+            ]
+          ],
+          [
+            [
+              "rain|count",
+              "Cool."
+            ]
+          ]
+        ],
+        [
+          "Did you hear Sam quit out of the blue?",
+          "سمعت أن سام استقال فجأة؟",
+          [
+            [
+              "I did not see that coming.",
+              "لم أتوقع ذلك."
+            ],
+            [
+              "The writing was on the wall.",
+              "كانت العلامات واضحة."
+            ]
+          ],
+          [
+            [
+              "coming|wall",
+              "True."
+            ]
+          ]
+        ],
+        [
+          "That coffee costs more now. Sorry!",
+          "القهوة غلت. آسف!",
+          [
+            [
+              "It costs an arm and a leg.",
+              "إنها باهظة جدًا."
+            ],
+            [
+              "Well, it is worth every penny.",
+              "تستحق كل قرش."
+            ]
+          ],
+          [
+            [
+              "arm|worth",
+              "Ha, fair!"
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

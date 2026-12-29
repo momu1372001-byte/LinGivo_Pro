@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-court",
+  "title": "⚖️ شاهد في المحكمة مع فيكتور",
+  "level": "B2",
+  "order": 1039,
+  "lines": [
+    {
+      "id": "court-turn-1",
+      "speaker": "Lawyer Victor",
+      "english": "Where were you on the night in question?",
+      "translation": "أين كنت تلك الليلة؟"
+    },
+    {
+      "id": "court-turn-2",
+      "speaker": "Lawyer Victor",
+      "english": "What exactly did you witness?",
+      "translation": "ماذا شاهدت بالضبط؟"
+    },
+    {
+      "id": "court-turn-3",
+      "speaker": "Lawyer Victor",
+      "english": "How can you be so certain of the time?",
+      "translation": "كيف تتأكد من الوقت؟"
+    },
+    {
+      "id": "court-turn-4",
+      "speaker": "Lawyer Victor",
+      "english": "Is it possible that you were mistaken?",
+      "translation": "هل يحتمل أنك أخطأت؟"
+    },
+    {
+      "id": "court-turn-5",
+      "speaker": "Lawyer Victor",
+      "english": "Why did you not call the police immediately?",
+      "translation": "لماذا لم تتصل بالشرطة فورًا؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Lawyer Victor",
+      "e": "⚖️",
+      "p": 1,
+      "t": "⚖️ شاهد في المحكمة مع فيكتور",
+      "d": "B2 · قضاء · 5 أسئلة",
+      "c": "#e8dcc8",
+      "ms": "قدّم شهادة متماسكة",
+      "g": "linear-gradient(#e8dcc8,#fff)",
+      "sc": [
+        "⚖️",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "No further questions. Thank you.",
+        "لا أسئلة أخرى. شكرًا."
+      ],
+      "T": [
+        [
+          "Where were you on the night in question?",
+          "أين كنت تلك الليلة؟",
+          [
+            [
+              "I was walking home from work.",
+              "كنت عائدًا من العمل."
+            ],
+            [
+              "I had been dining nearby.",
+              "كنت أتعشى بالقرب."
+            ]
+          ],
+          [
+            [
+              "walk|din",
+              "Go on."
+            ]
+          ]
+        ],
+        [
+          "What exactly did you witness?",
+          "ماذا شاهدت بالضبط؟",
+          [
+            [
+              "I saw a man leaving in a hurry.",
+              "رأيت رجلًا يغادر مسرعًا."
+            ],
+            [
+              "I heard glass breaking.",
+              "سمعت زجاجًا يتحطم."
+            ]
+          ],
+          [
+            [
+              "man|glass|saw|heard",
+              "Noted."
+            ]
+          ]
+        ],
+        [
+          "How can you be so certain of the time?",
+          "كيف تتأكد من الوقت؟",
+          [
+            [
+              "I had just checked my phone.",
+              "كنت قد تفقدت هاتفي للتو."
+            ],
+            [
+              "The church bell had just rung.",
+              "كان الجرس قد دق للتو."
+            ]
+          ],
+          [
+            [
+              "phone|bell",
+              "I see."
+            ]
+          ]
+        ],
+        [
+          "Is it possible that you were mistaken?",
+          "هل يحتمل أنك أخطأت؟",
+          [
+            [
+              "It is unlikely, as the street was well lit.",
+              "مستبعد، فالشارع مضاء."
+            ],
+            [
+              "I may be unsure of details, but not that.",
+              "قد أشك في التفاصيل لا في هذا."
+            ]
+          ],
+          [
+            [
+              "unlikely|unsure|light",
+              "Very well."
+            ]
+          ]
+        ],
+        [
+          "Why did you not call the police immediately?",
+          "لماذا لم تتصل بالشرطة فورًا؟",
+          [
+            [
+              "I did not realise it was serious.",
+              "لم أدرك خطورة الأمر."
+            ],
+            [
+              "My battery had run out.",
+              "كانت بطاريتي قد نفدت."
+            ]
+          ],
+          [
+            [
+              "realise|battery",
+              "Understandable."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

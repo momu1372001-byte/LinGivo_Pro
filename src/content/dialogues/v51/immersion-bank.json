@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-bank",
+  "title": "🏦 فتح حساب في البنك مع بول",
+  "level": "A2",
+  "order": 1023,
+  "lines": [
+    {
+      "id": "bank-turn-1",
+      "speaker": "Clerk Paul",
+      "english": "How can I help you today?",
+      "translation": "كيف أساعدك اليوم؟"
+    },
+    {
+      "id": "bank-turn-2",
+      "speaker": "Clerk Paul",
+      "english": "Do you have your passport with you?",
+      "translation": "هل معك جواز سفرك؟"
+    },
+    {
+      "id": "bank-turn-3",
+      "speaker": "Clerk Paul",
+      "english": "What is your address?",
+      "translation": "ما عنوانك؟"
+    },
+    {
+      "id": "bank-turn-4",
+      "speaker": "Clerk Paul",
+      "english": "How much money will you put in?",
+      "translation": "كم ستودع؟"
+    },
+    {
+      "id": "bank-turn-5",
+      "speaker": "Clerk Paul",
+      "english": "Do you want to use our phone app?",
+      "translation": "تريد استخدام تطبيقنا؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Clerk Paul",
+      "e": "🏦",
+      "p": 1,
+      "t": "🏦 فتح حساب في البنك مع بول",
+      "d": "A2 · معاملات · 5 أسئلة",
+      "c": "#d6e4ff",
+      "ms": "افتح حسابك الأول",
+      "g": "linear-gradient(#d6e4ff,#fff)",
+      "sc": [
+        "🏦",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Your account is ready!",
+        "حسابك جاهز!"
+      ],
+      "T": [
+        [
+          "How can I help you today?",
+          "كيف أساعدك اليوم؟",
+          [
+            [
+              "I want to open an account.",
+              "أريد فتح حساب."
+            ],
+            [
+              "I need a bank card.",
+              "أحتاج بطاقة بنكية."
+            ]
+          ],
+          [
+            [
+              "account|card",
+              "Of course."
+            ]
+          ]
+        ],
+        [
+          "Do you have your passport with you?",
+          "هل معك جواز سفرك؟",
+          [
+            [
+              "Yes, here it is.",
+              "نعم، تفضل."
+            ],
+            [
+              "I only have my ID card.",
+              "معي بطاقة الهوية فقط."
+            ]
+          ],
+          [
+            [
+              "yes|here|id",
+              "That is fine."
+            ]
+          ]
+        ],
+        [
+          "What is your address?",
+          "ما عنوانك؟",
+          [
+            [
+              "I live on Green Street.",
+              "أسكن في شارع جرين."
+            ],
+            [
+              "My address is in the city center.",
+              "عنواني في وسط المدينة."
+            ]
+          ],
+          [
+            [
+              "live|address|street",
+              "Thank you."
+            ]
+          ]
+        ],
+        [
+          "How much money will you put in?",
+          "كم ستودع؟",
+          [
+            [
+              "I will deposit fifty dollars.",
+              "سأودع خمسين دولارًا."
+            ],
+            [
+              "About one hundred.",
+              "حوالي مئة."
+            ]
+          ],
+          [
+            [
+              "fifty|hundred|dollar",
+              "Great."
+            ]
+          ]
+        ],
+        [
+          "Do you want to use our phone app?",
+          "تريد استخدام تطبيقنا؟",
+          [
+            [
+              "Yes, how does it work?",
+              "نعم، كيف يعمل؟"
+            ],
+            [
+              "Maybe later.",
+              "ربما لاحقًا."
+            ]
+          ],
+          [
+            [
+              "yes|later|how",
+              "It is very easy."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

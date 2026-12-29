@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-c1_heal",
+  "title": "🌿 حوار عن الإرهاق الوظيفي",
+  "level": "C1",
+  "order": 1054,
+  "lines": [
+    {
+      "id": "c1_heal-turn-1",
+      "speaker": "Counsellor Maya",
+      "english": "How have you been coping lately?",
+      "translation": "كيف تتدبر أمرك مؤخرًا؟"
+    },
+    {
+      "id": "c1_heal-turn-2",
+      "speaker": "Counsellor Maya",
+      "english": "When did you first notice it?",
+      "translation": "متى لاحظت ذلك أولًا؟"
+    },
+    {
+      "id": "c1_heal-turn-3",
+      "speaker": "Counsellor Maya",
+      "english": "What helps you unwind?",
+      "translation": "ما الذي يريحك؟"
+    },
+    {
+      "id": "c1_heal-turn-4",
+      "speaker": "Counsellor Maya",
+      "english": "What boundary could you set?",
+      "translation": "ما الحد الذي تضعه؟"
+    },
+    {
+      "id": "c1_heal-turn-5",
+      "speaker": "Counsellor Maya",
+      "english": "Who can you lean on?",
+      "translation": "على من تعتمد؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Counsellor Maya",
+      "e": "🌿",
+      "p": 1,
+      "t": "🌿 حوار عن الإرهاق الوظيفي",
+      "d": "C1 · توازن · 5 أسئلة",
+      "c": "#d7f3e6",
+      "ms": "ضع خطة لاستعادة توازنك",
+      "g": "linear-gradient(#d7f3e6,#fff)",
+      "sc": [
+        "🌿",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Be kind to yourself. See you soon.",
+        "ترفق بنفسك. أراك قريبًا."
+      ],
+      "T": [
+        [
+          "How have you been coping lately?",
+          "كيف تتدبر أمرك مؤخرًا؟",
+          [
+            [
+              "I have been feeling rather overwhelmed.",
+              "أشعر بإرهاق شديد."
+            ],
+            [
+              "I am managing, though only just.",
+              "أتدبر بالكاد."
+            ]
+          ],
+          [
+            [
+              "overwhelm|managing",
+              "Thank you for sharing."
+            ]
+          ]
+        ],
+        [
+          "When did you first notice it?",
+          "متى لاحظت ذلك أولًا؟",
+          [
+            [
+              "It crept up on me over several months.",
+              "تسلل إلي خلال أشهر."
+            ],
+            [
+              "Since I took on the new role.",
+              "منذ توليت المنصب الجديد."
+            ]
+          ],
+          [
+            [
+              "month|role",
+              "I see."
+            ]
+          ]
+        ],
+        [
+          "What helps you unwind?",
+          "ما الذي يريحك؟",
+          [
+            [
+              "Long walks help me clear my head.",
+              "المشي يصفي ذهني."
+            ],
+            [
+              "I rarely allow myself to switch off.",
+              "نادرًا ما أنفصل عن العمل."
+            ]
+          ],
+          [
+            [
+              "walk|switch",
+              "Noted."
+            ]
+          ]
+        ],
+        [
+          "What boundary could you set?",
+          "ما الحد الذي تضعه؟",
+          [
+            [
+              "I could stop checking emails at night.",
+              "أترك البريد ليلًا."
+            ],
+            [
+              "I need to learn to say no.",
+              "أتعلم قول لا."
+            ]
+          ],
+          [
+            [
+              "email|no",
+              "A good start."
+            ]
+          ]
+        ],
+        [
+          "Who can you lean on?",
+          "على من تعتمد؟",
+          [
+            [
+              "I have a very supportive family.",
+              "عائلتي داعمة جدًا."
+            ],
+            [
+              "I might confide in a colleague.",
+              "قد أفضي لزميل."
+            ]
+          ],
+          [
+            [
+              "family|colleague",
+              "Please do."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

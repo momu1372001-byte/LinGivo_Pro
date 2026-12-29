@@ -21,7 +21,7 @@
     "dialoguesDaily": 16,
     "dialoguesImmersion": 50,
     "dialogues": 100,
-    "immersionWorlds": 3,
+    "immersionWorlds": 56,
     "grammarRules": 10,
     "phraseCategories": 4,
     "irregularVerbs": 24,
@@ -32,8 +32,8 @@
     "placementQuestions": 10,
     "vocabularyPacks": 13
   },
-  "generatedFiles": 176,
-  "sourceStringCount": 4012,
+  "generatedFiles": 229,
+  "sourceStringCount": 6870,
   "notes": [
     "All static source arrays/objects are preserved in data/source/lingivo-v51/source-catalog.json.",
     "Original story, dialogue, lesson, question, and vocabulary rows are also retained under metadata.sourceData or metadata.rawRow.",

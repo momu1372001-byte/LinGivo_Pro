@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-shop",
+  "title": "🛍️ إرجاع منتج معيب مع رايان",
+  "level": "B1",
+  "order": 1031,
+  "lines": [
+    {
+      "id": "shop-turn-1",
+      "speaker": "Agent Ryan",
+      "english": "What seems to be the problem?",
+      "translation": "ما المشكلة؟"
+    },
+    {
+      "id": "shop-turn-2",
+      "speaker": "Agent Ryan",
+      "english": "When did you buy it?",
+      "translation": "متى اشتريته؟"
+    },
+    {
+      "id": "shop-turn-3",
+      "speaker": "Agent Ryan",
+      "english": "Do you still have the receipt?",
+      "translation": "هل ما زال الإيصال معك؟"
+    },
+    {
+      "id": "shop-turn-4",
+      "speaker": "Agent Ryan",
+      "english": "Would you like a replacement or a refund?",
+      "translation": "استبدال أم استرداد؟"
+    },
+    {
+      "id": "shop-turn-5",
+      "speaker": "Agent Ryan",
+      "english": "How was our service today?",
+      "translation": "كيف كانت خدمتنا؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Agent Ryan",
+      "e": "🛍️",
+      "p": 1,
+      "t": "🛍️ إرجاع منتج معيب مع رايان",
+      "d": "B1 · شكاوى · 5 أسئلة",
+      "c": "#ffe3f1",
+      "ms": "استرد حقك بأدب",
+      "g": "linear-gradient(#ffe3f1,#fff)",
+      "sc": [
+        "🛍️",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Your refund is on the way.",
+        "المبلغ في طريقه إليك."
+      ],
+      "T": [
+        [
+          "What seems to be the problem?",
+          "ما المشكلة؟",
+          [
+            [
+              "The headphones stopped working.",
+              "توقفت السماعات عن العمل."
+            ],
+            [
+              "I received the wrong item.",
+              "استلمت منتجًا خاطئًا."
+            ]
+          ],
+          [
+            [
+              "headphone|wrong|work",
+              "I am sorry about that."
+            ]
+          ]
+        ],
+        [
+          "When did you buy it?",
+          "متى اشتريته؟",
+          [
+            [
+              "I bought it ten days ago.",
+              "قبل عشرة أيام."
+            ],
+            [
+              "It arrived last Monday.",
+              "وصل الاثنين الماضي."
+            ]
+          ],
+          [
+            [
+              "ago|last",
+              "Thank you."
+            ]
+          ]
+        ],
+        [
+          "Do you still have the receipt?",
+          "هل ما زال الإيصال معك؟",
+          [
+            [
+              "Yes, I have it right here.",
+              "نعم، ها هو."
+            ],
+            [
+              "I only have the email confirmation.",
+              "لدي رسالة التأكيد فقط."
+            ]
+          ],
+          [
+            [
+              "yes|email|here",
+              "That will do."
+            ]
+          ]
+        ],
+        [
+          "Would you like a replacement or a refund?",
+          "استبدال أم استرداد؟",
+          [
+            [
+              "I would prefer a refund.",
+              "أفضل الاسترداد."
+            ],
+            [
+              "A replacement would be fine.",
+              "الاستبدال مناسب."
+            ]
+          ],
+          [
+            [
+              "refund|replacement",
+              "Understood."
+            ]
+          ]
+        ],
+        [
+          "How was our service today?",
+          "كيف كانت خدمتنا؟",
+          [
+            [
+              "You have been very helpful.",
+              "كنتم متعاونين جدًا."
+            ],
+            [
+              "It took longer than expected.",
+              "استغرقت أطول من المتوقع."
+            ]
+          ],
+          [
+            [
+              "helpful|longer",
+              "Thank you for the feedback."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

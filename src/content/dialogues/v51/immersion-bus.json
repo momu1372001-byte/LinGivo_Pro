@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-bus",
+  "title": "🚌 رحلة بالحافلة مع جو",
+  "level": "A1",
+  "order": 1021,
+  "lines": [
+    {
+      "id": "bus-turn-1",
+      "speaker": "Driver Joe",
+      "english": "Hello! Where do you want to go?",
+      "translation": "مرحبًا! إلى أين تريد الذهاب؟"
+    },
+    {
+      "id": "bus-turn-2",
+      "speaker": "Driver Joe",
+      "english": "One ticket or two?",
+      "translation": "تذكرة أم اثنتان؟"
+    },
+    {
+      "id": "bus-turn-3",
+      "speaker": "Driver Joe",
+      "english": "Do you have two dollars?",
+      "translation": "هل معك دولاران؟"
+    },
+    {
+      "id": "bus-turn-4",
+      "speaker": "Driver Joe",
+      "english": "Where do you want to sit?",
+      "translation": "أين تريد الجلوس؟"
+    },
+    {
+      "id": "bus-turn-5",
+      "speaker": "Driver Joe",
+      "english": "Is this your first visit?",
+      "translation": "هل هذه زيارتك الأولى؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Driver Joe",
+      "e": "🚌",
+      "p": 1,
+      "t": "🚌 رحلة بالحافلة مع جو",
+      "d": "A1 · مواصلات · 5 أسئلة",
+      "c": "#ffe7c9",
+      "ms": "اوصل إلى المتحف",
+      "g": "linear-gradient(#ffe7c9,#fff)",
+      "sc": [
+        "🚌",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "This is your stop. Have a nice day!",
+        "هذه محطتك. يومًا سعيدًا!"
+      ],
+      "T": [
+        [
+          "Hello! Where do you want to go?",
+          "مرحبًا! إلى أين تريد الذهاب؟",
+          [
+            [
+              "To the museum, please.",
+              "إلى المتحف من فضلك."
+            ],
+            [
+              "I want to go to the museum.",
+              "أريد الذهاب إلى المتحف."
+            ]
+          ],
+          [
+            [
+              "museum",
+              "Get on!"
+            ]
+          ]
+        ],
+        [
+          "One ticket or two?",
+          "تذكرة أم اثنتان؟",
+          [
+            [
+              "One ticket, please.",
+              "تذكرة واحدة."
+            ],
+            [
+              "Two tickets.",
+              "تذكرتان."
+            ]
+          ],
+          [
+            [
+              "one|two",
+              "Here it is."
+            ]
+          ]
+        ],
+        [
+          "Do you have two dollars?",
+          "هل معك دولاران؟",
+          [
+            [
+              "Yes, here you are.",
+              "نعم، تفضل."
+            ],
+            [
+              "Can I pay by card?",
+              "هل أدفع بالبطاقة؟"
+            ]
+          ],
+          [
+            [
+              "yes|here|card",
+              "No problem."
+            ]
+          ]
+        ],
+        [
+          "Where do you want to sit?",
+          "أين تريد الجلوس؟",
+          [
+            [
+              "At the front.",
+              "في الأمام."
+            ],
+            [
+              "Near the door.",
+              "قرب الباب."
+            ]
+          ],
+          [
+            [
+              "front|door|back",
+              "Sit down, please."
+            ]
+          ]
+        ],
+        [
+          "Is this your first visit?",
+          "هل هذه زيارتك الأولى؟",
+          [
+            [
+              "Yes, it is.",
+              "نعم."
+            ],
+            [
+              "No, I like this museum.",
+              "لا، أحب هذا المتحف."
+            ]
+          ],
+          [
+            [
+              "yes|no",
+              "Enjoy it!"
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

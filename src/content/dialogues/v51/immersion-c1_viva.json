@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-c1_viva",
+  "title": "🎓 مناقشة رسالتك العلمية",
+  "level": "C1",
+  "order": 1048,
+  "lines": [
+    {
+      "id": "c1_viva-turn-1",
+      "speaker": "Professor Hartley",
+      "english": "What prompted your research?",
+      "translation": "ما الدافع لبحثك؟"
+    },
+    {
+      "id": "c1_viva-turn-2",
+      "speaker": "Professor Hartley",
+      "english": "Why this methodology?",
+      "translation": "لماذا هذه المنهجية؟"
+    },
+    {
+      "id": "c1_viva-turn-3",
+      "speaker": "Professor Hartley",
+      "english": "How do you account for bias?",
+      "translation": "كيف تعالج التحيز؟"
+    },
+    {
+      "id": "c1_viva-turn-4",
+      "speaker": "Professor Hartley",
+      "english": "What is your main contribution?",
+      "translation": "ما إسهامك الرئيسي؟"
+    },
+    {
+      "id": "c1_viva-turn-5",
+      "speaker": "Professor Hartley",
+      "english": "Where should future research go?",
+      "translation": "أين يتجه البحث مستقبلًا؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Professor Hartley",
+      "e": "🎓",
+      "p": 1,
+      "t": "🎓 مناقشة رسالتك العلمية",
+      "d": "C1 · أكاديمي · 5 أسئلة",
+      "c": "#e3d6ff",
+      "ms": "اجتز المناقشة",
+      "g": "linear-gradient(#e3d6ff,#fff)",
+      "sc": [
+        "🎓",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Congratulations, you have passed.",
+        "تهانينا، لقد نجحت."
+      ],
+      "T": [
+        [
+          "What prompted your research?",
+          "ما الدافع لبحثك؟",
+          [
+            [
+              "I noticed a gap in the existing literature.",
+              "لاحظت فجوة في الدراسات."
+            ],
+            [
+              "It arose from my professional experience.",
+              "نشأ من خبرتي المهنية."
+            ]
+          ],
+          [
+            [
+              "gap|experience",
+              "Interesting."
+            ]
+          ]
+        ],
+        [
+          "Why this methodology?",
+          "لماذا هذه المنهجية؟",
+          [
+            [
+              "It allowed for a more nuanced analysis.",
+              "أتاحت تحليلًا أدق."
+            ],
+            [
+              "It was the most feasible option.",
+              "كانت الأنسب عمليًا."
+            ]
+          ],
+          [
+            [
+              "nuanced|feasible",
+              "I see."
+            ]
+          ]
+        ],
+        [
+          "How do you account for bias?",
+          "كيف تعالج التحيز؟",
+          [
+            [
+              "I cross-checked the data from several sources.",
+              "قارنت البيانات بعدة مصادر."
+            ],
+            [
+              "I acknowledge it as a limitation.",
+              "أقر به كقصور."
+            ]
+          ],
+          [
+            [
+              "source|limitation",
+              "Honest."
+            ]
+          ]
+        ],
+        [
+          "What is your main contribution?",
+          "ما إسهامك الرئيسي؟",
+          [
+            [
+              "It challenges a long-held assumption.",
+              "يتحدى افتراضًا راسخًا."
+            ],
+            [
+              "It offers a practical framework.",
+              "يقدم إطارًا عمليًا."
+            ]
+          ],
+          [
+            [
+              "assumption|framework",
+              "Significant."
+            ]
+          ]
+        ],
+        [
+          "Where should future research go?",
+          "أين يتجه البحث مستقبلًا؟",
+          [
+            [
+              "A larger sample would be worthwhile.",
+              "عينة أكبر مفيدة."
+            ],
+            [
+              "It merits a long-term study.",
+              "يستحق دراسة طويلة."
+            ]
+          ],
+          [
+            [
+              "sample|study",
+              "Quite so."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

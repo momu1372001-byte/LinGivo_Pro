@@ -6789,6 +6789,13 @@
             ]
           ]
         ]
+      ],
+      "ms": "تعرّف على إيما وكوّن صداقة معها",
+      "g": "linear-gradient(#ffe3f1,#fff)",
+      "sc": [
+        "🌸",
+        "💬",
+        "☀️"
       ]
     },
     "jack": {
@@ -6995,6 +7002,13 @@
             ]
           ]
         ]
+      ],
+      "ms": "اطلب وجبة كاملة وادفع الفاتورة",
+      "g": "linear-gradient(#ffe7c9,#fff)",
+      "sc": [
+        "🍕",
+        "🍽️",
+        "🥗"
       ]
     },
     "brown": {
@@ -7194,6 +7208,6599 @@
             [
               "hear|when",
               "We will contact you within a week."
+            ]
+          ]
+        ]
+      ],
+      "ms": "اجتز المقابلة واحصل على الوظيفة",
+      "g": "linear-gradient(#d6e4ff,#fff)",
+      "sc": [
+        "💼",
+        "📄",
+        "☕"
+      ]
+    },
+    "nova": {
+      "n": "Captain Nova",
+      "e": "🧑‍🚀",
+      "p": 0.9,
+      "t": "🚀 مهمة الفضاء مع الكابتن نوفا",
+      "d": "A2 · خيال علمي · 5 أسئلة",
+      "c": "#d6d0ff",
+      "ms": "أنقذ المحطة الفضائية قبل نفاد الأكسجين",
+      "g": "linear-gradient(#0b1030,#2b1a63)",
+      "dk": 1,
+      "sc": [
+        "⭐",
+        "🪐",
+        "🚀",
+        "☄️"
+      ],
+      "end": [
+        "Mission complete! You saved the station. You are a real hero!",
+        "اكتملت المهمة! أنقذت المحطة. أنت بطل حقيقي!"
+      ],
+      "T": [
+        [
+          "Welcome aboard, rookie! I am Captain Nova. Our station has a problem. What is your name?",
+          "مرحبًا بك على متن المحطة! أنا الكابتن نوفا. محطتنا لديها مشكلة. ما اسمك؟",
+          [
+            [
+              "My name is Sam, and I am ready.",
+              "اسمي سام وأنا مستعد."
+            ],
+            [
+              "I am Sam. What is the problem?",
+              "أنا سام. ما المشكلة؟"
+            ],
+            [
+              "Hello Captain, I am Sam.",
+              "مرحبًا كابتن، أنا سام."
+            ]
+          ],
+          [
+            [
+              "ready",
+              "Great attitude!"
+            ],
+            [
+              "problem",
+              "Straight to the point. I like that."
+            ]
+          ]
+        ],
+        [
+          "The oxygen machine is broken. We have only one hour of air! Where should we look first?",
+          "جهاز الأكسجين معطل! لدينا ساعة هواء فقط! أين ننظر أولًا؟",
+          [
+            [
+              "Let us check the engine room.",
+              "لنفحص غرفة المحركات."
+            ],
+            [
+              "I think we should check the power cable.",
+              "أظن أن نفحص كابل الطاقة."
+            ],
+            [
+              "Can you show me the machine?",
+              "هل تريني الجهاز؟"
+            ]
+          ],
+          [
+            [
+              "engine",
+              "Smart! The engine room is on the left."
+            ],
+            [
+              "cable|power",
+              "Good thinking! Power problems are common."
+            ],
+            [
+              "show|machine",
+              "Follow me, the machine is this way."
+            ]
+          ]
+        ],
+        [
+          "Look, a red light is blinking on the panel! What do you think it means?",
+          "انظر، ضوء أحمر يومض على اللوحة! ماذا يعني برأيك؟",
+          [
+            [
+              "I think the battery is empty.",
+              "أظن أن البطارية فارغة."
+            ],
+            [
+              "It means there is a danger.",
+              "يعني أن هناك خطرًا."
+            ],
+            [
+              "I do not know. What do you think?",
+              "لا أعرف. ماذا تظن أنت؟"
+            ]
+          ],
+          [
+            [
+              "battery",
+              "Yes! The battery is almost dead."
+            ],
+            [
+              "danger|problem",
+              "Correct, it is an emergency light."
+            ],
+            [
+              "know|think",
+              "Do not worry. It is a battery warning."
+            ]
+          ]
+        ],
+        [
+          "We need a new battery from the storage room, but there is a strange noise there. Are you brave enough to go?",
+          "نحتاج بطارية جديدة من المخزن، لكن هناك صوتًا غريبًا. هل أنت شجاع بما يكفي؟",
+          [
+            [
+              "Yes, I am brave. I will go now.",
+              "نعم، أنا شجاع. سأذهب الآن."
+            ],
+            [
+              "I am a little scared, but I will try.",
+              "أنا خائف قليلًا لكنني سأحاول."
+            ],
+            [
+              "Can you come with me, please?",
+              "هل تأتي معي من فضلك؟"
+            ]
+          ],
+          [
+            [
+              "brave|yes",
+              "That is the spirit of an astronaut!"
+            ],
+            [
+              "scared|afraid",
+              "Being scared is normal. Brave people go anyway."
+            ],
+            [
+              "come|with",
+              "Of course, I will be right behind you."
+            ]
+          ]
+        ],
+        [
+          "You found the battery! It was only a small robot making the noise. How do you feel now?",
+          "وجدت البطارية! كان مجرد روبوت صغير يصدر الصوت. كيف تشعر الآن؟",
+          [
+            [
+              "I feel proud and happy.",
+              "أشعر بالفخر والسعادة."
+            ],
+            [
+              "I feel tired, but excited.",
+              "أشعر بالتعب لكن بالحماس."
+            ],
+            [
+              "I want another adventure!",
+              "أريد مغامرة أخرى!"
+            ]
+          ],
+          [
+            [
+              "proud|happy",
+              "You should be proud!"
+            ],
+            [
+              "tired|excited",
+              "Even heroes need rest."
+            ],
+            [
+              "adventure|another",
+              "Ha ha, I like your energy!"
+            ]
+          ]
+        ]
+      ]
+    },
+    "holmes": {
+      "n": "Detective Holmes",
+      "e": "🕵️",
+      "p": 0.75,
+      "t": "🔍 لغز الجريمة مع المحقق هولمز",
+      "d": "B1 · غموض وتحقيق · 5 أسئلة",
+      "c": "#e8dcc8",
+      "ms": "اكتشف من سرق اللوحة الثمينة",
+      "g": "linear-gradient(#2a2a35,#4a3b2a)",
+      "dk": 1,
+      "sc": [
+        "🔍",
+        "🕯️",
+        "🗝️",
+        "🎩"
+      ],
+      "end": [
+        "Brilliant work! The thief is caught, thanks to your sharp mind.",
+        "عمل رائع! تم القبض على اللص بفضل ذكائك."
+      ],
+      "T": [
+        [
+          "Ah, you must be my new assistant. A famous painting disappeared from the museum last night. Where were you yesterday evening?",
+          "أنت مساعدي الجديد إذًا. اختفت لوحة شهيرة من المتحف الليلة الماضية. أين كنت أمس مساءً؟",
+          [
+            [
+              "I was at home reading a book.",
+              "كنت في البيت أقرأ كتابًا."
+            ],
+            [
+              "I was having dinner with my family.",
+              "كنت أتناول العشاء مع عائلتي."
+            ],
+            [
+              "I was working until late at night.",
+              "كنت أعمل حتى وقت متأخر."
+            ]
+          ],
+          [
+            [
+              "home|read",
+              "Hmm, a quiet evening. Very believable."
+            ],
+            [
+              "dinner|family",
+              "Good, you have a clear alibi."
+            ],
+            [
+              "work|late",
+              "Interesting. Can anyone confirm that?"
+            ]
+          ]
+        ],
+        [
+          "The guard said he heard a noise at midnight. What would you ask him first?",
+          "قال الحارس إنه سمع ضجيجًا عند منتصف الليل. ماذا ستسأله أولًا؟",
+          [
+            [
+              "Did you see anyone near the painting?",
+              "هل رأيت أحدًا قرب اللوحة؟"
+            ],
+            [
+              "What exactly did you hear?",
+              "ماذا سمعت بالضبط؟"
+            ],
+            [
+              "Where were you at that time?",
+              "أين كنت في ذلك الوقت؟"
+            ]
+          ],
+          [
+            [
+              "see|anyone",
+              "Excellent question! He saw a tall person."
+            ],
+            [
+              "hear|exactly",
+              "Good detail! It sounded like a window."
+            ],
+            [
+              "where|time",
+              "Sharp! He was at the main door."
+            ]
+          ]
+        ],
+        [
+          "We found a muddy footprint under the open window. What does it tell us?",
+          "وجدنا أثر قدم موحلًا تحت النافذة المفتوحة. ماذا يخبرنا ذلك؟",
+          [
+            [
+              "The thief came from the garden.",
+              "اللص جاء من الحديقة."
+            ],
+            [
+              "The thief is probably a man with big shoes.",
+              "اللص على الأرجح رجل بحذاء كبير."
+            ],
+            [
+              "Someone wanted us to follow this clue.",
+              "أحدهم أرادنا أن نتبع هذا الدليل."
+            ]
+          ],
+          [
+            [
+              "garden|outside",
+              "Exactly! The garden is the way in."
+            ],
+            [
+              "man|shoe|big",
+              "Good observation. Size forty-four."
+            ],
+            [
+              "clue|follow",
+              "Clever thought! It may be a trap."
+            ]
+          ]
+        ],
+        [
+          "One suspect is the museum manager. He says he was sleeping, but his coat is wet. How would you describe his story?",
+          "أحد المشتبه بهم مدير المتحف. يقول إنه كان نائمًا لكن معطفه مبلل. كيف تصف قصته؟",
+          [
+            [
+              "His story is strange because it rained outside.",
+              "قصته غريبة لأن المطر نزل في الخارج."
+            ],
+            [
+              "I think he is lying to us.",
+              "أظنه يكذب علينا."
+            ],
+            [
+              "We need more proof before we accuse him.",
+              "نحتاج دليلًا أكثر قبل اتهامه."
+            ]
+          ],
+          [
+            [
+              "strange|rain",
+              "Yes! A wet coat means he was outside."
+            ],
+            [
+              "lying|lie",
+              "Maybe. But we need evidence."
+            ],
+            [
+              "proof|evidence",
+              "Wise! A good detective never rushes."
+            ]
+          ]
+        ],
+        [
+          "He confessed! The painting was hidden in his garage. How did you solve this case so quickly?",
+          "لقد اعترف! كانت اللوحة مخبأة في مرآبه. كيف حللت القضية بهذه السرعة؟",
+          [
+            [
+              "I paid attention to the small details.",
+              "انتبهت للتفاصيل الصغيرة."
+            ],
+            [
+              "I asked the right questions.",
+              "سألت الأسئلة الصحيحة."
+            ],
+            [
+              "I had a great teacher, Detective Holmes.",
+              "كان لدي معلم عظيم، المحقق هولمز."
+            ]
+          ],
+          [
+            [
+              "detail|attention",
+              "Details are everything in this job."
+            ],
+            [
+              "question",
+              "Yes, questions open every door."
+            ],
+            [
+              "teacher|holmes",
+              "Ha! Flattery works on me."
+            ]
+          ]
+        ]
+      ]
+    },
+    "red": {
+      "n": "Captain Redbeard",
+      "e": "🏴‍☠️",
+      "p": 0.6,
+      "t": "🏴‍☠️ كنز القراصنة مع الكابتن ريدبيرد",
+      "d": "A1 · مغامرة بحرية · 5 أسئلة",
+      "c": "#ffe7b0",
+      "ms": "ابحث عن الكنز المدفون في الجزيرة",
+      "g": "linear-gradient(#bfe9ff,#ffe7b0)",
+      "sc": [
+        "🌊",
+        "⛵",
+        "🦜",
+        "💰"
+      ],
+      "end": [
+        "Ho ho ho! We found the treasure! You are my best sailor.",
+        "هو هو هو! وجدنا الكنز! أنت أفضل بحار لدي."
+      ],
+      "T": [
+        [
+          "Ahoy! I am Captain Redbeard. Do you want to find a treasure with me? What is your name?",
+          "أهلًا! أنا الكابتن ريدبيرد. هل تريد أن تجد كنزًا معي؟ ما اسمك؟",
+          [
+            [
+              "Yes! My name is Lina.",
+              "نعم! اسمي لينا."
+            ],
+            [
+              "I am Lina. I want the treasure!",
+              "أنا لينا. أريد الكنز!"
+            ],
+            [
+              "Hello Captain, I am Lina.",
+              "مرحبًا كابتن، أنا لينا."
+            ]
+          ],
+          [
+            [
+              "yes|want",
+              "Splendid! A brave sailor!"
+            ]
+          ]
+        ],
+        [
+          "First, we need a ship. What color do you like for our ship?",
+          "أولًا نحتاج سفينة. ما اللون الذي تحبه لسفينتنا؟",
+          [
+            [
+              "I like a blue ship.",
+              "أحب سفينة زرقاء."
+            ],
+            [
+              "I like a red ship.",
+              "أحب سفينة حمراء."
+            ],
+            [
+              "I want a big black ship.",
+              "أريد سفينة سوداء كبيرة."
+            ]
+          ],
+          [
+            [
+              "blue",
+              "Blue like the sea! Beautiful."
+            ],
+            [
+              "red",
+              "Red like my beard! Perfect."
+            ],
+            [
+              "black|big",
+              "Big and black. Scary!"
+            ]
+          ]
+        ],
+        [
+          "Look at the map! The treasure is on a small island. How many days do we need to sail?",
+          "انظر إلى الخريطة! الكنز في جزيرة صغيرة. كم يومًا نحتاج للإبحار؟",
+          [
+            [
+              "We need three days.",
+              "نحتاج ثلاثة أيام."
+            ],
+            [
+              "I think five days.",
+              "أظن خمسة أيام."
+            ],
+            [
+              "I do not know. Ten days?",
+              "لا أعرف. عشرة أيام؟"
+            ]
+          ],
+          [
+            [
+              "three|3",
+              "Three days, aye aye!"
+            ],
+            [
+              "five|5",
+              "Five days, good."
+            ],
+            [
+              "ten|10",
+              "Ten days is long. We need more food!"
+            ]
+          ]
+        ],
+        [
+          "We are hungry. What food do we take on the ship?",
+          "نحن جائعون. ما الطعام الذي نأخذه على السفينة؟",
+          [
+            [
+              "We take bread and fish.",
+              "نأخذ الخبز والسمك."
+            ],
+            [
+              "I like apples and cheese.",
+              "أحب التفاح والجبن."
+            ],
+            [
+              "We take water and rice.",
+              "نأخذ الماء والأرز."
+            ]
+          ],
+          [
+            [
+              "bread|fish",
+              "Yum, pirates love fish!"
+            ],
+            [
+              "apple|cheese",
+              "Fresh apples! Smart sailor."
+            ],
+            [
+              "water|rice",
+              "Water is important at sea."
+            ]
+          ]
+        ],
+        [
+          "Land! I see the island! Where do we dig for the treasure?",
+          "يابسة! أرى الجزيرة! أين نحفر بحثًا عن الكنز؟",
+          [
+            [
+              "Under the big palm tree.",
+              "تحت شجرة النخيل الكبيرة."
+            ],
+            [
+              "Next to the red rock.",
+              "بجانب الصخرة الحمراء."
+            ],
+            [
+              "Near the beach.",
+              "قرب الشاطئ."
+            ]
+          ],
+          [
+            [
+              "palm|tree",
+              "Dig, dig, dig! Gold!"
+            ],
+            [
+              "rock",
+              "Smart! The map shows a red rock."
+            ],
+            [
+              "beach",
+              "Sand is easy to dig!"
+            ]
+          ]
+        ]
+      ]
+    },
+    "zoo": {
+      "n": "Zookeeper Tom",
+      "e": "🦁",
+      "p": 1,
+      "t": "🦁 يوم في حديقة الحيوان مع توم",
+      "d": "A1 · مغامرة لطيفة · 5 أسئلة",
+      "c": "#d7f3e6",
+      "ms": "ساعد توم في إطعام الحيوانات",
+      "g": "linear-gradient(#d7f3e6,#fff)",
+      "sc": [
+        "🦁",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Great job! All the animals are happy.",
+        "أحسنت! كل الحيوانات سعيدة."
+      ],
+      "T": [
+        [
+          "Hello! I am Tom. What is your name?",
+          "مرحبًا! أنا توم. ما اسمك؟",
+          [
+            [
+              "My name is Omar.",
+              "اسمي عمر."
+            ],
+            [
+              "I am Sara.",
+              "أنا سارة."
+            ]
+          ],
+          [
+            [
+              "name|am",
+              "Nice to meet you!"
+            ]
+          ]
+        ],
+        [
+          "What animal do you like?",
+          "ما الحيوان الذي تحبه؟",
+          [
+            [
+              "I like lions.",
+              "أحب الأسود."
+            ],
+            [
+              "I love elephants.",
+              "أحب الفيلة."
+            ]
+          ],
+          [
+            [
+              "lion|elephant",
+              "Great choice!"
+            ]
+          ]
+        ],
+        [
+          "The monkey is hungry. What do we give it?",
+          "القرد جائع. ماذا نعطيه؟",
+          [
+            [
+              "A banana.",
+              "موزة."
+            ],
+            [
+              "Some apples.",
+              "بعض التفاح."
+            ]
+          ],
+          [
+            [
+              "banana|apple",
+              "Yummy! The monkey is happy."
+            ]
+          ]
+        ],
+        [
+          "How many birds can you see: two or three?",
+          "كم طائرًا ترى: اثنين أم ثلاثة؟",
+          [
+            [
+              "I see two birds.",
+              "أرى طائرين."
+            ],
+            [
+              "I see three birds.",
+              "أرى ثلاثة طيور."
+            ]
+          ],
+          [
+            [
+              "two|three",
+              "Good counting!"
+            ]
+          ]
+        ],
+        [
+          "Is the giraffe tall or short?",
+          "هل الزرافة طويلة أم قصيرة؟",
+          [
+            [
+              "It is very tall.",
+              "إنها طويلة جدًا."
+            ],
+            [
+              "The giraffe is tall.",
+              "الزرافة طويلة."
+            ]
+          ],
+          [
+            [
+              "tall",
+              "Yes, very tall!"
+            ]
+          ]
+        ]
+      ]
+    },
+    "toy": {
+      "n": "Lucy",
+      "e": "🧸",
+      "p": 1,
+      "t": "🧸 متجر الألعاب مع لوسي",
+      "d": "A1 · تسوق · 5 أسئلة",
+      "c": "#ffe3f1",
+      "ms": "اشترِ هدية لصديقك",
+      "g": "linear-gradient(#ffe3f1,#fff)",
+      "sc": [
+        "🧸",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Your gift is ready. Bye!",
+        "هديتك جاهزة. وداعًا!"
+      ],
+      "T": [
+        [
+          "Hi! Welcome. Who is the gift for?",
+          "أهلًا! لمن الهدية؟",
+          [
+            [
+              "It is for my friend.",
+              "إنها لصديقي."
+            ],
+            [
+              "It is for my sister.",
+              "إنها لأختي."
+            ]
+          ],
+          [
+            [
+              "friend|sister|brother",
+              "How kind!"
+            ]
+          ]
+        ],
+        [
+          "Do you want a ball or a doll?",
+          "هل تريد كرة أم دمية؟",
+          [
+            [
+              "I want a ball.",
+              "أريد كرة."
+            ],
+            [
+              "A doll, please.",
+              "دمية من فضلك."
+            ]
+          ],
+          [
+            [
+              "ball|doll",
+              "Good idea!"
+            ]
+          ]
+        ],
+        [
+          "What color do you like?",
+          "ما اللون الذي تحبه؟",
+          [
+            [
+              "I like red.",
+              "أحب الأحمر."
+            ],
+            [
+              "Blue, please.",
+              "أزرق من فضلك."
+            ]
+          ],
+          [
+            [
+              "red|blue|green",
+              "Nice color!"
+            ]
+          ]
+        ],
+        [
+          "It is five dollars. Is that OK?",
+          "ثمنها خمسة دولارات. هل يناسبك؟",
+          [
+            [
+              "Yes, that is OK.",
+              "نعم، يناسبني."
+            ],
+            [
+              "Here is the money.",
+              "تفضل النقود."
+            ]
+          ],
+          [
+            [
+              "yes|ok|money",
+              "Thank you!"
+            ]
+          ]
+        ],
+        [
+          "Do you want a gift bag?",
+          "هل تريد كيس هدايا؟",
+          [
+            [
+              "Yes, please.",
+              "نعم من فضلك."
+            ],
+            [
+              "No, thank you.",
+              "لا، شكرًا."
+            ]
+          ],
+          [
+            [
+              "yes|no",
+              "Sure!"
+            ]
+          ]
+        ]
+      ]
+    },
+    "farm": {
+      "n": "Farmer Ben",
+      "e": "🚜",
+      "p": 1,
+      "t": "🚜 صباح في المزرعة مع بن",
+      "d": "A1 · حياة ريفية · 5 أسئلة",
+      "c": "#fff3c4",
+      "ms": "أنجز مهام المزرعة",
+      "g": "linear-gradient(#fff3c4,#fff)",
+      "sc": [
+        "🚜",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "The farm work is done. Thank you!",
+        "انتهى عمل المزرعة. شكرًا!"
+      ],
+      "T": [
+        [
+          "Good morning! How are you today?",
+          "صباح الخير! كيف حالك اليوم؟",
+          [
+            [
+              "I am fine, thank you.",
+              "أنا بخير، شكرًا."
+            ],
+            [
+              "I am happy.",
+              "أنا سعيد."
+            ]
+          ],
+          [
+            [
+              "fine|happy|good",
+              "Wonderful!"
+            ]
+          ]
+        ],
+        [
+          "Can you help me with the cows or the chickens?",
+          "تساعدني مع البقر أم الدجاج؟",
+          [
+            [
+              "I can help with the cows.",
+              "أساعد مع البقر."
+            ],
+            [
+              "I like the chickens.",
+              "أحب الدجاج."
+            ]
+          ],
+          [
+            [
+              "cow|chicken",
+              "Let us go!"
+            ]
+          ]
+        ],
+        [
+          "What do cows give us?",
+          "ماذا يعطينا البقر؟",
+          [
+            [
+              "Cows give us milk.",
+              "البقر يعطينا الحليب."
+            ],
+            [
+              "Milk!",
+              "الحليب!"
+            ]
+          ],
+          [
+            [
+              "milk",
+              "Correct!"
+            ]
+          ]
+        ],
+        [
+          "Where is the red barn?",
+          "أين الحظيرة الحمراء؟",
+          [
+            [
+              "It is next to the tree.",
+              "بجانب الشجرة."
+            ],
+            [
+              "It is behind the house.",
+              "خلف المنزل."
+            ]
+          ],
+          [
+            [
+              "next|behind|near",
+              "I see it!"
+            ]
+          ]
+        ],
+        [
+          "It is lunch time. What do you want to eat?",
+          "حان الغداء. ماذا تريد أن تأكل؟",
+          [
+            [
+              "I want eggs and bread.",
+              "أريد بيضًا وخبزًا."
+            ],
+            [
+              "I want cheese.",
+              "أريد جبنًا."
+            ]
+          ],
+          [
+            [
+              "egg|bread|cheese",
+              "Fresh from the farm!"
+            ]
+          ]
+        ]
+      ]
+    },
+    "hotel": {
+      "n": "Mia",
+      "e": "🏨",
+      "p": 1,
+      "t": "🏨 تسجيل الوصول في الفندق مع ميا",
+      "d": "A2 · سفر · 5 أسئلة",
+      "c": "#d6f3ff",
+      "ms": "احجز غرفتك وحل مشكلتها",
+      "g": "linear-gradient(#d6f3ff,#fff)",
+      "sc": [
+        "🏨",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Enjoy your stay!",
+        "نتمنى لك إقامة ممتعة!"
+      ],
+      "T": [
+        [
+          "Welcome! Do you have a reservation?",
+          "أهلًا! هل لديك حجز؟",
+          [
+            [
+              "Yes, under the name Ali.",
+              "نعم، باسم علي."
+            ],
+            [
+              "No, I need a room.",
+              "لا، أحتاج غرفة."
+            ]
+          ],
+          [
+            [
+              "yes|room|name",
+              "Let me check."
+            ]
+          ]
+        ],
+        [
+          "How many nights will you stay?",
+          "كم ليلة ستقيم؟",
+          [
+            [
+              "I will stay three nights.",
+              "سأقيم ثلاث ليال."
+            ],
+            [
+              "Just one night.",
+              "ليلة واحدة."
+            ]
+          ],
+          [
+            [
+              "night",
+              "Perfect."
+            ]
+          ]
+        ],
+        [
+          "Would you like breakfast included?",
+          "هل تريد الإفطار ضمن الحجز؟",
+          [
+            [
+              "Yes, what time is it?",
+              "نعم، متى موعده؟"
+            ],
+            [
+              "No, thanks.",
+              "لا، شكرًا."
+            ]
+          ],
+          [
+            [
+              "yes|no|time",
+              "It starts at seven."
+            ]
+          ]
+        ],
+        [
+          "Is there anything wrong with your room?",
+          "هل هناك مشكلة في غرفتك؟",
+          [
+            [
+              "The shower does not work.",
+              "الدش لا يعمل."
+            ],
+            [
+              "It is too noisy.",
+              "الصوت مزعج جدًا."
+            ]
+          ],
+          [
+            [
+              "shower|noisy|cold",
+              "I am sorry. We will fix it."
+            ]
+          ]
+        ],
+        [
+          "How will you pay?",
+          "كيف ستدفع؟",
+          [
+            [
+              "I will pay by card.",
+              "سأدفع بالبطاقة."
+            ],
+            [
+              "In cash, please.",
+              "نقدًا من فضلك."
+            ]
+          ],
+          [
+            [
+              "card|cash",
+              "Thank you."
+            ]
+          ]
+        ]
+      ]
+    },
+    "doc": {
+      "n": "Dr. Adam",
+      "e": "🩺",
+      "p": 1,
+      "t": "🩺 زيارة العيادة مع الدكتور آدم",
+      "d": "A2 · صحة · 5 أسئلة",
+      "c": "#e3d6ff",
+      "ms": "اشرح حالتك واحصل على النصيحة",
+      "g": "linear-gradient(#e3d6ff,#fff)",
+      "sc": [
+        "🩺",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Get well soon!",
+        "أتمنى لك الشفاء العاجل!"
+      ],
+      "T": [
+        [
+          "Hello. What seems to be the problem?",
+          "مرحبًا. ما المشكلة؟",
+          [
+            [
+              "I have a headache.",
+              "لدي صداع."
+            ],
+            [
+              "My throat hurts.",
+              "حلقي يؤلمني."
+            ]
+          ],
+          [
+            [
+              "headache|throat|hurt",
+              "I understand."
+            ]
+          ]
+        ],
+        [
+          "When did it start?",
+          "متى بدأ ذلك؟",
+          [
+            [
+              "It started yesterday.",
+              "بدأ أمس."
+            ],
+            [
+              "Two days ago.",
+              "منذ يومين."
+            ]
+          ],
+          [
+            [
+              "yesterday|ago",
+              "Thank you."
+            ]
+          ]
+        ],
+        [
+          "Do you have a fever?",
+          "هل لديك حمى؟",
+          [
+            [
+              "Yes, a little.",
+              "نعم، قليلًا."
+            ],
+            [
+              "No, I do not.",
+              "لا."
+            ]
+          ],
+          [
+            [
+              "yes|no",
+              "Let me check."
+            ]
+          ]
+        ],
+        [
+          "How do you sleep these days?",
+          "كيف نومك هذه الأيام؟",
+          [
+            [
+              "I do not sleep well.",
+              "لا أنام جيدًا."
+            ],
+            [
+              "I sleep eight hours.",
+              "أنام ثماني ساعات."
+            ]
+          ],
+          [
+            [
+              "sleep",
+              "Rest is important."
+            ]
+          ]
+        ],
+        [
+          "Please drink water and rest. Do you have any questions?",
+          "اشرب الماء وارتح. هل لديك أسئلة؟",
+          [
+            [
+              "Should I take medicine?",
+              "هل آخذ دواء؟"
+            ],
+            [
+              "Can I go to work?",
+              "هل أذهب للعمل؟"
+            ]
+          ],
+          [
+            [
+              "medicine|work",
+              "Rest today, and call me if it gets worse."
+            ]
+          ]
+        ]
+      ]
+    },
+    "camp": {
+      "n": "Ranger Kim",
+      "e": "🏕️",
+      "p": 1,
+      "t": "🏕️ التخييم في الغابة مع كيم",
+      "d": "A2 · مغامرة · 5 أسئلة",
+      "c": "#d7f3e6",
+      "ms": "جهّز المخيم قبل الليل",
+      "g": "linear-gradient(#d7f3e6,#fff)",
+      "sc": [
+        "🏕️",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Our camp is ready. Good night!",
+        "مخيمنا جاهز. ليلة سعيدة!"
+      ],
+      "T": [
+        [
+          "Have you ever been camping?",
+          "هل جربت التخييم من قبل؟",
+          [
+            [
+              "Yes, I went last summer.",
+              "نعم، الصيف الماضي."
+            ],
+            [
+              "No, this is my first time.",
+              "لا، هذه أول مرة."
+            ]
+          ],
+          [
+            [
+              "yes|no|first",
+              "Great, let us start!"
+            ]
+          ]
+        ],
+        [
+          "Where should we put the tent?",
+          "أين ننصب الخيمة؟",
+          [
+            [
+              "Near the river.",
+              "قرب النهر."
+            ],
+            [
+              "Under that big tree.",
+              "تحت تلك الشجرة."
+            ]
+          ],
+          [
+            [
+              "river|tree",
+              "Good spot."
+            ]
+          ]
+        ],
+        [
+          "What did you bring in your bag?",
+          "ماذا أحضرت في حقيبتك؟",
+          [
+            [
+              "I brought a flashlight.",
+              "أحضرت مصباحًا."
+            ],
+            [
+              "I have food and water.",
+              "لدي طعام وماء."
+            ]
+          ],
+          [
+            [
+              "light|food|water",
+              "Very useful!"
+            ]
+          ]
+        ],
+        [
+          "It looks like rain. What should we do?",
+          "يبدو أنها ستمطر. ماذا نفعل؟",
+          [
+            [
+              "We should cover our things.",
+              "علينا تغطية أغراضنا."
+            ],
+            [
+              "Let us go inside the tent.",
+              "لندخل الخيمة."
+            ]
+          ],
+          [
+            [
+              "cover|tent",
+              "Smart thinking."
+            ]
+          ]
+        ],
+        [
+          "What did you enjoy most today?",
+          "ما أكثر ما استمتعت به اليوم؟",
+          [
+            [
+              "I enjoyed the walk.",
+              "استمتعت بالمشي."
+            ],
+            [
+              "I liked the campfire.",
+              "أعجبتني نار المخيم."
+            ]
+          ],
+          [
+            [
+              "walk|fire|view",
+              "Me too!"
+            ]
+          ]
+        ]
+      ]
+    },
+    "air": {
+      "n": "Officer Grace",
+      "e": "🧳",
+      "p": 1,
+      "t": "🧳 حقيبة مفقودة في المطار",
+      "d": "B1 · حل مشكلات · 5 أسئلة",
+      "c": "#d6e4ff",
+      "ms": "استعد حقيبتك المفقودة",
+      "g": "linear-gradient(#d6e4ff,#fff)",
+      "sc": [
+        "🧳",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "We will deliver your bag tonight.",
+        "سنوصل حقيبتك الليلة."
+      ],
+      "T": [
+        [
+          "How can I help you?",
+          "كيف أساعدك؟",
+          [
+            [
+              "My suitcase has not arrived.",
+              "لم تصل حقيبتي."
+            ],
+            [
+              "I think my bag is lost.",
+              "أظن أن حقيبتي ضاعت."
+            ]
+          ],
+          [
+            [
+              "suitcase|bag|lost",
+              "I am sorry to hear that."
+            ]
+          ]
+        ],
+        [
+          "Could you describe it?",
+          "هل يمكنك وصفها؟",
+          [
+            [
+              "It is a large black suitcase.",
+              "حقيبة سوداء كبيرة."
+            ],
+            [
+              "It has a red ribbon on it.",
+              "عليها شريط أحمر."
+            ]
+          ],
+          [
+            [
+              "black|red|large|small",
+              "That helps a lot."
+            ]
+          ]
+        ],
+        [
+          "What was inside it?",
+          "ماذا كان بداخلها؟",
+          [
+            [
+              "Mostly clothes and some gifts.",
+              "ملابس وبعض الهدايا."
+            ],
+            [
+              "There are important documents inside.",
+              "بها مستندات مهمة."
+            ]
+          ],
+          [
+            [
+              "clothes|gift|document",
+              "Noted."
+            ]
+          ]
+        ],
+        [
+          "Where can we send it when we find it?",
+          "أين نرسلها عندما نجدها؟",
+          [
+            [
+              "Please send it to my hotel.",
+              "أرسلوها إلى فندقي."
+            ],
+            [
+              "I would rather pick it up.",
+              "أفضل استلامها بنفسي."
+            ]
+          ],
+          [
+            [
+              "hotel|pick|address",
+              "Of course."
+            ]
+          ]
+        ],
+        [
+          "Is there anything else you need?",
+          "هل تحتاج شيئًا آخر؟",
+          [
+            [
+              "Could I get compensation?",
+              "هل أحصل على تعويض؟"
+            ],
+            [
+              "I need a reference number.",
+              "أحتاج رقمًا مرجعيًا."
+            ]
+          ],
+          [
+            [
+              "compensation|number",
+              "Certainly, here is the form."
+            ]
+          ]
+        ]
+      ]
+    },
+    "flat": {
+      "n": "Mr. Lee",
+      "e": "🏠",
+      "p": 1,
+      "t": "🏠 استئجار شقة مع السيد لي",
+      "d": "B1 · تفاوض · 5 أسئلة",
+      "c": "#ffe7c9",
+      "ms": "اتفق على إيجار مناسب",
+      "g": "linear-gradient(#ffe7c9,#fff)",
+      "sc": [
+        "🏠",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Deal! Welcome to your new home.",
+        "اتفقنا! أهلًا بك في بيتك الجديد."
+      ],
+      "T": [
+        [
+          "What kind of apartment are you looking for?",
+          "ما نوع الشقة التي تبحث عنها؟",
+          [
+            [
+              "I need a quiet place near work.",
+              "مكان هادئ قرب عملي."
+            ],
+            [
+              "I am looking for two bedrooms.",
+              "أبحث عن غرفتي نوم."
+            ]
+          ],
+          [
+            [
+              "quiet|bedroom|near",
+              "I have just the one."
+            ]
+          ]
+        ],
+        [
+          "What do you think of this living room?",
+          "ما رأيك في غرفة المعيشة؟",
+          [
+            [
+              "It is bright and spacious.",
+              "مضيئة وواسعة."
+            ],
+            [
+              "It is smaller than I expected.",
+              "أصغر مما توقعت."
+            ]
+          ],
+          [
+            [
+              "bright|spacious|small",
+              "I see your point."
+            ]
+          ]
+        ],
+        [
+          "The rent is nine hundred a month. How does that sound?",
+          "الإيجار تسعمئة شهريًا. ما رأيك؟",
+          [
+            [
+              "Could you lower it a little?",
+              "هل تخفضه قليلًا؟"
+            ],
+            [
+              "Does that include bills?",
+              "هل يشمل الفواتير؟"
+            ]
+          ],
+          [
+            [
+              "lower|bill|include",
+              "We can discuss that."
+            ]
+          ]
+        ],
+        [
+          "How long would you like to stay?",
+          "كم تنوي البقاء؟",
+          [
+            [
+              "At least one year.",
+              "سنة على الأقل."
+            ],
+            [
+              "Six months, if possible.",
+              "ستة أشهر إن أمكن."
+            ]
+          ],
+          [
+            [
+              "year|month",
+              "That works."
+            ]
+          ]
+        ],
+        [
+          "Is there anything you want before signing?",
+          "هل تريد شيئًا قبل التوقيع؟",
+          [
+            [
+              "I would like to read the contract.",
+              "أود قراءة العقد."
+            ],
+            [
+              "Could you repair the heater first?",
+              "هل تصلح المدفأة أولًا؟"
+            ]
+          ],
+          [
+            [
+              "contract|repair|heater",
+              "Absolutely."
+            ]
+          ]
+        ]
+      ]
+    },
+    "pitch": {
+      "n": "Investor Nora",
+      "e": "💡",
+      "p": 1,
+      "t": "💡 اعرض مشروعك على المستثمرة نورا",
+      "d": "B2 · ريادة أعمال · 5 أسئلة",
+      "c": "#fff3c4",
+      "ms": "أقنعها بتمويل فكرتك",
+      "g": "linear-gradient(#fff3c4,#fff)",
+      "sc": [
+        "💡",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "You have convinced me. Let us work together.",
+        "لقد أقنعتني. لنعمل معًا."
+      ],
+      "T": [
+        [
+          "What problem does your idea solve?",
+          "ما المشكلة التي تحلها فكرتك؟",
+          [
+            [
+              "It helps small shops manage their stock.",
+              "تساعد المتاجر على إدارة مخزونها."
+            ],
+            [
+              "It makes learning languages less stressful.",
+              "تجعل تعلم اللغات أقل توترًا."
+            ]
+          ],
+          [
+            [
+              "help|make|solve",
+              "That is a real need."
+            ]
+          ]
+        ],
+        [
+          "What makes you different from competitors?",
+          "ما الذي يميزك عن المنافسين؟",
+          [
+            [
+              "Our product is far easier to use.",
+              "منتجنا أسهل استخدامًا بكثير."
+            ],
+            [
+              "We focus on a neglected market.",
+              "نركز على سوق مهمل."
+            ]
+          ],
+          [
+            [
+              "easier|market|price",
+              "Interesting angle."
+            ]
+          ]
+        ],
+        [
+          "How do you plan to make money?",
+          "كيف تخطط للربح؟",
+          [
+            [
+              "Through a monthly subscription.",
+              "باشتراك شهري."
+            ],
+            [
+              "We will charge a small fee per sale.",
+              "برسم صغير على كل عملية."
+            ]
+          ],
+          [
+            [
+              "subscription|fee",
+              "That could scale."
+            ]
+          ]
+        ],
+        [
+          "What is the biggest risk?",
+          "ما أكبر مخاطرة؟",
+          [
+            [
+              "Growth might be slower than expected.",
+              "قد يكون النمو أبطأ من المتوقع."
+            ],
+            [
+              "A larger company could copy us.",
+              "قد تقلدنا شركة أكبر."
+            ]
+          ],
+          [
+            [
+              "growth|copy|risk|compan",
+              "I appreciate your honesty."
+            ]
+          ]
+        ],
+        [
+          "If I invested, how would you spend the money?",
+          "لو استثمرت، كيف ستنفق المال؟",
+          [
+            [
+              "I would hire two developers.",
+              "سأوظف مطورين."
+            ],
+            [
+              "Most of it would go into marketing.",
+              "معظمه للتسويق."
+            ]
+          ],
+          [
+            [
+              "hire|marketing",
+              "A sensible plan."
+            ]
+          ]
+        ]
+      ]
+    },
+    "eco": {
+      "n": "Professor Green",
+      "e": "🌍",
+      "p": 1,
+      "t": "🌍 مناظرة البيئة مع البروفيسور جرين",
+      "d": "B2 · نقاش · 5 أسئلة",
+      "c": "#d7f3e6",
+      "ms": "دافع عن رأيك بحجج مقنعة",
+      "g": "linear-gradient(#d7f3e6,#fff)",
+      "sc": [
+        "🌍",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "An excellent debate. Well argued!",
+        "مناظرة ممتازة. حجج قوية!"
+      ],
+      "T": [
+        [
+          "Which environmental issue concerns you most?",
+          "ما أكثر قضية بيئية تقلقك؟",
+          [
+            [
+              "Climate change worries me the most.",
+              "التغير المناخي يقلقني أكثر."
+            ],
+            [
+              "Plastic pollution is out of control.",
+              "تلوث البلاستيك خارج السيطرة."
+            ]
+          ],
+          [
+            [
+              "climate|plastic|pollution",
+              "A pressing issue."
+            ]
+          ]
+        ],
+        [
+          "Who should take responsibility: governments or individuals?",
+          "من المسؤول: الحكومات أم الأفراد؟",
+          [
+            [
+              "Governments should lead with clear laws.",
+              "على الحكومات القيادة بقوانين واضحة."
+            ],
+            [
+              "Both share the responsibility.",
+              "المسؤولية مشتركة."
+            ]
+          ],
+          [
+            [
+              "government|both|individual",
+              "A fair argument."
+            ]
+          ]
+        ],
+        [
+          "Some say green policies cost jobs. Do you agree?",
+          "يقال إن السياسات الخضراء تقضي على الوظائف. هل توافق؟",
+          [
+            [
+              "Not necessarily, they create new ones.",
+              "ليس بالضرورة، فهي تخلق وظائف."
+            ],
+            [
+              "To some extent, but retraining helps.",
+              "إلى حد ما، لكن إعادة التأهيل تساعد."
+            ]
+          ],
+          [
+            [
+              "create|extent|agree",
+              "Well put."
+            ]
+          ]
+        ],
+        [
+          "What have you changed in your own life?",
+          "ماذا غيرت في حياتك؟",
+          [
+            [
+              "I have cut down on plastic.",
+              "قللت من البلاستيك."
+            ],
+            [
+              "I use public transport more often.",
+              "أستخدم النقل العام أكثر."
+            ]
+          ],
+          [
+            [
+              "plastic|transport|recycl",
+              "Every step counts."
+            ]
+          ]
+        ],
+        [
+          "Are you optimistic about the future?",
+          "هل أنت متفائل بالمستقبل؟",
+          [
+            [
+              "I am cautiously optimistic.",
+              "متفائل بحذر."
+            ],
+            [
+              "Only if we act now.",
+              "فقط إن تحركنا الآن."
+            ]
+          ],
+          [
+            [
+              "optimistic|act|hope",
+              "I share that view."
+            ]
+          ]
+        ]
+      ]
+    },
+    "school": {
+      "n": "Miss Anna",
+      "e": "🏫",
+      "p": 1,
+      "t": "🏫 اليوم الأول في المدرسة مع آنا",
+      "d": "A1 · مدرسة · 5 أسئلة",
+      "c": "#d6f3ff",
+      "ms": "تعرّف على صفك الجديد",
+      "g": "linear-gradient(#d6f3ff,#fff)",
+      "sc": [
+        "🏫",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Great first day. See you tomorrow!",
+        "يوم أول رائع. أراك غدًا!"
+      ],
+      "T": [
+        [
+          "Hello! What is your name?",
+          "مرحبًا! ما اسمك؟",
+          [
+            [
+              "My name is Adam.",
+              "اسمي آدم."
+            ],
+            [
+              "I am Nour.",
+              "أنا نور."
+            ]
+          ],
+          [
+            [
+              "name|am",
+              "Welcome to class!"
+            ]
+          ]
+        ],
+        [
+          "How old are you?",
+          "كم عمرك؟",
+          [
+            [
+              "I am ten years old.",
+              "عمري عشر سنوات."
+            ],
+            [
+              "I am twenty.",
+              "عمري عشرون."
+            ]
+          ],
+          [
+            [
+              "ten|twenty|years",
+              "Thank you."
+            ]
+          ]
+        ],
+        [
+          "What is in your bag?",
+          "ماذا في حقيبتك؟",
+          [
+            [
+              "I have a book.",
+              "لدي كتاب."
+            ],
+            [
+              "I have two pens.",
+              "لدي قلمان."
+            ]
+          ],
+          [
+            [
+              "book|pen",
+              "Very good!"
+            ]
+          ]
+        ],
+        [
+          "What do you like to study?",
+          "ماذا تحب أن تدرس؟",
+          [
+            [
+              "I like English.",
+              "أحب الإنجليزية."
+            ],
+            [
+              "I like math.",
+              "أحب الرياضيات."
+            ]
+          ],
+          [
+            [
+              "english|math",
+              "Me too!"
+            ]
+          ]
+        ],
+        [
+          "Where do you sit?",
+          "أين تجلس؟",
+          [
+            [
+              "I sit near the window.",
+              "أجلس قرب النافذة."
+            ],
+            [
+              "I sit next to Sam.",
+              "أجلس بجانب سام."
+            ]
+          ],
+          [
+            [
+              "window|next",
+              "Nice seat!"
+            ]
+          ]
+        ]
+      ]
+    },
+    "home": {
+      "n": "Grandma Rose",
+      "e": "🏡",
+      "p": 1,
+      "t": "🏡 زيارة بيت الجدة روز",
+      "d": "A1 · عائلة · 5 أسئلة",
+      "c": "#ffe3f1",
+      "ms": "حدّث الجدة عن عائلتك",
+      "g": "linear-gradient(#ffe3f1,#fff)",
+      "sc": [
+        "🏡",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Come again soon, my dear!",
+        "عد قريبًا يا عزيزي!"
+      ],
+      "T": [
+        [
+          "Hello, my dear! How are you?",
+          "أهلًا يا عزيزي! كيف حالك؟",
+          [
+            [
+              "I am fine, thank you.",
+              "أنا بخير، شكرًا."
+            ],
+            [
+              "I am very happy.",
+              "أنا سعيد جدًا."
+            ]
+          ],
+          [
+            [
+              "fine|happy|good",
+              "I am glad!"
+            ]
+          ]
+        ],
+        [
+          "Do you want tea or juice?",
+          "تريد شايًا أم عصيرًا؟",
+          [
+            [
+              "Tea, please.",
+              "شاي من فضلك."
+            ],
+            [
+              "I want juice.",
+              "أريد عصيرًا."
+            ]
+          ],
+          [
+            [
+              "tea|juice",
+              "Here you are."
+            ]
+          ]
+        ],
+        [
+          "Do you have a brother or a sister?",
+          "هل لديك أخ أو أخت؟",
+          [
+            [
+              "I have one brother.",
+              "لدي أخ واحد."
+            ],
+            [
+              "I have two sisters.",
+              "لدي أختان."
+            ]
+          ],
+          [
+            [
+              "brother|sister",
+              "How lovely!"
+            ]
+          ]
+        ],
+        [
+          "What does your father do?",
+          "ماذا يعمل والدك؟",
+          [
+            [
+              "He is a doctor.",
+              "هو طبيب."
+            ],
+            [
+              "He is a teacher.",
+              "هو معلم."
+            ]
+          ],
+          [
+            [
+              "doctor|teacher|engineer",
+              "A good job!"
+            ]
+          ]
+        ],
+        [
+          "Do you like my garden?",
+          "هل تعجبك حديقتي؟",
+          [
+            [
+              "Yes, it is beautiful.",
+              "نعم، إنها جميلة."
+            ],
+            [
+              "I like the flowers.",
+              "أحب الزهور."
+            ]
+          ],
+          [
+            [
+              "beautiful|flower|yes",
+              "Thank you, dear."
+            ]
+          ]
+        ]
+      ]
+    },
+    "market": {
+      "n": "Sami",
+      "e": "🍎",
+      "p": 1,
+      "t": "🍎 سوق الفواكه مع سامي",
+      "d": "A1 · تسوق · 5 أسئلة",
+      "c": "#d7f3e6",
+      "ms": "اشترِ فواكه لعائلتك",
+      "g": "linear-gradient(#d7f3e6,#fff)",
+      "sc": [
+        "🍎",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Enjoy your fruit. Goodbye!",
+        "بالهناء. مع السلامة!"
+      ],
+      "T": [
+        [
+          "Good morning! What do you want?",
+          "صباح الخير! ماذا تريد؟",
+          [
+            [
+              "I want apples.",
+              "أريد تفاحًا."
+            ],
+            [
+              "Bananas, please.",
+              "موز من فضلك."
+            ]
+          ],
+          [
+            [
+              "apple|banana",
+              "Fresh today!"
+            ]
+          ]
+        ],
+        [
+          "How many do you need?",
+          "كم تحتاج؟",
+          [
+            [
+              "I need four.",
+              "أحتاج أربعًا."
+            ],
+            [
+              "Six, please.",
+              "ست من فضلك."
+            ]
+          ],
+          [
+            [
+              "four|six",
+              "OK!"
+            ]
+          ]
+        ],
+        [
+          "Do you want oranges too?",
+          "تريد برتقالًا أيضًا؟",
+          [
+            [
+              "Yes, please.",
+              "نعم من فضلك."
+            ],
+            [
+              "No, thank you.",
+              "لا، شكرًا."
+            ]
+          ],
+          [
+            [
+              "yes|no",
+              "Sure."
+            ]
+          ]
+        ],
+        [
+          "Do you need a bag?",
+          "هل تحتاج كيسًا؟",
+          [
+            [
+              "Yes, a small bag.",
+              "نعم، كيسًا صغيرًا."
+            ],
+            [
+              "No, I have a bag.",
+              "لا، معي كيس."
+            ]
+          ],
+          [
+            [
+              "bag",
+              "Good."
+            ]
+          ]
+        ],
+        [
+          "That is three dollars.",
+          "الحساب ثلاثة دولارات.",
+          [
+            [
+              "Here you are.",
+              "تفضل."
+            ],
+            [
+              "Thank you very much.",
+              "شكرًا جزيلًا."
+            ]
+          ],
+          [
+            [
+              "here|thank",
+              "Thank you!"
+            ]
+          ]
+        ]
+      ]
+    },
+    "park": {
+      "n": "Leo",
+      "e": "🌳",
+      "p": 1,
+      "t": "🌳 يوم في الحديقة مع ليو",
+      "d": "A1 · أصدقاء · 5 أسئلة",
+      "c": "#fff3c4",
+      "ms": "العب مع صديق جديد",
+      "g": "linear-gradient(#fff3c4,#fff)",
+      "sc": [
+        "🌳",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "That was fun. Bye, friend!",
+        "كان ممتعًا. وداعًا يا صديقي!"
+      ],
+      "T": [
+        [
+          "Hi! Do you want to play?",
+          "أهلًا! هل تريد اللعب؟",
+          [
+            [
+              "Yes, I do.",
+              "نعم."
+            ],
+            [
+              "Sure, let us play.",
+              "بالتأكيد، لنلعب."
+            ]
+          ],
+          [
+            [
+              "yes|sure|play",
+              "Great!"
+            ]
+          ]
+        ],
+        [
+          "What game do you like?",
+          "ما اللعبة التي تحبها؟",
+          [
+            [
+              "I like football.",
+              "أحب كرة القدم."
+            ],
+            [
+              "I like running.",
+              "أحب الجري."
+            ]
+          ],
+          [
+            [
+              "football|run",
+              "Cool!"
+            ]
+          ]
+        ],
+        [
+          "Can you ride a bike?",
+          "هل تستطيع ركوب الدراجة؟",
+          [
+            [
+              "Yes, I can.",
+              "نعم، أستطيع."
+            ],
+            [
+              "No, I cannot.",
+              "لا، لا أستطيع."
+            ]
+          ],
+          [
+            [
+              "yes|no|can",
+              "That is OK!"
+            ]
+          ]
+        ],
+        [
+          "How is the weather?",
+          "كيف الطقس؟",
+          [
+            [
+              "It is sunny.",
+              "مشمس."
+            ],
+            [
+              "It is hot today.",
+              "الجو حار اليوم."
+            ]
+          ],
+          [
+            [
+              "sunny|hot|cold",
+              "Yes, it is."
+            ]
+          ]
+        ],
+        [
+          "Are you thirsty?",
+          "هل أنت عطشان؟",
+          [
+            [
+              "Yes, I want water.",
+              "نعم، أريد ماءً."
+            ],
+            [
+              "No, I am fine.",
+              "لا، أنا بخير."
+            ]
+          ],
+          [
+            [
+              "water|fine",
+              "Alright!"
+            ]
+          ]
+        ]
+      ]
+    },
+    "bday": {
+      "n": "Maya",
+      "e": "🎂",
+      "p": 1,
+      "t": "🎂 حفلة عيد ميلاد مايا",
+      "d": "A1 · احتفال · 5 أسئلة",
+      "c": "#e3d6ff",
+      "ms": "شارك في الحفلة",
+      "g": "linear-gradient(#e3d6ff,#fff)",
+      "sc": [
+        "🎂",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Thank you for coming!",
+        "شكرًا لحضورك!"
+      ],
+      "T": [
+        [
+          "Welcome to my party! Who are you?",
+          "أهلًا في حفلتي! من أنت؟",
+          [
+            [
+              "I am your friend Ali.",
+              "أنا صديقك علي."
+            ],
+            [
+              "My name is Huda.",
+              "اسمي هدى."
+            ]
+          ],
+          [
+            [
+              "friend|name|am",
+              "So happy to see you!"
+            ]
+          ]
+        ],
+        [
+          "What do you say on my birthday?",
+          "ماذا تقول في عيد ميلادي؟",
+          [
+            [
+              "Happy birthday!",
+              "عيد ميلاد سعيد!"
+            ],
+            [
+              "Happy birthday, Maya!",
+              "عيد ميلاد سعيد يا مايا!"
+            ]
+          ],
+          [
+            [
+              "happy",
+              "Thank you!"
+            ]
+          ]
+        ],
+        [
+          "Do you want some cake?",
+          "تريد بعض الكعك؟",
+          [
+            [
+              "Yes, please.",
+              "نعم من فضلك."
+            ],
+            [
+              "Just a little.",
+              "قليلًا فقط."
+            ]
+          ],
+          [
+            [
+              "yes|little",
+              "Here you go."
+            ]
+          ]
+        ],
+        [
+          "When is your birthday?",
+          "متى عيد ميلادك؟",
+          [
+            [
+              "It is in May.",
+              "في مايو."
+            ],
+            [
+              "It is in July.",
+              "في يوليو."
+            ]
+          ],
+          [
+            [
+              "may|july|in",
+              "Nice month!"
+            ]
+          ]
+        ],
+        [
+          "Can you sing a song?",
+          "هل تستطيع الغناء؟",
+          [
+            [
+              "Yes, I can sing.",
+              "نعم، أستطيع الغناء."
+            ],
+            [
+              "No, but I can dance.",
+              "لا، لكني أرقص."
+            ]
+          ],
+          [
+            [
+              "sing|dance",
+              "Wonderful!"
+            ]
+          ]
+        ]
+      ]
+    },
+    "bus": {
+      "n": "Driver Joe",
+      "e": "🚌",
+      "p": 1,
+      "t": "🚌 رحلة بالحافلة مع جو",
+      "d": "A1 · مواصلات · 5 أسئلة",
+      "c": "#ffe7c9",
+      "ms": "اوصل إلى المتحف",
+      "g": "linear-gradient(#ffe7c9,#fff)",
+      "sc": [
+        "🚌",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "This is your stop. Have a nice day!",
+        "هذه محطتك. يومًا سعيدًا!"
+      ],
+      "T": [
+        [
+          "Hello! Where do you want to go?",
+          "مرحبًا! إلى أين تريد الذهاب؟",
+          [
+            [
+              "To the museum, please.",
+              "إلى المتحف من فضلك."
+            ],
+            [
+              "I want to go to the museum.",
+              "أريد الذهاب إلى المتحف."
+            ]
+          ],
+          [
+            [
+              "museum",
+              "Get on!"
+            ]
+          ]
+        ],
+        [
+          "One ticket or two?",
+          "تذكرة أم اثنتان؟",
+          [
+            [
+              "One ticket, please.",
+              "تذكرة واحدة."
+            ],
+            [
+              "Two tickets.",
+              "تذكرتان."
+            ]
+          ],
+          [
+            [
+              "one|two",
+              "Here it is."
+            ]
+          ]
+        ],
+        [
+          "Do you have two dollars?",
+          "هل معك دولاران؟",
+          [
+            [
+              "Yes, here you are.",
+              "نعم، تفضل."
+            ],
+            [
+              "Can I pay by card?",
+              "هل أدفع بالبطاقة؟"
+            ]
+          ],
+          [
+            [
+              "yes|here|card",
+              "No problem."
+            ]
+          ]
+        ],
+        [
+          "Where do you want to sit?",
+          "أين تريد الجلوس؟",
+          [
+            [
+              "At the front.",
+              "في الأمام."
+            ],
+            [
+              "Near the door.",
+              "قرب الباب."
+            ]
+          ],
+          [
+            [
+              "front|door|back",
+              "Sit down, please."
+            ]
+          ]
+        ],
+        [
+          "Is this your first visit?",
+          "هل هذه زيارتك الأولى؟",
+          [
+            [
+              "Yes, it is.",
+              "نعم."
+            ],
+            [
+              "No, I like this museum.",
+              "لا، أحب هذا المتحف."
+            ]
+          ],
+          [
+            [
+              "yes|no",
+              "Enjoy it!"
+            ]
+          ]
+        ]
+      ]
+    },
+    "pet": {
+      "n": "Nina",
+      "e": "🐶",
+      "p": 1,
+      "t": "🐶 متجر الحيوانات الأليفة مع نينا",
+      "d": "A1 · حيوانات · 5 أسئلة",
+      "c": "#d6e4ff",
+      "ms": "اختر حيوانًا أليفًا",
+      "g": "linear-gradient(#d6e4ff,#fff)",
+      "sc": [
+        "🐶",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Take good care of your new friend!",
+        "اعتنِ جيدًا بصديقك الجديد!"
+      ],
+      "T": [
+        [
+          "Hi! Do you like animals?",
+          "أهلًا! هل تحب الحيوانات؟",
+          [
+            [
+              "Yes, I love animals.",
+              "نعم، أحبها."
+            ],
+            [
+              "Yes, very much.",
+              "نعم، كثيرًا."
+            ]
+          ],
+          [
+            [
+              "yes|love",
+              "Me too!"
+            ]
+          ]
+        ],
+        [
+          "Do you want a cat or a dog?",
+          "تريد قطة أم كلبًا؟",
+          [
+            [
+              "I want a cat.",
+              "أريد قطة."
+            ],
+            [
+              "A dog, please.",
+              "كلبًا من فضلك."
+            ]
+          ],
+          [
+            [
+              "cat|dog",
+              "Good choice!"
+            ]
+          ]
+        ],
+        [
+          "What color do you want?",
+          "ما اللون الذي تريده؟",
+          [
+            [
+              "I want a white one.",
+              "أريد أبيض."
+            ],
+            [
+              "Brown, please.",
+              "بني من فضلك."
+            ]
+          ],
+          [
+            [
+              "white|brown|black",
+              "Look at this one!"
+            ]
+          ]
+        ],
+        [
+          "What will you call it?",
+          "ماذا ستسميه؟",
+          [
+            [
+              "I will call it Max.",
+              "سأسميه ماكس."
+            ],
+            [
+              "Its name is Luna.",
+              "اسمه لونا."
+            ]
+          ],
+          [
+            [
+              "max|luna|name",
+              "Cute name!"
+            ]
+          ]
+        ],
+        [
+          "Where will it sleep?",
+          "أين سينام؟",
+          [
+            [
+              "In my room.",
+              "في غرفتي."
+            ],
+            [
+              "In a small bed.",
+              "في سرير صغير."
+            ]
+          ],
+          [
+            [
+              "room|bed",
+              "Perfect!"
+            ]
+          ]
+        ]
+      ]
+    },
+    "bank": {
+      "n": "Clerk Paul",
+      "e": "🏦",
+      "p": 1,
+      "t": "🏦 فتح حساب في البنك مع بول",
+      "d": "A2 · معاملات · 5 أسئلة",
+      "c": "#d6e4ff",
+      "ms": "افتح حسابك الأول",
+      "g": "linear-gradient(#d6e4ff,#fff)",
+      "sc": [
+        "🏦",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Your account is ready!",
+        "حسابك جاهز!"
+      ],
+      "T": [
+        [
+          "How can I help you today?",
+          "كيف أساعدك اليوم؟",
+          [
+            [
+              "I want to open an account.",
+              "أريد فتح حساب."
+            ],
+            [
+              "I need a bank card.",
+              "أحتاج بطاقة بنكية."
+            ]
+          ],
+          [
+            [
+              "account|card",
+              "Of course."
+            ]
+          ]
+        ],
+        [
+          "Do you have your passport with you?",
+          "هل معك جواز سفرك؟",
+          [
+            [
+              "Yes, here it is.",
+              "نعم، تفضل."
+            ],
+            [
+              "I only have my ID card.",
+              "معي بطاقة الهوية فقط."
+            ]
+          ],
+          [
+            [
+              "yes|here|id",
+              "That is fine."
+            ]
+          ]
+        ],
+        [
+          "What is your address?",
+          "ما عنوانك؟",
+          [
+            [
+              "I live on Green Street.",
+              "أسكن في شارع جرين."
+            ],
+            [
+              "My address is in the city center.",
+              "عنواني في وسط المدينة."
+            ]
+          ],
+          [
+            [
+              "live|address|street",
+              "Thank you."
+            ]
+          ]
+        ],
+        [
+          "How much money will you put in?",
+          "كم ستودع؟",
+          [
+            [
+              "I will deposit fifty dollars.",
+              "سأودع خمسين دولارًا."
+            ],
+            [
+              "About one hundred.",
+              "حوالي مئة."
+            ]
+          ],
+          [
+            [
+              "fifty|hundred|dollar",
+              "Great."
+            ]
+          ]
+        ],
+        [
+          "Do you want to use our phone app?",
+          "تريد استخدام تطبيقنا؟",
+          [
+            [
+              "Yes, how does it work?",
+              "نعم، كيف يعمل؟"
+            ],
+            [
+              "Maybe later.",
+              "ربما لاحقًا."
+            ]
+          ],
+          [
+            [
+              "yes|later|how",
+              "It is very easy."
+            ]
+          ]
+        ]
+      ]
+    },
+    "post": {
+      "n": "Clara",
+      "e": "📮",
+      "p": 1,
+      "t": "📮 إرسال طرد من البريد مع كلارا",
+      "d": "A2 · خدمات · 5 أسئلة",
+      "c": "#ffe7c9",
+      "ms": "أرسل هدية لصديق بعيد",
+      "g": "linear-gradient(#ffe7c9,#fff)",
+      "sc": [
+        "📮",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Your parcel is on its way!",
+        "طردك في الطريق!"
+      ],
+      "T": [
+        [
+          "What would you like to send?",
+          "ماذا تريد أن ترسل؟",
+          [
+            [
+              "I want to send a parcel.",
+              "أريد إرسال طرد."
+            ],
+            [
+              "I have a letter to send.",
+              "لدي رسالة."
+            ]
+          ],
+          [
+            [
+              "parcel|letter",
+              "Sure."
+            ]
+          ]
+        ],
+        [
+          "Where is it going?",
+          "إلى أين؟",
+          [
+            [
+              "It is going to Canada.",
+              "إلى كندا."
+            ],
+            [
+              "I am sending it to Dubai.",
+              "أرسله إلى دبي."
+            ]
+          ],
+          [
+            [
+              "canada|dubai|to",
+              "All right."
+            ]
+          ]
+        ],
+        [
+          "What is inside?",
+          "ماذا بداخله؟",
+          [
+            [
+              "There is a book inside.",
+              "بداخله كتاب."
+            ],
+            [
+              "It is a birthday present.",
+              "هدية عيد ميلاد."
+            ]
+          ],
+          [
+            [
+              "book|present|gift",
+              "Lovely."
+            ]
+          ]
+        ],
+        [
+          "Do you want fast or normal delivery?",
+          "توصيل سريع أم عادي؟",
+          [
+            [
+              "Fast delivery, please.",
+              "سريع من فضلك."
+            ],
+            [
+              "Normal is cheaper.",
+              "العادي أرخص."
+            ]
+          ],
+          [
+            [
+              "fast|normal|cheap",
+              "Good choice."
+            ]
+          ]
+        ],
+        [
+          "Can you write the phone number here?",
+          "تكتب رقم الهاتف هنا؟",
+          [
+            [
+              "Yes, no problem.",
+              "نعم، لا مشكلة."
+            ],
+            [
+              "Can I borrow your pen?",
+              "هل أستعير قلمك؟"
+            ]
+          ],
+          [
+            [
+              "yes|pen",
+              "Thank you."
+            ]
+          ]
+        ]
+      ]
+    },
+    "gym": {
+      "n": "Coach Max",
+      "e": "🏋️",
+      "p": 1,
+      "t": "🏋️ أول حصة رياضة مع المدرب ماكس",
+      "d": "A2 · رياضة · 5 أسئلة",
+      "c": "#d7f3e6",
+      "ms": "ضع خطة تمرينك",
+      "g": "linear-gradient(#d7f3e6,#fff)",
+      "sc": [
+        "🏋️",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Great work. See you next week!",
+        "عمل رائع. أراك الأسبوع القادم!"
+      ],
+      "T": [
+        [
+          "Why do you want to join the gym?",
+          "لماذا تريد الانضمام للنادي؟",
+          [
+            [
+              "I want to get stronger.",
+              "أريد أن أصبح أقوى."
+            ],
+            [
+              "I want to feel healthy.",
+              "أريد الشعور بالصحة."
+            ]
+          ],
+          [
+            [
+              "strong|health",
+              "Good goal!"
+            ]
+          ]
+        ],
+        [
+          "Did you do any sport before?",
+          "مارست رياضة من قبل؟",
+          [
+            [
+              "I played football at school.",
+              "لعبت الكرة في المدرسة."
+            ],
+            [
+              "No, I did not.",
+              "لا."
+            ]
+          ],
+          [
+            [
+              "played|no|yes",
+              "No worries."
+            ]
+          ]
+        ],
+        [
+          "How often can you come?",
+          "كم مرة تستطيع الحضور؟",
+          [
+            [
+              "Twice a week.",
+              "مرتين أسبوعيًا."
+            ],
+            [
+              "Every Monday.",
+              "كل اثنين."
+            ]
+          ],
+          [
+            [
+              "week|every|twice",
+              "That works."
+            ]
+          ]
+        ],
+        [
+          "How do you feel after warming up?",
+          "كيف تشعر بعد الإحماء؟",
+          [
+            [
+              "I feel great.",
+              "أشعر بشعور رائع."
+            ],
+            [
+              "I am a bit tired.",
+              "متعب قليلًا."
+            ]
+          ],
+          [
+            [
+              "great|tired|good",
+              "Go at your pace."
+            ]
+          ]
+        ],
+        [
+          "What will you drink after training?",
+          "ماذا ستشرب بعد التمرين؟",
+          [
+            [
+              "I will drink water.",
+              "سأشرب الماء."
+            ],
+            [
+              "Maybe some juice.",
+              "ربما عصيرًا."
+            ]
+          ],
+          [
+            [
+              "water|juice",
+              "Smart."
+            ]
+          ]
+        ]
+      ]
+    },
+    "lib": {
+      "n": "Librarian Eve",
+      "e": "📚",
+      "p": 1,
+      "t": "📚 استعارة كتاب من المكتبة",
+      "d": "A2 · ثقافة · 5 أسئلة",
+      "c": "#e8dcc8",
+      "ms": "استعر كتابًا يناسبك",
+      "g": "linear-gradient(#e8dcc8,#fff)",
+      "sc": [
+        "📚",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Enjoy your reading!",
+        "قراءة ممتعة!"
+      ],
+      "T": [
+        [
+          "Are you looking for something special?",
+          "هل تبحث عن شيء معين؟",
+          [
+            [
+              "I am looking for a story book.",
+              "أبحث عن كتاب قصص."
+            ],
+            [
+              "I need a book about history.",
+              "أحتاج كتاب تاريخ."
+            ]
+          ],
+          [
+            [
+              "story|history|book",
+              "Follow me."
+            ]
+          ]
+        ],
+        [
+          "Do you prefer short or long books?",
+          "تفضل الكتب القصيرة أم الطويلة؟",
+          [
+            [
+              "Short books are better for me.",
+              "القصيرة أنسب لي."
+            ],
+            [
+              "I like long ones.",
+              "أحب الطويلة."
+            ]
+          ],
+          [
+            [
+              "short|long",
+              "I see."
+            ]
+          ]
+        ],
+        [
+          "Do you have a library card?",
+          "هل لديك بطاقة مكتبة؟",
+          [
+            [
+              "No, can I get one?",
+              "لا، هل أحصل عليها؟"
+            ],
+            [
+              "Yes, here it is.",
+              "نعم، تفضل."
+            ]
+          ],
+          [
+            [
+              "card|yes|no|here",
+              "Certainly."
+            ]
+          ]
+        ],
+        [
+          "You can keep it for two weeks. Is that enough?",
+          "تحتفظ به أسبوعين. هل يكفي؟",
+          [
+            [
+              "Yes, that is enough.",
+              "نعم، يكفي."
+            ],
+            [
+              "Can I keep it longer?",
+              "هل أحتفظ به مدة أطول؟"
+            ]
+          ],
+          [
+            [
+              "enough|longer|yes",
+              "You can renew it."
+            ]
+          ]
+        ],
+        [
+          "What did you read last month?",
+          "ماذا قرأت الشهر الماضي؟",
+          [
+            [
+              "I read a funny story.",
+              "قرأت قصة مضحكة."
+            ],
+            [
+              "I did not read anything.",
+              "لم أقرأ شيئًا."
+            ]
+          ],
+          [
+            [
+              "read",
+              "Time to enjoy this one!"
+            ]
+          ]
+        ]
+      ]
+    },
+    "taxi": {
+      "n": "Driver Hana",
+      "e": "🚕",
+      "p": 1,
+      "t": "🚕 ركوب التاكسي مع هناء",
+      "d": "A2 · مواصلات · 5 أسئلة",
+      "c": "#fff3c4",
+      "ms": "اوصل إلى المطار في موعدك",
+      "g": "linear-gradient(#fff3c4,#fff)",
+      "sc": [
+        "🚕",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "We are here. Have a safe flight!",
+        "وصلنا. رحلة آمنة!"
+      ],
+      "T": [
+        [
+          "Good morning! Where to?",
+          "صباح الخير! إلى أين؟",
+          [
+            [
+              "To the airport, please.",
+              "إلى المطار من فضلك."
+            ],
+            [
+              "Take me to the airport.",
+              "خذني إلى المطار."
+            ]
+          ],
+          [
+            [
+              "airport",
+              "Right away."
+            ]
+          ]
+        ],
+        [
+          "What time is your flight?",
+          "متى رحلتك؟",
+          [
+            [
+              "It leaves at nine.",
+              "تغادر في التاسعة."
+            ],
+            [
+              "I have two hours.",
+              "أمامي ساعتان."
+            ]
+          ],
+          [
+            [
+              "nine|hour|leave",
+              "We have time."
+            ]
+          ]
+        ],
+        [
+          "There is heavy traffic. Should I take another road?",
+          "الزحام شديد. أسلك طريقًا آخر؟",
+          [
+            [
+              "Yes, please do.",
+              "نعم من فضلك."
+            ],
+            [
+              "Which way is faster?",
+              "أي طريق أسرع؟"
+            ]
+          ],
+          [
+            [
+              "yes|faster|which",
+              "The bridge is quicker."
+            ]
+          ]
+        ],
+        [
+          "Are you travelling for work or holiday?",
+          "للعمل أم للإجازة؟",
+          [
+            [
+              "I am going on holiday.",
+              "ذاهب في إجازة."
+            ],
+            [
+              "It is a work trip.",
+              "رحلة عمل."
+            ]
+          ],
+          [
+            [
+              "holiday|work",
+              "Sounds good."
+            ]
+          ]
+        ],
+        [
+          "Would you like the window open?",
+          "أفتح النافذة؟",
+          [
+            [
+              "Yes, it is warm.",
+              "نعم، الجو دافئ."
+            ],
+            [
+              "No, thank you.",
+              "لا، شكرًا."
+            ]
+          ],
+          [
+            [
+              "yes|no|warm",
+              "Sure."
+            ]
+          ]
+        ]
+      ]
+    },
+    "cook": {
+      "n": "Chef Rita",
+      "e": "🍳",
+      "p": 1,
+      "t": "🍳 درس طبخ مع الشيف ريتا",
+      "d": "A2 · طبخ · 5 أسئلة",
+      "c": "#ffe3f1",
+      "ms": "حضّر وجبة بسيطة",
+      "g": "linear-gradient(#ffe3f1,#fff)",
+      "sc": [
+        "🍳",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Delicious! You are a real cook.",
+        "لذيذ! أنت طباخ حقيقي."
+      ],
+      "T": [
+        [
+          "Can you cook anything?",
+          "هل تجيد طبخ شيء؟",
+          [
+            [
+              "I can make eggs.",
+              "أستطيع طهي البيض."
+            ],
+            [
+              "Not really, but I want to learn.",
+              "ليس حقًا، لكني أريد التعلم."
+            ]
+          ],
+          [
+            [
+              "egg|learn|can",
+              "Let us begin."
+            ]
+          ]
+        ],
+        [
+          "We need vegetables. Which ones do you like?",
+          "نحتاج خضارًا. أيها تحب؟",
+          [
+            [
+              "I like tomatoes.",
+              "أحب الطماطم."
+            ],
+            [
+              "Onions and carrots.",
+              "البصل والجزر."
+            ]
+          ],
+          [
+            [
+              "tomato|onion|carrot",
+              "Great."
+            ]
+          ]
+        ],
+        [
+          "What should we do first?",
+          "ماذا نفعل أولًا؟",
+          [
+            [
+              "We should wash them.",
+              "نغسلها."
+            ],
+            [
+              "Let us cut the vegetables.",
+              "لنقطع الخضار."
+            ]
+          ],
+          [
+            [
+              "wash|cut",
+              "Exactly."
+            ]
+          ]
+        ],
+        [
+          "Taste the soup. What does it need?",
+          "تذوق الشوربة. ماذا ينقصها؟",
+          [
+            [
+              "It needs more salt.",
+              "تحتاج ملحًا أكثر."
+            ],
+            [
+              "It is perfect.",
+              "إنها مثالية."
+            ]
+          ],
+          [
+            [
+              "salt|perfect|pepper",
+              "Good taste!"
+            ]
+          ]
+        ],
+        [
+          "Who will you cook this for?",
+          "لمن ستطبخها؟",
+          [
+            [
+              "I will cook it for my family.",
+              "لعائلتي."
+            ],
+            [
+              "For my friends.",
+              "لأصدقائي."
+            ]
+          ],
+          [
+            [
+              "family|friend",
+              "How nice."
+            ]
+          ]
+        ]
+      ]
+    },
+    "phone": {
+      "n": "Agent Tim",
+      "e": "📱",
+      "p": 1,
+      "t": "📱 إصلاح الهاتف مع تيم",
+      "d": "A2 · تقنية · 5 أسئلة",
+      "c": "#e3d6ff",
+      "ms": "أصلح هاتفك المعطل",
+      "g": "linear-gradient(#e3d6ff,#fff)",
+      "sc": [
+        "📱",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Your phone works again!",
+        "هاتفك يعمل من جديد!"
+      ],
+      "T": [
+        [
+          "What is wrong with your phone?",
+          "ما مشكلة هاتفك؟",
+          [
+            [
+              "The screen is broken.",
+              "الشاشة مكسورة."
+            ],
+            [
+              "The battery dies quickly.",
+              "البطارية تنفد بسرعة."
+            ]
+          ],
+          [
+            [
+              "screen|battery",
+              "Let me see."
+            ]
+          ]
+        ],
+        [
+          "When did this happen?",
+          "متى حدث ذلك؟",
+          [
+            [
+              "I dropped it yesterday.",
+              "أسقطته أمس."
+            ],
+            [
+              "It started last week.",
+              "بدأ الأسبوع الماضي."
+            ]
+          ],
+          [
+            [
+              "yesterday|week|drop",
+              "I understand."
+            ]
+          ]
+        ],
+        [
+          "How old is the phone?",
+          "كم عمر الهاتف؟",
+          [
+            [
+              "It is two years old.",
+              "عمره سنتان."
+            ],
+            [
+              "I bought it last month.",
+              "اشتريته الشهر الماضي."
+            ]
+          ],
+          [
+            [
+              "year|month",
+              "Okay."
+            ]
+          ]
+        ],
+        [
+          "The repair costs forty dollars. Is that all right?",
+          "الإصلاح بأربعين دولارًا. موافق؟",
+          [
+            [
+              "Yes, please fix it.",
+              "نعم، أصلحه."
+            ],
+            [
+              "That is a bit expensive.",
+              "هذا غالٍ قليلًا."
+            ]
+          ],
+          [
+            [
+              "yes|fix|expensive",
+              "It includes a warranty."
+            ]
+          ]
+        ],
+        [
+          "Can you come back this afternoon?",
+          "تعود بعد الظهر؟",
+          [
+            [
+              "Yes, I will come at four.",
+              "نعم، في الرابعة."
+            ],
+            [
+              "Can you call me instead?",
+              "هل تتصل بي بدلًا من ذلك؟"
+            ]
+          ],
+          [
+            [
+              "come|call|four",
+              "No problem."
+            ]
+          ]
+        ]
+      ]
+    },
+    "team": {
+      "n": "Manager Kate",
+      "e": "👩‍💼",
+      "p": 1,
+      "t": "👩‍💼 أول يوم في العمل مع كيت",
+      "d": "B1 · عمل · 5 أسئلة",
+      "c": "#d6e4ff",
+      "ms": "اندمج مع فريقك الجديد",
+      "g": "linear-gradient(#d6e4ff,#fff)",
+      "sc": [
+        "👩‍💼",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Welcome to the team!",
+        "أهلًا بك في الفريق!"
+      ],
+      "T": [
+        [
+          "How are you finding your first day?",
+          "كيف تجد يومك الأول؟",
+          [
+            [
+              "So far, everything has been great.",
+              "كل شيء رائع حتى الآن."
+            ],
+            [
+              "I feel a little nervous.",
+              "أشعر بقليل من التوتر."
+            ]
+          ],
+          [
+            [
+              "great|nervous",
+              "That is completely normal."
+            ]
+          ]
+        ],
+        [
+          "What did you do in your last job?",
+          "ماذا كنت تعمل سابقًا؟",
+          [
+            [
+              "I worked in customer service.",
+              "عملت في خدمة العملاء."
+            ],
+            [
+              "I managed a small project.",
+              "أدرت مشروعًا صغيرًا."
+            ]
+          ],
+          [
+            [
+              "customer|project|work",
+              "Useful experience."
+            ]
+          ]
+        ],
+        [
+          "How do you prefer to work?",
+          "كيف تفضل العمل؟",
+          [
+            [
+              "I enjoy working in a team.",
+              "أستمتع بالعمل الجماعي."
+            ],
+            [
+              "I focus better on my own.",
+              "أركز أفضل وحدي."
+            ]
+          ],
+          [
+            [
+              "team|own",
+              "Good to know."
+            ]
+          ]
+        ],
+        [
+          "Could you finish this report by Thursday?",
+          "هل تنهي التقرير قبل الخميس؟",
+          [
+            [
+              "Yes, I will have it ready.",
+              "نعم، سيكون جاهزًا."
+            ],
+            [
+              "Could I have one more day?",
+              "هل أحصل على يوم إضافي؟"
+            ]
+          ],
+          [
+            [
+              "ready|yes|day",
+              "Thanks for being clear."
+            ]
+          ]
+        ],
+        [
+          "Is there anything you would like to ask?",
+          "هل تود أن تسأل عن شيء؟",
+          [
+            [
+              "Who should I ask for help?",
+              "من أسأل عند الحاجة للمساعدة؟"
+            ],
+            [
+              "When is the team meeting?",
+              "متى اجتماع الفريق؟"
+            ]
+          ],
+          [
+            [
+              "help|meeting|who",
+              "I will show you."
+            ]
+          ]
+        ]
+      ]
+    },
+    "shop": {
+      "n": "Agent Ryan",
+      "e": "🛍️",
+      "p": 1,
+      "t": "🛍️ إرجاع منتج معيب مع رايان",
+      "d": "B1 · شكاوى · 5 أسئلة",
+      "c": "#ffe3f1",
+      "ms": "استرد حقك بأدب",
+      "g": "linear-gradient(#ffe3f1,#fff)",
+      "sc": [
+        "🛍️",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Your refund is on the way.",
+        "المبلغ في طريقه إليك."
+      ],
+      "T": [
+        [
+          "What seems to be the problem?",
+          "ما المشكلة؟",
+          [
+            [
+              "The headphones stopped working.",
+              "توقفت السماعات عن العمل."
+            ],
+            [
+              "I received the wrong item.",
+              "استلمت منتجًا خاطئًا."
+            ]
+          ],
+          [
+            [
+              "headphone|wrong|work",
+              "I am sorry about that."
+            ]
+          ]
+        ],
+        [
+          "When did you buy it?",
+          "متى اشتريته؟",
+          [
+            [
+              "I bought it ten days ago.",
+              "قبل عشرة أيام."
+            ],
+            [
+              "It arrived last Monday.",
+              "وصل الاثنين الماضي."
+            ]
+          ],
+          [
+            [
+              "ago|last",
+              "Thank you."
+            ]
+          ]
+        ],
+        [
+          "Do you still have the receipt?",
+          "هل ما زال الإيصال معك؟",
+          [
+            [
+              "Yes, I have it right here.",
+              "نعم، ها هو."
+            ],
+            [
+              "I only have the email confirmation.",
+              "لدي رسالة التأكيد فقط."
+            ]
+          ],
+          [
+            [
+              "yes|email|here",
+              "That will do."
+            ]
+          ]
+        ],
+        [
+          "Would you like a replacement or a refund?",
+          "استبدال أم استرداد؟",
+          [
+            [
+              "I would prefer a refund.",
+              "أفضل الاسترداد."
+            ],
+            [
+              "A replacement would be fine.",
+              "الاستبدال مناسب."
+            ]
+          ],
+          [
+            [
+              "refund|replacement",
+              "Understood."
+            ]
+          ]
+        ],
+        [
+          "How was our service today?",
+          "كيف كانت خدمتنا؟",
+          [
+            [
+              "You have been very helpful.",
+              "كنتم متعاونين جدًا."
+            ],
+            [
+              "It took longer than expected.",
+              "استغرقت أطول من المتوقع."
+            ]
+          ],
+          [
+            [
+              "helpful|longer",
+              "Thank you for the feedback."
+            ]
+          ]
+        ]
+      ]
+    },
+    "trip": {
+      "n": "Guide Marco",
+      "e": "🗺️",
+      "p": 1,
+      "t": "🗺️ تخطيط رحلة مع ماركو",
+      "d": "B1 · سياحة · 5 أسئلة",
+      "c": "#d6f3ff",
+      "ms": "صمّم رحلة أحلامك",
+      "g": "linear-gradient(#d6f3ff,#fff)",
+      "sc": [
+        "🗺️",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Your trip is planned. Bon voyage!",
+        "رحلتك جاهزة. رحلة سعيدة!"
+      ],
+      "T": [
+        [
+          "What kind of holiday are you dreaming of?",
+          "أي إجازة تحلم بها؟",
+          [
+            [
+              "I would love a relaxing beach holiday.",
+              "إجازة هادئة على الشاطئ."
+            ],
+            [
+              "I prefer exploring old cities.",
+              "أفضل استكشاف المدن القديمة."
+            ]
+          ],
+          [
+            [
+              "beach|cit",
+              "Excellent taste."
+            ]
+          ]
+        ],
+        [
+          "What is your budget?",
+          "ما ميزانيتك؟",
+          [
+            [
+              "Around one thousand dollars.",
+              "حوالي ألف دولار."
+            ],
+            [
+              "I would like to keep it cheap.",
+              "أريدها اقتصادية."
+            ]
+          ],
+          [
+            [
+              "thousand|cheap|dollar",
+              "We can manage that."
+            ]
+          ]
+        ],
+        [
+          "Where would you like to stay?",
+          "أين تود الإقامة؟",
+          [
+            [
+              "A small hotel would be perfect.",
+              "فندق صغير يناسبني."
+            ],
+            [
+              "I am happy to stay in a hostel.",
+              "لا مانع من بيت شباب."
+            ]
+          ],
+          [
+            [
+              "hotel|hostel",
+              "Noted."
+            ]
+          ]
+        ],
+        [
+          "Which activity interests you most?",
+          "أي نشاط يهمك أكثر؟",
+          [
+            [
+              "I want to try the local food.",
+              "تجربة الطعام المحلي."
+            ],
+            [
+              "I am interested in museums.",
+              "تهمني المتاحف."
+            ]
+          ],
+          [
+            [
+              "food|museum",
+              "You will love it."
+            ]
+          ]
+        ],
+        [
+          "What would you do if your flight were cancelled?",
+          "ماذا تفعل لو ألغيت رحلتك؟",
+          [
+            [
+              "I would ask for another flight.",
+              "سأطلب رحلة أخرى."
+            ],
+            [
+              "I would stay calm and wait.",
+              "سأهدأ وأنتظر."
+            ]
+          ],
+          [
+            [
+              "flight|wait|calm",
+              "Sensible."
+            ]
+          ]
+        ]
+      ]
+    },
+    "radio": {
+      "n": "Host Zoe",
+      "e": "🎙️",
+      "p": 1,
+      "t": "🎙️ ضيف في برنامج إذاعي مع زوي",
+      "d": "B1 · إعلام · 5 أسئلة",
+      "c": "#e3d6ff",
+      "ms": "احكِ قصتك للمستمعين",
+      "g": "linear-gradient(#e3d6ff,#fff)",
+      "sc": [
+        "🎙️",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "What a great interview. Thank you!",
+        "مقابلة رائعة. شكرًا!"
+      ],
+      "T": [
+        [
+          "Tell our listeners a bit about yourself.",
+          "حدّث المستمعين عن نفسك.",
+          [
+            [
+              "I am a student who loves technology.",
+              "طالب يحب التقنية."
+            ],
+            [
+              "I work as a nurse in my city.",
+              "أعمل في التمريض بمدينتي."
+            ]
+          ],
+          [
+            [
+              "student|work",
+              "Wonderful."
+            ]
+          ]
+        ],
+        [
+          "What hobby are you passionate about?",
+          "ما هوايتك المفضلة؟",
+          [
+            [
+              "I have been painting for years.",
+              "أرسم منذ سنوات."
+            ],
+            [
+              "I recently started photography.",
+              "بدأت التصوير مؤخرًا."
+            ]
+          ],
+          [
+            [
+              "paint|photo",
+              "Fascinating."
+            ]
+          ]
+        ],
+        [
+          "What was your proudest moment?",
+          "ما أكثر لحظة تفخر بها؟",
+          [
+            [
+              "Graduating was a special moment.",
+              "التخرج كان لحظة مميزة."
+            ],
+            [
+              "I was proud when I helped a stranger.",
+              "فخرت حين ساعدت غريبًا."
+            ]
+          ],
+          [
+            [
+              "graduat|help|proud",
+              "How inspiring."
+            ]
+          ]
+        ],
+        [
+          "What advice would you give to young people?",
+          "ما نصيحتك للشباب؟",
+          [
+            [
+              "Never be afraid of making mistakes.",
+              "لا تخافوا من الأخطاء."
+            ],
+            [
+              "You should practise every day.",
+              "تدربوا كل يوم."
+            ]
+          ],
+          [
+            [
+              "mistake|practi",
+              "Wise words."
+            ]
+          ]
+        ],
+        [
+          "What are your plans for next year?",
+          "ما خططك للعام القادم؟",
+          [
+            [
+              "I am going to learn a new skill.",
+              "سأتعلم مهارة جديدة."
+            ],
+            [
+              "I hope to travel abroad.",
+              "آمل السفر للخارج."
+            ]
+          ],
+          [
+            [
+              "learn|travel",
+              "Good luck!"
+            ]
+          ]
+        ]
+      ]
+    },
+    "vet": {
+      "n": "Dr. Lily",
+      "e": "🐱",
+      "p": 1,
+      "t": "🐱 قطة مريضة عند الدكتورة ليلي",
+      "d": "B1 · رعاية · 5 أسئلة",
+      "c": "#d7f3e6",
+      "ms": "أنقذ قطتك",
+      "g": "linear-gradient(#d7f3e6,#fff)",
+      "sc": [
+        "🐱",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Your cat will be fine.",
+        "ستكون قطتك بخير."
+      ],
+      "T": [
+        [
+          "What happened to your cat?",
+          "ماذا أصاب قطتك؟",
+          [
+            [
+              "She has not eaten since yesterday.",
+              "لم تأكل منذ أمس."
+            ],
+            [
+              "He seems to have hurt his leg.",
+              "يبدو أنه أصاب ساقه."
+            ]
+          ],
+          [
+            [
+              "eat|leg|hurt",
+              "Let us examine."
+            ]
+          ]
+        ],
+        [
+          "Has anything changed at home?",
+          "هل تغير شيء في المنزل؟",
+          [
+            [
+              "We moved to a new house.",
+              "انتقلنا لمنزل جديد."
+            ],
+            [
+              "I changed her food.",
+              "غيرت طعامها."
+            ]
+          ],
+          [
+            [
+              "move|food|chang",
+              "That may explain it."
+            ]
+          ]
+        ],
+        [
+          "Is the cat drinking water?",
+          "هل تشرب الماء؟",
+          [
+            [
+              "Yes, but less than usual.",
+              "نعم، أقل من المعتاد."
+            ],
+            [
+              "No, she has not had any.",
+              "لا، لم تشرب."
+            ]
+          ],
+          [
+            [
+              "yes|no|less",
+              "Important detail."
+            ]
+          ]
+        ],
+        [
+          "Can you give this medicine twice a day?",
+          "تعطيها الدواء مرتين يوميًا؟",
+          [
+            [
+              "Yes, I will not forget.",
+              "نعم، لن أنسى."
+            ],
+            [
+              "Should I mix it with food?",
+              "هل أخلطه بالطعام؟"
+            ]
+          ],
+          [
+            [
+              "yes|mix|food",
+              "That works well."
+            ]
+          ]
+        ],
+        [
+          "When can you come for a check?",
+          "متى تعود للمتابعة؟",
+          [
+            [
+              "I could come on Friday.",
+              "يمكنني الجمعة."
+            ],
+            [
+              "Is next week all right?",
+              "هل الأسبوع القادم مناسب؟"
+            ]
+          ],
+          [
+            [
+              "friday|week",
+              "Perfect."
+            ]
+          ]
+        ]
+      ]
+    },
+    "event": {
+      "n": "Planner Omar",
+      "e": "🎉",
+      "p": 1,
+      "t": "🎉 تنظيم حفل تخرج مع عمر",
+      "d": "B1 · تخطيط · 5 أسئلة",
+      "c": "#fff3c4",
+      "ms": "نظّم حفلًا ناجحًا",
+      "g": "linear-gradient(#fff3c4,#fff)",
+      "sc": [
+        "🎉",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "The party will be amazing!",
+        "سيكون الحفل رائعًا!"
+      ],
+      "T": [
+        [
+          "How many guests are you expecting?",
+          "كم ضيفًا تتوقع؟",
+          [
+            [
+              "There will be about thirty people.",
+              "حوالي ثلاثين."
+            ],
+            [
+              "I am inviting only close friends.",
+              "المقربون فقط."
+            ]
+          ],
+          [
+            [
+              "thirty|friend|people",
+              "Good size."
+            ]
+          ]
+        ],
+        [
+          "Where should we hold it?",
+          "أين نقيمه؟",
+          [
+            [
+              "A garden would be lovely.",
+              "حديقة ستكون جميلة."
+            ],
+            [
+              "Let us book a small hall.",
+              "لنحجز قاعة صغيرة."
+            ]
+          ],
+          [
+            [
+              "garden|hall",
+              "Nice choice."
+            ]
+          ]
+        ],
+        [
+          "What if it rains?",
+          "ماذا لو أمطرت؟",
+          [
+            [
+              "We could move indoors.",
+              "ننتقل للداخل."
+            ],
+            [
+              "We should rent a large tent.",
+              "نستأجر خيمة كبيرة."
+            ]
+          ],
+          [
+            [
+              "indoor|tent",
+              "Good backup."
+            ]
+          ]
+        ],
+        [
+          "What food shall we serve?",
+          "ماذا نقدم من طعام؟",
+          [
+            [
+              "A buffet would be easier.",
+              "البوفيه أسهل."
+            ],
+            [
+              "Let us order some pizza.",
+              "لنطلب بيتزا."
+            ]
+          ],
+          [
+            [
+              "buffet|pizza",
+              "Everyone will enjoy it."
+            ]
+          ]
+        ],
+        [
+          "Who is going to help you?",
+          "من سيساعدك؟",
+          [
+            [
+              "My family has offered to help.",
+              "عرضت عائلتي المساعدة."
+            ],
+            [
+              "I will ask two friends.",
+              "سأطلب من صديقين."
+            ]
+          ],
+          [
+            [
+              "family|friend",
+              "Teamwork!"
+            ]
+          ]
+        ]
+      ]
+    },
+    "police": {
+      "n": "Officer Dan",
+      "e": "👮",
+      "p": 1,
+      "t": "👮 الإبلاغ عن محفظة مفقودة",
+      "d": "B1 · طوارئ · 5 أسئلة",
+      "c": "#d6e4ff",
+      "ms": "قدّم بلاغًا دقيقًا",
+      "g": "linear-gradient(#d6e4ff,#fff)",
+      "sc": [
+        "👮",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "We will contact you if we find it.",
+        "سنتصل بك إن وجدناها."
+      ],
+      "T": [
+        [
+          "What would you like to report?",
+          "عمّ تريد الإبلاغ؟",
+          [
+            [
+              "I have lost my wallet.",
+              "فقدت محفظتي."
+            ],
+            [
+              "Someone took my backpack.",
+              "أحدهم أخذ حقيبتي."
+            ]
+          ],
+          [
+            [
+              "wallet|backpack|lost",
+              "I will take notes."
+            ]
+          ]
+        ],
+        [
+          "Where were you when it happened?",
+          "أين كنت حينها؟",
+          [
+            [
+              "I was on the bus.",
+              "كنت في الحافلة."
+            ],
+            [
+              "I was sitting in a café.",
+              "كنت في مقهى."
+            ]
+          ],
+          [
+            [
+              "bus|caf",
+              "Right."
+            ]
+          ]
+        ],
+        [
+          "What were you doing at the time?",
+          "ماذا كنت تفعل وقتها؟",
+          [
+            [
+              "I was talking on the phone.",
+              "كنت أتحدث بالهاتف."
+            ],
+            [
+              "I was reading a magazine.",
+              "كنت أقرأ مجلة."
+            ]
+          ],
+          [
+            [
+              "talk|read",
+              "I see."
+            ]
+          ]
+        ],
+        [
+          "What was inside it?",
+          "ماذا كان بداخلها؟",
+          [
+            [
+              "My ID and some cash.",
+              "هويتي وبعض النقود."
+            ],
+            [
+              "There were two bank cards.",
+              "بطاقتان بنكيتان."
+            ]
+          ],
+          [
+            [
+              "id|cash|card",
+              "Cancel your cards soon."
+            ]
+          ]
+        ],
+        [
+          "How can we reach you?",
+          "كيف نتواصل معك؟",
+          [
+            [
+              "You can call my mobile.",
+              "اتصلوا بهاتفي."
+            ],
+            [
+              "Email would be best.",
+              "البريد الإلكتروني أفضل."
+            ]
+          ],
+          [
+            [
+              "call|email|mobile",
+              "Thank you."
+            ]
+          ]
+        ]
+      ]
+    },
+    "island": {
+      "n": "Survivor Jane",
+      "e": "🏝️",
+      "p": 1,
+      "t": "🏝️ النجاة في جزيرة مع جين",
+      "d": "B1 · مغامرة · 5 أسئلة",
+      "c": "#ffe7b0",
+      "ms": "ابقَ حيًا حتى تصل النجدة",
+      "g": "linear-gradient(#ffe7b0,#fff)",
+      "sc": [
+        "🏝️",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "A ship! We are saved!",
+        "سفينة! نجونا!"
+      ],
+      "T": [
+        [
+          "We are stuck here. What should we do first?",
+          "علقنا هنا. ماذا نفعل أولًا؟",
+          [
+            [
+              "We need to find fresh water.",
+              "نبحث عن ماء عذب."
+            ],
+            [
+              "Let us build a shelter.",
+              "لنبنِ مأوى."
+            ]
+          ],
+          [
+            [
+              "water|shelter",
+              "Agreed."
+            ]
+          ]
+        ],
+        [
+          "How can we make a fire?",
+          "كيف نشعل نارًا؟",
+          [
+            [
+              "We could use dry wood.",
+              "نستخدم خشبًا جافًا."
+            ],
+            [
+              "My glasses might help.",
+              "قد تساعد نظارتي."
+            ]
+          ],
+          [
+            [
+              "wood|glass",
+              "Clever!"
+            ]
+          ]
+        ],
+        [
+          "What can we eat?",
+          "ماذا نأكل؟",
+          [
+            [
+              "We can try catching fish.",
+              "نحاول صيد السمك."
+            ],
+            [
+              "There are coconuts over there.",
+              "هناك جوز هند."
+            ]
+          ],
+          [
+            [
+              "fish|coconut",
+              "That will keep us going."
+            ]
+          ]
+        ],
+        [
+          "I am getting worried. What do you say?",
+          "بدأت أقلق. ماذا تقول؟",
+          [
+            [
+              "Do not worry, someone will find us.",
+              "لا تقلقي، سيجدنا أحد."
+            ],
+            [
+              "We have to stay positive.",
+              "علينا أن نتفاءل."
+            ]
+          ],
+          [
+            [
+              "worry|positive|find",
+              "Thank you."
+            ]
+          ]
+        ],
+        [
+          "How can we call for help?",
+          "كيف نطلب النجدة؟",
+          [
+            [
+              "We should write SOS on the sand.",
+              "نكتب SOS على الرمل."
+            ],
+            [
+              "Let us make smoke signals.",
+              "لنرسل إشارات دخان."
+            ]
+          ],
+          [
+            [
+              "sos|smoke",
+              "Brilliant!"
+            ]
+          ]
+        ]
+      ]
+    },
+    "salary": {
+      "n": "Director Helen",
+      "e": "💰",
+      "p": 1,
+      "t": "💰 التفاوض على الراتب مع هيلين",
+      "d": "B2 · تفاوض · 5 أسئلة",
+      "c": "#fff3c4",
+      "ms": "احصل على عرض أفضل",
+      "g": "linear-gradient(#fff3c4,#fff)",
+      "sc": [
+        "💰",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "We have a deal. Congratulations!",
+        "اتفقنا. تهانينا!"
+      ],
+      "T": [
+        [
+          "How do you feel about our offer?",
+          "ما رأيك في عرضنا؟",
+          [
+            [
+              "I appreciate it, but I expected more.",
+              "أقدره، لكني توقعت أكثر."
+            ],
+            [
+              "It is a promising starting point.",
+              "إنه بداية واعدة."
+            ]
+          ],
+          [
+            [
+              "appreciate|expect|promising",
+              "Let us talk about it."
+            ]
+          ]
+        ],
+        [
+          "What justifies a higher salary?",
+          "ما الذي يبرر راتبًا أعلى؟",
+          [
+            [
+              "My experience would save you training costs.",
+              "خبرتي توفر تكاليف التدريب."
+            ],
+            [
+              "I consistently exceeded my targets.",
+              "تجاوزت أهدافي باستمرار."
+            ]
+          ],
+          [
+            [
+              "experience|target",
+              "A strong point."
+            ]
+          ]
+        ],
+        [
+          "Our budget is rather tight. Any alternatives?",
+          "ميزانيتنا محدودة. هل من بدائل؟",
+          [
+            [
+              "Could we agree on remote working days?",
+              "هل نتفق على أيام عمل عن بعد؟"
+            ],
+            [
+              "Additional leave would be worth considering.",
+              "إجازة إضافية خيار جيد."
+            ]
+          ],
+          [
+            [
+              "remote|leave",
+              "That is possible."
+            ]
+          ]
+        ],
+        [
+          "Would you accept a review after six months?",
+          "تقبل مراجعة بعد ستة أشهر؟",
+          [
+            [
+              "Provided that it is put in writing.",
+              "بشرط توثيقها كتابيًا."
+            ],
+            [
+              "Yes, if the goals are clear.",
+              "نعم، إن كانت الأهداف واضحة."
+            ]
+          ],
+          [
+            [
+              "writing|goal|yes",
+              "Perfectly reasonable."
+            ]
+          ]
+        ],
+        [
+          "When would you be able to start?",
+          "متى يمكنك البدء؟",
+          [
+            [
+              "I could start at the beginning of next month.",
+              "أول الشهر القادم."
+            ],
+            [
+              "I need to give two weeks of notice.",
+              "علي الإشعار قبل أسبوعين."
+            ]
+          ],
+          [
+            [
+              "month|notice",
+              "That suits us."
+            ]
+          ]
+        ]
+      ]
+    },
+    "court": {
+      "n": "Lawyer Victor",
+      "e": "⚖️",
+      "p": 1,
+      "t": "⚖️ شاهد في المحكمة مع فيكتور",
+      "d": "B2 · قضاء · 5 أسئلة",
+      "c": "#e8dcc8",
+      "ms": "قدّم شهادة متماسكة",
+      "g": "linear-gradient(#e8dcc8,#fff)",
+      "sc": [
+        "⚖️",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "No further questions. Thank you.",
+        "لا أسئلة أخرى. شكرًا."
+      ],
+      "T": [
+        [
+          "Where were you on the night in question?",
+          "أين كنت تلك الليلة؟",
+          [
+            [
+              "I was walking home from work.",
+              "كنت عائدًا من العمل."
+            ],
+            [
+              "I had been dining nearby.",
+              "كنت أتعشى بالقرب."
+            ]
+          ],
+          [
+            [
+              "walk|din",
+              "Go on."
+            ]
+          ]
+        ],
+        [
+          "What exactly did you witness?",
+          "ماذا شاهدت بالضبط؟",
+          [
+            [
+              "I saw a man leaving in a hurry.",
+              "رأيت رجلًا يغادر مسرعًا."
+            ],
+            [
+              "I heard glass breaking.",
+              "سمعت زجاجًا يتحطم."
+            ]
+          ],
+          [
+            [
+              "man|glass|saw|heard",
+              "Noted."
+            ]
+          ]
+        ],
+        [
+          "How can you be so certain of the time?",
+          "كيف تتأكد من الوقت؟",
+          [
+            [
+              "I had just checked my phone.",
+              "كنت قد تفقدت هاتفي للتو."
+            ],
+            [
+              "The church bell had just rung.",
+              "كان الجرس قد دق للتو."
+            ]
+          ],
+          [
+            [
+              "phone|bell",
+              "I see."
+            ]
+          ]
+        ],
+        [
+          "Is it possible that you were mistaken?",
+          "هل يحتمل أنك أخطأت؟",
+          [
+            [
+              "It is unlikely, as the street was well lit.",
+              "مستبعد، فالشارع مضاء."
+            ],
+            [
+              "I may be unsure of details, but not that.",
+              "قد أشك في التفاصيل لا في هذا."
+            ]
+          ],
+          [
+            [
+              "unlikely|unsure|light",
+              "Very well."
+            ]
+          ]
+        ],
+        [
+          "Why did you not call the police immediately?",
+          "لماذا لم تتصل بالشرطة فورًا؟",
+          [
+            [
+              "I did not realise it was serious.",
+              "لم أدرك خطورة الأمر."
+            ],
+            [
+              "My battery had run out.",
+              "كانت بطاريتي قد نفدت."
+            ]
+          ],
+          [
+            [
+              "realise|battery",
+              "Understandable."
+            ]
+          ]
+        ]
+      ]
+    },
+    "news": {
+      "n": "Reporter Dana",
+      "e": "📰",
+      "p": 1,
+      "t": "📰 مؤتمر صحفي مع دانا",
+      "d": "B2 · إعلام · 5 أسئلة",
+      "c": "#d6e4ff",
+      "ms": "أجب عن الأسئلة الصعبة بثقة",
+      "g": "linear-gradient(#d6e4ff,#fff)",
+      "sc": [
+        "📰",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Thank you for your openness.",
+        "شكرًا على صراحتك."
+      ],
+      "T": [
+        [
+          "Why has the project been delayed?",
+          "لماذا تأخر المشروع؟",
+          [
+            [
+              "We encountered unexpected technical issues.",
+              "واجهنا مشكلات تقنية مفاجئة."
+            ],
+            [
+              "We chose quality over speed.",
+              "فضلنا الجودة على السرعة."
+            ]
+          ],
+          [
+            [
+              "technical|quality",
+              "I see."
+            ]
+          ]
+        ],
+        [
+          "Do you accept responsibility?",
+          "هل تتحمل المسؤولية؟",
+          [
+            [
+              "Yes, the responsibility ultimately lies with me.",
+              "نعم، المسؤولية علي."
+            ],
+            [
+              "We all learned from this experience.",
+              "تعلمنا جميعًا من التجربة."
+            ]
+          ],
+          [
+            [
+              "responsib|learn",
+              "Candid answer."
+            ]
+          ]
+        ],
+        [
+          "Critics say money was wasted. Your response?",
+          "يقول المنتقدون إن المال أهدر. ردك؟",
+          [
+            [
+              "The figures tell a different story.",
+              "الأرقام تقول غير ذلك."
+            ],
+            [
+              "We will publish a full report.",
+              "سننشر تقريرًا كاملًا."
+            ]
+          ],
+          [
+            [
+              "figure|report",
+              "We look forward to it."
+            ]
+          ]
+        ],
+        [
+          "What measures are you taking now?",
+          "ما الإجراءات الآن؟",
+          [
+            [
+              "We have hired independent experts.",
+              "استعنا بخبراء مستقلين."
+            ],
+            [
+              "Progress is being reviewed weekly.",
+              "نراجع التقدم أسبوعيًا."
+            ]
+          ],
+          [
+            [
+              "expert|review",
+              "Good to hear."
+            ]
+          ]
+        ],
+        [
+          "When can the public expect results?",
+          "متى تظهر النتائج؟",
+          [
+            [
+              "By the end of the year, barring surprises.",
+              "بنهاية العام ما لم تحدث مفاجآت."
+            ],
+            [
+              "I would rather not promise a date.",
+              "أفضل ألا أعد بتاريخ."
+            ]
+          ],
+          [
+            [
+              "year|promise|date",
+              "Fair enough."
+            ]
+          ]
+        ]
+      ]
+    },
+    "aitalk": {
+      "n": "Dr. Iris",
+      "e": "🤖",
+      "p": 1,
+      "t": "🤖 حوار حول الذكاء الاصطناعي",
+      "d": "B2 · تقنية · 5 أسئلة",
+      "c": "#e3d6ff",
+      "ms": "ناقش مستقبل التقنية",
+      "g": "linear-gradient(#e3d6ff,#fff)",
+      "sc": [
+        "🤖",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "A thought-provoking discussion!",
+        "نقاش مثير للتفكير!"
+      ],
+      "T": [
+        [
+          "How has AI affected your daily life?",
+          "كيف أثر الذكاء الاصطناعي على يومك؟",
+          [
+            [
+              "It saves me a great deal of time.",
+              "يوفر لي وقتًا كبيرًا."
+            ],
+            [
+              "I have become somewhat dependent on it.",
+              "صرت معتمدًا عليه نوعًا ما."
+            ]
+          ],
+          [
+            [
+              "time|depend",
+              "Many would agree."
+            ]
+          ]
+        ],
+        [
+          "Which jobs might change the most?",
+          "أي الوظائف ستتغير أكثر؟",
+          [
+            [
+              "Repetitive tasks are likely to be automated.",
+              "المهام المتكررة ستؤتمت."
+            ],
+            [
+              "Even creative fields will be affected.",
+              "حتى المجالات الإبداعية."
+            ]
+          ],
+          [
+            [
+              "repetitive|creative",
+              "Quite possibly."
+            ]
+          ]
+        ],
+        [
+          "Should it be strictly regulated?",
+          "هل يجب تقنينه بصرامة؟",
+          [
+            [
+              "Regulation is essential to protect privacy.",
+              "التنظيم ضروري لحماية الخصوصية."
+            ],
+            [
+              "Too many rules could slow innovation.",
+              "كثرة القوانين تبطئ الابتكار."
+            ]
+          ],
+          [
+            [
+              "regulat|rule|innovat",
+              "A key tension."
+            ]
+          ]
+        ],
+        [
+          "Can a machine truly be creative?",
+          "هل تبدع الآلة حقًا؟",
+          [
+            [
+              "It merely recombines existing ideas.",
+              "إنها تعيد تركيب أفكار موجودة."
+            ],
+            [
+              "It depends on how we define creativity.",
+              "يعتمد على تعريف الإبداع."
+            ]
+          ],
+          [
+            [
+              "idea|depend|defin",
+              "Interesting view."
+            ]
+          ]
+        ],
+        [
+          "What skills should students develop?",
+          "ما المهارات التي يحتاجها الطلاب؟",
+          [
+            [
+              "Critical thinking matters more than ever.",
+              "التفكير النقدي أهم من أي وقت."
+            ],
+            [
+              "They should learn to adapt quickly.",
+              "أن يتعلموا التكيف سريعًا."
+            ]
+          ],
+          [
+            [
+              "critical|adapt",
+              "Well said."
+            ]
+          ]
+        ]
+      ]
+    },
+    "crisis": {
+      "n": "Captain Rhodes",
+      "e": "🚢",
+      "p": 1,
+      "t": "🚢 إدارة أزمة على متن سفينة",
+      "d": "B2 · قيادة · 5 أسئلة",
+      "c": "#d6f3ff",
+      "ms": "اتخذ قرارات صائبة تحت الضغط",
+      "g": "linear-gradient(#d6f3ff,#fff)",
+      "sc": [
+        "🚢",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Everyone is safe. Outstanding leadership!",
+        "الجميع بأمان. قيادة متميزة!"
+      ],
+      "T": [
+        [
+          "A storm is approaching. What do you propose?",
+          "عاصفة تقترب. ماذا تقترح؟",
+          [
+            [
+              "We ought to change course immediately.",
+              "علينا تغيير المسار فورًا."
+            ],
+            [
+              "Let us assess the forecast first.",
+              "لنقيم التوقعات أولًا."
+            ]
+          ],
+          [
+            [
+              "course|assess|forecast",
+              "Understood."
+            ]
+          ]
+        ],
+        [
+          "The passengers are panicking. What now?",
+          "الركاب مذعورون. ماذا الآن؟",
+          [
+            [
+              "I will address them calmly and honestly.",
+              "سأخاطبهم بهدوء وصدق."
+            ],
+            [
+              "The crew should guide them inside.",
+              "على الطاقم إرشادهم للداخل."
+            ]
+          ],
+          [
+            [
+              "calm|crew",
+              "Do it."
+            ]
+          ]
+        ],
+        [
+          "One engine has failed. Any ideas?",
+          "تعطل محرك. أفكار؟",
+          [
+            [
+              "We could reduce speed to protect the other.",
+              "نخفض السرعة لحماية الآخر."
+            ],
+            [
+              "We had better request assistance.",
+              "الأفضل طلب المساعدة."
+            ]
+          ],
+          [
+            [
+              "speed|assist",
+              "Sensible."
+            ]
+          ]
+        ],
+        [
+          "Should we have stayed in port?",
+          "أكان علينا البقاء في الميناء؟",
+          [
+            [
+              "In hindsight, we should have waited.",
+              "بأثر رجعي، كان علينا الانتظار."
+            ],
+            [
+              "We could not have predicted this.",
+              "لم يكن بوسعنا توقع ذلك."
+            ]
+          ],
+          [
+            [
+              "should|predict|wait",
+              "Perhaps."
+            ]
+          ]
+        ],
+        [
+          "What will you tell the company?",
+          "ماذا ستقول للشركة؟",
+          [
+            [
+              "I will give a full and accurate account.",
+              "سأقدم سردًا كاملًا دقيقًا."
+            ],
+            [
+              "I would recommend better equipment.",
+              "سأوصي بمعدات أفضل."
+            ]
+          ],
+          [
+            [
+              "account|equipment",
+              "Agreed."
+            ]
+          ]
+        ]
+      ]
+    },
+    "art": {
+      "n": "Curator Elena",
+      "e": "🖼️",
+      "p": 1,
+      "t": "🖼️ جولة فنية مع القيّمة إيلينا",
+      "d": "B2 · فنون · 5 أسئلة",
+      "c": "#ffe3f1",
+      "ms": "عبّر عن رأيك في الفن",
+      "g": "linear-gradient(#ffe3f1,#fff)",
+      "sc": [
+        "🖼️",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "You have a wonderful eye for art.",
+        "لديك ذوق فني رائع."
+      ],
+      "T": [
+        [
+          "What strikes you about this painting?",
+          "ما الذي يلفتك في اللوحة؟",
+          [
+            [
+              "The contrast of light is remarkable.",
+              "تباين الضوء لافت."
+            ],
+            [
+              "It evokes a sense of loneliness.",
+              "تثير شعورًا بالوحدة."
+            ]
+          ],
+          [
+            [
+              "light|lonel|sense",
+              "Beautifully observed."
+            ]
+          ]
+        ],
+        [
+          "What might the artist be trying to say?",
+          "ماذا يحاول الفنان قوله؟",
+          [
+            [
+              "Perhaps it reflects a time of change.",
+              "ربما تعكس زمن تغيير."
+            ],
+            [
+              "It may be criticising city life.",
+              "قد تنتقد حياة المدينة."
+            ]
+          ],
+          [
+            [
+              "change|city",
+              "A compelling reading."
+            ]
+          ]
+        ],
+        [
+          "Some call modern art meaningless. Do you agree?",
+          "يرى البعض الفن الحديث بلا معنى. توافق؟",
+          [
+            [
+              "I disagree, meaning depends on the viewer.",
+              "لا أوافق، المعنى يعتمد على المشاهد."
+            ],
+            [
+              "Some works are admittedly hard to grasp.",
+              "بعض الأعمال صعبة الفهم حقًا."
+            ]
+          ],
+          [
+            [
+              "disagree|hard|viewer",
+              "Balanced."
+            ]
+          ]
+        ],
+        [
+          "Should museums be free?",
+          "هل تكون المتاحف مجانية؟",
+          [
+            [
+              "Culture ought to be accessible to everyone.",
+              "الثقافة يجب أن تتاح للجميع."
+            ],
+            [
+              "A small fee helps preserve the works.",
+              "رسم صغير يساعد في الحفظ."
+            ]
+          ],
+          [
+            [
+              "access|fee",
+              "Good argument."
+            ]
+          ]
+        ],
+        [
+          "Which would you take home, if you could?",
+          "أيها تأخذ لبيتك لو استطعت؟",
+          [
+            [
+              "I would choose the seascape.",
+              "سأختار المنظر البحري."
+            ],
+            [
+              "None, they belong here.",
+              "لا شيء، مكانها هنا."
+            ]
+          ],
+          [
+            [
+              "seascape|belong|none",
+              "Lovely answer."
+            ]
+          ]
+        ]
+      ]
+    },
+    "mars": {
+      "n": "Commander Sol",
+      "e": "🪐",
+      "p": 1,
+      "t": "🪐 مستعمرة المريخ مع القائد سول",
+      "d": "B2 · خيال علمي · 5 أسئلة",
+      "c": "#d6d0ff",
+      "ms": "قرّر مصير المستعمرة",
+      "g": "linear-gradient(#d6d0ff,#fff)",
+      "sc": [
+        "🪐",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "The colony will thrive. Well done!",
+        "ستزدهر المستعمرة. أحسنت!"
+      ],
+      "T": [
+        [
+          "Our water supply is falling. What is your plan?",
+          "مخزون الماء ينخفض. ما خطتك؟",
+          [
+            [
+              "We should ration it fairly.",
+              "نقسمه بعدالة."
+            ],
+            [
+              "I suggest drilling for underground ice.",
+              "أقترح الحفر بحثًا عن الجليد."
+            ]
+          ],
+          [
+            [
+              "ration|ice|drill",
+              "Noted."
+            ]
+          ]
+        ],
+        [
+          "Two crew members are in conflict. How would you handle it?",
+          "خلاف بين فردين. كيف تتصرف؟",
+          [
+            [
+              "I would listen to both sides privately.",
+              "أستمع للطرفين على انفراد."
+            ],
+            [
+              "They need clearly separate duties.",
+              "يحتاجان مهام منفصلة."
+            ]
+          ],
+          [
+            [
+              "listen|dut",
+              "Wise."
+            ]
+          ]
+        ],
+        [
+          "Earth wants us to return. Should we?",
+          "الأرض تريد عودتنا. هل نعود؟",
+          [
+            [
+              "Not until our research is complete.",
+              "ليس قبل إتمام البحث."
+            ],
+            [
+              "Safety must come first.",
+              "السلامة أولًا."
+            ]
+          ],
+          [
+            [
+              "research|safety",
+              "A hard call."
+            ]
+          ]
+        ],
+        [
+          "What would you miss most about Earth?",
+          "ما أكثر ما ستفتقده؟",
+          [
+            [
+              "I would miss the sound of rain.",
+              "صوت المطر."
+            ],
+            [
+              "Being with my family.",
+              "وجودي مع عائلتي."
+            ]
+          ],
+          [
+            [
+              "rain|family",
+              "We all do."
+            ]
+          ]
+        ],
+        [
+          "What rule should our new society have?",
+          "ما القانون لمجتمعنا الجديد؟",
+          [
+            [
+              "Everyone should have an equal voice.",
+              "صوت متساوٍ للجميع."
+            ],
+            [
+              "Resources must be shared responsibly.",
+              "تقاسم الموارد بمسؤولية."
+            ]
+          ],
+          [
+            [
+              "equal|shar",
+              "So it shall be."
+            ]
+          ]
+        ]
+      ]
+    },
+    "doctor2": {
+      "n": "Mentor Noah",
+      "e": "🎓",
+      "p": 1,
+      "t": "🎓 نقاش خطتك المهنية مع المرشد نوح",
+      "d": "B2 · مستقبل · 5 أسئلة",
+      "c": "#d7f3e6",
+      "ms": "ارسم طريقك المهني",
+      "g": "linear-gradient(#d7f3e6,#fff)",
+      "sc": [
+        "🎓",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "You have a clear path ahead.",
+        "أمامك طريق واضح."
+      ],
+      "T": [
+        [
+          "Where do you see yourself in five years?",
+          "أين ترى نفسك بعد خمس سنوات؟",
+          [
+            [
+              "I hope to be leading a team.",
+              "آمل أن أقود فريقًا."
+            ],
+            [
+              "I intend to run my own business.",
+              "أنوي إدارة مشروعي."
+            ]
+          ],
+          [
+            [
+              "team|business",
+              "Ambitious."
+            ]
+          ]
+        ],
+        [
+          "What has held you back so far?",
+          "ما الذي أعاقك حتى الآن؟",
+          [
+            [
+              "A lack of confidence, to be honest.",
+              "قلة الثقة بصراحة."
+            ],
+            [
+              "I have struggled to manage my time.",
+              "واجهت صعوبة في تنظيم الوقت."
+            ]
+          ],
+          [
+            [
+              "confidence|time",
+              "Many face that."
+            ]
+          ]
+        ],
+        [
+          "How might you overcome it?",
+          "كيف تتغلب عليه؟",
+          [
+            [
+              "By taking on small challenges regularly.",
+              "بخوض تحديات صغيرة بانتظام."
+            ],
+            [
+              "I could seek regular feedback.",
+              "أطلب التقييم بانتظام."
+            ]
+          ],
+          [
+            [
+              "challenge|feedback",
+              "Practical."
+            ]
+          ]
+        ],
+        [
+          "Would you change careers if you had the chance?",
+          "لو أتيحت الفرصة، تغير مهنتك؟",
+          [
+            [
+              "If I could, I would study medicine.",
+              "لو استطعت لدرست الطب."
+            ],
+            [
+              "I would stay, as I find it rewarding.",
+              "سأبقى لأني أجدها مجزية."
+            ]
+          ],
+          [
+            [
+              "would|stay|study",
+              "Good reflection."
+            ]
+          ]
+        ],
+        [
+          "What is your first step this week?",
+          "ما خطوتك الأولى هذا الأسبوع؟",
+          [
+            [
+              "I am going to update my CV.",
+              "سأحدث سيرتي الذاتية."
+            ],
+            [
+              "I will sign up for a course.",
+              "سأسجل في دورة."
+            ]
+          ],
+          [
+            [
+              "cv|course",
+              "Excellent."
+            ]
+          ]
+        ]
+      ]
+    },
+    "c1_summit": {
+      "n": "Ambassador Claire",
+      "e": "🕊️",
+      "p": 1,
+      "t": "🕊️ قمة دبلوماسية مع السفيرة كلير",
+      "d": "C1 · دبلوماسية · 5 أسئلة",
+      "c": "#d6e4ff",
+      "ms": "توصّل إلى اتفاق يرضي الطرفين",
+      "g": "linear-gradient(#d6e4ff,#fff)",
+      "sc": [
+        "🕊️",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "We have found common ground.",
+        "وجدنا أرضية مشتركة."
+      ],
+      "T": [
+        [
+          "Where does your delegation stand on the proposal?",
+          "ما موقف وفدكم من المقترح؟",
+          [
+            [
+              "We support it in principle, with reservations.",
+              "نؤيده مبدئيًا مع تحفظات."
+            ],
+            [
+              "We would need further clarification.",
+              "نحتاج مزيدًا من التوضيح."
+            ]
+          ],
+          [
+            [
+              "support|clarif",
+              "Understood."
+            ]
+          ]
+        ],
+        [
+          "What exactly are your reservations?",
+          "ما تحفظاتكم تحديدًا؟",
+          [
+            [
+              "The timeline strikes us as unrealistic.",
+              "الجدول الزمني غير واقعي."
+            ],
+            [
+              "The funding arrangements remain vague.",
+              "ترتيبات التمويل غامضة."
+            ]
+          ],
+          [
+            [
+              "timeline|funding",
+              "A legitimate concern."
+            ]
+          ]
+        ],
+        [
+          "Would a phased approach address that?",
+          "هل يعالج التنفيذ المرحلي ذلك؟",
+          [
+            [
+              "It would certainly go some way towards it.",
+              "سيعالجه إلى حد بعيد."
+            ],
+            [
+              "Only if there are clear benchmarks.",
+              "بشرط وجود معايير واضحة."
+            ]
+          ],
+          [
+            [
+              "way|benchmark",
+              "Noted."
+            ]
+          ]
+        ],
+        [
+          "Can we count on your signature?",
+          "هل نعتمد على توقيعكم؟",
+          [
+            [
+              "Subject to approval from our government.",
+              "رهنًا بموافقة حكومتنا."
+            ],
+            [
+              "I am not in a position to commit yet.",
+              "لا أستطيع الالتزام بعد."
+            ]
+          ],
+          [
+            [
+              "approval|commit",
+              "Of course."
+            ]
+          ]
+        ],
+        [
+          "How shall we announce this?",
+          "كيف نعلن ذلك؟",
+          [
+            [
+              "A joint statement would send a strong signal.",
+              "بيان مشترك رسالة قوية."
+            ],
+            [
+              "I suggest we proceed discreetly.",
+              "أقترح التكتم."
+            ]
+          ],
+          [
+            [
+              "joint|discreet",
+              "Agreed."
+            ]
+          ]
+        ]
+      ]
+    },
+    "c1_board": {
+      "n": "Chairman Edward",
+      "e": "📈",
+      "p": 1,
+      "t": "📈 إقناع مجلس الإدارة",
+      "d": "C1 · قيادة · 5 أسئلة",
+      "c": "#fff3c4",
+      "ms": "دافع عن استراتيجيتك",
+      "g": "linear-gradient(#fff3c4,#fff)",
+      "sc": [
+        "📈",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "The board approves your plan.",
+        "المجلس يوافق على خطتك."
+      ],
+      "T": [
+        [
+          "What is the rationale behind this strategy?",
+          "ما مبرر هذه الاستراتيجية؟",
+          [
+            [
+              "Our market share is steadily eroding.",
+              "حصتنا السوقية تتآكل."
+            ],
+            [
+              "It positions us ahead of the curve.",
+              "تضعنا في المقدمة."
+            ]
+          ],
+          [
+            [
+              "market|curve",
+              "Continue."
+            ]
+          ]
+        ],
+        [
+          "What if it backfires?",
+          "ماذا لو انقلبت النتائج؟",
+          [
+            [
+              "We have a contingency plan in place.",
+              "لدينا خطة طوارئ."
+            ],
+            [
+              "We would scale back without major losses.",
+              "نقلصها دون خسائر كبيرة."
+            ]
+          ],
+          [
+            [
+              "contingency|scale",
+              "Reassuring."
+            ]
+          ]
+        ],
+        [
+          "Why not wait another year?",
+          "لم لا ننتظر عامًا؟",
+          [
+            [
+              "Delay would cost us far more.",
+              "التأخير أكثر كلفة."
+            ],
+            [
+              "Our competitors will not wait.",
+              "منافسونا لن ينتظروا."
+            ]
+          ],
+          [
+            [
+              "delay|competitor",
+              "Point taken."
+            ]
+          ]
+        ],
+        [
+          "How will you measure success?",
+          "كيف تقيس النجاح؟",
+          [
+            [
+              "Chiefly through customer retention.",
+              "أساسًا بالاحتفاظ بالعملاء."
+            ],
+            [
+              "We have set quarterly milestones.",
+              "وضعنا مراحل ربع سنوية."
+            ]
+          ],
+          [
+            [
+              "retention|milestone",
+              "Sound."
+            ]
+          ]
+        ],
+        [
+          "Anything you wish to add?",
+          "هل تضيف شيئًا؟",
+          [
+            [
+              "I would urge the board to act decisively.",
+              "أحث المجلس على الحسم."
+            ],
+            [
+              "I am happy to take further questions.",
+              "يسعدني تلقي الأسئلة."
+            ]
+          ],
+          [
+            [
+              "urge|question",
+              "Thank you."
+            ]
+          ]
+        ]
+      ]
+    },
+    "c1_viva": {
+      "n": "Professor Hartley",
+      "e": "🎓",
+      "p": 1,
+      "t": "🎓 مناقشة رسالتك العلمية",
+      "d": "C1 · أكاديمي · 5 أسئلة",
+      "c": "#e3d6ff",
+      "ms": "اجتز المناقشة",
+      "g": "linear-gradient(#e3d6ff,#fff)",
+      "sc": [
+        "🎓",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Congratulations, you have passed.",
+        "تهانينا، لقد نجحت."
+      ],
+      "T": [
+        [
+          "What prompted your research?",
+          "ما الدافع لبحثك؟",
+          [
+            [
+              "I noticed a gap in the existing literature.",
+              "لاحظت فجوة في الدراسات."
+            ],
+            [
+              "It arose from my professional experience.",
+              "نشأ من خبرتي المهنية."
+            ]
+          ],
+          [
+            [
+              "gap|experience",
+              "Interesting."
+            ]
+          ]
+        ],
+        [
+          "Why this methodology?",
+          "لماذا هذه المنهجية؟",
+          [
+            [
+              "It allowed for a more nuanced analysis.",
+              "أتاحت تحليلًا أدق."
+            ],
+            [
+              "It was the most feasible option.",
+              "كانت الأنسب عمليًا."
+            ]
+          ],
+          [
+            [
+              "nuanced|feasible",
+              "I see."
+            ]
+          ]
+        ],
+        [
+          "How do you account for bias?",
+          "كيف تعالج التحيز؟",
+          [
+            [
+              "I cross-checked the data from several sources.",
+              "قارنت البيانات بعدة مصادر."
+            ],
+            [
+              "I acknowledge it as a limitation.",
+              "أقر به كقصور."
+            ]
+          ],
+          [
+            [
+              "source|limitation",
+              "Honest."
+            ]
+          ]
+        ],
+        [
+          "What is your main contribution?",
+          "ما إسهامك الرئيسي؟",
+          [
+            [
+              "It challenges a long-held assumption.",
+              "يتحدى افتراضًا راسخًا."
+            ],
+            [
+              "It offers a practical framework.",
+              "يقدم إطارًا عمليًا."
+            ]
+          ],
+          [
+            [
+              "assumption|framework",
+              "Significant."
+            ]
+          ]
+        ],
+        [
+          "Where should future research go?",
+          "أين يتجه البحث مستقبلًا؟",
+          [
+            [
+              "A larger sample would be worthwhile.",
+              "عينة أكبر مفيدة."
+            ],
+            [
+              "It merits a long-term study.",
+              "يستحق دراسة طويلة."
+            ]
+          ],
+          [
+            [
+              "sample|study",
+              "Quite so."
+            ]
+          ]
+        ]
+      ]
+    },
+    "c1_idiom": {
+      "n": "Barista Liam",
+      "e": "☕",
+      "p": 1,
+      "t": "☕ دردشة بالتعابير الاصطلاحية مع ليام",
+      "d": "C1 · تعابير · 5 أسئلة",
+      "c": "#ffe7c9",
+      "ms": "تحدث كأهل اللغة",
+      "g": "linear-gradient(#ffe7c9,#fff)",
+      "sc": [
+        "☕",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Great chatting. Take it easy!",
+        "سعدت بالحديث. على مهلك!"
+      ],
+      "T": [
+        [
+          "You look a bit under the weather. All good?",
+          "تبدو متعبًا. كل شيء بخير؟",
+          [
+            [
+              "I am just run down.",
+              "أنا منهك فقط."
+            ],
+            [
+              "I have had a lot on my plate.",
+              "لدي مشاغل كثيرة."
+            ]
+          ],
+          [
+            [
+              "run|plate",
+              "Been there."
+            ]
+          ]
+        ],
+        [
+          "How did the big interview go?",
+          "كيف كانت المقابلة؟",
+          [
+            [
+              "It went down really well.",
+              "لاقت استحسانًا."
+            ],
+            [
+              "I think I blew it.",
+              "أظن أني أفسدتها."
+            ]
+          ],
+          [
+            [
+              "well|blew",
+              "Fingers crossed anyway."
+            ]
+          ]
+        ],
+        [
+          "Fancy joining us this weekend?",
+          "تنضم إلينا في العطلة؟",
+          [
+            [
+              "I will take a rain check.",
+              "أؤجلها لمرة أخرى."
+            ],
+            [
+              "Count me in.",
+              "احسبني معكم."
+            ]
+          ],
+          [
+            [
+              "rain|count",
+              "Cool."
+            ]
+          ]
+        ],
+        [
+          "Did you hear Sam quit out of the blue?",
+          "سمعت أن سام استقال فجأة؟",
+          [
+            [
+              "I did not see that coming.",
+              "لم أتوقع ذلك."
+            ],
+            [
+              "The writing was on the wall.",
+              "كانت العلامات واضحة."
+            ]
+          ],
+          [
+            [
+              "coming|wall",
+              "True."
+            ]
+          ]
+        ],
+        [
+          "That coffee costs more now. Sorry!",
+          "القهوة غلت. آسف!",
+          [
+            [
+              "It costs an arm and a leg.",
+              "إنها باهظة جدًا."
+            ],
+            [
+              "Well, it is worth every penny.",
+              "تستحق كل قرش."
+            ]
+          ],
+          [
+            [
+              "arm|worth",
+              "Ha, fair!"
+            ]
+          ]
+        ]
+      ]
+    },
+    "c1_mediate": {
+      "n": "Neighbour Grace",
+      "e": "🤲",
+      "p": 1,
+      "t": "🤲 الوساطة في خلاف",
+      "d": "C1 · حل نزاعات · 5 أسئلة",
+      "c": "#d7f3e6",
+      "ms": "أصلح بين الطرفين",
+      "g": "linear-gradient(#d7f3e6,#fff)",
+      "sc": [
+        "🤲",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Peace at last. Thank you.",
+        "أخيرًا السلام. شكرًا."
+      ],
+      "T": [
+        [
+          "I am at my wits' end with my neighbour. Will you help?",
+          "ضقت ذرعًا بجاري. تساعدني؟",
+          [
+            [
+              "Of course, tell me what happened.",
+              "طبعًا، أخبرني."
+            ],
+            [
+              "I will do my best to stay impartial.",
+              "سأحاول الحياد."
+            ]
+          ],
+          [
+            [
+              "happened|impartial",
+              "Thank you."
+            ]
+          ]
+        ],
+        [
+          "He plays loud music every night!",
+          "يشغل موسيقى صاخبة كل ليلة!",
+          [
+            [
+              "That must be thoroughly exhausting.",
+              "لا بد أنه مرهق جدًا."
+            ],
+            [
+              "Have you raised it with him directly?",
+              "هل صارحته؟"
+            ]
+          ],
+          [
+            [
+              "exhausting|raised",
+              "Not calmly."
+            ]
+          ]
+        ],
+        [
+          "He claims I am overreacting.",
+          "يقول إني أبالغ.",
+          [
+            [
+              "Perhaps you are both feeling unheard.",
+              "ربما يشعر كلاكما بعدم الإصغاء."
+            ],
+            [
+              "Let us focus on solutions rather than blame.",
+              "لنركز على الحلول لا اللوم."
+            ]
+          ],
+          [
+            [
+              "unheard|solution",
+              "Maybe."
+            ]
+          ]
+        ],
+        [
+          "What would be fair, in your view?",
+          "ما العدل في رأيك؟",
+          [
+            [
+              "Quiet hours after ten seems reasonable.",
+              "الهدوء بعد العاشرة معقول."
+            ],
+            [
+              "A written agreement might help.",
+              "قد يفيد اتفاق مكتوب."
+            ]
+          ],
+          [
+            [
+              "quiet|agreement",
+              "I could accept that."
+            ]
+          ]
+        ],
+        [
+          "Will you speak to him with me?",
+          "تكلمه معي؟",
+          [
+            [
+              "Gladly, as long as we keep it civil.",
+              "بكل سرور مع التزام الأدب."
+            ],
+            [
+              "I think you would manage well yourself.",
+              "أظنك قادرًا وحدك."
+            ]
+          ],
+          [
+            [
+              "civil|manage",
+              "All right."
+            ]
+          ]
+        ]
+      ]
+    },
+    "c1_critic": {
+      "n": "Critic Julian",
+      "e": "🎬",
+      "p": 1,
+      "t": "🎬 نقد فيلم مع جوليان",
+      "d": "C1 · ثقافة · 5 أسئلة",
+      "c": "#ffe3f1",
+      "ms": "حلّل العمل بعمق",
+      "g": "linear-gradient(#ffe3f1,#fff)",
+      "sc": [
+        "🎬",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "A most perceptive review!",
+        "نقد ثاقب جدًا!"
+      ],
+      "T": [
+        [
+          "What did you make of the film?",
+          "ما رأيك في الفيلم؟",
+          [
+            [
+              "It was visually stunning but shallow.",
+              "مبهر بصريًا لكنه سطحي."
+            ],
+            [
+              "I found it deeply moving.",
+              "وجدته مؤثرًا جدًا."
+            ]
+          ],
+          [
+            [
+              "stunning|moving",
+              "Interesting."
+            ]
+          ]
+        ],
+        [
+          "Was the pacing effective?",
+          "هل كان الإيقاع موفقًا؟",
+          [
+            [
+              "It dragged somewhat in the middle.",
+              "تباطأ في المنتصف."
+            ],
+            [
+              "The slow build-up paid off.",
+              "التصاعد البطيء أثمر."
+            ]
+          ],
+          [
+            [
+              "drag|paid",
+              "I wondered that."
+            ]
+          ]
+        ],
+        [
+          "How about the lead performance?",
+          "ماذا عن أداء البطل؟",
+          [
+            [
+              "It was understated yet compelling.",
+              "هادئ لكنه آسر."
+            ],
+            [
+              "It bordered on exaggeration.",
+              "كاد يكون مبالغًا."
+            ]
+          ],
+          [
+            [
+              "compelling|exaggerat",
+              "Quite."
+            ]
+          ]
+        ],
+        [
+          "What was the underlying theme?",
+          "ما الفكرة العميقة؟",
+          [
+            [
+              "It explores the price of ambition.",
+              "يستكشف ثمن الطموح."
+            ],
+            [
+              "It is essentially about belonging.",
+              "جوهره الانتماء."
+            ]
+          ],
+          [
+            [
+              "ambition|belonging",
+              "Well read."
+            ]
+          ]
+        ],
+        [
+          "Would you recommend it?",
+          "توصي به؟",
+          [
+            [
+              "Wholeheartedly, despite its flaws.",
+              "من كل قلبي رغم عيوبه."
+            ],
+            [
+              "Only to patient viewers.",
+              "للصبورين فقط."
+            ]
+          ],
+          [
+            [
+              "despite|only",
+              "Fair verdict."
+            ]
+          ]
+        ]
+      ]
+    },
+    "c1_startup": {
+      "n": "Partner Sofia",
+      "e": "🚀",
+      "p": 1,
+      "t": "🚀 خلاف مع شريكتك في المشروع",
+      "d": "C1 · أعمال · 5 أسئلة",
+      "c": "#d6d0ff",
+      "ms": "أنقذ الشراكة",
+      "g": "linear-gradient(#d6d0ff,#fff)",
+      "sc": [
+        "🚀",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "We are back on the same page.",
+        "عدنا متفقين."
+      ],
+      "T": [
+        [
+          "Can we be frank? I feel sidelined.",
+          "لنتصارح؟ أشعر بالتهميش.",
+          [
+            [
+              "I had no idea you felt that way.",
+              "لم أعلم بشعورك."
+            ],
+            [
+              "Please, go on. I am listening.",
+              "تفضلي، أسمعك."
+            ]
+          ],
+          [
+            [
+              "idea|listening",
+              "Thanks."
+            ]
+          ]
+        ],
+        [
+          "You signed that deal without consulting me.",
+          "وقعت الصفقة دون استشارتي.",
+          [
+            [
+              "You are right, that was an oversight.",
+              "معك حق، كان سهوًا."
+            ],
+            [
+              "I was under pressure, but that is no excuse.",
+              "كنت تحت ضغط وليس عذرًا."
+            ]
+          ],
+          [
+            [
+              "right|excuse",
+              "I appreciate that."
+            ]
+          ]
+        ],
+        [
+          "How do we stop this happening again?",
+          "كيف نمنع تكرار ذلك؟",
+          [
+            [
+              "Major decisions should require both of us.",
+              "القرارات الكبرى تتطلبنا معًا."
+            ],
+            [
+              "We could hold a weekly review.",
+              "مراجعة أسبوعية."
+            ]
+          ],
+          [
+            [
+              "decision|review",
+              "Good."
+            ]
+          ]
+        ],
+        [
+          "Should we redefine our roles?",
+          "نعيد تحديد الأدوار؟",
+          [
+            [
+              "That would clear up any ambiguity.",
+              "سيزيل أي غموض."
+            ],
+            [
+              "Provided that we stay flexible.",
+              "مع الحفاظ على المرونة."
+            ]
+          ],
+          [
+            [
+              "ambiguity|flexible",
+              "Agreed."
+            ]
+          ]
+        ],
+        [
+          "Are you still committed to this?",
+          "ما زلت ملتزمًا؟",
+          [
+            [
+              "More than ever.",
+              "أكثر من أي وقت."
+            ],
+            [
+              "Yes, as long as we communicate openly.",
+              "نعم بشرط الصراحة."
+            ]
+          ],
+          [
+            [
+              "more|yes",
+              "So am I."
+            ]
+          ]
+        ]
+      ]
+    },
+    "c1_debate": {
+      "n": "Moderator Alex",
+      "e": "🎙️",
+      "p": 1,
+      "t": "🎙️ مناظرة: العمل عن بعد",
+      "d": "C1 · مناظرة · 5 أسئلة",
+      "c": "#e8dcc8",
+      "ms": "فنّد الحجج بذكاء",
+      "g": "linear-gradient(#e8dcc8,#fff)",
+      "sc": [
+        "🎙️",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "A masterfully argued case.",
+        "مرافعة متقنة."
+      ],
+      "T": [
+        [
+          "Is remote work here to stay?",
+          "هل العمل عن بعد باق؟",
+          [
+            [
+              "Undoubtedly, in some hybrid form.",
+              "بلا شك بشكل هجين."
+            ],
+            [
+              "I suspect the trend will partly reverse.",
+              "أظنه سينحسر جزئيًا."
+            ]
+          ],
+          [
+            [
+              "hybrid|reverse",
+              "Bold."
+            ]
+          ]
+        ],
+        [
+          "Opponents say productivity suffers. Your rebuttal?",
+          "يقال إن الإنتاجية تتضرر. ردك؟",
+          [
+            [
+              "The evidence suggests otherwise.",
+              "الأدلة تشير لعكس ذلك."
+            ],
+            [
+              "That hinges on how it is managed.",
+              "يعتمد على الإدارة."
+            ]
+          ],
+          [
+            [
+              "evidence|hinge",
+              "Go on."
+            ]
+          ]
+        ],
+        [
+          "What about isolation?",
+          "وماذا عن العزلة؟",
+          [
+            [
+              "It is a genuine drawback, admittedly.",
+              "عيب حقيقي لا شك."
+            ],
+            [
+              "Regular gatherings can offset it.",
+              "اللقاءات تعوضه."
+            ]
+          ],
+          [
+            [
+              "drawback|offset",
+              "Fair."
+            ]
+          ]
+        ],
+        [
+          "Who benefits the most?",
+          "من المستفيد الأكبر؟",
+          [
+            [
+              "Parents and carers, by and large.",
+              "الآباء ومقدمو الرعاية غالبًا."
+            ],
+            [
+              "Those living far from major cities.",
+              "البعيدون عن المدن."
+            ]
+          ],
+          [
+            [
+              "parent|cities",
+              "Indeed."
+            ]
+          ]
+        ],
+        [
+          "Your closing remark?",
+          "كلمتك الختامية؟",
+          [
+            [
+              "Flexibility should be the norm, not a perk.",
+              "المرونة أصل لا امتياز."
+            ],
+            [
+              "There is no one-size-fits-all answer.",
+              "لا حل يناسب الجميع."
+            ]
+          ],
+          [
+            [
+              "flexib|size",
+              "Thank you."
+            ]
+          ]
+        ]
+      ]
+    },
+    "c1_heal": {
+      "n": "Counsellor Maya",
+      "e": "🌿",
+      "p": 1,
+      "t": "🌿 حوار عن الإرهاق الوظيفي",
+      "d": "C1 · توازن · 5 أسئلة",
+      "c": "#d7f3e6",
+      "ms": "ضع خطة لاستعادة توازنك",
+      "g": "linear-gradient(#d7f3e6,#fff)",
+      "sc": [
+        "🌿",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Be kind to yourself. See you soon.",
+        "ترفق بنفسك. أراك قريبًا."
+      ],
+      "T": [
+        [
+          "How have you been coping lately?",
+          "كيف تتدبر أمرك مؤخرًا؟",
+          [
+            [
+              "I have been feeling rather overwhelmed.",
+              "أشعر بإرهاق شديد."
+            ],
+            [
+              "I am managing, though only just.",
+              "أتدبر بالكاد."
+            ]
+          ],
+          [
+            [
+              "overwhelm|managing",
+              "Thank you for sharing."
+            ]
+          ]
+        ],
+        [
+          "When did you first notice it?",
+          "متى لاحظت ذلك أولًا؟",
+          [
+            [
+              "It crept up on me over several months.",
+              "تسلل إلي خلال أشهر."
+            ],
+            [
+              "Since I took on the new role.",
+              "منذ توليت المنصب الجديد."
+            ]
+          ],
+          [
+            [
+              "month|role",
+              "I see."
+            ]
+          ]
+        ],
+        [
+          "What helps you unwind?",
+          "ما الذي يريحك؟",
+          [
+            [
+              "Long walks help me clear my head.",
+              "المشي يصفي ذهني."
+            ],
+            [
+              "I rarely allow myself to switch off.",
+              "نادرًا ما أنفصل عن العمل."
+            ]
+          ],
+          [
+            [
+              "walk|switch",
+              "Noted."
+            ]
+          ]
+        ],
+        [
+          "What boundary could you set?",
+          "ما الحد الذي تضعه؟",
+          [
+            [
+              "I could stop checking emails at night.",
+              "أترك البريد ليلًا."
+            ],
+            [
+              "I need to learn to say no.",
+              "أتعلم قول لا."
+            ]
+          ],
+          [
+            [
+              "email|no",
+              "A good start."
+            ]
+          ]
+        ],
+        [
+          "Who can you lean on?",
+          "على من تعتمد؟",
+          [
+            [
+              "I have a very supportive family.",
+              "عائلتي داعمة جدًا."
+            ],
+            [
+              "I might confide in a colleague.",
+              "قد أفضي لزميل."
+            ]
+          ],
+          [
+            [
+              "family|colleague",
+              "Please do."
+            ]
+          ]
+        ]
+      ]
+    },
+    "c1_time": {
+      "n": "Traveller Orion",
+      "e": "⏳",
+      "p": 1,
+      "t": "⏳ مسافر من المستقبل",
+      "d": "C1 · خيال علمي · 5 أسئلة",
+      "c": "#d6f3ff",
+      "ms": "أقنعه بمستقبل أفضل",
+      "g": "linear-gradient(#d6f3ff,#fff)",
+      "sc": [
+        "⏳",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "The future just changed for the better.",
+        "تغير المستقبل للأفضل."
+      ],
+      "T": [
+        [
+          "I come from 2150. What would you ask me?",
+          "جئت من 2150. ماذا تسألني؟",
+          [
+            [
+              "Did we manage to halt climate change?",
+              "هل أوقفنا تغير المناخ؟"
+            ],
+            [
+              "What do you wish we had done differently?",
+              "ما الذي تتمنى لو غيرناه؟"
+            ]
+          ],
+          [
+            [
+              "climate|differently",
+              "Only partly."
+            ]
+          ]
+        ],
+        [
+          "Had you known, what would you have changed?",
+          "لو علمت، ماذا كنت ستغير؟",
+          [
+            [
+              "I would have wasted far less.",
+              "كنت سأقلل الهدر كثيرًا."
+            ],
+            [
+              "I would have spoken up sooner.",
+              "كنت سأتكلم أبكر."
+            ]
+          ],
+          [
+            [
+              "waste|spoken",
+              "It is not too late."
+            ]
+          ]
+        ],
+        [
+          "Should I reveal your future?",
+          "أأكشف لك مستقبلك؟",
+          [
+            [
+              "I would rather not know.",
+              "أفضل ألا أعرف."
+            ],
+            [
+              "Only if it can still be altered.",
+              "إن كان قابلًا للتغيير."
+            ]
+          ],
+          [
+            [
+              "rather|alter",
+              "Wise."
+            ]
+          ]
+        ],
+        [
+          "What should humanity preserve?",
+          "ماذا تحفظ البشرية؟",
+          [
+            [
+              "Our languages, above all.",
+              "لغاتنا قبل كل شيء."
+            ],
+            [
+              "Our capacity for empathy.",
+              "قدرتنا على التعاطف."
+            ]
+          ],
+          [
+            [
+              "language|empathy",
+              "Both survived, barely."
+            ]
+          ]
+        ],
+        [
+          "Send one message to the future.",
+          "أرسل رسالة للمستقبل.",
+          [
+            [
+              "Never take freedom for granted.",
+              "لا تستهينوا بالحرية."
+            ],
+            [
+              "Remember that we did try.",
+              "تذكروا أننا حاولنا."
+            ]
+          ],
+          [
+            [
+              "freedom|try",
+              "I will deliver it."
             ]
           ]
         ]

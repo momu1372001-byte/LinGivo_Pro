@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-air",
+  "title": "🧳 حقيبة مفقودة في المطار",
+  "level": "B1",
+  "order": 1012,
+  "lines": [
+    {
+      "id": "air-turn-1",
+      "speaker": "Officer Grace",
+      "english": "How can I help you?",
+      "translation": "كيف أساعدك؟"
+    },
+    {
+      "id": "air-turn-2",
+      "speaker": "Officer Grace",
+      "english": "Could you describe it?",
+      "translation": "هل يمكنك وصفها؟"
+    },
+    {
+      "id": "air-turn-3",
+      "speaker": "Officer Grace",
+      "english": "What was inside it?",
+      "translation": "ماذا كان بداخلها؟"
+    },
+    {
+      "id": "air-turn-4",
+      "speaker": "Officer Grace",
+      "english": "Where can we send it when we find it?",
+      "translation": "أين نرسلها عندما نجدها؟"
+    },
+    {
+      "id": "air-turn-5",
+      "speaker": "Officer Grace",
+      "english": "Is there anything else you need?",
+      "translation": "هل تحتاج شيئًا آخر؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Officer Grace",
+      "e": "🧳",
+      "p": 1,
+      "t": "🧳 حقيبة مفقودة في المطار",
+      "d": "B1 · حل مشكلات · 5 أسئلة",
+      "c": "#d6e4ff",
+      "ms": "استعد حقيبتك المفقودة",
+      "g": "linear-gradient(#d6e4ff,#fff)",
+      "sc": [
+        "🧳",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "We will deliver your bag tonight.",
+        "سنوصل حقيبتك الليلة."
+      ],
+      "T": [
+        [
+          "How can I help you?",
+          "كيف أساعدك؟",
+          [
+            [
+              "My suitcase has not arrived.",
+              "لم تصل حقيبتي."
+            ],
+            [
+              "I think my bag is lost.",
+              "أظن أن حقيبتي ضاعت."
+            ]
+          ],
+          [
+            [
+              "suitcase|bag|lost",
+              "I am sorry to hear that."
+            ]
+          ]
+        ],
+        [
+          "Could you describe it?",
+          "هل يمكنك وصفها؟",
+          [
+            [
+              "It is a large black suitcase.",
+              "حقيبة سوداء كبيرة."
+            ],
+            [
+              "It has a red ribbon on it.",
+              "عليها شريط أحمر."
+            ]
+          ],
+          [
+            [
+              "black|red|large|small",
+              "That helps a lot."
+            ]
+          ]
+        ],
+        [
+          "What was inside it?",
+          "ماذا كان بداخلها؟",
+          [
+            [
+              "Mostly clothes and some gifts.",
+              "ملابس وبعض الهدايا."
+            ],
+            [
+              "There are important documents inside.",
+              "بها مستندات مهمة."
+            ]
+          ],
+          [
+            [
+              "clothes|gift|document",
+              "Noted."
+            ]
+          ]
+        ],
+        [
+          "Where can we send it when we find it?",
+          "أين نرسلها عندما نجدها؟",
+          [
+            [
+              "Please send it to my hotel.",
+              "أرسلوها إلى فندقي."
+            ],
+            [
+              "I would rather pick it up.",
+              "أفضل استلامها بنفسي."
+            ]
+          ],
+          [
+            [
+              "hotel|pick|address",
+              "Of course."
+            ]
+          ]
+        ],
+        [
+          "Is there anything else you need?",
+          "هل تحتاج شيئًا آخر؟",
+          [
+            [
+              "Could I get compensation?",
+              "هل أحصل على تعويض؟"
+            ],
+            [
+              "I need a reference number.",
+              "أحتاج رقمًا مرجعيًا."
+            ]
+          ],
+          [
+            [
+              "compensation|number",
+              "Certainly, here is the form."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

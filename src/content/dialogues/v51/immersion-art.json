@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-art",
+  "title": "🖼️ جولة فنية مع القيّمة إيلينا",
+  "level": "B2",
+  "order": 1043,
+  "lines": [
+    {
+      "id": "art-turn-1",
+      "speaker": "Curator Elena",
+      "english": "What strikes you about this painting?",
+      "translation": "ما الذي يلفتك في اللوحة؟"
+    },
+    {
+      "id": "art-turn-2",
+      "speaker": "Curator Elena",
+      "english": "What might the artist be trying to say?",
+      "translation": "ماذا يحاول الفنان قوله؟"
+    },
+    {
+      "id": "art-turn-3",
+      "speaker": "Curator Elena",
+      "english": "Some call modern art meaningless. Do you agree?",
+      "translation": "يرى البعض الفن الحديث بلا معنى. توافق؟"
+    },
+    {
+      "id": "art-turn-4",
+      "speaker": "Curator Elena",
+      "english": "Should museums be free?",
+      "translation": "هل تكون المتاحف مجانية؟"
+    },
+    {
+      "id": "art-turn-5",
+      "speaker": "Curator Elena",
+      "english": "Which would you take home, if you could?",
+      "translation": "أيها تأخذ لبيتك لو استطعت؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Curator Elena",
+      "e": "🖼️",
+      "p": 1,
+      "t": "🖼️ جولة فنية مع القيّمة إيلينا",
+      "d": "B2 · فنون · 5 أسئلة",
+      "c": "#ffe3f1",
+      "ms": "عبّر عن رأيك في الفن",
+      "g": "linear-gradient(#ffe3f1,#fff)",
+      "sc": [
+        "🖼️",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "You have a wonderful eye for art.",
+        "لديك ذوق فني رائع."
+      ],
+      "T": [
+        [
+          "What strikes you about this painting?",
+          "ما الذي يلفتك في اللوحة؟",
+          [
+            [
+              "The contrast of light is remarkable.",
+              "تباين الضوء لافت."
+            ],
+            [
+              "It evokes a sense of loneliness.",
+              "تثير شعورًا بالوحدة."
+            ]
+          ],
+          [
+            [
+              "light|lonel|sense",
+              "Beautifully observed."
+            ]
+          ]
+        ],
+        [
+          "What might the artist be trying to say?",
+          "ماذا يحاول الفنان قوله؟",
+          [
+            [
+              "Perhaps it reflects a time of change.",
+              "ربما تعكس زمن تغيير."
+            ],
+            [
+              "It may be criticising city life.",
+              "قد تنتقد حياة المدينة."
+            ]
+          ],
+          [
+            [
+              "change|city",
+              "A compelling reading."
+            ]
+          ]
+        ],
+        [
+          "Some call modern art meaningless. Do you agree?",
+          "يرى البعض الفن الحديث بلا معنى. توافق؟",
+          [
+            [
+              "I disagree, meaning depends on the viewer.",
+              "لا أوافق، المعنى يعتمد على المشاهد."
+            ],
+            [
+              "Some works are admittedly hard to grasp.",
+              "بعض الأعمال صعبة الفهم حقًا."
+            ]
+          ],
+          [
+            [
+              "disagree|hard|viewer",
+              "Balanced."
+            ]
+          ]
+        ],
+        [
+          "Should museums be free?",
+          "هل تكون المتاحف مجانية؟",
+          [
+            [
+              "Culture ought to be accessible to everyone.",
+              "الثقافة يجب أن تتاح للجميع."
+            ],
+            [
+              "A small fee helps preserve the works.",
+              "رسم صغير يساعد في الحفظ."
+            ]
+          ],
+          [
+            [
+              "access|fee",
+              "Good argument."
+            ]
+          ]
+        ],
+        [
+          "Which would you take home, if you could?",
+          "أيها تأخذ لبيتك لو استطعت؟",
+          [
+            [
+              "I would choose the seascape.",
+              "سأختار المنظر البحري."
+            ],
+            [
+              "None, they belong here.",
+              "لا شيء، مكانها هنا."
+            ]
+          ],
+          [
+            [
+              "seascape|belong|none",
+              "Lovely answer."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

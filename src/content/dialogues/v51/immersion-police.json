@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-police",
+  "title": "👮 الإبلاغ عن محفظة مفقودة",
+  "level": "B1",
+  "order": 1036,
+  "lines": [
+    {
+      "id": "police-turn-1",
+      "speaker": "Officer Dan",
+      "english": "What would you like to report?",
+      "translation": "عمّ تريد الإبلاغ؟"
+    },
+    {
+      "id": "police-turn-2",
+      "speaker": "Officer Dan",
+      "english": "Where were you when it happened?",
+      "translation": "أين كنت حينها؟"
+    },
+    {
+      "id": "police-turn-3",
+      "speaker": "Officer Dan",
+      "english": "What were you doing at the time?",
+      "translation": "ماذا كنت تفعل وقتها؟"
+    },
+    {
+      "id": "police-turn-4",
+      "speaker": "Officer Dan",
+      "english": "What was inside it?",
+      "translation": "ماذا كان بداخلها؟"
+    },
+    {
+      "id": "police-turn-5",
+      "speaker": "Officer Dan",
+      "english": "How can we reach you?",
+      "translation": "كيف نتواصل معك؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Officer Dan",
+      "e": "👮",
+      "p": 1,
+      "t": "👮 الإبلاغ عن محفظة مفقودة",
+      "d": "B1 · طوارئ · 5 أسئلة",
+      "c": "#d6e4ff",
+      "ms": "قدّم بلاغًا دقيقًا",
+      "g": "linear-gradient(#d6e4ff,#fff)",
+      "sc": [
+        "👮",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "We will contact you if we find it.",
+        "سنتصل بك إن وجدناها."
+      ],
+      "T": [
+        [
+          "What would you like to report?",
+          "عمّ تريد الإبلاغ؟",
+          [
+            [
+              "I have lost my wallet.",
+              "فقدت محفظتي."
+            ],
+            [
+              "Someone took my backpack.",
+              "أحدهم أخذ حقيبتي."
+            ]
+          ],
+          [
+            [
+              "wallet|backpack|lost",
+              "I will take notes."
+            ]
+          ]
+        ],
+        [
+          "Where were you when it happened?",
+          "أين كنت حينها؟",
+          [
+            [
+              "I was on the bus.",
+              "كنت في الحافلة."
+            ],
+            [
+              "I was sitting in a café.",
+              "كنت في مقهى."
+            ]
+          ],
+          [
+            [
+              "bus|caf",
+              "Right."
+            ]
+          ]
+        ],
+        [
+          "What were you doing at the time?",
+          "ماذا كنت تفعل وقتها؟",
+          [
+            [
+              "I was talking on the phone.",
+              "كنت أتحدث بالهاتف."
+            ],
+            [
+              "I was reading a magazine.",
+              "كنت أقرأ مجلة."
+            ]
+          ],
+          [
+            [
+              "talk|read",
+              "I see."
+            ]
+          ]
+        ],
+        [
+          "What was inside it?",
+          "ماذا كان بداخلها؟",
+          [
+            [
+              "My ID and some cash.",
+              "هويتي وبعض النقود."
+            ],
+            [
+              "There were two bank cards.",
+              "بطاقتان بنكيتان."
+            ]
+          ],
+          [
+            [
+              "id|cash|card",
+              "Cancel your cards soon."
+            ]
+          ]
+        ],
+        [
+          "How can we reach you?",
+          "كيف نتواصل معك؟",
+          [
+            [
+              "You can call my mobile.",
+              "اتصلوا بهاتفي."
+            ],
+            [
+              "Email would be best.",
+              "البريد الإلكتروني أفضل."
+            ]
+          ],
+          [
+            [
+              "call|email|mobile",
+              "Thank you."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

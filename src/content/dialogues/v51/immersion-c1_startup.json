@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-c1_startup",
+  "title": "🚀 خلاف مع شريكتك في المشروع",
+  "level": "C1",
+  "order": 1052,
+  "lines": [
+    {
+      "id": "c1_startup-turn-1",
+      "speaker": "Partner Sofia",
+      "english": "Can we be frank? I feel sidelined.",
+      "translation": "لنتصارح؟ أشعر بالتهميش."
+    },
+    {
+      "id": "c1_startup-turn-2",
+      "speaker": "Partner Sofia",
+      "english": "You signed that deal without consulting me.",
+      "translation": "وقعت الصفقة دون استشارتي."
+    },
+    {
+      "id": "c1_startup-turn-3",
+      "speaker": "Partner Sofia",
+      "english": "How do we stop this happening again?",
+      "translation": "كيف نمنع تكرار ذلك؟"
+    },
+    {
+      "id": "c1_startup-turn-4",
+      "speaker": "Partner Sofia",
+      "english": "Should we redefine our roles?",
+      "translation": "نعيد تحديد الأدوار؟"
+    },
+    {
+      "id": "c1_startup-turn-5",
+      "speaker": "Partner Sofia",
+      "english": "Are you still committed to this?",
+      "translation": "ما زلت ملتزمًا؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Partner Sofia",
+      "e": "🚀",
+      "p": 1,
+      "t": "🚀 خلاف مع شريكتك في المشروع",
+      "d": "C1 · أعمال · 5 أسئلة",
+      "c": "#d6d0ff",
+      "ms": "أنقذ الشراكة",
+      "g": "linear-gradient(#d6d0ff,#fff)",
+      "sc": [
+        "🚀",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "We are back on the same page.",
+        "عدنا متفقين."
+      ],
+      "T": [
+        [
+          "Can we be frank? I feel sidelined.",
+          "لنتصارح؟ أشعر بالتهميش.",
+          [
+            [
+              "I had no idea you felt that way.",
+              "لم أعلم بشعورك."
+            ],
+            [
+              "Please, go on. I am listening.",
+              "تفضلي، أسمعك."
+            ]
+          ],
+          [
+            [
+              "idea|listening",
+              "Thanks."
+            ]
+          ]
+        ],
+        [
+          "You signed that deal without consulting me.",
+          "وقعت الصفقة دون استشارتي.",
+          [
+            [
+              "You are right, that was an oversight.",
+              "معك حق، كان سهوًا."
+            ],
+            [
+              "I was under pressure, but that is no excuse.",
+              "كنت تحت ضغط وليس عذرًا."
+            ]
+          ],
+          [
+            [
+              "right|excuse",
+              "I appreciate that."
+            ]
+          ]
+        ],
+        [
+          "How do we stop this happening again?",
+          "كيف نمنع تكرار ذلك؟",
+          [
+            [
+              "Major decisions should require both of us.",
+              "القرارات الكبرى تتطلبنا معًا."
+            ],
+            [
+              "We could hold a weekly review.",
+              "مراجعة أسبوعية."
+            ]
+          ],
+          [
+            [
+              "decision|review",
+              "Good."
+            ]
+          ]
+        ],
+        [
+          "Should we redefine our roles?",
+          "نعيد تحديد الأدوار؟",
+          [
+            [
+              "That would clear up any ambiguity.",
+              "سيزيل أي غموض."
+            ],
+            [
+              "Provided that we stay flexible.",
+              "مع الحفاظ على المرونة."
+            ]
+          ],
+          [
+            [
+              "ambiguity|flexible",
+              "Agreed."
+            ]
+          ]
+        ],
+        [
+          "Are you still committed to this?",
+          "ما زلت ملتزمًا؟",
+          [
+            [
+              "More than ever.",
+              "أكثر من أي وقت."
+            ],
+            [
+              "Yes, as long as we communicate openly.",
+              "نعم بشرط الصراحة."
+            ]
+          ],
+          [
+            [
+              "more|yes",
+              "So am I."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-vet",
+  "title": "🐱 قطة مريضة عند الدكتورة ليلي",
+  "level": "B1",
+  "order": 1034,
+  "lines": [
+    {
+      "id": "vet-turn-1",
+      "speaker": "Dr. Lily",
+      "english": "What happened to your cat?",
+      "translation": "ماذا أصاب قطتك؟"
+    },
+    {
+      "id": "vet-turn-2",
+      "speaker": "Dr. Lily",
+      "english": "Has anything changed at home?",
+      "translation": "هل تغير شيء في المنزل؟"
+    },
+    {
+      "id": "vet-turn-3",
+      "speaker": "Dr. Lily",
+      "english": "Is the cat drinking water?",
+      "translation": "هل تشرب الماء؟"
+    },
+    {
+      "id": "vet-turn-4",
+      "speaker": "Dr. Lily",
+      "english": "Can you give this medicine twice a day?",
+      "translation": "تعطيها الدواء مرتين يوميًا؟"
+    },
+    {
+      "id": "vet-turn-5",
+      "speaker": "Dr. Lily",
+      "english": "When can you come for a check?",
+      "translation": "متى تعود للمتابعة؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Dr. Lily",
+      "e": "🐱",
+      "p": 1,
+      "t": "🐱 قطة مريضة عند الدكتورة ليلي",
+      "d": "B1 · رعاية · 5 أسئلة",
+      "c": "#d7f3e6",
+      "ms": "أنقذ قطتك",
+      "g": "linear-gradient(#d7f3e6,#fff)",
+      "sc": [
+        "🐱",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Your cat will be fine.",
+        "ستكون قطتك بخير."
+      ],
+      "T": [
+        [
+          "What happened to your cat?",
+          "ماذا أصاب قطتك؟",
+          [
+            [
+              "She has not eaten since yesterday.",
+              "لم تأكل منذ أمس."
+            ],
+            [
+              "He seems to have hurt his leg.",
+              "يبدو أنه أصاب ساقه."
+            ]
+          ],
+          [
+            [
+              "eat|leg|hurt",
+              "Let us examine."
+            ]
+          ]
+        ],
+        [
+          "Has anything changed at home?",
+          "هل تغير شيء في المنزل؟",
+          [
+            [
+              "We moved to a new house.",
+              "انتقلنا لمنزل جديد."
+            ],
+            [
+              "I changed her food.",
+              "غيرت طعامها."
+            ]
+          ],
+          [
+            [
+              "move|food|chang",
+              "That may explain it."
+            ]
+          ]
+        ],
+        [
+          "Is the cat drinking water?",
+          "هل تشرب الماء؟",
+          [
+            [
+              "Yes, but less than usual.",
+              "نعم، أقل من المعتاد."
+            ],
+            [
+              "No, she has not had any.",
+              "لا، لم تشرب."
+            ]
+          ],
+          [
+            [
+              "yes|no|less",
+              "Important detail."
+            ]
+          ]
+        ],
+        [
+          "Can you give this medicine twice a day?",
+          "تعطيها الدواء مرتين يوميًا؟",
+          [
+            [
+              "Yes, I will not forget.",
+              "نعم، لن أنسى."
+            ],
+            [
+              "Should I mix it with food?",
+              "هل أخلطه بالطعام؟"
+            ]
+          ],
+          [
+            [
+              "yes|mix|food",
+              "That works well."
+            ]
+          ]
+        ],
+        [
+          "When can you come for a check?",
+          "متى تعود للمتابعة؟",
+          [
+            [
+              "I could come on Friday.",
+              "يمكنني الجمعة."
+            ],
+            [
+              "Is next week all right?",
+              "هل الأسبوع القادم مناسب؟"
+            ]
+          ],
+          [
+            [
+              "friday|week",
+              "Perfect."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

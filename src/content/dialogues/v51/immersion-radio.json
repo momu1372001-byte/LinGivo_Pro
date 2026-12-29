@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-radio",
+  "title": "🎙️ ضيف في برنامج إذاعي مع زوي",
+  "level": "B1",
+  "order": 1033,
+  "lines": [
+    {
+      "id": "radio-turn-1",
+      "speaker": "Host Zoe",
+      "english": "Tell our listeners a bit about yourself.",
+      "translation": "حدّث المستمعين عن نفسك."
+    },
+    {
+      "id": "radio-turn-2",
+      "speaker": "Host Zoe",
+      "english": "What hobby are you passionate about?",
+      "translation": "ما هوايتك المفضلة؟"
+    },
+    {
+      "id": "radio-turn-3",
+      "speaker": "Host Zoe",
+      "english": "What was your proudest moment?",
+      "translation": "ما أكثر لحظة تفخر بها؟"
+    },
+    {
+      "id": "radio-turn-4",
+      "speaker": "Host Zoe",
+      "english": "What advice would you give to young people?",
+      "translation": "ما نصيحتك للشباب؟"
+    },
+    {
+      "id": "radio-turn-5",
+      "speaker": "Host Zoe",
+      "english": "What are your plans for next year?",
+      "translation": "ما خططك للعام القادم؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Host Zoe",
+      "e": "🎙️",
+      "p": 1,
+      "t": "🎙️ ضيف في برنامج إذاعي مع زوي",
+      "d": "B1 · إعلام · 5 أسئلة",
+      "c": "#e3d6ff",
+      "ms": "احكِ قصتك للمستمعين",
+      "g": "linear-gradient(#e3d6ff,#fff)",
+      "sc": [
+        "🎙️",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "What a great interview. Thank you!",
+        "مقابلة رائعة. شكرًا!"
+      ],
+      "T": [
+        [
+          "Tell our listeners a bit about yourself.",
+          "حدّث المستمعين عن نفسك.",
+          [
+            [
+              "I am a student who loves technology.",
+              "طالب يحب التقنية."
+            ],
+            [
+              "I work as a nurse in my city.",
+              "أعمل في التمريض بمدينتي."
+            ]
+          ],
+          [
+            [
+              "student|work",
+              "Wonderful."
+            ]
+          ]
+        ],
+        [
+          "What hobby are you passionate about?",
+          "ما هوايتك المفضلة؟",
+          [
+            [
+              "I have been painting for years.",
+              "أرسم منذ سنوات."
+            ],
+            [
+              "I recently started photography.",
+              "بدأت التصوير مؤخرًا."
+            ]
+          ],
+          [
+            [
+              "paint|photo",
+              "Fascinating."
+            ]
+          ]
+        ],
+        [
+          "What was your proudest moment?",
+          "ما أكثر لحظة تفخر بها؟",
+          [
+            [
+              "Graduating was a special moment.",
+              "التخرج كان لحظة مميزة."
+            ],
+            [
+              "I was proud when I helped a stranger.",
+              "فخرت حين ساعدت غريبًا."
+            ]
+          ],
+          [
+            [
+              "graduat|help|proud",
+              "How inspiring."
+            ]
+          ]
+        ],
+        [
+          "What advice would you give to young people?",
+          "ما نصيحتك للشباب؟",
+          [
+            [
+              "Never be afraid of making mistakes.",
+              "لا تخافوا من الأخطاء."
+            ],
+            [
+              "You should practise every day.",
+              "تدربوا كل يوم."
+            ]
+          ],
+          [
+            [
+              "mistake|practi",
+              "Wise words."
+            ]
+          ]
+        ],
+        [
+          "What are your plans for next year?",
+          "ما خططك للعام القادم؟",
+          [
+            [
+              "I am going to learn a new skill.",
+              "سأتعلم مهارة جديدة."
+            ],
+            [
+              "I hope to travel abroad.",
+              "آمل السفر للخارج."
+            ]
+          ],
+          [
+            [
+              "learn|travel",
+              "Good luck!"
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

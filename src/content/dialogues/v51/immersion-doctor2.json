@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-doctor2",
+  "title": "🎓 نقاش خطتك المهنية مع المرشد نوح",
+  "level": "B2",
+  "order": 1045,
+  "lines": [
+    {
+      "id": "doctor2-turn-1",
+      "speaker": "Mentor Noah",
+      "english": "Where do you see yourself in five years?",
+      "translation": "أين ترى نفسك بعد خمس سنوات؟"
+    },
+    {
+      "id": "doctor2-turn-2",
+      "speaker": "Mentor Noah",
+      "english": "What has held you back so far?",
+      "translation": "ما الذي أعاقك حتى الآن؟"
+    },
+    {
+      "id": "doctor2-turn-3",
+      "speaker": "Mentor Noah",
+      "english": "How might you overcome it?",
+      "translation": "كيف تتغلب عليه؟"
+    },
+    {
+      "id": "doctor2-turn-4",
+      "speaker": "Mentor Noah",
+      "english": "Would you change careers if you had the chance?",
+      "translation": "لو أتيحت الفرصة، تغير مهنتك؟"
+    },
+    {
+      "id": "doctor2-turn-5",
+      "speaker": "Mentor Noah",
+      "english": "What is your first step this week?",
+      "translation": "ما خطوتك الأولى هذا الأسبوع؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Mentor Noah",
+      "e": "🎓",
+      "p": 1,
+      "t": "🎓 نقاش خطتك المهنية مع المرشد نوح",
+      "d": "B2 · مستقبل · 5 أسئلة",
+      "c": "#d7f3e6",
+      "ms": "ارسم طريقك المهني",
+      "g": "linear-gradient(#d7f3e6,#fff)",
+      "sc": [
+        "🎓",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "You have a clear path ahead.",
+        "أمامك طريق واضح."
+      ],
+      "T": [
+        [
+          "Where do you see yourself in five years?",
+          "أين ترى نفسك بعد خمس سنوات؟",
+          [
+            [
+              "I hope to be leading a team.",
+              "آمل أن أقود فريقًا."
+            ],
+            [
+              "I intend to run my own business.",
+              "أنوي إدارة مشروعي."
+            ]
+          ],
+          [
+            [
+              "team|business",
+              "Ambitious."
+            ]
+          ]
+        ],
+        [
+          "What has held you back so far?",
+          "ما الذي أعاقك حتى الآن؟",
+          [
+            [
+              "A lack of confidence, to be honest.",
+              "قلة الثقة بصراحة."
+            ],
+            [
+              "I have struggled to manage my time.",
+              "واجهت صعوبة في تنظيم الوقت."
+            ]
+          ],
+          [
+            [
+              "confidence|time",
+              "Many face that."
+            ]
+          ]
+        ],
+        [
+          "How might you overcome it?",
+          "كيف تتغلب عليه؟",
+          [
+            [
+              "By taking on small challenges regularly.",
+              "بخوض تحديات صغيرة بانتظام."
+            ],
+            [
+              "I could seek regular feedback.",
+              "أطلب التقييم بانتظام."
+            ]
+          ],
+          [
+            [
+              "challenge|feedback",
+              "Practical."
+            ]
+          ]
+        ],
+        [
+          "Would you change careers if you had the chance?",
+          "لو أتيحت الفرصة، تغير مهنتك؟",
+          [
+            [
+              "If I could, I would study medicine.",
+              "لو استطعت لدرست الطب."
+            ],
+            [
+              "I would stay, as I find it rewarding.",
+              "سأبقى لأني أجدها مجزية."
+            ]
+          ],
+          [
+            [
+              "would|stay|study",
+              "Good reflection."
+            ]
+          ]
+        ],
+        [
+          "What is your first step this week?",
+          "ما خطوتك الأولى هذا الأسبوع؟",
+          [
+            [
+              "I am going to update my CV.",
+              "سأحدث سيرتي الذاتية."
+            ],
+            [
+              "I will sign up for a course.",
+              "سأسجل في دورة."
+            ]
+          ],
+          [
+            [
+              "cv|course",
+              "Excellent."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

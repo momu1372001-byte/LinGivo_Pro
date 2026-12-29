@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-hotel",
+  "title": "🏨 تسجيل الوصول في الفندق مع ميا",
+  "level": "A2",
+  "order": 1009,
+  "lines": [
+    {
+      "id": "hotel-turn-1",
+      "speaker": "Mia",
+      "english": "Welcome! Do you have a reservation?",
+      "translation": "أهلًا! هل لديك حجز؟"
+    },
+    {
+      "id": "hotel-turn-2",
+      "speaker": "Mia",
+      "english": "How many nights will you stay?",
+      "translation": "كم ليلة ستقيم؟"
+    },
+    {
+      "id": "hotel-turn-3",
+      "speaker": "Mia",
+      "english": "Would you like breakfast included?",
+      "translation": "هل تريد الإفطار ضمن الحجز؟"
+    },
+    {
+      "id": "hotel-turn-4",
+      "speaker": "Mia",
+      "english": "Is there anything wrong with your room?",
+      "translation": "هل هناك مشكلة في غرفتك؟"
+    },
+    {
+      "id": "hotel-turn-5",
+      "speaker": "Mia",
+      "english": "How will you pay?",
+      "translation": "كيف ستدفع؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Mia",
+      "e": "🏨",
+      "p": 1,
+      "t": "🏨 تسجيل الوصول في الفندق مع ميا",
+      "d": "A2 · سفر · 5 أسئلة",
+      "c": "#d6f3ff",
+      "ms": "احجز غرفتك وحل مشكلتها",
+      "g": "linear-gradient(#d6f3ff,#fff)",
+      "sc": [
+        "🏨",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Enjoy your stay!",
+        "نتمنى لك إقامة ممتعة!"
+      ],
+      "T": [
+        [
+          "Welcome! Do you have a reservation?",
+          "أهلًا! هل لديك حجز؟",
+          [
+            [
+              "Yes, under the name Ali.",
+              "نعم، باسم علي."
+            ],
+            [
+              "No, I need a room.",
+              "لا، أحتاج غرفة."
+            ]
+          ],
+          [
+            [
+              "yes|room|name",
+              "Let me check."
+            ]
+          ]
+        ],
+        [
+          "How many nights will you stay?",
+          "كم ليلة ستقيم؟",
+          [
+            [
+              "I will stay three nights.",
+              "سأقيم ثلاث ليال."
+            ],
+            [
+              "Just one night.",
+              "ليلة واحدة."
+            ]
+          ],
+          [
+            [
+              "night",
+              "Perfect."
+            ]
+          ]
+        ],
+        [
+          "Would you like breakfast included?",
+          "هل تريد الإفطار ضمن الحجز؟",
+          [
+            [
+              "Yes, what time is it?",
+              "نعم، متى موعده؟"
+            ],
+            [
+              "No, thanks.",
+              "لا، شكرًا."
+            ]
+          ],
+          [
+            [
+              "yes|no|time",
+              "It starts at seven."
+            ]
+          ]
+        ],
+        [
+          "Is there anything wrong with your room?",
+          "هل هناك مشكلة في غرفتك؟",
+          [
+            [
+              "The shower does not work.",
+              "الدش لا يعمل."
+            ],
+            [
+              "It is too noisy.",
+              "الصوت مزعج جدًا."
+            ]
+          ],
+          [
+            [
+              "shower|noisy|cold",
+              "I am sorry. We will fix it."
+            ]
+          ]
+        ],
+        [
+          "How will you pay?",
+          "كيف ستدفع؟",
+          [
+            [
+              "I will pay by card.",
+              "سأدفع بالبطاقة."
+            ],
+            [
+              "In cash, please.",
+              "نقدًا من فضلك."
+            ]
+          ],
+          [
+            [
+              "card|cash",
+              "Thank you."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

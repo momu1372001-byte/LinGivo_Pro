@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-event",
+  "title": "🎉 تنظيم حفل تخرج مع عمر",
+  "level": "B1",
+  "order": 1035,
+  "lines": [
+    {
+      "id": "event-turn-1",
+      "speaker": "Planner Omar",
+      "english": "How many guests are you expecting?",
+      "translation": "كم ضيفًا تتوقع؟"
+    },
+    {
+      "id": "event-turn-2",
+      "speaker": "Planner Omar",
+      "english": "Where should we hold it?",
+      "translation": "أين نقيمه؟"
+    },
+    {
+      "id": "event-turn-3",
+      "speaker": "Planner Omar",
+      "english": "What if it rains?",
+      "translation": "ماذا لو أمطرت؟"
+    },
+    {
+      "id": "event-turn-4",
+      "speaker": "Planner Omar",
+      "english": "What food shall we serve?",
+      "translation": "ماذا نقدم من طعام؟"
+    },
+    {
+      "id": "event-turn-5",
+      "speaker": "Planner Omar",
+      "english": "Who is going to help you?",
+      "translation": "من سيساعدك؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Planner Omar",
+      "e": "🎉",
+      "p": 1,
+      "t": "🎉 تنظيم حفل تخرج مع عمر",
+      "d": "B1 · تخطيط · 5 أسئلة",
+      "c": "#fff3c4",
+      "ms": "نظّم حفلًا ناجحًا",
+      "g": "linear-gradient(#fff3c4,#fff)",
+      "sc": [
+        "🎉",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "The party will be amazing!",
+        "سيكون الحفل رائعًا!"
+      ],
+      "T": [
+        [
+          "How many guests are you expecting?",
+          "كم ضيفًا تتوقع؟",
+          [
+            [
+              "There will be about thirty people.",
+              "حوالي ثلاثين."
+            ],
+            [
+              "I am inviting only close friends.",
+              "المقربون فقط."
+            ]
+          ],
+          [
+            [
+              "thirty|friend|people",
+              "Good size."
+            ]
+          ]
+        ],
+        [
+          "Where should we hold it?",
+          "أين نقيمه؟",
+          [
+            [
+              "A garden would be lovely.",
+              "حديقة ستكون جميلة."
+            ],
+            [
+              "Let us book a small hall.",
+              "لنحجز قاعة صغيرة."
+            ]
+          ],
+          [
+            [
+              "garden|hall",
+              "Nice choice."
+            ]
+          ]
+        ],
+        [
+          "What if it rains?",
+          "ماذا لو أمطرت؟",
+          [
+            [
+              "We could move indoors.",
+              "ننتقل للداخل."
+            ],
+            [
+              "We should rent a large tent.",
+              "نستأجر خيمة كبيرة."
+            ]
+          ],
+          [
+            [
+              "indoor|tent",
+              "Good backup."
+            ]
+          ]
+        ],
+        [
+          "What food shall we serve?",
+          "ماذا نقدم من طعام؟",
+          [
+            [
+              "A buffet would be easier.",
+              "البوفيه أسهل."
+            ],
+            [
+              "Let us order some pizza.",
+              "لنطلب بيتزا."
+            ]
+          ],
+          [
+            [
+              "buffet|pizza",
+              "Everyone will enjoy it."
+            ]
+          ]
+        ],
+        [
+          "Who is going to help you?",
+          "من سيساعدك؟",
+          [
+            [
+              "My family has offered to help.",
+              "عرضت عائلتي المساعدة."
+            ],
+            [
+              "I will ask two friends.",
+              "سأطلب من صديقين."
+            ]
+          ],
+          [
+            [
+              "family|friend",
+              "Teamwork!"
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

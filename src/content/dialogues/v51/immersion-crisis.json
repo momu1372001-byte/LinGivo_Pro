@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-crisis",
+  "title": "🚢 إدارة أزمة على متن سفينة",
+  "level": "B2",
+  "order": 1042,
+  "lines": [
+    {
+      "id": "crisis-turn-1",
+      "speaker": "Captain Rhodes",
+      "english": "A storm is approaching. What do you propose?",
+      "translation": "عاصفة تقترب. ماذا تقترح؟"
+    },
+    {
+      "id": "crisis-turn-2",
+      "speaker": "Captain Rhodes",
+      "english": "The passengers are panicking. What now?",
+      "translation": "الركاب مذعورون. ماذا الآن؟"
+    },
+    {
+      "id": "crisis-turn-3",
+      "speaker": "Captain Rhodes",
+      "english": "One engine has failed. Any ideas?",
+      "translation": "تعطل محرك. أفكار؟"
+    },
+    {
+      "id": "crisis-turn-4",
+      "speaker": "Captain Rhodes",
+      "english": "Should we have stayed in port?",
+      "translation": "أكان علينا البقاء في الميناء؟"
+    },
+    {
+      "id": "crisis-turn-5",
+      "speaker": "Captain Rhodes",
+      "english": "What will you tell the company?",
+      "translation": "ماذا ستقول للشركة؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Captain Rhodes",
+      "e": "🚢",
+      "p": 1,
+      "t": "🚢 إدارة أزمة على متن سفينة",
+      "d": "B2 · قيادة · 5 أسئلة",
+      "c": "#d6f3ff",
+      "ms": "اتخذ قرارات صائبة تحت الضغط",
+      "g": "linear-gradient(#d6f3ff,#fff)",
+      "sc": [
+        "🚢",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Everyone is safe. Outstanding leadership!",
+        "الجميع بأمان. قيادة متميزة!"
+      ],
+      "T": [
+        [
+          "A storm is approaching. What do you propose?",
+          "عاصفة تقترب. ماذا تقترح؟",
+          [
+            [
+              "We ought to change course immediately.",
+              "علينا تغيير المسار فورًا."
+            ],
+            [
+              "Let us assess the forecast first.",
+              "لنقيم التوقعات أولًا."
+            ]
+          ],
+          [
+            [
+              "course|assess|forecast",
+              "Understood."
+            ]
+          ]
+        ],
+        [
+          "The passengers are panicking. What now?",
+          "الركاب مذعورون. ماذا الآن؟",
+          [
+            [
+              "I will address them calmly and honestly.",
+              "سأخاطبهم بهدوء وصدق."
+            ],
+            [
+              "The crew should guide them inside.",
+              "على الطاقم إرشادهم للداخل."
+            ]
+          ],
+          [
+            [
+              "calm|crew",
+              "Do it."
+            ]
+          ]
+        ],
+        [
+          "One engine has failed. Any ideas?",
+          "تعطل محرك. أفكار؟",
+          [
+            [
+              "We could reduce speed to protect the other.",
+              "نخفض السرعة لحماية الآخر."
+            ],
+            [
+              "We had better request assistance.",
+              "الأفضل طلب المساعدة."
+            ]
+          ],
+          [
+            [
+              "speed|assist",
+              "Sensible."
+            ]
+          ]
+        ],
+        [
+          "Should we have stayed in port?",
+          "أكان علينا البقاء في الميناء؟",
+          [
+            [
+              "In hindsight, we should have waited.",
+              "بأثر رجعي، كان علينا الانتظار."
+            ],
+            [
+              "We could not have predicted this.",
+              "لم يكن بوسعنا توقع ذلك."
+            ]
+          ],
+          [
+            [
+              "should|predict|wait",
+              "Perhaps."
+            ]
+          ]
+        ],
+        [
+          "What will you tell the company?",
+          "ماذا ستقول للشركة؟",
+          [
+            [
+              "I will give a full and accurate account.",
+              "سأقدم سردًا كاملًا دقيقًا."
+            ],
+            [
+              "I would recommend better equipment.",
+              "سأوصي بمعدات أفضل."
+            ]
+          ],
+          [
+            [
+              "account|equipment",
+              "Agreed."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

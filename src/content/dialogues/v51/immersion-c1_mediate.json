@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-c1_mediate",
+  "title": "🤲 الوساطة في خلاف",
+  "level": "C1",
+  "order": 1050,
+  "lines": [
+    {
+      "id": "c1_mediate-turn-1",
+      "speaker": "Neighbour Grace",
+      "english": "I am at my wits' end with my neighbour. Will you help?",
+      "translation": "ضقت ذرعًا بجاري. تساعدني؟"
+    },
+    {
+      "id": "c1_mediate-turn-2",
+      "speaker": "Neighbour Grace",
+      "english": "He plays loud music every night!",
+      "translation": "يشغل موسيقى صاخبة كل ليلة!"
+    },
+    {
+      "id": "c1_mediate-turn-3",
+      "speaker": "Neighbour Grace",
+      "english": "He claims I am overreacting.",
+      "translation": "يقول إني أبالغ."
+    },
+    {
+      "id": "c1_mediate-turn-4",
+      "speaker": "Neighbour Grace",
+      "english": "What would be fair, in your view?",
+      "translation": "ما العدل في رأيك؟"
+    },
+    {
+      "id": "c1_mediate-turn-5",
+      "speaker": "Neighbour Grace",
+      "english": "Will you speak to him with me?",
+      "translation": "تكلمه معي؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Neighbour Grace",
+      "e": "🤲",
+      "p": 1,
+      "t": "🤲 الوساطة في خلاف",
+      "d": "C1 · حل نزاعات · 5 أسئلة",
+      "c": "#d7f3e6",
+      "ms": "أصلح بين الطرفين",
+      "g": "linear-gradient(#d7f3e6,#fff)",
+      "sc": [
+        "🤲",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Peace at last. Thank you.",
+        "أخيرًا السلام. شكرًا."
+      ],
+      "T": [
+        [
+          "I am at my wits' end with my neighbour. Will you help?",
+          "ضقت ذرعًا بجاري. تساعدني؟",
+          [
+            [
+              "Of course, tell me what happened.",
+              "طبعًا، أخبرني."
+            ],
+            [
+              "I will do my best to stay impartial.",
+              "سأحاول الحياد."
+            ]
+          ],
+          [
+            [
+              "happened|impartial",
+              "Thank you."
+            ]
+          ]
+        ],
+        [
+          "He plays loud music every night!",
+          "يشغل موسيقى صاخبة كل ليلة!",
+          [
+            [
+              "That must be thoroughly exhausting.",
+              "لا بد أنه مرهق جدًا."
+            ],
+            [
+              "Have you raised it with him directly?",
+              "هل صارحته؟"
+            ]
+          ],
+          [
+            [
+              "exhausting|raised",
+              "Not calmly."
+            ]
+          ]
+        ],
+        [
+          "He claims I am overreacting.",
+          "يقول إني أبالغ.",
+          [
+            [
+              "Perhaps you are both feeling unheard.",
+              "ربما يشعر كلاكما بعدم الإصغاء."
+            ],
+            [
+              "Let us focus on solutions rather than blame.",
+              "لنركز على الحلول لا اللوم."
+            ]
+          ],
+          [
+            [
+              "unheard|solution",
+              "Maybe."
+            ]
+          ]
+        ],
+        [
+          "What would be fair, in your view?",
+          "ما العدل في رأيك؟",
+          [
+            [
+              "Quiet hours after ten seems reasonable.",
+              "الهدوء بعد العاشرة معقول."
+            ],
+            [
+              "A written agreement might help.",
+              "قد يفيد اتفاق مكتوب."
+            ]
+          ],
+          [
+            [
+              "quiet|agreement",
+              "I could accept that."
+            ]
+          ]
+        ],
+        [
+          "Will you speak to him with me?",
+          "تكلمه معي؟",
+          [
+            [
+              "Gladly, as long as we keep it civil.",
+              "بكل سرور مع التزام الأدب."
+            ],
+            [
+              "I think you would manage well yourself.",
+              "أظنك قادرًا وحدك."
+            ]
+          ],
+          [
+            [
+              "civil|manage",
+              "All right."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

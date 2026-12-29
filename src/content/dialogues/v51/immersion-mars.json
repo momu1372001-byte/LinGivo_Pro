@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-mars",
+  "title": "🪐 مستعمرة المريخ مع القائد سول",
+  "level": "B2",
+  "order": 1044,
+  "lines": [
+    {
+      "id": "mars-turn-1",
+      "speaker": "Commander Sol",
+      "english": "Our water supply is falling. What is your plan?",
+      "translation": "مخزون الماء ينخفض. ما خطتك؟"
+    },
+    {
+      "id": "mars-turn-2",
+      "speaker": "Commander Sol",
+      "english": "Two crew members are in conflict. How would you handle it?",
+      "translation": "خلاف بين فردين. كيف تتصرف؟"
+    },
+    {
+      "id": "mars-turn-3",
+      "speaker": "Commander Sol",
+      "english": "Earth wants us to return. Should we?",
+      "translation": "الأرض تريد عودتنا. هل نعود؟"
+    },
+    {
+      "id": "mars-turn-4",
+      "speaker": "Commander Sol",
+      "english": "What would you miss most about Earth?",
+      "translation": "ما أكثر ما ستفتقده؟"
+    },
+    {
+      "id": "mars-turn-5",
+      "speaker": "Commander Sol",
+      "english": "What rule should our new society have?",
+      "translation": "ما القانون لمجتمعنا الجديد؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Commander Sol",
+      "e": "🪐",
+      "p": 1,
+      "t": "🪐 مستعمرة المريخ مع القائد سول",
+      "d": "B2 · خيال علمي · 5 أسئلة",
+      "c": "#d6d0ff",
+      "ms": "قرّر مصير المستعمرة",
+      "g": "linear-gradient(#d6d0ff,#fff)",
+      "sc": [
+        "🪐",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "The colony will thrive. Well done!",
+        "ستزدهر المستعمرة. أحسنت!"
+      ],
+      "T": [
+        [
+          "Our water supply is falling. What is your plan?",
+          "مخزون الماء ينخفض. ما خطتك؟",
+          [
+            [
+              "We should ration it fairly.",
+              "نقسمه بعدالة."
+            ],
+            [
+              "I suggest drilling for underground ice.",
+              "أقترح الحفر بحثًا عن الجليد."
+            ]
+          ],
+          [
+            [
+              "ration|ice|drill",
+              "Noted."
+            ]
+          ]
+        ],
+        [
+          "Two crew members are in conflict. How would you handle it?",
+          "خلاف بين فردين. كيف تتصرف؟",
+          [
+            [
+              "I would listen to both sides privately.",
+              "أستمع للطرفين على انفراد."
+            ],
+            [
+              "They need clearly separate duties.",
+              "يحتاجان مهام منفصلة."
+            ]
+          ],
+          [
+            [
+              "listen|dut",
+              "Wise."
+            ]
+          ]
+        ],
+        [
+          "Earth wants us to return. Should we?",
+          "الأرض تريد عودتنا. هل نعود؟",
+          [
+            [
+              "Not until our research is complete.",
+              "ليس قبل إتمام البحث."
+            ],
+            [
+              "Safety must come first.",
+              "السلامة أولًا."
+            ]
+          ],
+          [
+            [
+              "research|safety",
+              "A hard call."
+            ]
+          ]
+        ],
+        [
+          "What would you miss most about Earth?",
+          "ما أكثر ما ستفتقده؟",
+          [
+            [
+              "I would miss the sound of rain.",
+              "صوت المطر."
+            ],
+            [
+              "Being with my family.",
+              "وجودي مع عائلتي."
+            ]
+          ],
+          [
+            [
+              "rain|family",
+              "We all do."
+            ]
+          ]
+        ],
+        [
+          "What rule should our new society have?",
+          "ما القانون لمجتمعنا الجديد؟",
+          [
+            [
+              "Everyone should have an equal voice.",
+              "صوت متساوٍ للجميع."
+            ],
+            [
+              "Resources must be shared responsibly.",
+              "تقاسم الموارد بمسؤولية."
+            ]
+          ],
+          [
+            [
+              "equal|shar",
+              "So it shall be."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

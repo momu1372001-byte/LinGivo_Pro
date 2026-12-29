@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-cook",
+  "title": "🍳 درس طبخ مع الشيف ريتا",
+  "level": "A2",
+  "order": 1028,
+  "lines": [
+    {
+      "id": "cook-turn-1",
+      "speaker": "Chef Rita",
+      "english": "Can you cook anything?",
+      "translation": "هل تجيد طبخ شيء؟"
+    },
+    {
+      "id": "cook-turn-2",
+      "speaker": "Chef Rita",
+      "english": "We need vegetables. Which ones do you like?",
+      "translation": "نحتاج خضارًا. أيها تحب؟"
+    },
+    {
+      "id": "cook-turn-3",
+      "speaker": "Chef Rita",
+      "english": "What should we do first?",
+      "translation": "ماذا نفعل أولًا؟"
+    },
+    {
+      "id": "cook-turn-4",
+      "speaker": "Chef Rita",
+      "english": "Taste the soup. What does it need?",
+      "translation": "تذوق الشوربة. ماذا ينقصها؟"
+    },
+    {
+      "id": "cook-turn-5",
+      "speaker": "Chef Rita",
+      "english": "Who will you cook this for?",
+      "translation": "لمن ستطبخها؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Chef Rita",
+      "e": "🍳",
+      "p": 1,
+      "t": "🍳 درس طبخ مع الشيف ريتا",
+      "d": "A2 · طبخ · 5 أسئلة",
+      "c": "#ffe3f1",
+      "ms": "حضّر وجبة بسيطة",
+      "g": "linear-gradient(#ffe3f1,#fff)",
+      "sc": [
+        "🍳",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "Delicious! You are a real cook.",
+        "لذيذ! أنت طباخ حقيقي."
+      ],
+      "T": [
+        [
+          "Can you cook anything?",
+          "هل تجيد طبخ شيء؟",
+          [
+            [
+              "I can make eggs.",
+              "أستطيع طهي البيض."
+            ],
+            [
+              "Not really, but I want to learn.",
+              "ليس حقًا، لكني أريد التعلم."
+            ]
+          ],
+          [
+            [
+              "egg|learn|can",
+              "Let us begin."
+            ]
+          ]
+        ],
+        [
+          "We need vegetables. Which ones do you like?",
+          "نحتاج خضارًا. أيها تحب؟",
+          [
+            [
+              "I like tomatoes.",
+              "أحب الطماطم."
+            ],
+            [
+              "Onions and carrots.",
+              "البصل والجزر."
+            ]
+          ],
+          [
+            [
+              "tomato|onion|carrot",
+              "Great."
+            ]
+          ]
+        ],
+        [
+          "What should we do first?",
+          "ماذا نفعل أولًا؟",
+          [
+            [
+              "We should wash them.",
+              "نغسلها."
+            ],
+            [
+              "Let us cut the vegetables.",
+              "لنقطع الخضار."
+            ]
+          ],
+          [
+            [
+              "wash|cut",
+              "Exactly."
+            ]
+          ]
+        ],
+        [
+          "Taste the soup. What does it need?",
+          "تذوق الشوربة. ماذا ينقصها؟",
+          [
+            [
+              "It needs more salt.",
+              "تحتاج ملحًا أكثر."
+            ],
+            [
+              "It is perfect.",
+              "إنها مثالية."
+            ]
+          ],
+          [
+            [
+              "salt|perfect|pepper",
+              "Good taste!"
+            ]
+          ]
+        ],
+        [
+          "Who will you cook this for?",
+          "لمن ستطبخها؟",
+          [
+            [
+              "I will cook it for my family.",
+              "لعائلتي."
+            ],
+            [
+              "For my friends.",
+              "لأصدقائي."
+            ]
+          ],
+          [
+            [
+              "family|friend",
+              "How nice."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

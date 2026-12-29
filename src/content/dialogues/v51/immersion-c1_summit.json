@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "type": "dialogue",
+  "id": "immersion-c1_summit",
+  "title": "🕊️ قمة دبلوماسية مع السفيرة كلير",
+  "level": "C1",
+  "order": 1046,
+  "lines": [
+    {
+      "id": "c1_summit-turn-1",
+      "speaker": "Ambassador Claire",
+      "english": "Where does your delegation stand on the proposal?",
+      "translation": "ما موقف وفدكم من المقترح؟"
+    },
+    {
+      "id": "c1_summit-turn-2",
+      "speaker": "Ambassador Claire",
+      "english": "What exactly are your reservations?",
+      "translation": "ما تحفظاتكم تحديدًا؟"
+    },
+    {
+      "id": "c1_summit-turn-3",
+      "speaker": "Ambassador Claire",
+      "english": "Would a phased approach address that?",
+      "translation": "هل يعالج التنفيذ المرحلي ذلك؟"
+    },
+    {
+      "id": "c1_summit-turn-4",
+      "speaker": "Ambassador Claire",
+      "english": "Can we count on your signature?",
+      "translation": "هل نعتمد على توقيعكم؟"
+    },
+    {
+      "id": "c1_summit-turn-5",
+      "speaker": "Ambassador Claire",
+      "english": "How shall we announce this?",
+      "translation": "كيف نعلن ذلك؟"
+    }
+  ],
+  "metadata": {
+    "source": "Lingivo-v51.html#CHATS",
+    "kind": "interactive-roleplay",
+    "sourceData": {
+      "n": "Ambassador Claire",
+      "e": "🕊️",
+      "p": 1,
+      "t": "🕊️ قمة دبلوماسية مع السفيرة كلير",
+      "d": "C1 · دبلوماسية · 5 أسئلة",
+      "c": "#d6e4ff",
+      "ms": "توصّل إلى اتفاق يرضي الطرفين",
+      "g": "linear-gradient(#d6e4ff,#fff)",
+      "sc": [
+        "🕊️",
+        "✨",
+        "⭐"
+      ],
+      "end": [
+        "We have found common ground.",
+        "وجدنا أرضية مشتركة."
+      ],
+      "T": [
+        [
+          "Where does your delegation stand on the proposal?",
+          "ما موقف وفدكم من المقترح؟",
+          [
+            [
+              "We support it in principle, with reservations.",
+              "نؤيده مبدئيًا مع تحفظات."
+            ],
+            [
+              "We would need further clarification.",
+              "نحتاج مزيدًا من التوضيح."
+            ]
+          ],
+          [
+            [
+              "support|clarif",
+              "Understood."
+            ]
+          ]
+        ],
+        [
+          "What exactly are your reservations?",
+          "ما تحفظاتكم تحديدًا؟",
+          [
+            [
+              "The timeline strikes us as unrealistic.",
+              "الجدول الزمني غير واقعي."
+            ],
+            [
+              "The funding arrangements remain vague.",
+              "ترتيبات التمويل غامضة."
+            ]
+          ],
+          [
+            [
+              "timeline|funding",
+              "A legitimate concern."
+            ]
+          ]
+        ],
+        [
+          "Would a phased approach address that?",
+          "هل يعالج التنفيذ المرحلي ذلك؟",
+          [
+            [
+              "It would certainly go some way towards it.",
+              "سيعالجه إلى حد بعيد."
+            ],
+            [
+              "Only if there are clear benchmarks.",
+              "بشرط وجود معايير واضحة."
+            ]
+          ],
+          [
+            [
+              "way|benchmark",
+              "Noted."
+            ]
+          ]
+        ],
+        [
+          "Can we count on your signature?",
+          "هل نعتمد على توقيعكم؟",
+          [
+            [
+              "Subject to approval from our government.",
+              "رهنًا بموافقة حكومتنا."
+            ],
+            [
+              "I am not in a position to commit yet.",
+              "لا أستطيع الالتزام بعد."
+            ]
+          ],
+          [
+            [
+              "approval|commit",
+              "Of course."
+            ]
+          ]
+        ],
+        [
+          "How shall we announce this?",
+          "كيف نعلن ذلك؟",
+          [
+            [
+              "A joint statement would send a strong signal.",
+              "بيان مشترك رسالة قوية."
+            ],
+            [
+              "I suggest we proceed discreetly.",
+              "أقترح التكتم."
+            ]
+          ],
+          [
+            [
+              "joint|discreet",
+              "Agreed."
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}
