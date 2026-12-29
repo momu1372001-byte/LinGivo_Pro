@@ -658,6 +658,23 @@ function updateLessonProgress(id: string, target: number) {
   };
   try { localStorage.setItem('he1', JSON.stringify(next)); } catch { /* The lesson remains usable without persistence. */ }
 }
+function completeSourcePathNode(lesson: LessonContent, nodeOffset: number, percentage = 100) {
+  const state = readHe1();
+  const sourceIndex = typeof lesson.metadata?.sourceIndex === 'number' ? lesson.metadata.sourceIndex : Math.max(0, lesson.order - 1);
+  const nodeIndex = sourceIndex * 3 + nodeOffset;
+  const current = typeof state.p === 'number' ? state.p : 0;
+  const stars = state.stars && typeof state.stars === 'object' && !Array.isArray(state.stars) ? state.stars as Record<string, unknown> : {};
+  const earnedStars = percentage >= 100 ? 3 : percentage >= 80 ? 2 : 1;
+  const nextStars = Math.max(typeof stars[String(nodeIndex)] === 'number' ? stars[String(nodeIndex)] as number : 0, earnedStars);
+  try {
+    localStorage.setItem('he1', JSON.stringify({
+      ...state,
+      p: nodeIndex === current ? current + 1 : current,
+      stars: { ...stars, [String(nodeIndex)]: nextStars },
+    }));
+  } catch { /* The completed activity remains visible for this session. */ }
+}
+
 function addLessonCoins(amount: number) {
   const state = readHe1();
   try { localStorage.setItem('he1', JSON.stringify({ ...state, coins: (typeof state.coins === 'number' ? state.coins : 0) + amount })); }
@@ -1145,12 +1162,12 @@ export function FeatureWorkspace({ route, params, registry, lessonProgress, onNa
   return <div className="space-y-5">
     <PageHeading eyebrow={eyebrow} title={title} description={description} onBack={back} />
     {route === 'vocabulary' && <VocabularyView packs={vocabulary} />}
-    {route === 'review' && (unitReview && scopedLesson ? <PracticeView packs={vocabulary} words={scopedLesson.steps.flatMap((step) => step.type === 'vocabulary' ? step.items as WordItem[] : [])} title="مراجعة كلمات الدرس" /> : <VocabularyView packs={vocabulary} favoritesOnly />)}
+    {route === 'review' && (unitReview && scopedLesson ? <PracticeView packs={vocabulary} words={scopedLesson.steps.flatMap((step) => step.type === 'vocabulary' ? step.items as WordItem[] : [])} title="مراجعة كلمات الدرس" boundedSession onComplete={() => { completeSourcePathNode(scopedLesson, 2); back(); }} /> : <VocabularyView packs={vocabulary} favoritesOnly />)}
     {route === 'stories' && <StoryView stories={stories} selectedId={params.storyId} onSelect={(id) => onNavigate('stories', id ? { storyId: id } : {})} onPremium={() => onNavigate('premium')} />}
     {route === 'dialogues' && <DialogueView dialogues={dialogues} vocabulary={vocabulary} selectedId={params.dialogueId} onSelect={(id) => onNavigate('dialogues', id ? { dialogueId: id } : {})} />}
     {route === 'listening' && <ListeningView stories={stories} dialogues={dialogues} />}
     {(route === 'speaking' || route === 'pronunciation') && <SpeechPracticePanel />}
-    {route === 'practice' && (unitPractice && scopedLesson ? <SourceLessonPracticeView lesson={scopedLesson} onBack={back} /> : <PracticeView packs={vocabulary} />)}
+    {route === 'practice' && (unitPractice && scopedLesson ? <SourceLessonPracticeView lesson={scopedLesson} onBack={back} onComplete={(percentage) => completeSourcePathNode(scopedLesson, 1, percentage)} /> : <PracticeView packs={vocabulary} />)}
     {route === 'progress' && <ProgressView registry={registry} lessonProgress={lessonProgress} />}
     {route === 'achievements' && <AchievementsView data={achievements} />}
     {route === 'rewards' && <RewardsView />}
@@ -1191,11 +1208,13 @@ function readVocabularyReviews(): Record<string, VocabularyReviewRecord> {
   }
 }
 
-function PracticeView({ packs, words: scopedWords, title = 'مراجعة متباعدة' }: { packs: VocabularyPackContent[]; words?: WordItem[]; title?: string }) {
+function PracticeView({ packs, words: scopedWords, title = 'مراجعة متباعدة', boundedSession = false, onComplete }: { packs: VocabularyPackContent[]; words?: WordItem[]; title?: string; boundedSession?: boolean; onComplete?: () => void }) {
   const words = useMemo(() => scopedWords ?? packs.flatMap((pack) => pack.words), [packs, scopedWords]);
   const [reviews, setReviews] = useState<Record<string, VocabularyReviewRecord>>(readVocabularyReviews);
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
+  const [sessionReviewed, setSessionReviewed] = useState<string[]>([]);
+  const [finished, setFinished] = useState(false);
   const now = Date.now();
   const dueWords = useMemo(() => words.filter((word) => !reviews[word.id] || reviews[word.id].nextReviewAt <= now), [words, reviews, now]);
   const orderedWords = useMemo(() => [
@@ -1224,9 +1243,14 @@ function PracticeView({ packs, words: scopedWords, title = 'مراجعة متب�
     setReviews(next);
     try { localStorage.setItem(VOCABULARY_REVIEW_KEY, JSON.stringify(next)); } catch { /* Practice remains available for this session. */ }
     // The reviewed card moves to the end of the newly sorted queue; keep the same index to show the next due card.
+    const reviewed = [...new Set([...sessionReviewed, word.id])];
+    setSessionReviewed(reviewed);
+    if (boundedSession && reviewed.length >= new Set(words.map((item) => item.id)).size) setFinished(true);
     setIndex((value) => value % orderedWords.length);
     setRevealed(false);
   };
+
+  if (finished) return <section className="space-y-4 rounded-3xl border border-emerald-200 bg-white p-6 text-center" dir="rtl"><div className="text-4xl">✅</div><h3 className="text-xl font-black">اكتملت مراجعة كلمات الدرس</h3><p className="text-sm text-slate-600">راجعت {sessionReviewed.length} كلمة من محتوى هذا الدرس.</p><button type="button" onClick={onComplete} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">إنهاء المراجعة والعودة للمسار</button></section>;
 
   return <section className="space-y-4" dir="rtl">
     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1247,7 +1271,7 @@ function PracticeView({ packs, words: scopedWords, title = 'مراجعة متب�
   </section>;
 }
 
-function SourceLessonPracticeView({ lesson, onBack }: { lesson: LessonContent; onBack: () => void }) {
+function SourceLessonPracticeView({ lesson, onBack, onComplete }: { lesson: LessonContent; onBack: () => void; onComplete: (percentage: number) => void }) {
   const exercises = useMemo(() => lesson.steps.flatMap((step) =>
     step.type === 'exercises' || step.type === 'review' ? step.items as ExerciseItem[] : []
   ), [lesson]);
@@ -1260,7 +1284,12 @@ function SourceLessonPracticeView({ lesson, onBack }: { lesson: LessonContent; o
   const exercise = exercises[index];
   const correct = checked && isExerciseCorrect(exercise, response);
   const continueExercise = () => {
-    if (index + 1 >= exercises.length) { setFinished(true); return; }
+    if (index + 1 >= exercises.length) {
+      const score = calculateLessonScore(exercises, responses);
+      onComplete(score.percentage);
+      setFinished(true);
+      return;
+    }
     setIndex((value) => value + 1);
     setResponse('');
     setChecked(false);
