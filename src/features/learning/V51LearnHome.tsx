@@ -33,7 +33,7 @@ interface Props {
 
 const DEFAULT_GAME: GameState = {
   coins: 20, streak: 0, last: '', today: 0, goal: 50, p: 0, av: '🙂',
-  chest: '', wd: '', mute: false, stars: {},
+  chest: '', wd: '', mute: false, ps: 0, sl: false, stars: {},
 };
 
 function readGameState(): GameState {
