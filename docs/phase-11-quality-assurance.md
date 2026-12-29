@@ -48,7 +48,7 @@ Latest Phase 11 pull-request workflow results for head commit `45023c1fe421dc3dd
 
 The following items remain unverified by CI and must not be represented as passing:
 
-- The current story reader indicates that story quiz interaction is not yet connected to the lesson exercise engine. This is a known functional gap.
+- Story quiz rendering has now been connected to the shared lesson exercise correctness and scoring functions. The UI change is awaiting its new CI run and still requires manual browser/device acceptance.
 - Browser-based screenshot comparison and end-to-end manual acceptance have not been performed by this CI workflow.
 - No physical Android or iPhone device test is evidenced by these simulator/build jobs.
 - Account and AI end-to-end checks still require the configured Supabase project, deployed Edge Function and secrets.
@@ -67,4 +67,4 @@ The following items remain unverified by CI and must not be represented as passi
 - Retry the iOS simulator build on GitHub-hosted macOS and test on a physical iPhone when available.
 - Complete screenshot-based visual comparison for every screen and modal.
 - Exercise every feature end-to-end in a browser and on Android/iOS devices.
-- Connect story quizzes to the common exercise engine and verify story quiz scoring/progress.
+- Complete manual end-to-end acceptance of story quiz answer selection, feedback, scoring and retry behavior.
