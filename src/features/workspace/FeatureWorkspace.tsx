@@ -1161,20 +1161,77 @@ export function FeatureWorkspace({ route, params, registry, onNavigate }: Featur
   </div>;
 }
 
+type VocabularyReviewRecord = { repetitions: number; intervalDays: number; nextReviewAt: number };
+
+const VOCABULARY_REVIEW_KEY = 'lingivo.vocabulary-review.v1';
+
+function readVocabularyReviews(): Record<string, VocabularyReviewRecord> {
+  try {
+    const raw: unknown = JSON.parse(localStorage.getItem(VOCABULARY_REVIEW_KEY) ?? '{}');
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+    return Object.fromEntries(Object.entries(raw).flatMap(([id, value]) => {
+      if (!value || typeof value !== 'object' || Array.isArray(value)) return [];
+      const item = value as Record<string, unknown>;
+      if (typeof item.repetitions !== 'number' || typeof item.intervalDays !== 'number' || typeof item.nextReviewAt !== 'number') return [];
+      return [[id, { repetitions: Math.max(0, item.repetitions), intervalDays: Math.max(0, item.intervalDays), nextReviewAt: Math.max(0, item.nextReviewAt) }]];
+    }));
+  } catch {
+    return {};
+  }
+}
+
 function PracticeView({ packs }: { packs: VocabularyPackContent[] }) {
-  const words = packs.flatMap((pack) => pack.words);
+  const words = useMemo(() => packs.flatMap((pack) => pack.words), [packs]);
+  const [reviews, setReviews] = useState<Record<string, VocabularyReviewRecord>>(readVocabularyReviews);
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
+  const now = Date.now();
+  const dueWords = useMemo(() => words.filter((word) => !reviews[word.id] || reviews[word.id].nextReviewAt <= now), [words, reviews, now]);
+  const orderedWords = useMemo(() => [
+    ...dueWords,
+    ...words.filter((word) => reviews[word.id] && reviews[word.id].nextReviewAt > now)
+      .sort((a, b) => reviews[a.id].nextReviewAt - reviews[b.id].nextReviewAt),
+  ], [words, dueWords, reviews, now]);
+
   if (!words.length) return <EmptyState title="لا توجد كلمات للتدريب" description="أضف محتوى مفردات صالحًا إلى سجل المحتوى." />;
-  const word = words[index % words.length];
+
+  const activeIndex = index % orderedWords.length;
+  const word = orderedWords[activeIndex];
+  const saveAssessment = (remembered: boolean) => {
+    const previous = reviews[word.id] ?? { repetitions: 0, intervalDays: 0, nextReviewAt: 0 };
+    const intervals = [1, 3, 7, 14, 30];
+    const repetitions = remembered ? previous.repetitions + 1 : 0;
+    const intervalDays = remembered ? intervals[Math.min(repetitions - 1, intervals.length - 1)] : 1;
+    const next = {
+      ...reviews,
+      [word.id]: {
+        repetitions,
+        intervalDays,
+        nextReviewAt: Date.now() + intervalDays * 24 * 60 * 60 * 1000,
+      },
+    };
+    setReviews(next);
+    try { localStorage.setItem(VOCABULARY_REVIEW_KEY, JSON.stringify(next)); } catch { /* Practice remains available for this session. */ }
+    setIndex((value) => (value + 1) % orderedWords.length);
+    setRevealed(false);
+  };
+
   return <section className="space-y-4" dir="rtl">
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <div><h3 className="font-black text-slate-900">🧠 مراجعة متباعدة</h3><p className="text-xs text-slate-500">تتغير مواعيد المراجعة حسب إجابتك، وتُحفظ على هذا الجهاز.</p></div>
+      <span className="rounded-full bg-indigo-50 px-3 py-2 text-xs font-bold text-indigo-700">{dueWords.length} بطاقة مستحقة</span>
+    </div>
     <div className="rounded-3xl border border-slate-200 bg-white p-8 text-center">
-      <p className="text-xs text-slate-400">بطاقة {index + 1} من {words.length}</p>
+      <p className="text-xs text-slate-400">بطاقة {activeIndex + 1} من {orderedWords.length} · {word.id}</p>
       <p dir="ltr" className="mt-6 text-3xl font-black text-slate-900">{word.english}</p>
       {revealed ? <p className="mt-4 text-xl font-semibold text-indigo-700">{word.translation || 'لا توجد ترجمة في المصدر'}</p> : <p className="mt-4 text-sm text-slate-400">حاول تذكر المعنى قبل إظهاره</p>}
       <button type="button" onClick={() => setRevealed((value) => !value)} className="mt-7 rounded-xl bg-indigo-600 px-5 py-3 font-bold text-white">{revealed ? 'إخفاء الإجابة' : 'إظهار الإجابة'}</button>
     </div>
-    <button type="button" onClick={() => { setIndex((value) => (value + 1) % words.length); setRevealed(false); }} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 font-bold text-slate-700">الكلمة التالية</button>
+    {revealed ? <div className="grid grid-cols-2 gap-3">
+      <button type="button" onClick={() => saveAssessment(false)} className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 font-bold text-amber-900">أحتاج إلى مراجعتها</button>
+      <button type="button" onClick={() => saveAssessment(true)} className="rounded-xl bg-emerald-600 px-4 py-3 font-bold text-white">عرفتها ✓</button>
+    </div> : <button type="button" onClick={() => { setIndex((value) => (value + 1) % orderedWords.length); setRevealed(false); }} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 font-bold text-slate-700">تخطّي البطاقة</button>}
+    <p className="text-xs leading-6 text-slate-500">عند تذكّر الكلمة تتدرج المراجعة بعد يوم ثم 3 و7 و14 و30 يومًا. وعند نسيانها تعود إلى مراجعة اليوم التالي. لا يُعد ذلك مزامنة سحابية.</p>
   </section>;
 }
 
