@@ -1212,7 +1212,8 @@ function PracticeView({ packs }: { packs: VocabularyPackContent[] }) {
     };
     setReviews(next);
     try { localStorage.setItem(VOCABULARY_REVIEW_KEY, JSON.stringify(next)); } catch { /* Practice remains available for this session. */ }
-    setIndex((value) => (value + 1) % orderedWords.length);
+    // The reviewed card moves to the end of the newly sorted queue; keep the same index to show the next due card.
+    setIndex((value) => value % orderedWords.length);
     setRevealed(false);
   };
 
