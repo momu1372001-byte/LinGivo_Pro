@@ -14,6 +14,20 @@ const actualBlob = createHash('sha1')
   .digest('hex');
 assert.equal(actualBlob, expectedBlob, 'Approved v51 source must remain byte-for-byte unchanged');
 
+// Immersion chat completion mirrors v51: the +20 completion bonus is lifetime XP,
+// while the daily XP counter receives only per-answer XP and the lesson progress bonus.
+const workspace = readFileSync(join(root, 'src/features/workspace/FeatureWorkspace.tsx'), 'utf8');
+const finishStart = workspace.indexOf('const finish = (completed: RoleplaySession)');
+const finishEnd = workspace.indexOf('const deliverBotReply', finishStart);
+assert.ok(finishStart >= 0 && finishEnd > finishStart, 'Immersion roleplay completion handler must remain inspectable');
+const finishHandler = workspace.slice(finishStart, finishEnd);
+assert.match(finishHandler, /xp:\s*\(typeof state\.xp === 'number' \? state\.xp : 0\) \+ completed\.xp \+ 20 \+ progressBonus/,
+  'Lifetime XP must include the source +20 completion bonus');
+assert.match(finishHandler, /today:\s*todayBase \+ completed\.xp \+ progressBonus/,
+  'Daily XP must exclude the source +20 lifetime-only completion bonus');
+assert.doesNotMatch(finishHandler, /today:\s*todayBase \+ completed\.xp \+ 20/,
+  'The lifetime-only completion bonus must not inflate daily XP');
+
 const report = readJson('scripts/extraction-report.json');
 const catalog = readJson('data/source/lingivo-v51/source-catalog.json');
 assert.equal(report.source.gitBlobSha, expectedBlob, 'Extraction report must point to approved v51');
