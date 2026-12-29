@@ -38,13 +38,20 @@ Run on deployed/test builds and record screenshots or screen recordings for each
 | Responsive/RTL | small/large phones, tablet, desktop, keyboard and safe areas | Manual verification required |
 | JSON extension | new lesson, existing/new unit, optional media, invalid file isolation | Automated contract plus manual UI verification |
 
-## Known evidence and limitations at phase start
+## Verification evidence and remaining limitations
 
-- Latest Phase 10 Web CI completed successfully, including extraction, content verification, prior phase checks, hardening verification, production dependency audit, TypeScript, ESLint and production build.
-- Latest Phase 10 Android native build completed successfully.
-- The iOS native job was cancelled. No successful iOS simulator build is evidenced by that run. It remains unverified and must be retried on a macOS runner.
-- The current story reader explicitly indicates that story quiz interaction is not yet connected to the lesson exercise engine. This is a known functional gap, not a passing test.
-- Browser-based screenshot comparison and physical-device testing have not been performed by this CI workflow.
+Latest Phase 11 pull-request workflow results for head commit `45023c1fe421dc3dda462dfce514a1230fcdc324`:
+
+- Web CI run `52461167978`: **success**. Extraction, content verification, all existing phase checks, Phase 11 source-integrity regression, dependency audit, TypeScript, ESLint and production build all passed.
+- Native Mobile CI run `52461167979`: **success**. Android native shell/plugin build passed, and the iOS native shell/plugin build passed on the macOS runner.
+- The earlier push-triggered Mobile CI run `52461162445` failed, but the pull-request-triggered run above completed successfully on the same head commit. The pull-request result is the acceptance evidence; the earlier failure is retained as historical run data.
+
+The following items remain unverified by CI and must not be represented as passing:
+
+- The current story reader indicates that story quiz interaction is not yet connected to the lesson exercise engine. This is a known functional gap.
+- Browser-based screenshot comparison and end-to-end manual acceptance have not been performed by this CI workflow.
+- No physical Android or iPhone device test is evidenced by these simulator/build jobs.
+- Account and AI end-to-end checks still require the configured Supabase project, deployed Edge Function and secrets.
 
 ## Acceptance rules
 
