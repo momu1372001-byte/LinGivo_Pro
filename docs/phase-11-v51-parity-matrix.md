@@ -34,17 +34,25 @@ The v51 source is a mobile-first Arabic RTL application shell with a centered ap
 
 The original tab set is not equivalent to the React navigation list. Do not preserve the generic React navigation as a substitute for the v51 navigation.
 
+## Current implementation progress (commit `d03bbe0b3c8fc494ebed4e27b3dfb1d200b59b24`)
+
+- Added the v51 mobile-first app frame with a 480px maximum width, fixed five-item bottom navigation, RTL direction, safe-area-aware bottom spacing, and responsive small-screen navigation.
+- Added a React SVG rendering of the source owl artwork, with CSS motion states, and a branded boot screen with decorative ambient shapes, wordmark animation, and progress indicator.
+- Added the original three-step onboarding contract (name, daily XP goal, starting level), the matching Arabic option labels, progress dots, back navigation, and persistence through the source `he1` state key while preserving existing state fields.
+- Added the Tajawal font stylesheet and updated CSP allow-list entries for the Google Fonts stylesheet.
+- These are **partial** parity implementations until paired screenshots and end-to-end interaction evidence confirm visual/behavioral equivalence. The five tab destinations still lead into the existing partial feature screens; this work does not claim that those sections are complete.
+
 ## Detailed parity matrix
 
 ### A. Boot, identity, onboarding, and global shell
 
 | ID | v51 requirement / source evidence | React location inspected | Status | Required work / acceptance evidence |
 |---|---|---|---|---|
-| SHELL-01 | Arabic document, RTL, mobile-first app frame, 480px maximum surface, fixed bottom navigation; `#app`, `.scr`, `nav` | `src/app/AppShell.tsx`, `src/index.css` | MISSING | Rebuild shell geometry, viewport behavior, safe areas, overflow, bottom nav and screen transitions from reference. Compare matching screenshots at phone/tablet/desktop widths. |
-| SHELL-02 | Boot screen with animated owl, Lingivo wordmark, decorative background and animated progress indicator; `#hx-bt`, `HXOWL` | No matching boot implementation in inspected AppShell | MISSING | Recreate exact artwork, layout, timing, transitions and reduced-motion behavior. |
-| SHELL-03 | Unified owl SVG character with states: normal, happy, wave, talk, sad, headphones and laugh; `HXOWL`, `.hxo.*` | No equivalent source-backed character system found | MISSING | Port the original owl asset and all state classes/animation timing. Verify each state in its actual screen context. |
-| SHELL-04 | First-run onboarding and returning-user flow; `obHTML()`, `flowHTML()`, `obbar()`, `fbar()` | AppShell immediately renders content shell; no equivalent first-run flow found | MISSING | Recreate onboarding steps, choices, back/skip behavior, progress dots, persistence and return path. |
-| SHELL-05 | Five-tab navigation, selected states, tab-specific colors/icons and tab badges; `TABS`, `render()` | Generic 17-item navigation in `CurrentScreen` | MISSING | Replace the generic navigation contract with the five original tabs and their actual nested navigation/state. |
+| SHELL-01 | Arabic document, RTL, mobile-first app frame, 480px maximum surface, fixed bottom navigation; `#app`, `.scr`, `nav` | `src/app/AppShell.tsx`, `src/index.css` | PARTIAL | Rebuild shell geometry, viewport behavior, safe areas, overflow, bottom nav and screen transitions from reference. Compare matching screenshots at phone/tablet/desktop widths. |
+| SHELL-02 | Boot screen with animated owl, Lingivo wordmark, decorative background and animated progress indicator; `#hx-bt`, `HXOWL` | `src/app/V51Chrome.tsx`, `src/index.css` | PARTIAL | Recreate exact artwork, layout, timing, transitions and reduced-motion behavior. |
+| SHELL-03 | Unified owl SVG character with states: normal, happy, wave, talk, sad, headphones and laugh; `HXOWL`, `.hxo.*` | `src/app/V51Chrome.tsx`, `src/index.css` | PARTIAL | Port the original owl asset and all state classes/animation timing. Verify each state in its actual screen context. |
+| SHELL-04 | First-run onboarding and returning-user flow; `obHTML()`, `flowHTML()`, `obbar()`, `fbar()` | `src/app/V51Chrome.tsx`, `src/app/AppShell.tsx` | PARTIAL | Recreate onboarding steps, choices, back/skip behavior, progress dots, persistence and return path. |
+| SHELL-05 | Five-tab navigation, selected states, tab-specific colors/icons and tab badges; `TABS`, `render()` | `src/app/AppShell.tsx`, `src/index.css` | PARTIAL | Replace the generic navigation contract with the five original tabs and their actual nested navigation/state. |
 | SHELL-06 | Full-screen overlays, sheets, modal stack, toast, back/close behavior; `sheetHTML()`, `sbar()`, `NB()` | Route-level pages and component-local controls | PARTIAL | Implement overlay stack and exact transitions, dismissal rules, focus/scroll restoration and browser back integration. |
 | SHELL-07 | Theme persistence, light/dark/system behavior and theme-specific tokens; `applyTh()`, CSS custom properties | Settings contain local fields; no demonstrated parity with v51 theme application | PARTIAL | Match original token values, system theme detection, explicit theme choice and persisted state. |
 | SHELL-08 | Responsive sizing, dynamic type scaling, safe-area and reduced-motion rules | Tailwind responsive layout exists, but differs from source layout | PARTIAL | Match all source breakpoints/scaling and safe-area behavior; verify screenshots and interaction at equivalent viewports. |
@@ -123,9 +131,9 @@ The original tab set is not equivalent to the React navigation list. Do not pres
 
 ## Known source-to-React discrepancies confirmed in code inspection
 
-1. v51 renders five primary tabs (`learn`, `immerse`, `stories`, `train`, `me`). React `CurrentScreen` renders a generic navigation with many independent routes. These are not the same information architecture.
-2. v51 gates the application through onboarding when `S.name` is absent and has a distinct flow screen. The inspected React shell does not reproduce this first-run experience.
-3. v51 has an original boot screen and a shared animated owl. No equivalent implementation was found in the inspected React shell.
+1. The React shell now renders the same five primary tab labels/order and tab colors (`learn`, `immerse`, `stories`, `train`, `me`). Their destination screens still map to existing partial routes and are not yet equivalent to the full v51 section experiences.
+2. A three-step first-run onboarding flow now exists and persists the v51 `he1` profile fields; its visual and edge-case behavior still needs paired acceptance against the source.
+3. A React boot screen and shared SVG owl with motion-state classes now exist; animation timing and per-screen composition still need source-by-source visual acceptance.
 4. v51's learn screen is a visual learning path with nodes and state. React currently presents a generic course header and unit cards.
 5. v51's immersion tab contains interactive situation lessons, character/world conversations, pause/resume, roleplay and a daily challenge. React's DialogueView is a static dialogue reader; it is not equivalent.
 6. v51's story flow includes featured/level-filtered lists, “My space”, favorites, recently read, detail, reading mode and quiz entry. React's StoryView currently covers a subset of list/detail/page display; source story quiz data is absent.

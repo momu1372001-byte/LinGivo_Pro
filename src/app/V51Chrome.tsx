@@ -116,9 +116,9 @@ export function V51Owl({ mood = '' }: { mood?: '' | 'happy' | 'wave' | 'talk' | 
   );
 }
 
-export function V51BootScreen() {
+export function V51BootScreen({ exiting = false }: { exiting?: boolean }) {
   return (
-    <div className="v51-boot" role="status" aria-label="جارٍ تشغيل Lingivo">
+    <div className={`v51-boot ${exiting ? "exiting" : ""}`} role="status" aria-label="جارٍ تشغيل Lingivo">
       <div className="v51-boot-orbs" aria-hidden="true">
         <i /><i /><i /><i /><i /><i /><i /><i />
       </div>

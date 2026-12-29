@@ -46,6 +46,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--v51-purple)
 .v51-app .v51-scroll h2 { margin: 22px 0 12px; color: var(--v51-text); font-size: 21px; font-weight: 800; }
 .v51-app .v51-scroll button { cursor: pointer; }
 .v51-boot { position: fixed; z-index: 20000; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; gap: 0; background: radial-gradient(120% 55% at 50% -8%, color-mix(in srgb, #8a55d9 26%, var(--v51-bg)), transparent 70%), radial-gradient(90% 45% at 100% 105%, color-mix(in srgb, #e8369f 14%, var(--v51-bg)), transparent 70%), radial-gradient(80% 40% at 0% 100%, color-mix(in srgb, #00d68f 16%, var(--v51-bg)), transparent 70%), var(--v51-bg); color: var(--v51-text); transition: opacity .5s ease, visibility .5s ease; }
+.v51-boot.exiting { opacity: 0; visibility: hidden; pointer-events: none; }
 .v51-boot-owl { position: relative; width: clamp(130px, 42vw, 176px); animation: v51-boot-pop .35s cubic-bezier(.3,1.5,.5,1) both, v51-float 2.8s .9s ease-in-out infinite; }
 .v51-owl { display: block; width: 100%; height: auto; overflow: visible; }
 .v51-wordmark { display: flex; margin: 12px 0 0; direction: ltr; font-size: clamp(40px, 13vw, 56px); font-weight: 800; letter-spacing: 1px; }

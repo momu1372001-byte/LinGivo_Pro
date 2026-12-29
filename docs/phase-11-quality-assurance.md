@@ -76,3 +76,13 @@ The following items are not proven by CI and must not be represented as passing:
 ## Full v51 parity inventory
 
 The detailed source-to-React discrepancy inventory and screen/feature acceptance gates are maintained in [`docs/phase-11-v51-parity-matrix.md`](./phase-11-v51-parity-matrix.md). It is based on direct inspection of the approved `public/Lingivo-v51.html` source and the React implementation at the inspected Phase 11 baseline. No row is marked exact; visual and end-to-end acceptance remain unverified until paired browser/device evidence is recorded.
+
+
+## Latest v51 shell implementation
+
+- Commit: `d03bbe0b3c8fc494ebed4e27b3dfb1d200b59b24` (Phase 11 branch only).
+- Added the five-tab v51 shell, animated boot/wordmark, owl SVG, three-step onboarding and `he1` profile persistence.
+- Web CI PR run `52568991110`: **success** (content extraction/verification, TypeScript, ESLint and production build).
+- Vercel check on this commit: **success**.
+- Native Android/iOS CI was still running at the time of this update; simulator builds are not physical-device acceptance.
+- Pixel parity and end-to-end screen acceptance remain **NOT RUN**; the shell is recorded as PARTIAL, not EXACT.

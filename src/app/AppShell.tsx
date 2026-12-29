@@ -193,6 +193,7 @@ function CurrentScreen() {
   const [profile, setProfile] = useState<V51Profile>(() => readV51Profile());
   const [activeTab, setActiveTab] = useState<PrimaryTab>(() => tabForRoute(location.name));
   const [booting, setBooting] = useState(true);
+  const [bootVisible, setBootVisible] = useState(true);
 
   useEffect(() => {
     if (passwordRecovery && location.name !== 'account') navigate('account');
@@ -204,8 +205,12 @@ function CurrentScreen() {
 
   useEffect(() => {
     if (status === 'loading') return;
-    const timer = window.setTimeout(() => setBooting(false), 850);
-    return () => window.clearTimeout(timer);
+    let removeTimer = 0;
+    const timer = window.setTimeout(() => {
+      setBootVisible(false);
+      removeTimer = window.setTimeout(() => setBooting(false), 500);
+    }, 850);
+    return () => { window.clearTimeout(timer); window.clearTimeout(removeTimer); };
   }, [status]);
 
   useEffect(() => {
@@ -236,7 +241,7 @@ function CurrentScreen() {
     navigate(destinations[tab]);
   };
 
-  if (booting) return <V51BootScreen />;
+  if (booting) return <V51BootScreen exiting={!bootVisible} />;
   if (!profile.name) return <V51Onboarding onComplete={completeOnboarding} />;
 
   return (
