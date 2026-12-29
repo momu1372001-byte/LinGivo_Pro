@@ -515,7 +515,13 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   const pause = () => {
     if (thinking) return;
     const current = sessionRef.current, root = readHe1();
-    const old = root.chp && typeof root.chp === 'object' && !Array.isArray(root.chp) ? root.chp as Record<string, unknown> :  return <section className={`chov ${source.dk ? 'dk' : 'chlt'}`} dir="rtl" style={{ background: source.g ?? source.c, color: source.dk ? '#fff' : '#222' }}>
+    const old = root.chp && typeof root.chp === 'object' && !Array.isArray(root.chp) ? root.chp as Record<string, unknown> : {};
+    persist({ chp: { ...old, [dialogue.id]: { i: current.i, m: current.m, tr: current.tr, xp: current.xp, w: current.w, mine: current.mine, mood: current.mood, call: current.call } } });
+    recognitionRef.current?.stop();
+    try { window.speechSynthesis?.cancel(); } catch { /* optional */ }
+    onBack();
+  };
+  return <section className={`chov ${source.dk ? 'dk' : 'chlt'}`} dir="rtl" style={{ background: source.g ?? source.c, color: source.dk ? '#fff' : '#222' }}>
     <div className="chsc">{Array.from({ length: 5 }, (_, index) => <span key={index} style={{ left: (index * 22 + 4) + '%', animationDelay: (index * 1.6) + 's' }}>{source.sc[index % source.sc.length] ?? '✨'}</span>)}</div>
     <header className="chhd">
       <button type="button" onClick={onBack} aria-label="إغلاق المحادثة">&#x2715;</button>
