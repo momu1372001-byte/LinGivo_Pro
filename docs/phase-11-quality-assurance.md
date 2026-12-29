@@ -28,7 +28,7 @@ Run on deployed/test builds and record screenshots or screen recordings for each
 | Navigation | all tabs, back navigation, deep links, selected states | Manual verification required |
 | Learning | levels, units, lesson list, lesson start/resume | Manual verification required |
 | Lesson player | every step type, correct/incorrect answers, explanation, completion | Manual verification required |
-| Stories | list, pages, translations, audio, quiz behavior | Manual verification required |
+| Stories | list, pages, translations, audio | Manual verification required; source v51 has no quiz records |
 | Dialogues | categories, conversation lines, audio, navigation | Manual verification required |
 | Practice/review | each exercise/game, spaced review, favorites and errors | Manual verification required |
 | Progress/rewards | XP, streak, achievements, rewards, persistence | Manual verification required |
@@ -45,7 +45,7 @@ Latest completed Phase 11 pull-request workflow results for head commit `d84f8e7
 - Web CI run `52464638737`: **success**. Extraction, content verification, lesson/audio/auth/AI/platform checks, Phase 11 source-integrity regression, dependency audit, TypeScript, ESLint and production build passed.
 - Native Mobile CI run `52464638759`: **success**. Android native shell/plugin build and iOS native shell/plugin build both passed.
 
-The story quiz UI is connected to the shared lesson exercise correctness and scoring functions. An additional automated regression check is now being added to the lesson-engine verification script to validate all source story quiz records, answer compatibility, selectable correct options and score calculation. That new check must pass in CI before this updated acceptance claim is complete.
+Inspection of the extracted story JSON files found no source-backed `quiz` records. The temporary quiz UI integration was therefore removed rather than shipping an untestable, dormant feature or inventing questions and attributing them to v51. The current acceptance scope covers the story list, pages, translations and audio; story quizzes remain a content/product gap until approved quiz data is supplied.
 
 The following items remain unverified by CI and must not be represented as passing:
 
@@ -67,4 +67,4 @@ The following items remain unverified by CI and must not be represented as passi
 - Retry the iOS simulator build on GitHub-hosted macOS and test on a physical iPhone when available.
 - Complete screenshot-based visual comparison for every screen and modal.
 - Exercise every feature end-to-end in a browser and on Android/iOS devices.
-- Complete manual end-to-end acceptance of story quiz answer selection, feedback, scoring and retry behavior.
+- Define and approve source-backed story quiz content before implementing and testing story quiz interactions; do not fabricate quiz records from the v51 reference.
