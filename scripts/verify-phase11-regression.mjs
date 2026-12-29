@@ -36,20 +36,25 @@ for (const [key, value] of Object.entries(expected)) {
 assert.equal(report.generatedFiles, 176, 'Generated content file baseline changed; review the diff intentionally');
 assert.equal(report.sourceStringCount, 4012, 'Source string baseline changed; review the diff intentionally');
 
-const requiredCatalogArrays = [
-  ['dictionary', catalog.dictionary, 65],
-  ['stories', catalog.stories, 30],
-  ['lessons.core', catalog.lessons?.core, 13],
-  ['lessons.extended', catalog.lessons?.extended, 12],
-  ['dialogues.core', catalog.dialogues?.core, 9],
-  ['dialogues.extended', catalog.dialogues?.extended, 20],
-  ['dialogues.intermediate', catalog.dialogues?.intermediate, 5],
-  ['dialogues.daily', catalog.dialogues?.daily, 16],
-  ['dialogues.immersion', catalog.dialogues?.immersion, 50],
+const requiredCatalogCounts = [
+  ['dictionary', Object.keys(catalog.dictionary ?? {}).length, 65],
+  ['stories', catalog.stories?.length, 30],
+  ['lessons.core', catalog.lessons?.core?.length, 13],
+  ['lessons.extended', catalog.lessons?.extended?.length, 12],
+  ['dialogues.core', catalog.dialogues?.core?.length, 9],
+  ['dialogues.extended', catalog.dialogues?.extended?.length, 20],
+  ['dialogues.intermediate', catalog.dialogues?.intermediate?.length, 5],
+  ['dialogues.daily', catalog.dialogues?.daily?.length, 16],
+  ['dialogues.immersion', catalog.dialogues?.immersion?.length, 50],
+  ['vocabulary.grammar', catalog.vocabulary?.grammar?.length, 10],
+  ['vocabulary.phrases', Object.keys(catalog.vocabulary?.phrases ?? {}).length, 4],
+  ['vocabulary.idioms', catalog.vocabulary?.idioms?.length, 5],
+  ['vocabulary.alphabet', catalog.vocabulary?.alphabet?.length, 26],
+  ['vocabulary.numbers', catalog.vocabulary?.numbers?.length, 28],
+  ['placementQuestions', catalog.placementQuestions?.length, 10],
 ];
-for (const [name, value, length] of requiredCatalogArrays) {
-  assert.ok(Array.isArray(value), `Source catalog section missing: ${name}`);
-  assert.equal(value.length, length, `Source catalog count changed: ${name}`);
+for (const [name, actual, expected] of requiredCatalogCounts) {
+  assert.equal(actual, expected, `Source catalog count changed or section missing: ${name}`);
 }
 
 function countJsonFiles(directory) {
