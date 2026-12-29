@@ -835,6 +835,11 @@ function DialogueView({ dialogues, selectedId, onSelect }: { dialogues: Dialogue
     return value > 0 && value < 5;
   });
   const continueProgress = continueLesson && typeof lessonProgress[continueLesson.id] === 'number' ? lessonProgress[continueLesson.id] as number : 0;
+  const dailyMastery = savedState.dm && typeof savedState.dm === 'object' && !Array.isArray(savedState.dm)
+    ? savedState.dm as Record<string, unknown> : {};
+  const dailyDialogueCount = Object.keys(dailyMastery).length;
+  const dailyStarCount = Object.values(dailyMastery).reduce<number>((total, value) => total + (typeof value === 'number' ? value : 0), 0);
+  const dailyChallengeDone = savedState.imd === new Date().toDateString();
   const pausedChats = savedState.chp && typeof savedState.chp === 'object' && !Array.isArray(savedState.chp)
     ? savedState.chp as Record<string, unknown> : {};
   const earnedStars = savedState.cs && typeof savedState.cs === 'object' && !Array.isArray(savedState.cs)
@@ -846,6 +851,12 @@ function DialogueView({ dialogues, selectedId, onSelect }: { dialogues: Dialogue
       <button type="button" onClick={() => setSection('worlds')} className={section === 'worlds' ? 'rounded-xl bg-white px-2 py-3 text-xs font-bold text-indigo-700 shadow-sm' : 'rounded-xl px-2 py-3 text-xs font-semibold text-slate-600'}>عوالم الانغماس</button>
     </div>
     {section === 'lessons' ? <>
+      <section className="space-y-2 rounded-2xl border border-pink-100 p-4" style={{ background: 'linear-gradient(135deg,#ffd9ee,#e3d6ff)', color: '#222' }}>
+        <h3 className="font-black">🎭 تحدّي الانغماس اليومي</h3>
+        <p className="text-xs leading-6">{dailyChallengeDone ? '✅ أنجزته اليوم! عُد غدًا لتحدٍّ جديد.' : 'العب حوارًا تفاعليًا واحدًا واربح +10 🪙 إضافية.'}</p>
+        <div className="h-2 overflow-hidden rounded-full bg-white/70"><div className="h-full rounded-full bg-pink-500" style={{ width: Math.min(100, dailyDialogueCount / Math.max(1, regular.length) * 100) + '%' }} /></div>
+        <p className="text-xs">{dailyDialogueCount}/{regular.length} حوارًا · ⭐ {dailyStarCount}/{regular.length * 3}</p>
+      </section>
       {continueLesson ? <section className="space-y-2">
         <h3 className="font-black text-slate-900">▶ تابع من حيث توقفت</h3>
         <button type="button" onClick={() => onSelect(continueLesson.id)} className="flex w-full items-center gap-3 rounded-2xl border border-indigo-200 bg-indigo-50 p-4 text-right">
