@@ -1,14 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type {
   DialogueContent,
+  ExerciseItem,
+  LessonContent,
   StoryContent,
   VocabularyPackContent,
+  WordItem,
 } from '@/content/schemas/types';
 import type { ContentRegistry } from '@/content/manifest/registry';
 import { AudioActionButton } from '@/components/audio/AudioActionButton';
 import { audioService } from '@/services/audio/audioService';
 import { speechService } from '@/services/speech/speechService';
 import { SpeechPracticePanel } from '@/features/speaking/SpeechPracticePanel';
+import { calculateLessonScore, isExerciseCorrect } from '@/features/learning/lessonEngine';
 
 type FeatureRoute =
   | 'vocabulary' | 'stories' | 'dialogues' | 'speaking' | 'listening'
@@ -1181,8 +1185,8 @@ function readVocabularyReviews(): Record<string, VocabularyReviewRecord> {
   }
 }
 
-function PracticeView({ packs }: { packs: VocabularyPackContent[] }) {
-  const words = useMemo(() => packs.flatMap((pack) => pack.words), [packs]);
+function PracticeView({ packs, words: scopedWords, title = 'مراجعة متباعدة' }: { packs: VocabularyPackContent[]; words?: WordItem[]; title?: string }) {
+  const words = useMemo(() => scopedWords ?? packs.flatMap((pack) => pack.words), [packs, scopedWords]);
   const [reviews, setReviews] = useState<Record<string, VocabularyReviewRecord>>(readVocabularyReviews);
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
@@ -1220,7 +1224,7 @@ function PracticeView({ packs }: { packs: VocabularyPackContent[] }) {
 
   return <section className="space-y-4" dir="rtl">
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <div><h3 className="font-black text-slate-900">🧠 مراجعة متباعدة</h3><p className="text-xs text-slate-500">تتغير مواعيد المراجعة حسب إجابتك، وتُحفظ على هذا الجهاز.</p></div>
+      <div><h3 className="font-black text-slate-900">🧠 {title}</h3><p className="text-xs text-slate-500">تتغير مواعيد المراجعة حسب إجابتك، وتُحفظ على هذا الجهاز.</p></div>
       <span className="rounded-full bg-indigo-50 px-3 py-2 text-xs font-bold text-indigo-700">{dueWords.length} بطاقة مستحقة</span>
     </div>
     <div className="rounded-3xl border border-slate-200 bg-white p-8 text-center">
@@ -1234,6 +1238,48 @@ function PracticeView({ packs }: { packs: VocabularyPackContent[] }) {
       <button type="button" onClick={() => saveAssessment(true)} className="rounded-xl bg-emerald-600 px-4 py-3 font-bold text-white">عرفتها ✓</button>
     </div> : <button type="button" onClick={() => { setIndex((value) => (value + 1) % orderedWords.length); setRevealed(false); }} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 font-bold text-slate-700">تخطّي البطاقة</button>}
     <p className="text-xs leading-6 text-slate-500">عند تذكّر الكلمة تتدرج المراجعة بعد يوم ثم 3 و7 و14 و30 يومًا. وعند نسيانها تعود إلى مراجعة اليوم التالي. لا يُعد ذلك مزامنة سحابية.</p>
+  </section>;
+}
+
+function SourceLessonPracticeView({ lesson, onBack }: { lesson: LessonContent; onBack: () => void }) {
+  const exercises = useMemo(() => lesson.steps.flatMap((step) =>
+    step.type === 'exercises' || step.type === 'review' ? step.items as ExerciseItem[] : []
+  ), [lesson]);
+  const [index, setIndex] = useState(0);
+  const [response, setResponse] = useState('');
+  const [checked, setChecked] = useState(false);
+  const [responses, setResponses] = useState<Record<string, string>>({});
+  const [finished, setFinished] = useState(false);
+  if (!exercises.length) return <EmptyState title="لا توجد تدريبات مسجلة لهذا الدرس" description="لا يحتوي ملف الدرس الأصلي على أسئلة قابلة للتدريب؛ لم نضف أسئلة بديلة." />;
+  const exercise = exercises[index];
+  const correct = checked && isExerciseCorrect(exercise, response);
+  const continueExercise = () => {
+    if (index + 1 >= exercises.length) { setFinished(true); return; }
+    setIndex((value) => value + 1);
+    setResponse('');
+    setChecked(false);
+  };
+  if (finished) {
+    const score = calculateLessonScore(exercises, responses);
+    return <section className="space-y-4 rounded-3xl border border-slate-200 bg-white p-6 text-center" dir="rtl">
+      <div className="text-4xl">🎯</div><h3 className="text-xl font-black">انتهى تدريب {lesson.title}</h3>
+      <p className="text-3xl font-black text-indigo-700">{score.percentage}%</p>
+      <p className="text-sm text-slate-600">{score.correct} إجابات صحيحة من {score.total}</p>
+      <button type="button" onClick={onBack} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">العودة</button>
+    </section>;
+  }
+  return <section className="space-y-4" dir="rtl">
+    <button type="button" onClick={onBack} className="text-sm font-semibold text-indigo-700">← العودة إلى المسار</button>
+    <div className="flex items-center justify-between"><h3 className="font-black text-slate-900">🏋️ تدريب {lesson.title}</h3><span className="text-xs text-slate-500">{index + 1} / {exercises.length}</span></div>
+    <div className="h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-indigo-600" style={{ width: (index + 1) / exercises.length * 100 + '%' }} /></div>
+    {typeof (exercise.metadata as Record<string, unknown> | undefined)?.passage === 'string' && <div className="rounded-2xl bg-indigo-50 p-4"><p dir="ltr" className="text-left leading-7">{String((exercise.metadata as Record<string, unknown>).passage)}</p></div>}
+    <div className="rounded-2xl border border-slate-200 bg-white p-5">
+      <p className="text-xs text-indigo-600">{exercise.type}</p><h4 className="mt-2 text-lg font-bold leading-7">{exercise.prompt}</h4>
+      {exercise.options?.length ? <div className="mt-4 space-y-2">{exercise.options.map((option, optionIndex) => <button key={optionIndex} type="button" disabled={checked} onClick={() => { setResponse(option); setResponses((previous) => ({ ...previous, [exercise.id]: option })); }} className={'w-full rounded-xl border p-3 text-right text-sm font-semibold ' + (response === option ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200 bg-white')} dir="auto">{option}</button>)}</div> : <input value={response} disabled={checked} onChange={(event) => { setResponse(event.target.value); setResponses((previous) => ({ ...previous, [exercise.id]: event.target.value })); }} className="mt-4 w-full rounded-xl border border-slate-200 p-3" dir="auto" placeholder="اكتب إجابتك" />}
+      {checked && <div className={'mt-4 rounded-xl p-3 text-sm ' + (correct ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800')}><b>{correct ? 'إجابة صحيحة' : 'إجابة غير صحيحة'}</b>{!correct && <p className="mt-1">الإجابة الصحيحة: {exercise.answer}</p>}{exercise.hint && <p className="mt-1">{exercise.hint}</p>}</div>}
+      {!checked ? <button type="button" disabled={!response.trim()} onClick={() => setChecked(true)} className="mt-4 w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white disabled:bg-slate-300">تحقق</button> : <button type="button" onClick={continueExercise} className="mt-4 w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">{index + 1 === exercises.length ? 'إنهاء التدريب' : 'السؤال التالي'}</button>}
+    </div>
+    <p className="text-xs text-slate-500">الأسئلة والاختيارات مأخوذة من ملف الدرس الأصلي، ولا تُضاف أسئلة جديدة.</p>
   </section>;
 }
 
