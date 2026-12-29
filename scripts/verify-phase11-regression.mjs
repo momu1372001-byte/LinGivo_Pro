@@ -69,6 +69,10 @@ assert.match(workspace, /unitPractice && scopedLesson \? <SourceLessonPracticeVi
   'The learning path practice node must open its selected lesson exercises');
 assert.match(workspace, /unitReview && scopedLesson \? <PracticeView/,
   'The learning path review node must open spaced review for that lesson vocabulary');
+assert.match(workspace, /function completeSourcePathNode\(lesson: LessonContent, nodeOffset: number/,
+  'Completing a unit practice or review must advance the matching v51 learning-path node');
+assert.match(workspace, /boundedSession onComplete=\{\(\) => \{ completeSourcePathNode\(scopedLesson, 2\)/,
+  'Unit review must finish as a bounded session before unlocking the next path node');
 
 const appShell = readFileSync(join(root, 'src/app/AppShell.tsx'), 'utf8');
 assert.match(appShell, /lessonProgress=\{progress\}/,
