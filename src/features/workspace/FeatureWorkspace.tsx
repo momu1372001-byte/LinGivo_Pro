@@ -1169,7 +1169,7 @@ export function FeatureWorkspace({ route, params, registry, lessonProgress, onNa
     {(route === 'speaking' || route === 'pronunciation') && <SpeechPracticePanel />}
     {route === 'practice' && (unitPractice && scopedLesson ? <SourceLessonPracticeView lesson={scopedLesson} onBack={back} onComplete={(percentage) => completeSourcePathNode(scopedLesson, 1, percentage)} /> : <PracticeView packs={vocabulary} />)}
     {route === 'progress' && <ProgressView registry={registry} lessonProgress={lessonProgress} />}
-    {route === 'achievements' && <AchievementsView data={achievements} />}
+    {route === 'achievements' && <AchievementsView data={achievements} registry={registry} lessonProgress={lessonProgress} />}
     {route === 'rewards' && <RewardsView />}
     {route === 'profile' && <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5" dir="rtl">
       <label className="block text-sm font-semibold">اسم العرض<input value={profile.displayName} onChange={(event) => setProfile((p) => ({ ...p, displayName: event.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-3 py-3" placeholder="اكتب اسمك" /></label>
@@ -1379,7 +1379,7 @@ function RewardsView() {
   </section>;
 }
 
-function AchievementsView({ data }: { data?: unknown }) {
+function AchievementsView({ data, registry, lessonProgress }: { data?: unknown; registry: ContentRegistry; lessonProgress: Record<string, { percentage: number; completedAt: string }> }) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) return <EmptyState title="بيانات الإنجازات غير متاحة" description="لم يتم العثور على ملف إنجازات صالح في سجل المحتوى." />;
   const metadata = (data as Record<string, unknown>).metadata;
   const achievements = metadata && typeof metadata === 'object' && !Array.isArray(metadata)
@@ -1388,7 +1388,17 @@ function AchievementsView({ data }: { data?: unknown }) {
   const state = readHe1();
   const reviews = readVocabularyReviews();
   const reviewCount = Object.keys(reviews).length;
-  const learnedCount = Array.isArray(state.learned) ? state.learned.length : 0;
+  const learnedWordKeys = new Set<string>(Array.isArray(state.learned) ? state.learned.filter((item): item is string => typeof item === 'string') : []);
+  registry.lessons.filter((lesson) => lessonProgress[lesson.id]?.percentage >= 100).forEach((lesson) => {
+    lesson.steps.forEach((step) => {
+      if (step.type !== 'vocabulary') return;
+      (step.items as WordItem[]).forEach((word) => {
+        const sourceKey = typeof word.metadata?.sourceKey === 'string' ? word.metadata.sourceKey : word.id;
+        learnedWordKeys.add(sourceKey);
+      });
+    });
+  });
+  const learnedCount = learnedWordKeys.size;
   const xp = typeof state.xp === 'number' ? state.xp : 0;
   const coins = typeof state.coins === 'number' ? state.coins : 0;
   const streak = typeof state.streak === 'number' ? state.streak : 0;
