@@ -74,7 +74,8 @@ const contentDirectories = [
   'src/content/vocabulary/v51',
 ];
 const generatedContentFiles = contentDirectories.reduce((sum, directory) => sum + countJsonFiles(directory), 0);
-assert.equal(generatedContentFiles, report.generatedFiles, 'Generated JSON files do not match the extraction report');
+const generatedJsonArtifacts = generatedContentFiles + 2; // source-catalog.json and extraction-report.json are generated alongside content JSON.
+assert.equal(generatedJsonArtifacts, report.generatedFiles, 'Generated JSON artifacts do not match the extraction report');
 
 console.log('Phase 11 source-integrity and extraction-regression checks passed.');
-console.log(`Verified ${generatedContentFiles} generated JSON files against the approved v51 baseline.`);
+console.log(`Verified ${generatedContentFiles} content JSON files (+ 2 extraction metadata artifacts) against the approved v51 baseline.`);
