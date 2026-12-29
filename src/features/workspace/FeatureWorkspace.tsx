@@ -279,7 +279,7 @@ function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: Stor
 }
 
 type RoleplayTurn = [string, string, Array<[string, string]>, Array<[string, string]>];
-type RoleplaySource = { n: string; e: string; p: number; t: string; d: string; c: string; end: [string, string]; T: RoleplayTurn[] };
+type RoleplaySource = { n: string; e: string; p: number; t: string; d: string; c: string; ms?: string; g?: string; sc?: string[]; dk?: boolean; end: [string, string]; T: RoleplayTurn[] };
 type RoleplayMessage = { u?: 1; b?: 1; tip?: string; t: string; ar?: string; show?: boolean };
 type RoleplaySession = { i: number; m: RoleplayMessage[]; tr: number; xp: number; w: number; mine: Array<[string, string]>; mood: string; call: boolean; done: boolean; hint: boolean };
 type SpeechRecognitionLike = {
@@ -431,8 +431,8 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   };
   const currentTurn = source.T[Math.min(session.i, source.T.length - 1)];
   const stars = 1 + Number(session.tr >= 40) + Number(session.tr >= 75);
-  const mission = dialogue.id === 'immersion-emma' ? 'تعرّف على إيما وكوّن صداقة معها' : dialogue.id === 'immersion-jack' ? 'اطلب وجبة كاملة وادفع الفاتورة' : 'اجتز المقابلة واحصل على الوظيفة';
-  return <section className="overflow-hidden rounded-3xl border border-slate-200 shadow-sm" dir="rtl" style={{ background: source.c }}>
+  const mission = source.ms ?? source.t;
+  return <section className="overflow-hidden rounded-3xl border border-slate-200 shadow-sm" dir="rtl" style={{ background: source.g ?? source.c, color: source.dk ? "#fff" : "#222" }}>
     <header className="flex items-center gap-3 border-b border-black/10 bg-white/70 p-4">
       <button type="button" onClick={onBack} aria-label="إغلاق المحادثة" className="rounded-xl bg-white px-3 py-2 font-bold">✕</button>
       <span className="text-3xl">{source.e}</span>
@@ -524,7 +524,7 @@ function DialogueView({ dialogues, selectedId, onSelect }: { dialogues: Dialogue
       <div className="grid gap-3 sm:grid-cols-2">{roleplays.map((dialogue) => {
         const source = roleplaySource(dialogue);
         return <button key={dialogue.id} type="button" onClick={() => onSelect(dialogue.id)} className="overflow-hidden rounded-2xl border border-slate-200 bg-white text-right transition hover:border-pink-300 hover:shadow-sm">
-          <div className="flex items-center gap-4 p-5" style={{ background: source?.c ?? '#f1eafe' }}><span className="text-5xl">{source?.e ?? '🌌'}</span><div className="min-w-0"><p className="text-xs font-bold text-slate-600">{source?.d ?? dialogue.level}</p><h3 className="mt-1 font-black text-slate-900">{source?.t ?? dialogue.title}</h3></div></div>
+          <div className="flex items-center gap-4 p-5" style={{ background: source?.g ?? source?.c ?? '#f1eafe' }}><span className="text-5xl">{source?.e ?? '🌌'}</span><div className="min-w-0"><p className="text-xs font-bold text-slate-600">{source?.d ?? dialogue.level}</p><h3 className="mt-1 font-black text-slate-900">{source?.t ?? dialogue.title}</h3></div></div>
           <div className="flex items-center justify-between p-4 text-xs text-slate-500"><span>{source?.T.length ?? 0} أسئلة · {dialogue.level}</span><span>{pausedChats[dialogue.id] ? '⏸ استكمال' : '▶ ابدأ المهمة'} · {'⭐'.repeat(typeof earnedStars[dialogue.id] === 'number' ? Math.max(0, Math.min(3, earnedStars[dialogue.id] as number)) : 0)}</span></div>
         </button>;
       })}</div>
