@@ -25,7 +25,7 @@ const expected = {
   coreExerciseRows: 52, extendedExerciseRows: 48,
   storiesBase: 11, storiesAdded: 19, stories: 30,
   dialoguesIMM: 9, dialoguesND: 20, dialoguesN: 5,
-  dialoguesDaily: 16, dialoguesImmersion: 50, dialogues: 100, immersionWorlds: 56,
+  dialoguesDaily: 16, dialoguesImmersion: 50, dialogues: 100, topics: 11, immersionWorlds: 56,
   grammarRules: 10, phraseCategories: 4, irregularVerbs: 24,
   idioms: 5, alphabet: 26, numbers: 28, achievements: 13,
   placementQuestions: 10, vocabularyPacks: 13,
@@ -46,6 +46,7 @@ const requiredCatalogCounts = [
   ['dialogues.intermediate', catalog.dialogues?.intermediate?.length, 5],
   ['dialogues.daily', catalog.dialogues?.daily?.length, 16],
   ['dialogues.immersion', catalog.dialogues?.immersion?.length, 50],
+  ['dialogueLookups.topics', catalog.dialogueLookups?.topics?.length, 11],
   ['immersionWorlds', Object.keys(catalog.immersionWorlds ?? {}).length, 56],
   ['vocabulary.grammar', catalog.vocabulary?.grammar?.length, 10],
   ['vocabulary.phrases', Object.keys(catalog.vocabulary?.phrases ?? {}).length, 4],
@@ -101,7 +102,7 @@ for (const fileName of regularDialogueFiles) {
   assert.equal(meta.topicColor, topic[2], `Topic color mismatch: ${fileName}`);
   assert.equal(meta.topicBackground, topic[3], `Topic background mismatch: ${fileName}`);
 }
-assert.equal(topicTaggedCount, 84, 'All source-topic dialogues must retain their topic presentation metadata');
+assert.equal(topicTaggedCount, 100, 'All source-topic and My Day dialogues must retain their topic presentation metadata');
 
 function countJsonFiles(directory) {
   let count = 0;
