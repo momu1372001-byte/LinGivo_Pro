@@ -390,7 +390,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
       : !state.td && state.last === today ? (typeof state.today === 'number' ? state.today : 0) : 0;
     const result = { ...state,
       xp: (typeof state.xp === 'number' ? state.xp : 0) + completed.xp + 20 + progressBonus,
-      today: todayBase + completed.xp + 20 + progressBonus,
+      today: todayBase + completed.xp + progressBonus,
       td: today,
       coins: (typeof state.coins === 'number' ? state.coins : 0) + stars * 3 + 5 + dailyCoinBonus,
       sw: (typeof state.sw === 'number' ? state.sw : 0) + completed.w,
