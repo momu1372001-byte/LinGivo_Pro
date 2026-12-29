@@ -40,6 +40,28 @@ assert.match(immersionRuntime, /speechService\.startRecognition\(/,
   'Immersion microphone input must use the cross-platform speech service');
 assert.doesNotMatch(immersionRuntime, /window\.speechSynthesis|SpeechRecognition/,
   'Immersion must not bypass native adapters with browser-only speech APIs');
+ 
+// Practice, progress, rewards, and achievements must use persisted v51/user state
+// and must not create replacement learning content.
+assert.match(workspace, /const VOCABULARY_REVIEW_KEY = 'lingivo\.vocabulary-review\.v1'/,
+  'Spaced vocabulary review must have a versioned persistence key');
+assert.match(workspace, /nextReviewAt: Date\.now\(\) \+ intervalDays \* 24 \* 60 \* 60 \* 1000/,
+  'Review assessments must persist a concrete next-review date');
+assert.match(workspace, /const intervals = \[1, 3, 7, 14, 30\]/,
+  'Review intervals must remain explicit and deterministic');
+assert.match(workspace, /if \(progress < 5\) addLessonCoins\(5\)/,
+  'Completing the same source lesson quiz repeatedly must not farm completion coins');
+assert.match(workspace, /function ProgressView\(\{ registry \}/,
+  'Progress must be rendered from the active content registry and v51 state');
+assert.match(workspace, /function RewardsView\(\)/,
+  'Rewards must display persisted user balances rather than static placeholders');
+assert.match(workspace, /function AchievementsView\(\{ data \}/,
+  'Achievements must be evaluated from the source-defined achievement list');
+assert.match(workspace, /const unsupported = new Set\(\['cw3', 'sp10', 'tm60'\]\)/,
+  'Achievements without runtime tracking must remain explicitly unverified');
+assert.match(workspace, /function readHe1\(\)/,
+  'Progress and rewards must share the existing v51 local state record');
+
 
 const report = readJson('scripts/extraction-report.json');
 const catalog = readJson('data/source/lingivo-v51/source-catalog.json');
