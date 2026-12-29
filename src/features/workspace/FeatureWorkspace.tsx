@@ -340,13 +340,14 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   const micRef = useRef<() => void>(() => {});
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const chatScrollRef = useRef<HTMLDivElement | null>(null);
+  const activeRef = useRef(true);
   const update = (next: RoleplaySession) => { sessionRef.current = next; setSession(next); };
   const persist = (patch: Record<string, unknown>) => {
     try { localStorage.setItem('he1', JSON.stringify({ ...readHe1(), ...patch })); } catch { /* Local session remains available. */ }
   };
   const speak = (text: string, autoListen = true) => {
     let completed = false;
-    const onSpeechEnd = () => { if (completed) return; completed = true; if (autoListen && sessionRef.current.call && !sessionRef.current.done) micRef.current(); };
+    const onSpeechEnd = () => { if (completed) return; completed = true; if (autoListen && activeRef.current && sessionRef.current.call && !sessionRef.current.done) micRef.current(); };
     try {
       if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
         if (autoListen) window.setTimeout(onSpeechEnd, 1200);
@@ -497,10 +498,14 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     }, initial.delay);
     return () => window.clearTimeout(timer);
   }, []);
-  useEffect(() => () => {
-    if (botTimerRef.current !== null) window.clearTimeout(botTimerRef.current);
-    recognitionRef.current?.stop();
-    try { window.speechSynthesis?.cancel(); } catch { /* optional */ }
+  useEffect(() => {
+    activeRef.current = true;
+    return () => {
+      activeRef.current = false;
+      if (botTimerRef.current !== null) window.clearTimeout(botTimerRef.current);
+      recognitionRef.current?.stop();
+      try { window.speechSynthesis?.cancel(); } catch { /* optional */ }
+    };
   }, []);
   const toggleCallMode = () => {
     const enabled = !sessionRef.current.call;
@@ -512,14 +517,19 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     persist({ sl: next });
     setSlowSpeech(next);
   };
+  const close = () => {
+    activeRef.current = false;
+    if (botTimerRef.current !== null) { window.clearTimeout(botTimerRef.current); botTimerRef.current = null; }
+    recognitionRef.current?.stop();
+    try { window.speechSynthesis?.cancel(); } catch { /* optional */ }
+    onBack();
+  };
   const pause = () => {
     if (thinking) return;
     const current = sessionRef.current, root = readHe1();
     const old = root.chp && typeof root.chp === 'object' && !Array.isArray(root.chp) ? root.chp as Record<string, unknown> : {};
     persist({ chp: { ...old, [dialogue.id]: { i: current.i, m: current.m, tr: current.tr, xp: current.xp, w: current.w, mine: current.mine, mood: current.mood, call: current.call } } });
-    recognitionRef.current?.stop();
-    try { window.speechSynthesis?.cancel(); } catch { /* optional */ }
-    onBack();
+    close();
   };
   const currentTurn = source.T[Math.min(session.i, source.T.length - 1)];
   const stars = 1 + Number(session.tr >= 40) + Number(session.tr >= 75);
@@ -528,7 +538,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   return <section className={`chov ${source.dk ? 'dk' : 'chlt'}`} dir="rtl" style={{ background: source.g ?? source.c, color: source.dk ? '#fff' : '#222' }}>
     <div className="chsc">{Array.from({ length: 5 }, (_, index) => <span key={index} style={{ left: (index * 22 + 4) + '%', animationDelay: (index * 1.6) + 's' }}>{sceneIcons[index % sceneIcons.length]}</span>)}</div>
     <header className="chhd">
-      <button type="button" onClick={onBack} aria-label="إغلاق المحادثة">&#x2715;</button>
+      <button type="button" onClick={close} aria-label="إغلاق المحادثة">&#x2715;</button>
       <span className={`cav ${thinking ? 'tk' : ''}`}>{source.e}<i>{session.mood}</i></span>
       <div><b>{source.n} {session.mood}</b><small>{thinking ? 'يكتب…' : 'متصل'} · سؤال {Math.min(session.i + 1, source.T.length)} / {source.T.length}</small></div>
       {!session.done && <button type="button" onClick={pause} disabled={thinking} aria-label="إيقاف مؤقت" title="إيقاف مؤقت">&#x23F8;</button>}
