@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type {
   DialogueContent,
   StoryContent,
@@ -278,25 +278,255 @@ function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: Stor
   </section>;
 }
 
-function DialogueView({ dialogues, selectedId, onSelect }: { dialogues: DialogueContent[]; selectedId?: string; onSelect: (id: string) => void }) {
-  const selected = dialogues.find((dialogue) => dialogue.id === selectedId);
-  if (selected) return <section className="space-y-3" dir="rtl">
-    <button type="button" onClick={() => onSelect('')} className="text-sm font-semibold text-indigo-700">← كل الحوارات</button>
-    <header className="rounded-2xl bg-white p-5"><p className="text-xs text-indigo-600">{selected.level} · {selected.lines.length} جمل</p><h3 className="mt-1 text-xl font-black">{selected.title}</h3></header>
-    {selected.lines.map((line, index) => <article key={line.id} className={`max-w-[92%] rounded-2xl p-4 ${index % 2 ? 'mr-auto bg-indigo-100' : 'ml-auto bg-white border border-slate-200'}`}>
-      <p className="mb-1 text-xs font-bold text-indigo-700">{line.speaker}</p>
-      <p dir="ltr" className="text-left font-semibold text-slate-900">{line.english}</p>
-      {line.translation && <p className="mt-2 text-sm text-slate-600">{line.translation}</p>}
-      <div className="mt-3"><AudioActionButton text={line.english} audio={line.audio} options={{ language: 'en', dialect: 'US' }} /></div>
-    </article>)}
+type RoleplayTurn = [string, string, Array<[string, string]>, Array<[string, string]>];
+type RoleplaySource = { n: string; e: string; p: number; t: string; d: string; c: string; end: [string, string]; T: RoleplayTurn[] };
+type RoleplayMessage = { u?: 1; b?: 1; tip?: string; t: string; ar?: string; show?: boolean };
+type RoleplaySession = { i: number; m: RoleplayMessage[]; tr: number; xp: number; w: number; mine: Array<[string, string]>; mood: string; call: boolean; done: boolean; hint: boolean };
+type SpeechRecognitionLike = {
+  lang: string;
+  onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  onend: (() => void) | null;
+  onerror: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+};
+const ROLEPLAY_GENERIC_REPLIES = ['I see!', 'That sounds great.', 'Interesting!', 'Oh, really? Nice.', 'Good answer!'];
+
+function roleplaySource(dialogue: DialogueContent): RoleplaySource | null {
+  const raw = dialogue.metadata?.sourceData;
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const value = raw as Record<string, unknown>;
+  if (typeof value.n !== 'string' || typeof value.e !== 'string' || typeof value.t !== 'string' ||
+      typeof value.d !== 'string' || typeof value.c !== 'string' || !Array.isArray(value.T) ||
+      !Array.isArray(value.end) || typeof value.end[0] !== 'string' || typeof value.end[1] !== 'string') return null;
+  return value as unknown as RoleplaySource;
+}
+function readHe1(): Record<string, unknown> {
+  try {
+    const raw: unknown = JSON.parse(localStorage.getItem('he1') ?? '{}');
+    return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw as Record<string, unknown> : {};
+  } catch { return {}; }
+}
+function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: DialogueContent; source: RoleplaySource; onBack: () => void }) {
+  const initialSession = (): RoleplaySession => {
+    const state = readHe1();
+    const root = state.chp && typeof state.chp === 'object' && !Array.isArray(state.chp) ? state.chp as Record<string, unknown> : {};
+    const saved = root[dialogue.id];
+    if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
+      const value = saved as Record<string, unknown>;
+      const messages = Array.isArray(value.m) ? value.m.filter((item): item is RoleplayMessage =>
+        !!item && typeof item === 'object' && !Array.isArray(item) && typeof (item as Record<string, unknown>).t === 'string') : [];
+      const mine = Array.isArray(value.mine) ? value.mine.filter((item): item is [string, string] =>
+        Array.isArray(item) && typeof item[0] === 'string' && typeof item[1] === 'string') : [];
+      return { i: typeof value.i === 'number' ? Math.max(0, Math.min(source.T.length - 1, value.i)) : 0,
+        m: messages, tr: typeof value.tr === 'number' ? value.tr : 0, xp: typeof value.xp === 'number' ? value.xp : 0,
+        w: typeof value.w === 'number' ? value.w : 0, mine, mood: typeof value.mood === 'string' ? value.mood : '',
+        call: value.call === true, done: false, hint: false };
+    }
+    return { i: 0, m: [{ b: 1, t: source.T[0][0], ar: source.T[0][1] }], tr: 0, xp: 0, w: 0, mine: [], mood: '', call: false, done: false, hint: false };
+  };
+  const [session, setSession] = useState<RoleplaySession>(initialSession);
+  const [draft, setDraft] = useState('');
+  const [listening, setListening] = useState(false);
+  const [resumed] = useState(() => {
+    const root = readHe1().chp;
+    return !!root && typeof root === 'object' && !Array.isArray(root) && !!(root as Record<string, unknown>)[dialogue.id];
+  });
+  const sessionRef = useRef(session);
+  const submitRef = useRef<(text: string, fromHint?: boolean) => void>(() => {});
+  const micRef = useRef<() => void>(() => {});
+  const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
+  const update = (next: RoleplaySession) => { sessionRef.current = next; setSession(next); };
+  const persist = (patch: Record<string, unknown>) => {
+    try { localStorage.setItem('he1', JSON.stringify({ ...readHe1(), ...patch })); } catch { /* Local session remains available. */ }
+  };
+  const speak = (text: string) => {
+    try {
+      if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US'; utterance.rate = readHe1().sl === true ? 0.65 : 0.92; utterance.pitch = source.p;
+      utterance.onend = () => { if (sessionRef.current.call && !sessionRef.current.done) micRef.current(); };
+      window.speechSynthesis.speak(utterance);
+    } catch { /* Text remains available when speech synthesis is unavailable. */ }
+  };
+  const finish = (completed: RoleplaySession) => {
+    const state = readHe1();
+    const stars = 1 + Number(completed.tr >= 40) + Number(completed.tr >= 75);
+    const oldStars = state.cs && typeof state.cs === 'object' && !Array.isArray(state.cs) ? state.cs as Record<string, unknown> : {};
+    const oldCounts = state.cc && typeof state.cc === 'object' && !Array.isArray(state.cc) ? state.cc as Record<string, unknown> : {};
+    const saved = state.chp && typeof state.chp === 'object' && !Array.isArray(state.chp) ? { ...(state.chp as Record<string, unknown>) } : {};
+    delete saved[dialogue.id];
+    const result = { ...state,
+      xp: (typeof state.xp === 'number' ? state.xp : 0) + completed.xp + 20,
+      today: (typeof state.today === 'number' ? state.today : 0) + completed.xp,
+      coins: (typeof state.coins === 'number' ? state.coins : 0) + stars * 3 + 5,
+      sw: (typeof state.sw === 'number' ? state.sw : 0) + completed.w,
+      cn: (typeof state.cn === 'number' ? state.cn : 0) + 1,
+      cs: { ...oldStars, [dialogue.id]: Math.max(typeof oldStars[dialogue.id] === 'number' ? oldStars[dialogue.id] as number : 0, stars) },
+      cc: { ...oldCounts, [dialogue.id]: (typeof oldCounts[dialogue.id] === 'number' ? oldCounts[dialogue.id] as number : 0) + 1 },
+      chp: saved,
+    };
+    try { localStorage.setItem('he1', JSON.stringify(result)); } catch { /* Completion stays visible in this session. */ }
+    update({ ...completed, done: true, hint: false, mood: '😍' });
+    try { window.speechSynthesis?.cancel(); } catch { /* optional */ }
+  };
+  const submit = (rawText: string, fromHint = false) => {
+    const current = sessionRef.current;
+    const text = rawText.trim();
+    if (!text || current.done) return;
+    setDraft('');
+    const messages: RoleplayMessage[] = [...current.m, { u: 1, t: text }];
+    if (/[\\u0600-\\u06FF]/.test(text)) {
+      const response = 'Please try in English. Tap the lightbulb for ideas!';
+      update({ ...current, hint: false, m: [...messages, { b: 1, t: response }] }); speak(response); return;
+    }
+    const turn = source.T[current.i];
+    const count = text.split(/\\s+/).filter(Boolean).length;
+    if (count <= 4 && /repeat|again|pardon|what\\?|sorry\\?/i.test(text)) {
+      const response = 'Sure, I will say it again. ' + turn[0];
+      update({ ...current, hint: false, m: [...messages, { b: 1, t: response, ar: turn[1] }] }); speak(response); return;
+    }
+    if (count <= 4 && /don.?t know|help|idea/i.test(text)) {
+      const response = 'No problem! Look at the ideas below.';
+      update({ ...current, hint: true, m: [...messages, { b: 1, t: response }] }); speak(response); return;
+    }
+    const matched = turn[3].find((item) => { try { return new RegExp(item[0], 'i').test(text); } catch { return false; } });
+    const reply = matched ? matched[1] : ROLEPLAY_GENERIC_REPLIES[Math.floor(Math.random() * ROLEPLAY_GENERIC_REPLIES.length)];
+    const nextTrust = Math.min(100, current.tr + (matched ? 18 : 6) + (count >= 4 ? 6 : 0) - (fromHint ? 3 : 0));
+    const nextXp = current.xp + (fromHint ? 4 : count >= 3 ? 8 : 3);
+    const nextWords = current.w + count;
+    const mine: Array<[string, string]> = [...current.mine, [text, turn[2][0]?.[0] ?? '']];
+    const nextIndex = current.i + 1;
+    const completed = nextIndex >= source.T.length;
+    const botText = completed ? reply + ' ' + source.end[0] : reply + ' ' + source.T[nextIndex][0];
+    const botTranslation = completed ? source.end[1] : source.T[nextIndex][1];
+    const next: RoleplaySession = { ...current, i: completed ? current.i : nextIndex,
+      m: [...messages, { b: 1, t: botText, ar: botTranslation }], tr: nextTrust, xp: nextXp,
+      w: nextWords, mine, mood: matched ? '😍' : '🤔', hint: false, done: false };
+    if (completed) finish(next); else update(next);
+    speak(botText);
+  };
+  submitRef.current = submit;
+  const startMic = () => {
+    const speechWindow = window as unknown as { SpeechRecognition?: new () => SpeechRecognitionLike; webkitSpeechRecognition?: new () => SpeechRecognitionLike };
+    const Recognition = speechWindow.SpeechRecognition ?? speechWindow.webkitSpeechRecognition;
+    if (!Recognition) { update({ ...sessionRef.current, m: [...sessionRef.current.m, { tip: '🎤 المتصفح لا يدعم التعرف على الكلام. يمكنك كتابة ردك.', t: '🎤 المتصفح لا يدعم التعرف على الكلام. يمكنك كتابة ردك.' }] }); return; }
+    try {
+      const recognition = new Recognition(); recognition.lang = 'en-US';
+      recognition.onresult = (event) => { setListening(false); submitRef.current(event.results[0]?.[0]?.transcript ?? ''); };
+      recognition.onend = () => setListening(false);
+      recognition.onerror = () => { setListening(false); update({ ...sessionRef.current, m: [...sessionRef.current.m, { tip: 'تعذّر استخدام الميكروفون. تحقق من الإذن أو اكتب إجابتك.', t: 'تعذّر استخدام الميكروفون. تحقق من الإذن أو اكتب إجابتك.' }] }); };
+      recognitionRef.current = recognition; setListening(true); recognition.start();
+    } catch { setListening(false); }
+  };
+  micRef.current = startMic;
+  useEffect(() => { sessionRef.current = session; }, [session]);
+  useEffect(() => () => { recognitionRef.current?.stop(); try { window.speechSynthesis?.cancel(); } catch { /* optional */ } }, []);
+  const pause = () => {
+    const current = sessionRef.current, root = readHe1();
+    const old = root.chp && typeof root.chp === 'object' && !Array.isArray(root.chp) ? root.chp as Record<string, unknown> : {};
+    persist({ chp: { ...old, [dialogue.id]: { i: current.i, m: current.m, tr: current.tr, xp: current.xp, w: current.w, mine: current.mine, mood: current.mood, call: current.call } } });
+    recognitionRef.current?.stop(); try { window.speechSynthesis?.cancel(); } catch { /* optional */ } onBack();
+  };
+  const currentTurn = source.T[Math.min(session.i, source.T.length - 1)];
+  const stars = 1 + Number(session.tr >= 40) + Number(session.tr >= 75);
+  const mission = dialogue.id === 'immersion-emma' ? 'تعرّف على إيما وكوّن صداقة معها' : dialogue.id === 'immersion-jack' ? 'اطلب وجبة كاملة وادفع الفاتورة' : 'اجتز المقابلة واحصل على الوظيفة';
+  return <section className="overflow-hidden rounded-3xl border border-slate-200 shadow-sm" dir="rtl" style={{ background: source.c }}>
+    <header className="flex items-center gap-3 border-b border-black/10 bg-white/70 p-4">
+      <button type="button" onClick={onBack} aria-label="إغلاق المحادثة" className="rounded-xl bg-white px-3 py-2 font-bold">✕</button>
+      <span className="text-3xl">{source.e}</span>
+      <div className="min-w-0 flex-1"><b className="block">{source.n} {session.mood}</b><span className="text-xs text-slate-600">{source.d} · سؤال {Math.min(session.i + 1, source.T.length)} / {source.T.length}</span></div>
+      {!session.done && <button type="button" onClick={pause} className="rounded-xl bg-white px-3 py-2 text-sm font-bold">إيقاف مؤقت</button>}
+    </header>
+    <div className="space-y-2 bg-white/60 px-4 py-3">
+      <p className="text-sm font-semibold text-slate-800">🎯 {mission}</p>
+      <div className="h-2 overflow-hidden rounded-full bg-black/10"><div className="h-full rounded-full bg-pink-500 transition-all" style={{ width: String(session.tr) + '%' }} /></div>
+      <div className="flex justify-between text-xs text-slate-600"><span>❤️ ثقة {source.n}: {session.tr}%</span><span>{session.mine.length} ردود · {session.w} كلمات</span></div>
+    </div>
+    {resumed && <p className="bg-white/60 px-4 pt-2 text-xs text-slate-600">⏸ استكملنا المحادثة المحفوظة من حيث توقفت.</p>}
+    <div className="max-h-[52vh] space-y-3 overflow-y-auto bg-white/50 p-4">
+      {session.m.map((message, index) => message.tip
+        ? <p key={index} className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900">{message.tip}</p>
+        : message.u
+          ? <div key={index} className="mr-auto max-w-[88%] rounded-2xl rounded-br-sm bg-indigo-600 px-4 py-3 text-sm text-white" dir="ltr">{message.t}</div>
+          : <article key={index} className="ml-auto max-w-[92%] rounded-2xl rounded-bl-sm bg-white p-4 shadow-sm">
+            <p dir="ltr" className="text-left font-semibold text-slate-900">{message.t}</p>
+            <div className="mt-2 flex items-center gap-2"><AudioActionButton text={message.t} options={{ language: 'en', dialect: 'US' }} />
+              {message.ar && <button type="button" onClick={() => update({ ...sessionRef.current, m: sessionRef.current.m.map((item, itemIndex) => itemIndex === index ? { ...item, show: !item.show } : item) })} className="rounded-lg bg-slate-100 px-3 py-2 text-xs font-bold">ع · الترجمة</button>}
+            </div>
+            {message.show && message.ar && <p className="mt-2 border-t border-slate-100 pt-2 text-sm text-slate-600">{message.ar}</p>}
+          </article>)}
+      {session.done && <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-center">
+        <div className="text-3xl">🎉</div><h3 className="mt-2 font-black text-emerald-900">أحسنت! اكتملت المهمة</h3>
+        <p className="my-2 text-3xl">{'⭐'.repeat(stars)}{'☆'.repeat(3 - stars)}</p>
+        <p className="text-sm text-emerald-900">XP +{session.xp} · {session.mine.length} ردود · {session.w} كلمة منطوقة</p>
+        <div className="mt-4 space-y-2 text-right">{session.mine.map((item, index) => <p key={index} className="rounded-xl bg-white/80 p-3 text-sm"><span dir="ltr" className="block text-left font-semibold">{item[0]}</span><span className="mt-1 block text-xs text-slate-500">✨ {item[1]}</span></p>)}</div>
+        <button type="button" onClick={() => {
+          const root = readHe1(), saved = root.chp && typeof root.chp === 'object' && !Array.isArray(root.chp) ? { ...(root.chp as Record<string, unknown>) } : {};
+          delete saved[dialogue.id]; persist({ chp: saved });
+          update({ i: 0, m: [{ b: 1, t: source.T[0][0], ar: source.T[0][1] }], tr: 0, xp: 0, w: 0, mine: [], mood: '', call: false, done: false, hint: false });
+          speak(source.T[0][0]);
+        }} className="mt-4 w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">🔁 أعد المحادثة</button>
+      </div>}
+    </div>
+    {!session.done && <div className="space-y-3 border-t border-black/10 bg-white p-4">
+      {session.hint && <div className="grid gap-2 sm:grid-cols-3">{currentTurn[2].map((item, index) =>
+        <button key={index} type="button" onClick={() => submit(item[0], true)} className="rounded-xl border border-indigo-200 bg-indigo-50 p-3 text-right text-sm font-semibold text-indigo-900">
+          <span dir="ltr" className="block text-left">{item[0]}</span><span className="mt-1 block text-xs font-normal">{item[1]}</span>
+        </button>)}</div>}
+      <div className="flex gap-2">
+        <button type="button" onClick={() => update({ ...sessionRef.current, hint: !sessionRef.current.hint })} className="rounded-xl bg-amber-100 px-3 py-3" aria-label="عرض التلميحات">💡</button>
+        <input value={draft} onChange={(event) => setDraft(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter') submit(draft); }} placeholder="اكتب ردك بالإنجليزية…" dir="auto" className="min-w-0 flex-1 rounded-xl border border-slate-200 px-3 py-3 text-sm outline-none focus:border-indigo-400" />
+        <button type="button" onClick={startMic} className={listening ? 'rounded-xl bg-rose-100 px-3 py-3 text-rose-700' : 'rounded-xl bg-slate-100 px-3 py-3'} aria-label="التحدث بالميكروفون">{listening ? '🔴' : '🎤'}</button>
+        <button type="button" onClick={() => submit(draft)} disabled={!draft.trim()} className="rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white disabled:opacity-40">➤</button>
+      </div>
+      <label className="flex items-center gap-2 text-xs text-slate-600"><input type="checkbox" checked={session.call} onChange={(event) => update({ ...sessionRef.current, call: event.target.checked })} /> وضع المكالمة: استمع تلقائيًا بعد رد الشخصية</label>
+    </div>}
   </section>;
-  return <div className="grid gap-3 sm:grid-cols-2" dir="rtl">
-    {dialogues.map((dialogue) => <button key={dialogue.id} type="button" onClick={() => onSelect(dialogue.id)} className="rounded-2xl border border-slate-200 bg-white p-5 text-right hover:border-indigo-300">
-      <p className="text-xs text-indigo-600">{dialogue.level} · {dialogue.lines.length} جمل</p><h3 className="mt-2 font-bold">{dialogue.title}</h3>
-    </button>)}
-  </div>;
 }
 
+function DialogueView({ dialogues, selectedId, onSelect }: { dialogues: DialogueContent[]; selectedId?: string; onSelect: (id: string) => void }) {
+  const [section, setSection] = useState<'dialogues' | 'worlds'>('dialogues');
+  const selected = dialogues.find((dialogue) => dialogue.id === selectedId);
+  if (selected) {
+    const roleplay = roleplaySource(selected);
+    if (roleplay) return <ImmersionRoleplayView key={selected.id} dialogue={selected} source={roleplay} onBack={() => onSelect('')} />;
+    return <section className="space-y-3" dir="rtl">
+      <button type="button" onClick={() => onSelect('')} className="text-sm font-semibold text-indigo-700">← كل الحوارات</button>
+      <header className="rounded-2xl bg-white p-5"><p className="text-xs text-indigo-600">{selected.level} · {selected.lines.length} جمل</p><h3 className="mt-1 text-xl font-black">{selected.title}</h3></header>
+      {selected.lines.map((line, index) => <article key={line.id} className={index % 2 ? 'mr-auto max-w-[92%] rounded-2xl bg-indigo-100 p-4' : 'ml-auto max-w-[92%] rounded-2xl border border-slate-200 bg-white p-4'}>
+        <p className="mb-1 text-xs font-bold text-indigo-700">{line.speaker}</p><p dir="ltr" className="text-left font-semibold text-slate-900">{line.english}</p>
+        {line.translation && <p className="mt-2 text-sm text-slate-600">{line.translation}</p>}
+        <div className="mt-3"><AudioActionButton text={line.english} audio={line.audio} options={{ language: 'en', dialect: 'US' }} /></div>
+      </article>)}
+    </section>;
+  }
+  const roleplays = dialogues.filter((dialogue) => roleplaySource(dialogue));
+  const regular = dialogues.filter((dialogue) => !roleplaySource(dialogue));
+  return <section className="space-y-4" dir="rtl">
+    <div className="grid grid-cols-2 gap-2 rounded-2xl bg-slate-100 p-1">
+      <button type="button" onClick={() => setSection('dialogues')} className={section === 'dialogues' ? 'rounded-xl bg-white px-3 py-3 text-sm font-bold text-indigo-700 shadow-sm' : 'rounded-xl px-3 py-3 text-sm font-semibold text-slate-600'}>الحوارات</button>
+      <button type="button" onClick={() => setSection('worlds')} className={section === 'worlds' ? 'rounded-xl bg-white px-3 py-3 text-sm font-bold text-indigo-700 shadow-sm' : 'rounded-xl px-3 py-3 text-sm font-semibold text-slate-600'}>عوالم الانغماس</button>
+    </div>
+    {section === 'dialogues' ? <>
+      <p className="text-sm leading-6 text-slate-500">حوارات تعليمية أصلية مرتبة حسب المستوى، مع الترجمة وتشغيل النطق.</p>
+      <div className="grid gap-3 sm:grid-cols-2">{regular.map((dialogue) => <button key={dialogue.id} type="button" onClick={() => onSelect(dialogue.id)} className="rounded-2xl border border-slate-200 bg-white p-5 text-right transition hover:border-indigo-300">
+        <p className="text-xs text-indigo-600">{dialogue.level} · {dialogue.lines.length} جمل</p><h3 className="mt-2 font-bold">{dialogue.title}</h3>
+      </button>)}</div>
+    </> : <>
+      <header className="rounded-2xl bg-gradient-to-l from-indigo-100 to-pink-100 p-4"><h3 className="font-black text-slate-900">🌌 عوالم الانغماس</h3><p className="mt-1 text-sm leading-6 text-slate-700">أكمل المهمة، ابنِ ثقة الشخصية، واجمع النجوم من خلال الرد باللغة الإنجليزية.</p></header>
+      <div className="grid gap-3 sm:grid-cols-2">{roleplays.map((dialogue) => {
+        const source = roleplaySource(dialogue);
+        return <button key={dialogue.id} type="button" onClick={() => onSelect(dialogue.id)} className="overflow-hidden rounded-2xl border border-slate-200 bg-white text-right transition hover:border-pink-300 hover:shadow-sm">
+          <div className="flex items-center gap-4 p-5" style={{ background: source?.c ?? '#f1eafe' }}><span className="text-5xl">{source?.e ?? '🌌'}</span><div className="min-w-0"><p className="text-xs font-bold text-slate-600">{source?.d ?? dialogue.level}</p><h3 className="mt-1 font-black text-slate-900">{source?.t ?? dialogue.title}</h3></div></div>
+          <div className="flex items-center justify-between p-4 text-xs text-slate-500"><span>{source?.T.length ?? 0} أسئلة · {dialogue.level}</span><span>▶ ابدأ المهمة</span></div>
+        </button>;
+      })}</div>
+      {roleplays.length === 0 && <EmptyState title="عوالم الانغماس غير متاحة" description="لم يتم العثور على حوارات تفاعلية ذات بيانات مصدر مكتملة." />}
+    </>}
+  </section>;
+}
 
 function ListeningView({ stories, dialogues }: { stories: StoryContent[]; dialogues: DialogueContent[] }) {
   const storyItems = stories.flatMap((story) => story.pages.map((page) => ({ id: story.id + '-' + page.id, label: story.title, text: page.text, audio: page.audio })));
