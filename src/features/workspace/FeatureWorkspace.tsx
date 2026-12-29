@@ -1133,18 +1133,24 @@ export function FeatureWorkspace({ route, params, registry, lessonProgress, onNa
     settings: ['التفضيلات', 'الإعدادات', 'تفضيلات واجهة التطبيق المحلية.'],
     premium: ['Lingivo Plus', 'المحتوى المميز', 'حالة الاشتراك والدفع ستُربط بعد إعداد الخدمة الخلفية.'],
   };
-  const [eyebrow, title, description] = titles[route];
+  const scopedLesson = params.lessonId ? registry.lessons.find((lesson) => lesson.id === params.lessonId) : undefined;
+  const unitPractice = route === 'practice' && params.sourceMode === 'practice' && !!scopedLesson;
+  const unitReview = route === 'review' && params.sourceMode === 'review' && !!scopedLesson;
+  const [defaultEyebrow, defaultTitle, defaultDescription] = titles[route];
+  const eyebrow = unitPractice ? 'التدريب' : unitReview ? 'المراجعة' : defaultEyebrow;
+  const title = unitPractice ? 'تدريب الدرس' : unitReview ? 'مراجعة كلمات الدرس' : defaultTitle;
+  const description = unitPractice ? 'تدرب على أسئلة الدرس كما وردت في محتوى v51.' : unitReview ? 'راجع مفردات هذا الدرس باستخدام المراجعة المتباعدة.' : defaultDescription;
   const back = () => onNavigate('home');
 
   return <div className="space-y-5">
     <PageHeading eyebrow={eyebrow} title={title} description={description} onBack={back} />
     {route === 'vocabulary' && <VocabularyView packs={vocabulary} />}
-    {route === 'review' && <VocabularyView packs={vocabulary} favoritesOnly />}
+    {route === 'review' && (unitReview && scopedLesson ? <PracticeView packs={vocabulary} words={scopedLesson.steps.flatMap((step) => step.type === 'vocabulary' ? step.items as WordItem[] : [])} title="مراجعة كلمات الدرس" /> : <VocabularyView packs={vocabulary} favoritesOnly />)}
     {route === 'stories' && <StoryView stories={stories} selectedId={params.storyId} onSelect={(id) => onNavigate('stories', id ? { storyId: id } : {})} onPremium={() => onNavigate('premium')} />}
     {route === 'dialogues' && <DialogueView dialogues={dialogues} vocabulary={vocabulary} selectedId={params.dialogueId} onSelect={(id) => onNavigate('dialogues', id ? { dialogueId: id } : {})} />}
     {route === 'listening' && <ListeningView stories={stories} dialogues={dialogues} />}
     {(route === 'speaking' || route === 'pronunciation') && <SpeechPracticePanel />}
-    {route === 'practice' && <PracticeView packs={vocabulary} />}
+    {route === 'practice' && (unitPractice && scopedLesson ? <SourceLessonPracticeView lesson={scopedLesson} onBack={back} /> : <PracticeView packs={vocabulary} />)}
     {route === 'progress' && <ProgressView registry={registry} lessonProgress={lessonProgress} />}
     {route === 'achievements' && <AchievementsView data={achievements} />}
     {route === 'rewards' && <RewardsView />}
