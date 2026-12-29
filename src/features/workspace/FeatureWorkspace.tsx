@@ -504,6 +504,11 @@ function DialogueView({ dialogues, selectedId, onSelect }: { dialogues: Dialogue
   }
   const roleplays = dialogues.filter((dialogue) => roleplaySource(dialogue));
   const regular = dialogues.filter((dialogue) => !roleplaySource(dialogue));
+  const savedState = readHe1();
+  const pausedChats = savedState.chp && typeof savedState.chp === 'object' && !Array.isArray(savedState.chp)
+    ? savedState.chp as Record<string, unknown> : {};
+  const earnedStars = savedState.cs && typeof savedState.cs === 'object' && !Array.isArray(savedState.cs)
+    ? savedState.cs as Record<string, unknown> : {};
   return <section className="space-y-4" dir="rtl">
     <div className="grid grid-cols-2 gap-2 rounded-2xl bg-slate-100 p-1">
       <button type="button" onClick={() => setSection('dialogues')} className={section === 'dialogues' ? 'rounded-xl bg-white px-3 py-3 text-sm font-bold text-indigo-700 shadow-sm' : 'rounded-xl px-3 py-3 text-sm font-semibold text-slate-600'}>الحوارات</button>
@@ -520,7 +525,7 @@ function DialogueView({ dialogues, selectedId, onSelect }: { dialogues: Dialogue
         const source = roleplaySource(dialogue);
         return <button key={dialogue.id} type="button" onClick={() => onSelect(dialogue.id)} className="overflow-hidden rounded-2xl border border-slate-200 bg-white text-right transition hover:border-pink-300 hover:shadow-sm">
           <div className="flex items-center gap-4 p-5" style={{ background: source?.c ?? '#f1eafe' }}><span className="text-5xl">{source?.e ?? '🌌'}</span><div className="min-w-0"><p className="text-xs font-bold text-slate-600">{source?.d ?? dialogue.level}</p><h3 className="mt-1 font-black text-slate-900">{source?.t ?? dialogue.title}</h3></div></div>
-          <div className="flex items-center justify-between p-4 text-xs text-slate-500"><span>{source?.T.length ?? 0} أسئلة · {dialogue.level}</span><span>▶ ابدأ المهمة</span></div>
+          <div className="flex items-center justify-between p-4 text-xs text-slate-500"><span>{source?.T.length ?? 0} أسئلة · {dialogue.level}</span><span>{pausedChats[dialogue.id] ? '⏸ استكمال' : '▶ ابدأ المهمة'} · {'⭐'.repeat(typeof earnedStars[dialogue.id] === 'number' ? Math.max(0, Math.min(3, earnedStars[dialogue.id] as number)) : 0)}</span></div>
         </button>;
       })}</div>
       {roleplays.length === 0 && <EmptyState title="عوالم الانغماس غير متاحة" description="لم يتم العثور على حوارات تفاعلية ذات بيانات مصدر مكتملة." />}
