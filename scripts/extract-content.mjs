@@ -194,6 +194,11 @@ const ND = parseData('const ND=');
 const N = parseData('const N=', 2);
 const LR = parseData('const LR=');
 const TP = parseData('const TP=');
+const appendedTopics = callArguments('TP.push(');
+if (appendedTopics.length !== 1 || !Array.isArray(appendedTopics[0])) {
+  throw new Error(`Expected the approved late-added topic entry, found ${appendedTopics.length}`);
+}
+TP.push(...appendedTopics);
 const TPM = parseData('TPM=');
 const LVN = parseData('LVN=');
 const CHATS = parseData('const CHATS=');
@@ -280,6 +285,12 @@ function parseDBlock(block, layout) {
 
 const dailyRows = parseDBlock(dBlocks[0], 'day');
 const immersionRows = parseDBlock(dBlocks[1], 'immersion');
+const myDayTopicIndex = TP.findIndex((topic) => topic[0] === 'My Day');
+if (myDayTopicIndex !== 10) throw new Error(`Unexpected My Day topic index: ${myDayTopicIndex}`);
+dailyRows.forEach((item) => {
+  item.topicIndex = myDayTopicIndex;
+  TPM[item.id] = myDayTopicIndex;
+});
 
 const rawSource = {
   source: { file: 'public/Lingivo-v51.html', gitBlobSha: blobSha, bytes: Buffer.byteLength(html) },
@@ -602,6 +613,7 @@ const counts = {
   dialoguesDaily: dailyRows.length,
   dialoguesImmersion: immersionRows.length,
   dialogues: dialogueRows.length,
+  topics: TP.length,
   immersionWorlds: Object.keys(CHATS).length,
   grammarRules: GR.length,
   phraseCategories: Object.keys(PH).length,
@@ -618,7 +630,7 @@ const expected = {
   storiesBase: 11, storiesAdded: 19, stories: 30,
   dialoguesIMM: 9, dialoguesND: 20, dialoguesN: 5,
   dialoguesDaily: 16, dialoguesImmersion: 50, dialogues: 100,
-  immersionWorlds: 56, grammarRules: 10, phraseCategories: 4,
+  topics: 11, immersionWorlds: 56, grammarRules: 10, phraseCategories: 4,
   irregularVerbs: 24, idioms: 5, alphabet: 26, achievements: 13,
 };
 for (const [key, value] of Object.entries(expected)) {
