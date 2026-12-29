@@ -377,13 +377,13 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     if (!text || current.done) return;
     setDraft('');
     const messages: RoleplayMessage[] = [...current.m, { u: 1, t: text }];
-    if (/[\\u0600-\\u06FF]/.test(text)) {
+    if (/[\u0600-\u06FF]/.test(text)) {
       const response = 'Please try in English. Tap the lightbulb for ideas!';
       update({ ...current, hint: false, m: [...messages, { b: 1, t: response }] }); speak(response); return;
     }
     const turn = source.T[current.i];
-    const count = text.split(/\\s+/).filter(Boolean).length;
-    if (count <= 4 && /repeat|again|pardon|what\\?|sorry\\?/i.test(text)) {
+    const count = text.split(/\s+/).filter(Boolean).length;
+    if (count <= 4 && /repeat|again|pardon|what\?|sorry\?/i.test(text)) {
       const response = 'Sure, I will say it again. ' + turn[0];
       update({ ...current, hint: false, m: [...messages, { b: 1, t: response, ar: turn[1] }] }); speak(response); return;
     }
