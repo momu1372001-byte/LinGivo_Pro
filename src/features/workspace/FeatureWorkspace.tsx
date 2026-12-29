@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react';
 import type {
   DialogueContent,
+  ExerciseItem,
   StoryContent,
   VocabularyPackContent,
 } from '@/content/schemas/types';
+import { calculateLessonScore, isExerciseCorrect } from '@/features/learning/lessonEngine';
 import type { ContentRegistry } from '@/content/manifest/registry';
 import { AudioActionButton } from '@/components/audio/AudioActionButton';
 import { audioService } from '@/services/audio/audioService';
@@ -100,6 +102,83 @@ function VocabularyView({ packs, favoritesOnly = false }: { packs: VocabularyPac
   );
 }
 
+function StoryQuiz({ exercises }: { exercises: ExerciseItem[] }) {
+  const [index, setIndex] = useState(0);
+  const [response, setResponse] = useState('');
+  const [responses, setResponses] = useState<Record<string, string>>({});
+  const [checked, setChecked] = useState(false);
+  const [finished, setFinished] = useState(false);
+  const current = exercises[index];
+
+  if (!exercises.length) return null;
+  if (finished) {
+    const score = calculateLessonScore(exercises, responses);
+    return (
+      <section className="space-y-3 rounded-2xl border border-indigo-200 bg-indigo-50 p-5" dir="rtl" aria-live="polite">
+        <h3 className="text-lg font-black text-slate-900">نتيجة اختبار القصة</h3>
+        <p className="text-3xl font-black text-indigo-700">{score.percentage}%</p>
+        <p className="text-sm text-slate-600">{score.correct} إجابات صحيحة من {score.total}</p>
+        <button type="button" onClick={() => { setIndex(0); setResponse(''); setResponses({}); setChecked(false); setFinished(false); }} className="rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">إعادة الاختبار</button>
+      </section>
+    );
+  }
+
+  const correct = checked && isExerciseCorrect(current, response);
+  const advance = () => {
+    const nextResponses = { ...responses, [current.id]: response };
+    setResponses(nextResponses);
+    if (index === exercises.length - 1) {
+      setFinished(true);
+      return;
+    }
+    setIndex((value) => value + 1);
+    setResponse('');
+    setChecked(false);
+  };
+
+  return (
+    <section className="space-y-4 rounded-2xl border border-indigo-200 bg-indigo-50 p-5" dir="rtl">
+      <div className="flex items-center justify-between gap-3">
+        <h3 className="font-black text-slate-900">اختبر فهمك للقصة</h3>
+        <span className="text-xs text-slate-500">السؤال {index + 1} من {exercises.length}</span>
+      </div>
+      <p className="font-semibold leading-7 text-slate-800">{current.prompt}</p>
+      {current.options?.length ? (
+        <div className="grid gap-2">
+          {current.options.map((option, optionIndex) => {
+            const isAnswer = checked && isExerciseCorrect(current, option);
+            const selected = response === option;
+            return (
+              <button key={optionIndex} type="button" disabled={checked} onClick={() => setResponse(option)}
+                className={`rounded-xl border p-3 text-right ${isAnswer ? 'border-emerald-500 bg-emerald-50 text-emerald-800' : selected ? 'border-indigo-500 bg-white' : 'border-slate-200 bg-white'}`}>
+                {option}
+              </button>
+            );
+          })}
+        </div>
+      ) : (
+        <input value={response} disabled={checked} onChange={(event) => setResponse(event.target.value)} dir="auto"
+          placeholder="اكتب إجابتك" className="w-full rounded-xl border border-slate-300 bg-white p-3 text-sm" />
+      )}
+      {checked && (
+        <div className={`rounded-xl p-3 text-sm ${correct ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}`}>
+          <p className="font-bold">{correct ? 'إجابة صحيحة! أحسنت' : 'الإجابة غير صحيحة'}</p>
+          {!correct && <p className="mt-1">الإجابة الصحيحة: <strong dir="auto">{current.answer}</strong></p>}
+          {current.explanation && <p className="mt-1">{current.explanation}</p>}
+        </div>
+      )}
+      {!checked ? (
+        <button type="button" disabled={!response.trim()} onClick={() => { setResponses((previous) => ({ ...previous, [current.id]: response })); setChecked(true); }}
+          className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white disabled:bg-slate-300">تحقق من الإجابة</button>
+      ) : (
+        <button type="button" onClick={advance} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">
+          {index === exercises.length - 1 ? 'عرض النتيجة' : 'السؤال التالي'}
+        </button>
+      )}
+    </section>
+  );
+}
+
 function StoryView({ stories, selectedId, onSelect }: { stories: StoryContent[]; selectedId?: string; onSelect: (id: string) => void }) {
   const selected = stories.find((story) => story.id === selectedId);
   if (selected) return <article className="space-y-4" dir="rtl">
@@ -114,7 +193,7 @@ function StoryView({ stories, selectedId, onSelect }: { stories: StoryContent[];
       {page.translation && <p className="mt-4 border-t border-slate-100 pt-3 text-sm leading-7 text-slate-600">{page.translation}</p>}
       <div className="mt-3"><AudioActionButton text={page.text} audio={page.audio} options={{ language: 'en', dialect: 'US' }} /></div>
     </section>)}
-    {selected.quiz?.length ? <p className="text-xs text-slate-500">تحتوي هذه القصة على {selected.quiz.length} أسئلة مرتبطة بالمصدر؛ سيتم توصيل اختبار القصص في تحسين لاحق لمحرك التمارين.</p> : null}
+    {selected.quiz?.length ? <StoryQuiz key={selected.id} exercises={selected.quiz} /> : null}
   </article>;
   return <div className="grid gap-3 sm:grid-cols-2" dir="rtl">
     {stories.map((story) => <button key={story.id} type="button" onClick={() => onSelect(story.id)} className="rounded-2xl border border-slate-200 bg-white p-5 text-right transition hover:border-indigo-300 hover:bg-indigo-50">
