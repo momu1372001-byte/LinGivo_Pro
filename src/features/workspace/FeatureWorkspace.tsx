@@ -344,19 +344,24 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     try { localStorage.setItem('he1', JSON.stringify({ ...readHe1(), ...patch })); } catch { /* Local session remains available. */ }
   };
   const speak = (text: string, autoListen = true) => {
+    let completed = false;
+    const onSpeechEnd = () => { if (completed) return; completed = true; if (autoListen && sessionRef.current.call && !sessionRef.current.done) micRef.current(); };
     try {
-      if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+      if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
+        if (autoListen) window.setTimeout(onSpeechEnd, 1200);
+        return;
+      }
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
       const speechState = readHe1();
       utterance.lang = 'en-US'; utterance.rate = speechState.sl === true ? 0.65 : 0.92; utterance.pitch = source.p;
-      let completed = false;
-      const onSpeechEnd = () => { if (completed) return; completed = true; if (autoListen && sessionRef.current.call && !sessionRef.current.done) micRef.current(); };
       utterance.onend = onSpeechEnd;
       utterance.onerror = onSpeechEnd;
       window.speechSynthesis.speak(utterance);
       if (autoListen) window.setTimeout(onSpeechEnd, Math.max(3000, text.length * 130) + 2500);
-    } catch { /* Text remains available when speech synthesis is unavailable. */ }
+    } catch {
+      if (autoListen) window.setTimeout(onSpeechEnd, 1200);
+    }
   };
   const speakRef = useRef(speak);
   speakRef.current = speak;
