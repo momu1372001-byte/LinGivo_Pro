@@ -208,7 +208,25 @@ function CurrentScreen() {
   }, [profile.theme]);
 
   const completeOnboarding = (input: { name: string; goal: number; level: number }) => {
-    const next = persistV51Profile(input);
+    const orderedSourceLessons = (result?.registry.lessons ?? [])
+      .filter((lesson) => lesson.metadata?.sourceSection === 'L' || lesson.metadata?.sourceSection === 'NU')
+      .sort((left, right) => {
+        const leftSection = left.metadata?.sourceSection === 'L' ? 0 : 1;
+        const rightSection = right.metadata?.sourceSection === 'L' ? 0 : 1;
+        if (leftSection !== rightSection) return leftSection - rightSection;
+        const leftIndex = typeof left.metadata?.sourceIndex === 'number' ? left.metadata.sourceIndex : left.order;
+        const rightIndex = typeof right.metadata?.sourceIndex === 'number' ? right.metadata.sourceIndex : right.order;
+        return leftIndex - rightIndex;
+      });
+    const initialLearnedWords = orderedSourceLessons
+      .slice(0, input.level)
+      .flatMap((lesson) => {
+        const sourceData = lesson.metadata?.sourceData;
+        if (!sourceData || typeof sourceData !== 'object' || Array.isArray(sourceData)) return [];
+        const words = (sourceData as Record<string, unknown>).w;
+        return Array.isArray(words) ? words.filter((word): word is string => typeof word === 'string') : [];
+      });
+    const next = persistV51Profile(input, initialLearnedWords);
     setProfile(next);
   };
 
