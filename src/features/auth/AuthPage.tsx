@@ -123,6 +123,7 @@ export function AuthPage({ onBack }: { onBack: () => void }) {
           </>
         )}
       </div>
+      <button type="button" onClick={onBack} className="w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3 font-bold text-slate-700">المتابعة كضيف</button>
       <p className="text-center text-xs leading-6 text-slate-400">لا نطلب بيانات دفع لتسجيل الحساب. ولا تُخزّن كلمات المرور داخل تطبيق Lingivo.</p>
     </section>
   );
