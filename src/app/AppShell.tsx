@@ -182,6 +182,16 @@ function CurrentScreen() {
   }, [passwordRecovery, location.name, navigate]);
 
   useEffect(() => {
+    if (user && !profile.name) {
+      const metadataName = user.user_metadata.display_name;
+      const accountName = typeof metadataName === 'string' && metadataName.trim()
+        ? metadataName.trim()
+        : user.email?.split('@')[0] || 'Learner';
+      setProfile(persistV51Profile({ name: accountName, goal: 50, level: 0 }));
+    }
+  }, [user, profile.name]);
+
+  useEffect(() => {
     setActiveTab(tabForRoute(location.name));
   }, [location.name]);
 
