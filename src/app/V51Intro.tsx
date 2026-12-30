@@ -19,7 +19,7 @@ tr:{tag:'İngilizceyi akıllıca, adım adım öğren',go:'Yolculuğuma başla',
 function initial():State{let l=(typeof navigator!=='undefined'?navigator.language.slice(0,2):'ar') as Lang;if(!['ar','en','fr','es','tr'].includes(l))l='ar';return{s:0,lc:false,lang:l,learn:'en',heard:null,level:null,why:[],goal:null,name:'',wl:[]}}
 function loadState():State{const d=initial();try{const x=JSON.parse(localStorage.getItem('hx_intro_d')||'null');if(x&&Number.isInteger(x.s)&&x.s>=0&&x.s<12)return{...d,...x,s:x.s>=10?9:x.s,why:Array.isArray(x.why)?x.why:[],wl:Array.isArray(x.wl)?x.wl:[]}}catch{}return d}
 export function V51Intro({onComplete,onAccount}:{onComplete:(r:V51IntroResult)=>void;onAccount:()=>void}){
- const [d,setD]=useState<State>(loadState),[mute,setMute]=useState(localStorage.getItem('hx_imute')==='1'),[toast,setToast]=useState(''),[pct,setPct]=useState(0),[checks,setChecks]=useState(0);
+ const [d,setD]=useState<State>(loadState),[mute,setMute]=useState(localStorage.getItem('hx_imute')==='1'),[toast,setToast]=useState(''),[pct,setPct]=useState(0),[checks,setChecks]=useState(0),[talking,setTalking]=useState(false);
  const audio=useRef<{ctx:AudioContext|null;gain:GainNode|null;timer:number;step:number;next:number;on:boolean;started:boolean}>({ctx:null,gain:null,timer:0,step:0,next:0,on:false,started:false});
  const toastTimer=useRef<number>(0),t=COPY[d.lang],step=STEPS[d.s];
  const save=(v:State)=>{setD(v);try{localStorage.setItem('hx_intro_d',JSON.stringify(v))}catch{}};
