@@ -22,7 +22,7 @@ export function readV51Profile(): V51Profile {
     return {
       name: typeof value.name === 'string' ? value.name.slice(0, 14) : '',
       goal: [30, 50, 100].includes(Number(value.goal)) ? Number(value.goal) : 50,
-      level: [0, 4, 13, 19].includes(Number(value.p) / 3) ? Number(value.p) / 3 : 0,
+      level: [0, 2, 4, 13, 19].includes(Number(value.p) / 3) ? Number(value.p) / 3 : 0,
       theme: typeof value.th === 'string' ? value.th : 'g',
     };
   } catch {
@@ -47,6 +47,7 @@ export function persistV51Profile(profile: V51OnboardingResult, initialLearnedWo
       name: profile.name.trim().slice(0, 14),
       goal: profile.goal,
       p: profile.level * 3,
+      intro: profile.intro ?? previous.intro,
       learned: [...new Set([
         ...(Array.isArray(previous.learned) ? previous.learned.filter((word): word is string => typeof word === 'string') : []),
         ...initialLearnedWords,
