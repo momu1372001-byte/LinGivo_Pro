@@ -30,7 +30,7 @@ export function readV51Profile(): V51Profile {
   }
 }
 
-export function persistV51Profile(profile: V51OnboardingResult): V51Profile {
+export function persistV51Profile(profile: V51OnboardingResult, initialLearnedWords: string[] = []): V51Profile {
   const fallback = {
     xp: 0, coins: 20, streak: 0, last: '', sec: 0, p: 0, fav: [], learned: [],
     read: [], dlg: [], favD: [], name: '', goal: 50, inv: { shield: 0, hints: 3 },
@@ -47,6 +47,10 @@ export function persistV51Profile(profile: V51OnboardingResult): V51Profile {
       name: profile.name.trim().slice(0, 14),
       goal: profile.goal,
       p: profile.level * 3,
+      learned: [...new Set([
+        ...(Array.isArray(previous.learned) ? previous.learned.filter((word): word is string => typeof word === 'string') : []),
+        ...initialLearnedWords,
+      ])],
       inv: {
         ...fallback.inv,
         ...(previous.inv && typeof previous.inv === 'object' ? previous.inv as Record<string, unknown> : {}),
