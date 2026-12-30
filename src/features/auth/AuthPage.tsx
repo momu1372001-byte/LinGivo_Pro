@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { useAuth } from './AuthProvider';
 
-type AuthMode = 'signin' | 'signup' | 'recovery';
+type AuthMode = 'choice' | 'signin' | 'signup' | 'recovery';
 
 function friendlyError(error: unknown) {
   if (!(error instanceof Error)) return 'حدث خطأ غير متوقع. حاول مرة أخرى.';
@@ -15,7 +15,7 @@ function friendlyError(error: unknown) {
 
 export function AuthPage({ onBack }: { onBack: () => void }) {
   const { configured, loading, user, passwordRecovery, signIn, signUp, signOut, sendPasswordReset, updatePassword } = useAuth();
-  const [mode, setMode] = useState<AuthMode>('signin');
+  const [mode, setMode] = useState<AuthMode>('choice');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
@@ -103,9 +103,18 @@ export function AuthPage({ onBack }: { onBack: () => void }) {
               {busy ? 'جارٍ التنفيذ…' : 'تسجيل الخروج'}
             </button>
           </div>
+        ) : mode === 'choice' ? (
+          <div className="space-y-4 text-center">
+            <div className="mx-auto grid h-24 w-24 place-items-center rounded-full bg-violet-100 text-6xl">🦉</div>
+            <h3 className="text-xl font-black text-slate-900">مرحبًا بك في Lingivo</h3>
+            <p className="text-sm leading-6 text-slate-500">احفظ تقدمك وتابع رحلتك من أي جهاز.</p>
+            <button type="button" onClick={() => setMode('signin')} className="w-full rounded-full bg-violet-600 px-4 py-4 font-extrabold text-white shadow-md">تسجيل الدخول</button>
+            <button type="button" onClick={() => setMode('signup')} className="w-full rounded-full border-2 border-slate-200 bg-white px-4 py-4 font-extrabold text-slate-700">حساب جديد</button>
+          </div>
         ) : (
           <>
-            <div className="mb-5 grid grid-cols-3 gap-2">
+            <div className="mb-5 flex flex-wrap gap-2">
+              <button type="button" onClick={() => setMode('choice')} className="rounded-xl bg-slate-100 px-3 py-3 text-sm font-bold text-slate-600">رجوع</button>
               <button type="button" onClick={() => { setMode('signin'); setError(''); setMessage(''); }} className={`rounded-xl px-2 py-3 text-sm font-bold ${mode === 'signin' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'}`}>دخول</button>
               <button type="button" onClick={() => { setMode('signup'); setError(''); setMessage(''); }} className={`rounded-xl px-2 py-3 text-sm font-bold ${mode === 'signup' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'}`}>حساب جديد</button>
               <button type="button" onClick={() => { setMode('recovery'); setError(''); setMessage(''); }} className={`rounded-xl px-2 py-3 text-sm font-bold ${mode === 'recovery' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'}`}>استعادة</button>
