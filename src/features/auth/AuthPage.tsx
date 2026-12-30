@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from 'react';
+import { V51Owl } from '../../app/V51Chrome';
 import { useAuth } from './AuthProvider';
+import './auth-page.css';
 
-type AuthMode = 'choice' | 'signin' | 'signup' | 'recovery';
+type AuthMode = 'signin' | 'signup' | 'recovery';
 
 function friendlyError(error: unknown) {
   if (!(error instanceof Error)) return 'حدث خطأ غير متوقع. حاول مرة أخرى.';
@@ -15,14 +17,21 @@ function friendlyError(error: unknown) {
 
 export function AuthPage({ onBack }: { onBack: () => void }) {
   const { configured, loading, user, passwordRecovery, signIn, signUp, signOut, sendPasswordReset, updatePassword } = useAuth();
-  const [mode, setMode] = useState<AuthMode>('choice');
+  const [mode, setMode] = useState<AuthMode>('signin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
   const [newPassword, setNewPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+
+  function changeMode(next: AuthMode) {
+    setMode(next);
+    setError('');
+    setMessage('');
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -36,16 +45,16 @@ export function AuthPage({ onBack }: { onBack: () => void }) {
         setNewPassword('');
         setMessage('تم تحديث كلمة المرور بنجاح.');
       } else if (mode === 'signin') {
-        await signIn(email, password);
+        await signIn(email.trim(), password);
         setMessage('تم تسجيل الدخول بنجاح.');
       } else if (mode === 'signup') {
         if (password.length < 6) throw new Error('يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.');
-        const result = await signUp(email, password, displayName);
+        const result = await signUp(email.trim(), password, displayName.trim());
         setMessage(result.confirmationRequired
           ? 'تم إنشاء الحساب. تحقق من بريدك الإلكتروني لتأكيده قبل تسجيل الدخول.'
           : 'تم إنشاء الحساب وتسجيل الدخول بنجاح.');
       } else {
-        await sendPasswordReset(email);
+        await sendPasswordReset(email.trim());
         setMessage('إذا كان البريد مسجلًا، فستصلك رسالة تحتوي على رابط إعادة تعيين كلمة المرور.');
       }
     } catch (cause) {
@@ -69,69 +78,95 @@ export function AuthPage({ onBack }: { onBack: () => void }) {
   }
 
   return (
-    <section className="mx-auto max-w-xl space-y-5" dir="rtl">
-      <button type="button" onClick={onBack} className="text-sm font-semibold text-indigo-700">← العودة إلى التطبيق</button>
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <div className="mb-6 text-center">
-          <div className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-violet-100 text-6xl">🦉</div>
-          <h2 className="mt-3 bg-gradient-to-r from-violet-600 to-pink-500 bg-clip-text text-3xl font-black text-transparent">Lingivo</h2>
-          <p className="mt-2 text-sm leading-6 text-slate-500">احفظ تقدمك وتابع التعلم من أجهزتك.</p>
-        </div>
+    <section className="v51-auth" dir="rtl">
+      <div className="v51-auth__orbs" aria-hidden="true"><i /><i /><i /><i /><i /></div>
+      <div className="v51-auth__inner">
+        <button type="button" onClick={onBack} className="v51-auth__back">← العودة إلى التطبيق</button>
+
+        <header className="v51-auth__brand">
+          <div className="v51-auth__owl"><V51Owl /></div>
+          <h1 dir="ltr">Lingivo</h1>
+          <p>احفظ تقدمك وتابع التعلم من أجهزتك.</p>
+        </header>
+
         {!configured ? (
-          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-900">
+          <div className="v51-auth__notice" role="status">
             <strong>Supabase غير مهيأ بعد.</strong>
             <p>أضف VITE_SUPABASE_URL وVITE_SUPABASE_ANON_KEY في متغيرات بيئة النشر، وأنشئ جداول قاعدة البيانات باستخدام ملف الترحيل المرفق. يظل استخدام المحتوى المحلي متاحًا دون تسجيل دخول.</p>
           </div>
         ) : loading ? (
-          <p className="py-8 text-center text-sm text-slate-500">جارٍ التحقق من الجلسة…</p>
+          <p className="v51-auth__status" role="status">جارٍ التحقق من الجلسة…</p>
         ) : user ? (
-          <div className="space-y-4">
-            {passwordRecovery ? <form onSubmit={(event) => void submit(event)} className="space-y-4">
-              <label className="block text-sm font-semibold text-slate-700">كلمة المرور الجديدة<input required type="password" minLength={6} value={newPassword} onChange={(event) => setNewPassword(event.target.value)} autoComplete="new-password" className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-left" dir="ltr" /></label>
-              {error && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
-              {message && <p role="status" className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800">{message}</p>}
-              <button type="submit" disabled={busy} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white disabled:opacity-50">{busy ? 'جارٍ التحديث…' : 'تحديث كلمة المرور'}</button>
-            </form> : null}
-            <div className="rounded-2xl bg-indigo-50 p-4">
-              <p className="text-xs text-indigo-600">تم تسجيل الدخول</p>
-              <p className="mt-1 break-all font-bold text-slate-900">{user.email}</p>
-              <p className="mt-2 text-xs text-slate-500">{String(user.user_metadata.display_name ?? 'متعلم Lingivo')}</p>
-            </div>
-            {error && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
-            {message && <p role="status" className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800">{message}</p>}
-            <button type="button" disabled={busy} onClick={() => void handleSignOut()} className="w-full rounded-xl border border-slate-200 px-4 py-3 font-bold text-slate-700 disabled:opacity-50">
-              {busy ? 'جارٍ التنفيذ…' : 'تسجيل الخروج'}
-            </button>
-          </div>
-        ) : mode === 'choice' ? (
-          <div className="space-y-4 text-center">
-            <p className="text-sm leading-6 text-slate-500">احفظ تقدمك وتابع رحلتك من أي جهاز.</p>
-            <button type="button" onClick={() => setMode('signin')} className="w-full rounded-full bg-violet-600 px-4 py-4 font-extrabold text-white shadow-md">تسجيل الدخول</button>
-            <button type="button" onClick={() => setMode('signup')} className="w-full rounded-full border-2 border-slate-200 bg-white px-4 py-4 font-extrabold text-slate-700">حساب جديد</button>
+          <div className="v51-auth__panel">
+            {passwordRecovery ? (
+              <form onSubmit={(event) => void submit(event)} className="v51-auth__form">
+                <label className="v51-auth__field">
+                  <span>كلمة المرور الجديدة</span>
+                  <input required type="password" minLength={6} value={newPassword} onChange={(event) => setNewPassword(event.target.value)} autoComplete="new-password" dir="ltr" />
+                </label>
+                {error && <p role="alert" className="v51-auth__error">{error}</p>}
+                {message && <p role="status" className="v51-auth__message">{message}</p>}
+                <button type="submit" disabled={busy} className="v51-auth__primary">{busy ? 'جارٍ التحديث…' : 'تحديث كلمة المرور'}</button>
+              </form>
+            ) : (
+              <div className="v51-auth__signed">
+                <span>تم تسجيل الدخول</span>
+                <strong dir="ltr">{user.email}</strong>
+                <small>{String(user.user_metadata.display_name ?? 'متعلم Lingivo')}</small>
+                {error && <p role="alert" className="v51-auth__error">{error}</p>}
+                {message && <p role="status" className="v51-auth__message">{message}</p>}
+                <button type="button" disabled={busy} onClick={() => void handleSignOut()} className="v51-auth__secondary">
+                  {busy ? 'جارٍ التنفيذ…' : 'تسجيل الخروج'}
+                </button>
+              </div>
+            )}
           </div>
         ) : (
-          <>
-            <div className="mb-5 flex flex-wrap gap-2">
-              <button type="button" onClick={() => setMode('choice')} className="rounded-xl bg-slate-100 px-3 py-3 text-sm font-bold text-slate-600">رجوع</button>
-              <button type="button" onClick={() => { setMode('signin'); setError(''); setMessage(''); }} className={`rounded-xl px-2 py-3 text-sm font-bold ${mode === 'signin' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'}`}>دخول</button>
-              <button type="button" onClick={() => { setMode('signup'); setError(''); setMessage(''); }} className={`rounded-xl px-2 py-3 text-sm font-bold ${mode === 'signup' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'}`}>حساب جديد</button>
-              <button type="button" onClick={() => { setMode('recovery'); setError(''); setMessage(''); }} className={`rounded-xl px-2 py-3 text-sm font-bold ${mode === 'recovery' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'}`}>استعادة</button>
+          <div className="v51-auth__panel">
+            <div className="v51-auth__tabs" role="tablist" aria-label="نوع الحساب">
+              <button type="button" role="tab" aria-selected={mode === 'signin'} className={mode === 'signin' ? 'active' : ''} onClick={() => changeMode('signin')}>تسجيل الدخول</button>
+              <button type="button" role="tab" aria-selected={mode === 'signup'} className={mode === 'signup' ? 'active' : ''} onClick={() => changeMode('signup')}>حساب جديد</button>
             </div>
-            <form onSubmit={(event) => void submit(event)} className="space-y-4">
-              {mode === 'signup' && <label className="block text-sm font-semibold text-slate-700">اسم العرض<input required maxLength={60} value={displayName} onChange={(event) => setDisplayName(event.target.value)} autoComplete="name" className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-indigo-400" placeholder="اسمك" /></label>}
-              <label className="block text-sm font-semibold text-slate-700">البريد الإلكتروني<input required type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-left outline-none focus:border-indigo-400" dir="ltr" placeholder="you@example.com" /></label>
-              {mode !== 'recovery' && <label className="block text-sm font-semibold text-slate-700">كلمة المرور<input required type="password" minLength={6} value={password} onChange={(event) => setPassword(event.target.value)} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-left outline-none focus:border-indigo-400" dir="ltr" placeholder="6 أحرف على الأقل" /></label>}
-              {error && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm leading-6 text-rose-700">{error}</p>}
-              {message && <p role="status" className="rounded-xl bg-emerald-50 p-3 text-sm leading-6 text-emerald-800">{message}</p>}
-              <button type="submit" disabled={busy} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50">
-                {busy ? 'جارٍ التنفيذ…' : mode === 'signin' ? 'تسجيل الدخول' : mode === 'signup' ? 'إنشاء الحساب' : 'إرسال رابط الاستعادة'}
+
+            <form onSubmit={(event) => void submit(event)} className="v51-auth__form">
+              {mode === 'signup' && (
+                <label className="v51-auth__field">
+                  <span>الاسم</span>
+                  <input required maxLength={14} value={displayName} onChange={(event) => setDisplayName(event.target.value)} autoComplete="name" placeholder="ما اسمك؟" />
+                </label>
+              )}
+              <label className="v51-auth__field">
+                <span>البريد الإلكتروني</span>
+                <input required type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" dir="ltr" placeholder="name@example.com" />
+              </label>
+              {mode !== 'recovery' && (
+                <label className="v51-auth__field">
+                  <span>كلمة المرور</span>
+                  <div className="v51-auth__password">
+                    <input required type={showPassword ? 'text' : 'password'} minLength={6} value={password} onChange={(event) => setPassword(event.target.value)} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} dir="ltr" placeholder="••••••••" />
+                    <button type="button" onClick={() => setShowPassword((value) => !value)} aria-label={showPassword ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'}>{showPassword ? '🙈' : '👁️'}</button>
+                  </div>
+                </label>
+              )}
+              {mode === 'signin' && <button type="button" className="v51-auth__link" onClick={() => changeMode('recovery')}>نسيت كلمة المرور؟</button>}
+              {mode === 'recovery' && <p className="v51-auth__hint">أدخل بريدك الإلكتروني لنرسل إليك رابط إعادة تعيين كلمة المرور.</p>}
+              {error && <p role="alert" className="v51-auth__error">{error}</p>}
+              {message && <p role="status" className="v51-auth__message">{message}</p>}
+              <button type="submit" disabled={busy} className="v51-auth__primary">
+                {busy ? 'جارٍ التنفيذ…' : mode === 'signin' ? 'دخول' : mode === 'signup' ? 'إنشاء الحساب' : 'إرسال رابط الاستعادة'}
               </button>
             </form>
+          </div>
+        )}
+
+        {!user && (
+          <>
+            <div className="v51-auth__divider"><span>أو</span></div>
+            <button type="button" onClick={onBack} className="v51-auth__guest">👤 المتابعة كضيف</button>
+            <p className="v51-auth__note">تعلّم بدون حساب، وسيبقى تقدمك محفوظًا على هذا الجهاز.</p>
           </>
         )}
       </div>
-      <button type="button" onClick={onBack} className="w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3 font-bold text-slate-700">المتابعة كضيف</button>
-      <p className="text-center text-xs leading-6 text-slate-400">لا نطلب بيانات دفع لتسجيل الحساب. ولا تُخزّن كلمات المرور داخل تطبيق Lingivo.</p>
     </section>
   );
 }
