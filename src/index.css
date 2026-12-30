@@ -298,3 +298,108 @@ button.v51-c3.l { left: 2px; }
 .v51-lesson-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .v51-lesson-actions button { flex: 1; min-width: 130px; border: 0; border-radius: 14px; padding: 14px; background: #f0f0f0; color: #222; font-weight: 700; }
 .v51-lesson-actions button:first-child { background: var(--v51-green); color: #fff; }
+
+
+/* Phase 12 — source-faithful first-run onboarding shell */
+.v51-onboarding {
+  z-index: 20;
+  padding: max(12px, env(safe-area-inset-top)) 18px max(12px, env(safe-area-inset-bottom));
+}
+.v51-onboarding-progress {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  inset-inline: 18px;
+  z-index: 3;
+  min-height: 44px;
+}
+.v51-onboarding-form {
+  padding-top: 48px;
+}
+.v51-onboarding-welcome,
+.v51-choice-step {
+  margin: 0 -18px;
+  padding: 24px 22px;
+  gap: 16px;
+}
+.v51-onboarding-welcome .v51-onboarding-mascot {
+  font-size: 150px;
+  line-height: 1;
+  animation: v51-float 2.4s ease-in-out infinite;
+  filter: drop-shadow(0 8px 10px #0002);
+}
+.v51-onboarding-welcome h1 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.2;
+}
+.v51-onboarding-welcome p { margin: 0; }
+.v51-onboarding-welcome input {
+  width: 100%;
+  height: 56px;
+  border: 3px solid var(--v51-line);
+  border-radius: 18px;
+  padding: 0 16px;
+  font-size: 20px;
+}
+.v51-onboarding-welcome input:focus {
+  border-color: var(--v51-green);
+  outline: 0;
+}
+.v51-choice-step { align-items: stretch; text-align: start; }
+.v51-choice-step h2 {
+  margin: 0 0 8px;
+  text-align: center;
+  font-size: 21px;
+}
+.v51-choice-card {
+  min-height: 60px;
+  margin: 0 0 12px;
+  padding: 16px;
+  border: 2px solid var(--v51-line);
+  border-radius: 20px;
+  box-shadow: 0 2px 10px #0001;
+  background: var(--v51-card);
+  color: var(--v51-text);
+  text-align: start;
+}
+.v51-choice-card b { font-size: 18px; }
+.v51-choice-card span { margin-inline-start: auto; }
+.v51-choice-card.selected {
+  border-color: #1e7bff;
+  color: #1e7bff;
+  background: var(--v51-card);
+}
+.v51-icon-button {
+  width: 44px;
+  height: 44px;
+  flex-basis: 44px;
+  border: 2px solid var(--v51-line);
+  border-radius: 15px;
+  background: var(--v51-card);
+  box-shadow: 0 3px 0 var(--v51-line);
+  font-size: 20px;
+}
+.v51-icon-button svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.v51-primary-button {
+  flex: 0 0 54px;
+  height: 54px;
+  min-height: 54px;
+  border-radius: 30px;
+  box-shadow: 0 4px 0 var(--v51-green-dark);
+}
+@media (max-height: 620px) {
+  .v51-onboarding-form { padding-top: 44px; }
+  .v51-onboarding-welcome, .v51-choice-step { gap: 10px; padding-block: 12px; }
+  .v51-onboarding-welcome .v51-onboarding-mascot { font-size: 104px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v51-onboarding-mascot { animation: none !important; }
+}
