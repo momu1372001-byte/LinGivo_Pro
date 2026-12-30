@@ -17,7 +17,7 @@ function readProfile() {
 }
 
 export function ProfilePage() {
-  const { user, configured, signOut } = useAuth();
+  const { user, configured } = useAuth();
   const [profile, setProfile] = useState(readProfile);
   const [confirmText, setConfirmText] = useState('');
   const [busy, setBusy] = useState(false);
@@ -56,7 +56,7 @@ export function ProfilePage() {
         'v51-profile',
       ];
       localKeys.forEach((key) => localStorage.removeItem(key));
-      await signOut();
+      await client.auth.signOut({ scope: 'local' });
       window.location.assign('/');
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'تعذر حذف الحساب. حاول مرة أخرى.');
