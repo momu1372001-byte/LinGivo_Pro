@@ -73,9 +73,9 @@ export function AuthPage({ onBack }: { onBack: () => void }) {
       <button type="button" onClick={onBack} className="text-sm font-semibold text-indigo-700">← العودة إلى التطبيق</button>
       <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="mb-6 text-center">
-          <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-indigo-100 text-2xl">👤</div>
-          <h2 className="mt-4 text-2xl font-black text-slate-900">حساب Lingivo</h2>
-          <p className="mt-2 text-sm leading-6 text-slate-500">احفظ تقدمك وتابع التعلم من أجهزتك بعد إعداد خدمة الحسابات.</p>
+          <div className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-violet-100 text-6xl">🦉</div>
+          <h2 className="mt-3 bg-gradient-to-r from-violet-600 to-pink-500 bg-clip-text text-3xl font-black text-transparent">Lingivo</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-500">احفظ تقدمك وتابع التعلم من أجهزتك.</p>
         </div>
         {!configured ? (
           <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-900">
@@ -105,8 +105,6 @@ export function AuthPage({ onBack }: { onBack: () => void }) {
           </div>
         ) : mode === 'choice' ? (
           <div className="space-y-4 text-center">
-            <div className="mx-auto grid h-24 w-24 place-items-center rounded-full bg-violet-100 text-6xl">🦉</div>
-            <h3 className="text-xl font-black text-slate-900">مرحبًا بك في Lingivo</h3>
             <p className="text-sm leading-6 text-slate-500">احفظ تقدمك وتابع رحلتك من أي جهاز.</p>
             <button type="button" onClick={() => setMode('signin')} className="w-full rounded-full bg-violet-600 px-4 py-4 font-extrabold text-white shadow-md">تسجيل الدخول</button>
             <button type="button" onClick={() => setMode('signup')} className="w-full rounded-full border-2 border-slate-200 bg-white px-4 py-4 font-extrabold text-slate-700">حساب جديد</button>
