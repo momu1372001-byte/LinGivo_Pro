@@ -11,6 +11,7 @@ export interface V51OnboardingResult {
   name: string;
   goal: number;
   level: number;
+  intro?: { lang: string; learn: string; heard: number | null; why: number[]; notified: string[] };
 }
 
 export function readV51Profile(): V51Profile {
