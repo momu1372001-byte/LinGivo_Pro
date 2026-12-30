@@ -17,6 +17,7 @@ const LessonPlayer = lazy(() => import('@/features/learning/LessonExperience').t
 const FeatureWorkspace = lazy(() => import('@/features/workspace/FeatureWorkspace').then((module) => ({ default: module.FeatureWorkspace })));
 const AuthPage = lazy(() => import('@/features/auth/AuthPage').then((module) => ({ default: module.AuthPage })));
 const AiTutorPage = lazy(() => import('@/features/ai/AiTutorPage').then((module) => ({ default: module.AiTutorPage })));
+const ProfilePage = lazy(() => import('@/features/profile/ProfilePage').then((module) => ({ default: module.ProfilePage })));
 
 const PROGRESS_KEY = 'lingivo.lesson-progress.v1';
 type LessonProgress = Record<string, { percentage: number; completedAt: string }>;
@@ -263,6 +264,7 @@ function CurrentScreen() {
         <Suspense fallback={<p role="status" className="rounded-2xl bg-white p-6 text-center text-sm text-slate-500">جارٍ تحميل القسم…</p>}>
           {location.name === 'account' ? <AuthPage onBack={() => navigate('home')} />
             : location.name === 'tutor' ? <AiTutorPage onBack={() => navigate('home')} />
+            : location.name === 'profile' ? <ProfilePage />
             : isFeatureRoute && result ? (
               <FeatureWorkspace route={location.name as FeatureRoute} params={location.params} registry={result.registry} lessonProgress={lessonProgress}
                 onNavigate={(route, params) => navigate(route, params)} />
