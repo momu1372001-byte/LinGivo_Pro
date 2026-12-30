@@ -303,6 +303,7 @@ button.v51-c3.l { left: 2px; }
 /* Phase 12 — source-faithful first-run onboarding shell */
 .v51-onboarding {
   z-index: 20;
+  overflow-y: auto;
   padding: max(12px, env(safe-area-inset-top)) 18px max(12px, env(safe-area-inset-bottom));
 }
 .v51-onboarding-progress {
@@ -332,7 +333,7 @@ button.v51-c3.l { left: 2px; }
   font-size: 32px;
   line-height: 1.2;
 }
-.v51-onboarding-welcome p { margin: 0; }
+.v51-onboarding-welcome p { margin: 0; color: var(--v51-text); }
 .v51-onboarding-welcome input {
   width: 100%;
   height: 56px;
@@ -347,15 +348,15 @@ button.v51-c3.l { left: 2px; }
 }
 .v51-choice-step { align-items: stretch; text-align: start; }
 .v51-choice-step h2 {
-  margin: 0 0 8px;
+  margin: 22px 0 12px;
   text-align: center;
   font-size: 21px;
 }
 .v51-choice-card {
-  min-height: 60px;
+  min-height: 53px;
   margin: 0 0 12px;
   padding: 16px;
-  border: 2px solid var(--v51-line);
+  border: 2px solid transparent;
   border-radius: 20px;
   box-shadow: 0 2px 10px #0001;
   background: var(--v51-card);
