@@ -8,7 +8,8 @@ import type { FeatureRoute } from '@/features/workspace/FeatureWorkspace';
 import { AuthProvider } from '@/features/auth/AuthProvider';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { saveLessonProgress, syncLessonProgress } from '@/services/supabase/learningData';
-import { persistV51Profile, readV51Profile, V51BootScreen, V51Onboarding, type V51Profile } from './V51Chrome';
+import { persistV51Profile, readV51Profile, V51BootScreen, type V51Profile } from './V51Chrome';
+import { V51Intro, type V51IntroResult } from './V51Intro';
 import { V51LearnHome } from '@/features/learning/V51LearnHome';
 
 const LessonBrowser = lazy(() => import('@/features/learning/LessonExperience').then((module) => ({ default: module.LessonBrowser })));
@@ -174,6 +175,7 @@ function CurrentScreen() {
   const [activeTab, setActiveTab] = useState<PrimaryTab>(() => tabForRoute(location.name));
   const [booting, setBooting] = useState(true);
   const [bootVisible, setBootVisible] = useState(true);
+  const [forceIntro, setForceIntro] = useState(() => new URLSearchParams(window.location.search).has('intro'));
 
   useEffect(() => {
     if (passwordRecovery && location.name !== 'account') navigate('account');
@@ -207,7 +209,7 @@ function CurrentScreen() {
     root.style.setProperty('--v51-green-dark', colors[1]);
   }, [profile.theme]);
 
-  const completeOnboarding = (input: { name: string; goal: number; level: number }) => {
+  const completeOnboarding = (input: V51IntroResult) => {
     const orderedSourceLessons = (result?.registry.lessons ?? [])
       .filter((lesson) => lesson.metadata?.sourceSection === 'L' || lesson.metadata?.sourceSection === 'NU')
       .sort((left, right) => {
@@ -228,6 +230,9 @@ function CurrentScreen() {
       });
     const next = persistV51Profile(input, initialLearnedWords);
     setProfile(next);
+    setForceIntro(false);
+    if (new URLSearchParams(window.location.search).has('intro')) window.history.replaceState({}, '', window.location.pathname);
+    navigate('account');
   };
 
   const isFeatureRoute = featureRoutes.some((route) => route === location.name);
@@ -240,7 +245,7 @@ function CurrentScreen() {
   };
 
   if (booting) return <V51BootScreen exiting={!bootVisible} />;
-  if (!profile.name) return <V51Onboarding onComplete={completeOnboarding} />;
+  if (forceIntro || (!profile.name && location.name !== 'account')) return <V51Intro onComplete={completeOnboarding} onAccount={() => navigate('account')} />;
 
   return (
     <div className="v51-app" dir="rtl">
