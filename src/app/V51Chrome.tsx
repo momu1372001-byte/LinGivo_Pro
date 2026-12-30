@@ -22,7 +22,7 @@ export function readV51Profile(): V51Profile {
     return {
       name: typeof value.name === 'string' ? value.name.slice(0, 14) : '',
       goal: [30, 50, 100].includes(Number(value.goal)) ? Number(value.goal) : 50,
-      level: [0, 2, 4].includes(Number(value.p) / 3) ? Number(value.p) / 3 : 0,
+      level: [0, 4, 13, 19].includes(Number(value.p) / 3) ? Number(value.p) / 3 : 0,
       theme: typeof value.th === 'string' ? value.th : 'g',
     };
   } catch {
@@ -153,7 +153,7 @@ export function V51Onboarding({ onComplete }: { onComplete: (profile: V51Onboard
     <section className="v51-onboarding" dir="rtl" aria-label="إعداد حسابك في Lingivo">
       <div className="v51-onboarding-progress">
         {step > 0
-          ? <button type="button" className="v51-icon-button" onClick={() => { setStep((current) => current - 1); setError(''); }} aria-label="رجوع">‹</button>
+          ? <button type="button" className="v51-icon-button" onClick={() => { setStep((current) => current - 1); setError(''); }} aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
           : <span className="v51-icon-placeholder" />}
         <div className="v51-dots" aria-label={`الخطوة ${step + 1} من 3`}>
           {[0, 1, 2].map((index) => <i key={index} className={index <= step ? 'active' : ''} />)}
@@ -163,7 +163,7 @@ export function V51Onboarding({ onComplete }: { onComplete: (profile: V51Onboard
       <form className="v51-onboarding-form" onSubmit={next}>
         {step === 0 ? (
           <div className="v51-onboarding-welcome">
-            <V51Owl mood="wave" />
+            <div className="v51-onboarding-mascot" role="img" aria-label="بومة Lingivo">🦉</div>
             <h1>Lingivo</h1>
             <p>تعلّم الإنجليزية بطريقة ممتعة وبسيطة!</p>
             <label className="v51-sr-only" htmlFor="v51-name">ما اسمك؟</label>
@@ -178,7 +178,7 @@ export function V51Onboarding({ onComplete }: { onComplete: (profile: V51Onboard
               { value: 50, title: 'جاد', detail: '10 دقائق' },
               { value: 100, title: 'مكثّف', detail: '20 دقيقة' },
             ].map((option) => (
-              <button key={option.value} type="button" onClick={() => setGoal(option.value)} className={`v51-choice-card ${goal === option.value ? 'selected' : ''}`}>
+              <button key={option.value} type="button" aria-pressed={goal === option.value} onClick={() => setGoal(option.value)} className={`v51-choice-card ${goal === option.value ? 'selected' : ''}`}>
                 <b>{option.title}</b><span>{option.detail} · {option.value} XP</span>
               </button>
             ))}
@@ -187,11 +187,12 @@ export function V51Onboarding({ onComplete }: { onComplete: (profile: V51Onboard
           <div className="v51-choice-step">
             <h2>ما مستواك الحالي؟</h2>
             {[
-              { value: 0, title: 'مبتدئ تمامًا', detail: 'أبدأ من الصفر' },
-              { value: 2, title: 'أعرف بعض الكلمات', detail: 'أبدأ من الوحدة 3' },
-              { value: 4, title: 'متوسط', detail: 'أبدأ من الوحدة 5' },
+              { value: 0, title: 'مبتدئ', detail: 'أبدأ من الصفر' },
+              { value: 4, title: 'أساسي', detail: 'كلمات وجمل بسيطة · الوحدة 5' },
+              { value: 13, title: 'متوسط', detail: 'أكتب وأتحدث · الوحدة 14' },
+              { value: 19, title: 'متقدم', detail: 'أقرأ وأناقش · الوحدة 20' },
             ].map((option) => (
-              <button key={option.value} type="button" onClick={() => setLevel(option.value)} className={`v51-choice-card ${level === option.value ? 'selected' : ''}`}>
+              <button key={option.value} type="button" aria-pressed={level === option.value} onClick={() => setLevel(option.value)} className={`v51-choice-card ${level === option.value ? 'selected' : ''}`}>
                 <b>{option.title}</b><span>{option.detail}</span>
               </button>
             ))}
