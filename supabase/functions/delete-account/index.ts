@@ -37,7 +37,7 @@ Deno.serve(async (request) => {
   if (!supabaseUrl || !anonKey || !serviceRoleKey) return json({ error: 'Account deletion is not configured.' }, 503, origin);
 
   const authorization = request.headers.get('Authorization') ?? '';
-  const token = authorization.replace(/^Bearer\\s+/i, '');
+  const token = authorization.replace(/^Bearer\s+/i, '');
   if (!token) return json({ error: 'Authentication required.' }, 401, origin);
 
   const authClient = createClient(supabaseUrl, anonKey, { auth: { persistSession: false, autoRefreshToken: false }, global: { headers: { Authorization: `Bearer ${token}` } } });
