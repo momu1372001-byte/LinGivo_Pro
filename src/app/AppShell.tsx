@@ -197,6 +197,16 @@ function CurrentScreen() {
   }, [location.name]);
 
   useEffect(() => {
+    const handleProfileUpdate = (event: Event) => {
+      const detail = (event as CustomEvent<{ name?: string; goal?: number; theme?: string }>).detail;
+      if (!detail) return;
+      setProfile((previous) => ({ ...previous, name: typeof detail.name === 'string' ? detail.name : previous.name, goal: typeof detail.goal === 'number' ? detail.goal : previous.goal, theme: typeof detail.theme === 'string' ? detail.theme : previous.theme }));
+    };
+    window.addEventListener('lingivo:profile-updated', handleProfileUpdate);
+    return () => window.removeEventListener('lingivo:profile-updated', handleProfileUpdate);
+  }, []);
+
+  useEffect(() => {
     if (status === 'loading') return;
     let removeTimer = 0;
     const timer = window.setTimeout(() => {
@@ -249,8 +259,8 @@ function CurrentScreen() {
   const isFeatureRoute = featureRoutes.some((route) => route === location.name);
   const selectTab = (tab: PrimaryTab) => {
     setActiveTab(tab);
-    const destinations: Record<PrimaryTab, 'home' | 'dialogues' | 'stories' | 'practice' | 'progress'> = {
-      learn: 'home', immerse: 'dialogues', stories: 'stories', train: 'practice', me: 'progress',
+    const destinations: Record<PrimaryTab, 'home' | 'dialogues' | 'stories' | 'practice' | 'profile'> = {
+      learn: 'home', immerse: 'dialogues', stories: 'stories', train: 'practice', me: 'profile',
     };
     navigate(destinations[tab]);
   };
