@@ -217,12 +217,11 @@ function CurrentScreen() {
 
   useEffect(() => {
     if (status === 'loading') return;
-    let removeTimer = 0;
-    const timer = window.setTimeout(() => {
-      setBootVisible(false);
-      removeTimer = window.setTimeout(() => setBooting(false), 500);
-    }, 850);
-    return () => { window.clearTimeout(timer); window.clearTimeout(removeTimer); };
+    // Content is ready: do not hold the user behind an artificial 850ms splash delay.
+    // Keep only a short fade-out so the transition remains smooth on mobile devices.
+    setBootVisible(false);
+    const removeTimer = window.setTimeout(() => setBooting(false), 120);
+    return () => window.clearTimeout(removeTimer);
   }, [status]);
 
   useEffect(() => {

@@ -81,12 +81,11 @@ const catalogs: Record<Exclude<LingivoLocale, 'ar'>, Record<string, string>> = {
     'سيتم حذف حسابك وكل تقدمك وإعداداتك من هذا الجهاز.':'Votre compte, votre progression et vos paramètres sur cet appareil seront supprimés.',
     'وسيُحذف حساب تسجيل الدخول نهائيًا من الخدمة.':'Votre compte de connexion sera également supprimé définitivement.','وسيتم مسح بيانات الضيف المحلية.':'Les données locales de l’invité seront effacées.','لا يمكن التراجع عن ذلك.':'Cette action est irréversible.','بعد الحذف سيعود التطبيق كأنك تفتحه لأول مرة.':'Après la suppression, l’application redémarrera comme lors de la première ouverture.',
     'أفهم أن الحذف نهائي':'Je comprends que la suppression est définitive','اكتب «حذف» للتأكيد':'Saisissez « حذف » pour confirmer','حذف نهائيًا':'Supprimer définitivement','جارٍ حذف الحساب…':'Suppression du compte…','نسخة احتياطية قبل الحذف':'Sauvegarder avant la suppression',
-    'تصدير نسخة احتياطية JSON':'Exporter la sauvegarde JSON','استيراد نسخة احتياطية':'Importer une sauvegarde','إغلاق':'Fermer','إلغاء':'Annuler','حفظ':'Enregistrer','إدارة الحساب':'Gestion du compte',
+    'تصدير نسخة احتياطية JSON':'Exporter la sauvegarde JSON','استيراد نسخة احتياطية':'Importer une sauvegarde',
     'خفيف':'Léger','عادي':'Normal','جاد':'Soutenu','مكثّف':'Intensif','5 دقائق':'5 minutes','10 دقائق':'10 minutes','20 دقيقة':'20 minutes','30 دقيقة':'30 minutes','تم تحديث هدفك اليومي.':'Objectif quotidien mis à jour.',
     'متابعة إعادة الضبط':'Continuer la réinitialisation','نعم، أعد ضبط التقدم':'Oui, réinitialiser la progression','لا توجد إشعارات جديدة.':'Aucune nouvelle notification.',
     'جارٍ تحميل المحتوى…':'Chargement du contenu…','تعذّر تحميل المحتوى. حاول إعادة تحميل الصفحة.':'Impossible de charger le contenu. Rechargez la page.','لم يتم العثور على هذا الدرس.':'Leçon introuvable.','لم يتم العثور على هذه الوحدة.':'Unité introuvable.','جارٍ تحميل القسم…':'Chargement de la section…',
-    'ابدأ':'Commencer','التالي':'Suivant','السابق':'Précédent','تحقق':'Vérifier','إعادة المحاولة':'Réessayer','إنهاء':'Terminer','العودة':'Retour','رجوع':'Retour','بحث':'Rechercher','ابدأ التعلم':'Commencer à apprendre','متابعة التعلم':'Continuer','تقدمك':'Votre progression','المستوى':'Niveau','الدروس':'Leçons','درس':'Leçon','كلمات':'Mots','مراجعة':'Révision','تدريب':'Entraînement','استمع':'Écouter','تحدث':'Parler','القراءة':'Lecture','الكتابة':'Écriture','القواعد':'Grammaire','المفردات':'Vocabulaire','المحادثات':'Dialogues','الاستماع':'Compréhension orale','النطق':'Prononciation','الإنجازات':'Succès','المكافآت':'Récompenses','الملف الشخصي':'Profil','الحساب':'Compte','تسجيل الدخول':'Connexion','إنشاء حساب':'Créer un compte','البريد الإلكتروني':'E-mail','كلمة المرور':'Mot de passe','نسيت كلمة المرور؟':'Mot de passe oublié ?','المتابعة كضيف':'Continuer en invité','إرسال':'Envoyer','تم':'Terminé','ممتاز!':'Excellent !','صحيح':'Correct','حاول مرة أخرى':'Réessayez','لا توجد إشعارات جديدة.':'Aucune nouvelle notification.',
-    "← الرئيسية": "← Accueil",
+    'ابدأ':'Commencer','التالي':'Suivant','السابق':'Précédent','تحقق':'Vérifier','إعادة المحاولة':'Réessayer','إنهاء':'Terminer','العودة':'Retour','رجوع':'Retour','بحث':'Rechercher','ابدأ التعلم':'Commencer à apprendre','متابعة التعلم':'Continuer','تقدمك':'Votre progression','المستوى':'Niveau','الدروس':'Leçons','درس':'Leçon','كلمات':'Mots','مراجعة':'Révision','تدريب':'Entraînement','استمع':'Écouter','تحدث':'Parler','القراءة':'Lecture','الكتابة':'Écriture','القواعد':'Grammaire','المفردات':'Vocabulaire','المحادثات':'Dialogues','الاستماع':'Compréhension orale','النطق':'Prononciation','الإنجازات':'Succès','المكافآت':'Récompenses','الملف الشخصي':'Profil','الحساب':'Compte','تسجيل الدخول':'Connexion','إنشاء حساب':'Créer un compte','البريد الإلكتروني':'E-mail','كلمة المرور':'Mot de passe','نسيت كلمة المرور؟':'Mot de passe oublié ?','المتابعة كضيف':'Continuer en invité','إرسال':'Envoyer','تم':'Terminé','ممتاز!':'Excellent !','صحيح':'Correct','حاول مرة أخرى':'Réessayez',"← الرئيسية": "← Accueil",
     "← العودة إلى التطبيق": "← Retour à l’application",
     "← العودة إلى الوحدات": "← Retour aux unités",
     "← رجوع إلى القصص": "← Retour aux histoires",
@@ -254,8 +253,6 @@ const localeKey = 'hx_lang';
 const supported: LingivoLocale[] = ['ar', 'en', 'fr', 'es', 'tr'];
 let observer: MutationObserver | null = null;
 let activeLocale: LingivoLocale = 'ar';
-const originalText = new WeakMap<Text, { source: string; rendered: string }>();
-const originalAttributes = new WeakMap<Element, Map<string, { source: string; rendered: string }>>();
 
 function normalize(value: string): string {
   return value.replace(/\\s+/g, ' ').trim();
