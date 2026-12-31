@@ -128,6 +128,7 @@ export function ProfilePage() {
   useEffect(() => { try { saveState(data); } catch { setError('تعذر حفظ البيانات محليًا على هذا الجهاز.'); } }, [data]);
   useEffect(() => {
     const palette = PALETTES[data.th] || PALETTES.g;
+    const root = document.documentElement;
     document.documentElement.style.setProperty('--v51-green', palette[0]);
     document.documentElement.style.setProperty('--v51-green-dark', palette[1]);
     document.documentElement.style.setProperty('--v51-green-light', palette[2]);
