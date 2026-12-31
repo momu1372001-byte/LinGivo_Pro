@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Bell, Globe2, LogOut, UserRound, Pencil, Target, Timer, Gauge, Volume2, VolumeX, Moon, RotateCcw, Trash2, ShoppingBag, Settings, X, Check } from 'lucide-react';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { getSupabaseClient } from '@/services/supabase/client';
 import { useRouter } from '@/app/router/useRouter';
@@ -255,16 +256,16 @@ export function ProfilePage() {
     <section className="rounded-[24px] border border-white/5 bg-[#202327] p-4 shadow-[0_4px_16px_#0002]"><h3 className="mb-3 flex items-center justify-between gap-2 text-lg font-black text-white">{title}{aside && <small className="text-sm font-bold text-white/55">{aside}</small>}</h3>{children}</section>
   );
   return (
-    <div dir="rtl" className="mx-auto min-h-full w-full max-w-[480px] space-y-3 bg-[#15171a] px-3 pb-8 pt-2 text-white">
+    <div dir="rtl" className="v51-profile-shell mx-auto min-h-full w-full max-w-[480px] space-y-3 px-3 pb-8 pt-2 text-white">
       <div className="flex flex-row-reverse items-center justify-between px-1 pt-1">
         <div className="flex flex-row-reverse gap-2">
-          <button type="button" onClick={() => setSheet('notifications')} aria-label="الإشعارات" className="grid size-12 place-items-center rounded-2xl bg-[#202327] text-2xl">🔔</button>
-          <button type="button" onClick={() => setSheet('shop')} aria-label="المتجر" className="grid size-12 place-items-center rounded-2xl bg-[#202327] text-2xl">🛍️</button>
+          <button type="button" onClick={() => setSheet('notifications')} aria-label="الإشعارات" className="grid size-12 place-items-center rounded-2xl border border-white/5 bg-[#202327] text-white/90 shadow-lg transition hover:bg-white/10 active:scale-95"><Bell size={22} strokeWidth={2.2} aria-hidden="true" /></button>
+          <button type="button" onClick={() => setSheet('shop')} aria-label="المتجر" className="grid size-12 place-items-center rounded-2xl border border-white/5 bg-[#202327] text-white/90 shadow-lg transition hover:bg-white/10 active:scale-95"><ShoppingBag size={22} strokeWidth={2.2} aria-hidden="true" /></button>
         </div>
-        <button type="button" onClick={() => setSheet('settings')} aria-label="الإعدادات" className="grid size-12 place-items-center rounded-2xl bg-[#202327] text-2xl">⚙️</button>
+        <button type="button" onClick={() => setSheet('settings')} aria-label="الإعدادات" className="grid size-12 place-items-center rounded-2xl border border-white/5 bg-[#202327] text-white/90 shadow-lg transition hover:bg-white/10 active:scale-95"><Settings size={22} strokeWidth={2.2} aria-hidden="true" /></button>
       </div>
-      <section className="relative overflow-hidden rounded-[30px] bg-gradient-to-br from-emerald-500 via-sky-500 to-indigo-600 p-5 shadow-[0_12px_32px_#168ed344]">
-        <div className="absolute -left-10 -top-12 size-36 rounded-full bg-white/10 blur-2xl" />
+      <section className="relative overflow-hidden rounded-[30px] border border-white/20 bg-[linear-gradient(118deg,#00c88e_0%,#079fd0_42%,#286df0_76%,#7952d8_100%)] p-5 shadow-[0_18px_42px_rgba(22,142,211,.30)]">
+        <div aria-hidden="true" className="pointer-events-none absolute -left-10 -top-12 size-40 rounded-full bg-white/15 blur-3xl" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-16 right-1/3 size-44 rounded-full bg-cyan-200/15 blur-3xl" /><div aria-hidden="true" className="pointer-events-none absolute -right-12 top-1/3 size-32 rounded-full bg-violet-300/20 blur-3xl" />
         <div className="relative flex min-h-[150px] flex-row-reverse items-center gap-4">
           <div className="min-w-0 flex-1">
             <h2 className="truncate text-3xl font-black">{data.name || user?.user_metadata.display_name || user?.email?.split('@')[0] || 'متعلم Lingivo'}</h2>
@@ -273,7 +274,7 @@ export function ProfilePage() {
             <p className="mt-2 text-sm text-white/90">{200 - levelXp} XP للمستوى {level + 1}</p>
             <span className="mt-3 inline-flex rounded-full bg-white/20 px-3 py-1 text-sm font-bold">🎓 مستوى اللغة {languageLevel(unit)}</span>
           </div>
-          <div className="relative grid size-[112px] shrink-0 place-items-center rounded-full border-[9px] border-white/30 bg-white/20 text-[58px] shadow-inner"><span>{data.av}</span><b className="absolute -bottom-2 rounded-full bg-amber-300 px-4 py-1 text-sm text-slate-900 shadow">Lv {level}</b></div>
+          <div className="relative grid size-[112px] shrink-0 place-items-center rounded-full border-[9px] border-white/45 bg-white/25 text-[58px] shadow-[0_8px_24px_rgba(15,23,42,.18)] ring-4 ring-white/10"><span>{data.av}</span><b className="absolute -bottom-2 rounded-full bg-amber-300 px-4 py-1 text-sm text-slate-900 shadow">Lv {level}</b></div>
         </div>
       </section>
       <div dir="ltr" className="grid grid-cols-3 gap-2">
@@ -319,43 +320,48 @@ export function ProfilePage() {
       {sheet && <div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/65" onClick={(event) => { if (event.target === event.currentTarget) { setSheet(null); setError(''); setResetConfirm(false); } }}>
         <section className="relative max-h-[91dvh] w-full max-w-[480px] overflow-y-auto rounded-t-[30px] border border-white/10 bg-[#15171a] px-5 pb-8 pt-7 text-white shadow-2xl" dir="rtl">
           <div className="mx-auto mb-5 h-1.5 w-20 rounded-full bg-white/20" />
-          <button type="button" onClick={() => { setSheet(null); setError(''); setResetConfirm(false); }} aria-label="إغلاق" className="absolute left-5 top-5 grid size-11 place-items-center rounded-2xl border border-white/10 bg-[#202327] text-2xl">×</button>
+          <button type="button" onClick={() => { setSheet(null); setError(''); setResetConfirm(false); }} aria-label="إغلاق" className="absolute left-5 top-5 grid size-11 place-items-center rounded-2xl border-2 border-white/10 bg-[#202327] text-white transition hover:bg-white/10 active:scale-95"><X size={25} strokeWidth={2.5} aria-hidden="true" /></button>
           <h2 className="mb-7 text-center text-2xl font-black">{sheet === 'settings' ? 'الإعدادات' : sheet === 'shop' ? 'المتجر' : sheet === 'notifications' ? 'الإشعارات' : sheet === 'name' ? 'اسمك' : sheet === 'account' ? 'إدارة الحساب' : sheet === 'goal' ? 'الهدف اليومي' : sheet === 'course' ? 'المقرر الرئيسي' : sheet === 'premium' ? 'بريميوم' : sheet === 'language' ? 'اختيار اللغة' : sheet === 'logout' ? 'تسجيل الخروج' : sheet === 'delete' ? 'حذف الحساب نهائيًا' : sheet === 'appearance' ? 'تبديل المظهر' : 'إعادة ضبط التقدم'}</h2>
           {sheet === 'settings' && <div className="space-y-3">
-            <div className="mb-4 flex items-center gap-4 rounded-[24px] bg-gradient-to-r from-emerald-900/70 to-[#25282c] p-4">
+            <div className="mb-4 flex items-center gap-4 rounded-[24px] border border-emerald-300/10 bg-[linear-gradient(115deg,rgba(0,214,143,.18),rgba(30,123,255,.10)_52%,#25282c)] p-4 shadow-inner">
               <span className="grid size-20 shrink-0 place-items-center rounded-full bg-pink-700 text-4xl">{data.av}</span>
               <div className="min-w-0 flex-1"><b className="block truncate text-xl">{data.name || 'متعلم Lingivo'}</b><p className="truncate text-sm text-white/50">{user?.email || 'حساب ضيف · التقدم على هذا الجهاز فقط'}</p></div>
               <button type="button" onClick={() => { setNameDraft(data.name); setSheet('name'); }} className="rounded-xl bg-white/10 px-3 py-2 text-sm font-bold">تعديل</button>
             </div>
-            <button type="button" onClick={() => setSheet('account')} className="setting-row">👤 إدارة الحساب والنسخ الاحتياطي</button>
-            <button type="button" onClick={() => setSheet('logout')} className="setting-row text-rose-300">🚪 تسجيل الخروج</button>
-            <button type="button" onClick={() => setSheet('language')} className="setting-row">🌐 اللغة: {({ ar: 'العربية', en: 'English', fr: 'Français', es: 'Español', tr: 'Türkçe' } as Record<string, string>)[language]}</button>
-            <button type="button" onClick={() => { setNameDraft(data.name); setSheet('name'); }} className="setting-row">✏️ تغيير الاسم</button>
-            <button type="button" onClick={() => setSheet('goal')} className="setting-row">🎯 الهدف اليومي: {goal} XP</button>
-            <button type="button" onClick={() => patch({ ps: (data.ps + 1) % 3 })} className="setting-row">⏱️ إيقاع الدروس والاستماع: {['🐢 بطيء', '🚶 متوسط', '🏃 عادي'][data.ps]}</button>
-            <button type="button" onClick={() => patch({ sl: !data.sl })} className="setting-row">🐢 سرعة النطق: {data.sl ? 'بطيء' : 'عادي'}</button>
-            <button type="button" onClick={() => patch({ mute: !data.mute })} className="setting-row">{data.mute ? '🔇 الصوت: متوقف' : '🔊 الصوت: يعمل'}</button>
-            <button type="button" onClick={() => setSheet('appearance')} className="setting-row">🌓 تبديل المظهر: {data.appearance === 'system' ? 'تلقائي' : data.appearance === 'dark' ? 'داكن' : 'فاتح'}</button>
-            <button type="button" onClick={() => { setResetConfirm(false); setSheet('reset'); }} className="setting-row">🗑️ إعادة ضبط التقدم</button>
-            <button type="button" onClick={() => { setDeleteAcknowledged(false); setConfirmText(''); setError(''); setSheet('delete'); }} className="setting-row text-rose-300">🗑️ حذف الحساب نهائيًا</button>
+            <button type="button" onClick={() => setSheet('account')} className="setting-row"><UserRound className="setting-icon text-sky-400" aria-hidden="true" /> إدارة الحساب والنسخ الاحتياطي</button>
+            <button type="button" onClick={() => setSheet('logout')} className="setting-row text-rose-300"><LogOut className="setting-icon" aria-hidden="true" /> تسجيل الخروج</button>
+            <button type="button" onClick={() => setSheet('language')} className="setting-row"><Globe2 className="setting-icon text-sky-400" aria-hidden="true" /> اللغة: {({ ar: 'العربية', en: 'English', fr: 'Français', es: 'Español', tr: 'Türkçe' } as Record<string, string>)[language]}</button>
+            <button type="button" onClick={() => { setNameDraft(data.name); setSheet('name'); }} className="setting-row"><Pencil className="setting-icon text-amber-300" aria-hidden="true" /> تغيير الاسم</button>
+            <button type="button" onClick={() => setSheet('goal')} className="setting-row"><Target className="setting-icon text-rose-400" aria-hidden="true" /> الهدف اليومي: {goal} XP</button>
+            <button type="button" onClick={() => patch({ ps: (data.ps + 1) % 3 })} className="setting-row"><Timer className="setting-icon text-sky-300" aria-hidden="true" /> إيقاع الدروس والاستماع: {['🐢 بطيء', '🚶 متوسط', '🏃 عادي'][data.ps]}</button>
+            <button type="button" onClick={() => patch({ sl: !data.sl })} className="setting-row"><Gauge className="setting-icon text-lime-300" aria-hidden="true" /> سرعة النطق: {data.sl ? 'بطيء' : 'عادي'}</button>
+            <button type="button" onClick={() => patch({ mute: !data.mute })} className="setting-row">{data.mute ? <VolumeX className="setting-icon text-slate-400" aria-hidden="true" /> : <Volume2 className="setting-icon text-cyan-300" aria-hidden="true" />} {data.mute ? 'الصوت: متوقف' : 'الصوت: يعمل'}</button>
+            <button type="button" onClick={() => setSheet('appearance')} className="setting-row"><Moon className="setting-icon text-violet-300" aria-hidden="true" /> تبديل المظهر: {data.appearance === 'system' ? 'تلقائي' : data.appearance === 'dark' ? 'داكن' : 'فاتح'}</button>
+            <button type="button" onClick={() => { setResetConfirm(false); setSheet('reset'); }} className="setting-row"><RotateCcw className="setting-icon text-amber-300" aria-hidden="true" /> إعادة ضبط التقدم</button>
+            <button type="button" onClick={() => { setDeleteAcknowledged(false); setConfirmText(''); setError(''); setSheet('delete'); }} className="setting-row text-rose-300"><Trash2 className="setting-icon" aria-hidden="true" /> حذف الحساب نهائيًا</button>
             <button type="button" onClick={() => setSheet(null)} className="mt-4 w-full rounded-full bg-emerald-500 py-4 text-xl font-black shadow-[0_5px_0_#009b68]">إغلاق</button>
           </div>}
           {sheet === 'language' && <div className="space-y-3">
             <p className="mb-4 text-center text-sm text-white/55">اختر لغة الواجهة المفضلة. سيُحفظ اختيارك على هذا الجهاز.</p>
+            <p className="mb-2 rounded-2xl border border-white/5 bg-white/[0.035] px-4 py-3 text-xs leading-6 text-white/55">الأعلام التالية توضح أشهر الدول والمناطق التي تُستخدم فيها كل لغة. اختيارك يغيّر لغة واجهة التطبيق ويحفظها على هذا الجهاز.</p>
             {[
-              ['ar', '🇸🇦', 'العربية', 'Arabic'],
-              ['en', '🇬🇧', 'English', 'الإنجليزية'],
-              ['fr', '🇫🇷', 'Français', 'الفرنسية'],
-              ['es', '🇪🇸', 'Español', 'الإسبانية'],
-              ['tr', '🇹🇷', 'Türkçe', 'التركية'],
-            ].map(([code, flag, nativeName, arabicName]) => <button key={code} type="button" onClick={() => {
-              const next = code as string;
-              setLanguage(next); localStorage.setItem('hx_lang', next);
-              document.documentElement.lang = next; document.documentElement.dir = next === 'ar' ? 'rtl' : 'ltr';
-              window.dispatchEvent(new CustomEvent('lingivo:language-changed', { detail: { language: next } }));
+              { code: 'ar', flag: '🇪🇬', nativeName: 'العربية', arabicName: 'Arabic · مصر، السعودية، الإمارات', regions: ['🇪🇬', '🇸🇦', '🇦🇪', '🇯🇴', '🇲🇦'] },
+              { code: 'en', flag: '🇬🇧', nativeName: 'English', arabicName: 'الإنجليزية · بريطانيا، أمريكا، كندا، أستراليا', regions: ['🇬🇧', '🇺🇸', '🇨🇦', '🇦🇺', '🇳🇿'] },
+              { code: 'fr', flag: '🇫🇷', nativeName: 'Français', arabicName: 'الفرنسية · فرنسا، كندا، بلجيكا، سويسرا', regions: ['🇫🇷', '🇨🇦', '🇧🇪', '🇨🇭', '🇸🇳'] },
+              { code: 'es', flag: '🇪🇸', nativeName: 'Español', arabicName: 'الإسبانية · إسبانيا، المكسيك، الأرجنتين، كولومبيا', regions: ['🇪🇸', '🇲🇽', '🇦🇷', '🇨🇴', '🇵🇪'] },
+              { code: 'tr', flag: '🇹🇷', nativeName: 'Türkçe', arabicName: 'التركية · تركيا', regions: ['🇹🇷', '🇨🇾'] },
+            ].map(({ code, flag, nativeName, arabicName, regions }) => <button key={code} type="button" onClick={() => {
+              setLanguage(code); localStorage.setItem('hx_lang', code);
+              document.documentElement.lang = code; document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+              window.dispatchEvent(new CustomEvent('lingivo:language-changed', { detail: { language: code } }));
               setSheet('settings'); notify('تم حفظ اختيار اللغة.');
-            }} className={'flex w-full items-center gap-3 rounded-2xl border p-4 text-right ' + (language === code ? 'border-emerald-400 bg-emerald-950/50' : 'border-white/10 bg-[#202327]')}>
-              <span className="text-3xl">{flag}</span><span className="flex-1"><b className="block">{nativeName}</b><small className="text-white/45">{arabicName}</small></span>{language === code && <span className="text-xl text-emerald-300">✓</span>}
+            }} className={'w-full rounded-2xl border p-4 text-right transition active:scale-[.99] ' + (language === code ? 'border-emerald-400 bg-emerald-950/50 shadow-[0_0_0_1px_rgba(52,211,153,.12)]' : 'border-white/10 bg-[#202327] hover:bg-[#272b30]')}>
+              <span className="flex items-center gap-3">
+                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white/5 text-3xl">{flag}</span>
+                <span className="min-w-0 flex-1"><b className="block text-base">{nativeName}</b><small className="mt-1 block leading-5 text-white/50">{arabicName}</small></span>
+                {language === code ? <Check className="shrink-0 text-emerald-300" size={23} aria-label="اللغة المختارة" /> : <span className="text-white/25">›</span>}
+              </span>
+              <span className="mt-3 flex flex-wrap gap-2 border-t border-white/5 pt-3">{regions.map((region, index) => <span key={region} title={arabicName.split('·')[1]?.split('،')[index]?.trim()} className="grid size-8 place-items-center rounded-full border border-white/10 bg-black/20 text-lg">{region}</span>)}</span>
             </button>)}
           </div>}
           {sheet === 'logout' && <div className="space-y-4 text-center">
@@ -423,7 +429,7 @@ export function ProfilePage() {
         </section>
       </div>}
       {toast && <div role="status" className="fixed bottom-24 left-1/2 z-[120] -translate-x-1/2 rounded-2xl bg-[#25282c] px-5 py-3 font-bold text-white shadow-xl">{toast}</div>}
-      <style>{'.setting-row{display:flex;min-height:58px;width:100%;align-items:center;justify-content:flex-start;gap:10px;border-radius:22px;background:#202327;padding:14px 18px;text-align:right;font-size:16px;font-weight:600;color:#f4f4f5;transition:transform .12s}.setting-row:active{transform:scale(.99)}@media(prefers-reduced-motion:reduce){.setting-row{transition:none}}'}</style>
+      <style>{'.v51-profile-shell{background:radial-gradient(ellipse at 50% 7%,rgba(0,214,143,.11),transparent 34%),radial-gradient(ellipse at 95% 55%,rgba(30,123,255,.075),transparent 38%),linear-gradient(180deg,#15171a 0%,#111317 100%)}.setting-row{display:flex;min-height:58px;width:100%;align-items:center;justify-content:flex-start;gap:10px;border:1px solid rgba(255,255,255,.025);border-radius:22px;background:#202327;padding:14px 18px;text-align:right;font-size:16px;font-weight:600;color:#f4f4f5;transition:transform .12s,background .18s,border-color .18s}.setting-row:hover{background:#252a2f;border-color:rgba(255,255,255,.08)}.setting-row:active{transform:scale(.99)}.setting-icon{width:21px;height:21px;flex:none;stroke-width:2.1}@media(prefers-reduced-motion:reduce){.setting-row{transition:none}}'}</style>
     </div>
   );
 }
