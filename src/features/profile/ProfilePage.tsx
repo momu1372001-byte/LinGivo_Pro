@@ -8,14 +8,14 @@ type V51State = {
   name: string; xp: number; coins: number; streak: number; last: string; sec: number; p: number;
   learned: string[]; read: string[]; rd2: string[]; dlg: string[]; stars: Record<string, number>;
   goal: number; av: string; th: string; own: string[]; days: string[]; today: number; td: string;
-  inv: { hints: number; shield: number }; sl: boolean; mute: boolean; ps: number; appearance: 'system' | 'light' | 'dark';
+  inv: { hints: number; shield: number }; sl: boolean; mute: boolean; ps: number; appearance: 'system' | 'light' | 'dark'; pru: number;
 };
-type Sheet = 'settings' | 'shop' | 'notifications' | 'name' | 'account' | 'goal' | 'reset' | 'course' | null;
+type Sheet = 'settings' | 'shop' | 'notifications' | 'name' | 'account' | 'goal' | 'reset' | 'course' | 'premium' | null;
 const PROFILE_KEY = 'lingivo.user-profile.v1';
 const DEFAULT_STATE: V51State = {
   name: '', xp: 0, coins: 20, streak: 0, last: '', sec: 0, p: 0, learned: [], read: [], rd2: [], dlg: [],
   stars: {}, goal: 50, av: '🙂', th: 'g', own: ['th_g'], days: [], today: 0, td: '',
-  inv: { hints: 3, shield: 0 }, sl: false, mute: false, ps: 2, appearance: 'system',
+  inv: { hints: 3, shield: 0 }, sl: false, mute: false, ps: 2, appearance: 'system', pru: 0,
 };
 const BADGES = [
   ['🗣️', 'ناطق أصلي', (s: V51State) => s.xp >= 50],
@@ -68,7 +68,7 @@ function readState(): V51State {
       today: num(x.today), td: typeof x.td === 'string' ? x.td : '',
       inv: { hints: num(inv.hints, 3), shield: num(inv.shield) },
       sl: Boolean(x.sl), mute: Boolean(x.mute), ps: [0, 1, 2].includes(num(x.ps, 2)) ? num(x.ps, 2) : 2,
-      appearance: x.appearance === 'dark' || x.appearance === 'light' ? x.appearance : 'system',
+      appearance: x.appearance === 'dark' || x.appearance === 'light' ? x.appearance : 'system', pru: num(x.pru),
     };
   } catch { return { ...DEFAULT_STATE }; }
 }
@@ -95,6 +95,7 @@ export function ProfilePage() {
   const [data, setData] = useState<V51State>(readState);
   const [sheet, setSheet] = useState<Sheet>(null);
   const [nameDraft, setNameDraft] = useState(data.name);
+  const [confirmText, setConfirmText] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [toast, setToast] = useState('');
@@ -196,7 +197,7 @@ export function ProfilePage() {
     } catch (cause) { setImportError(cause instanceof Error ? cause.message : 'تعذر استيراد النسخة الاحتياطية.'); }
   }
   async function deleteAccount() {
-    if (!user || !configured) return;
+    if (!user || !configured || confirmText.trim() !== 'حذف') return;
     if (!window.confirm('تحذير أخير: سيتم حذف حساب تسجيل الدخول نهائيًا. لا يمكن التراجع. هل تريد المتابعة؟')) return;
     setBusy(true); setError('');
     try {
@@ -265,7 +266,7 @@ export function ProfilePage() {
           ].map(([emoji, title, value]) => <div key={String(title)} className="rounded-2xl bg-white/5 p-3"><span className="text-xl">{emoji}</span><b className="my-1 block text-lg">{value}</b><small className="text-[11px] text-white/50">{title}</small></div>)}
         </div>
       </Section>
-      <button type="button" onClick={() => notify('مزايا بريميوم ستُربط لاحقًا عند تجهيز الاشتراكات.')} className="w-full rounded-[22px] bg-gradient-to-r from-amber-300 via-orange-400 to-pink-500 p-4 text-right text-slate-900 shadow-lg"><b className="block text-lg">👑 جرّب بريميوم مجانًا 7 أيام</b><small>XP أكثر 50% · تلميحات غير محدودة · قصص حصرية · هدية 100 🪙</small></button>
+      <button type="button" onClick={() => setSheet('premium')} className="w-full rounded-[22px] bg-gradient-to-r from-amber-300 via-orange-400 to-pink-500 p-4 text-right text-slate-900 shadow-lg"><b className="block text-lg">👑 جرّب بريميوم مجانًا 7 أيام</b><small>XP أكثر 50% · تلميحات غير محدودة · قصص حصرية · هدية 100 🪙</small></button>
       <Section title="🎖️ الشارات" aside={unlockedBadges + '/' + badges.length}>
         <div className="grid grid-cols-4 gap-3">{badges.map((badge) => <div key={badge.title} className={'rounded-2xl bg-white/5 p-2 text-center ' + (badge.unlocked ? '' : 'opacity-35 grayscale')}><span className="block text-3xl">{badge.emoji}</span><small className="mt-1 block text-[11px]">{badge.title}</small></div>)}</div>
         <p className="mt-3 rounded-xl bg-white/5 p-3 text-sm text-white/65">{nextBadge ? '🔓 الشارة التالية: ' + nextBadge.emoji + ' ' + nextBadge.title : '🎉 جمعت كل الشارات!'}</p>
@@ -281,7 +282,7 @@ export function ProfilePage() {
         <section className="relative max-h-[91dvh] w-full max-w-[480px] overflow-y-auto rounded-t-[30px] border border-white/10 bg-[#15171a] px-5 pb-8 pt-7 text-white shadow-2xl" dir="rtl">
           <div className="mx-auto mb-5 h-1.5 w-20 rounded-full bg-white/20" />
           <button type="button" onClick={() => { setSheet(null); setError(''); setResetConfirm(false); }} aria-label="إغلاق" className="absolute left-5 top-5 grid size-11 place-items-center rounded-2xl border border-white/10 bg-[#202327] text-2xl">×</button>
-          <h2 className="mb-7 text-center text-2xl font-black">{sheet === 'settings' ? 'الإعدادات' : sheet === 'shop' ? 'المتجر' : sheet === 'notifications' ? 'الإشعارات' : sheet === 'name' ? 'اسمك' : sheet === 'account' ? 'إدارة الحساب' : sheet === 'goal' ? 'الهدف اليومي' : sheet === 'course' ? 'المقرر الرئيسي' : 'إعادة ضبط التقدم'}</h2>
+          <h2 className="mb-7 text-center text-2xl font-black">{sheet === 'settings' ? 'الإعدادات' : sheet === 'shop' ? 'المتجر' : sheet === 'notifications' ? 'الإشعارات' : sheet === 'name' ? 'اسمك' : sheet === 'account' ? 'إدارة الحساب' : sheet === 'goal' ? 'الهدف اليومي' : sheet === 'course' ? 'المقرر الرئيسي' : sheet === 'premium' ? 'بريميوم' : 'إعادة ضبط التقدم'}</h2>
           {sheet === 'settings' && <div className="space-y-3">
             <div className="mb-4 flex items-center gap-4 rounded-[24px] bg-gradient-to-r from-emerald-900/70 to-[#25282c] p-4"><span className="grid size-24 shrink-0 place-items-center rounded-full bg-pink-700 text-5xl">{data.av}</span><div className="min-w-0"><b className="text-2xl">{data.name || 'متعلم Lingivo'}</b><p className="text-sm text-white/50">{user?.email || 'حساب ضيف · التقدم على هذا الجهاز فقط'}</p></div></div>
             <button type="button" onClick={() => setSheet('account')} className="setting-row">👤 إدارة الحساب والنسخ الاحتياطي</button>
@@ -294,7 +295,11 @@ export function ProfilePage() {
             <button type="button" onClick={() => patch({ mute: !data.mute })} className="setting-row">{data.mute ? '🔇 الصوت: متوقف' : '🔊 الصوت: يعمل'}</button>
             <button type="button" onClick={() => patch({ appearance: data.appearance === 'system' ? 'dark' : data.appearance === 'dark' ? 'light' : 'system' })} className="setting-row">🌓 المظهر: {data.appearance === 'system' ? 'تلقائي' : data.appearance === 'dark' ? 'داكن' : 'فاتح'}</button>
             <button type="button" onClick={() => { setResetConfirm(false); setSheet('reset'); }} className="setting-row">🗑️ إعادة ضبط التقدم</button>
-            {user && configured && <button type="button" onClick={() => void deleteAccount()} disabled={busy} className="setting-row text-rose-400 disabled:opacity-50">🗑️ {busy ? 'جارٍ حذف الحساب…' : 'حذف الحساب نهائيًا'}</button>}
+            {user && configured && <div className="space-y-2 rounded-2xl border border-rose-900/50 bg-rose-950/20 p-3">
+              <p className="text-sm leading-6 text-rose-200/80">لحماية حسابك، اكتب كلمة «حذف» ثم اضغط زر الحذف. هذا الإجراء نهائي.</p>
+              <input value={confirmText} onChange={(event) => setConfirmText(event.target.value)} className="w-full rounded-xl border border-rose-900 bg-[#202327] px-3 py-3 text-white outline-none focus:border-rose-400" placeholder="اكتب: حذف" autoComplete="off" />
+              <button type="button" onClick={() => void deleteAccount()} disabled={busy || confirmText.trim() !== 'حذف'} className="w-full rounded-xl bg-rose-700 px-4 py-3 font-black text-white disabled:opacity-40">🗑️ {busy ? 'جارٍ حذف الحساب…' : 'حذف الحساب نهائيًا'}</button>
+            </div>}
             {error && <p role="alert" className="rounded-xl bg-rose-950/50 p-3 text-sm text-rose-300">{error}</p>}
             <button type="button" onClick={() => setSheet(null)} className="mt-4 w-full rounded-full bg-emerald-500 py-4 text-xl font-black shadow-[0_5px_0_#009b68]">إغلاق</button>
           </div>}
@@ -320,6 +325,17 @@ export function ProfilePage() {
                 <span className="text-xs text-white/45">{completed}/3</span>
               </button>;
             }) : <p className="rounded-xl bg-[#202327] p-4 text-white/50">جارٍ تحميل وحدات المقرر…</p>}
+          </div>}
+          {sheet === 'premium' && <div className="space-y-4 text-center">
+            <span className="block text-6xl">👑</span><h3 className="text-xl font-black">تعلّم أسرع واكسب أكثر</h3>
+            <div className="grid grid-cols-2 gap-2 text-sm">
+              {['⚡ XP أكثر 50%', '💡 تلميحات غير محدودة', '📚 قصص حصرية', '🎁 هدية 100 🪙', '🎨 المظهر الذهبي', '⭐ مزايا بريميوم'].map((feature) => <div key={feature} className="rounded-2xl bg-[#202327] p-3">{feature}</div>)}
+            </div>
+            {data.pru > Date.now() ? <p className="rounded-xl bg-emerald-950 p-3 text-emerald-200">أنت عضو بريميوم! متبقٍ {Math.max(1, Math.ceil((data.pru - Date.now()) / 86400000))} يوم من التجربة.</p> : <>
+              <div className="grid grid-cols-3 gap-2">{[['شهري', '$4.99', '/شهر'], ['سنوي', '$29.99', 'وفّر 50%'], ['مدى الحياة', '$79', 'مرة واحدة']].map((plan) => <div key={plan[0]} className="rounded-2xl border border-white/10 bg-[#202327] p-3"><b className="block">{plan[0]}</b><strong className="my-2 block text-lg">{plan[1]}</strong><small className="text-white/45">{plan[2]}</small></div>)}</div>
+              <button type="button" onClick={() => { patch({ pru: Date.now() + 7 * 86400000, coins: data.coins + 100, th: 'y', own: [...new Set([...data.own, 'th_y'])] }); setSheet(null); notify('بدأت تجربتك المجانية لمدة 7 أيام +100 عملة 🎁'); }} className="w-full rounded-full bg-amber-400 py-4 font-black text-amber-950 shadow-[0_4px_0_#c98200]">🎁 ابدأ تجربة مجانية 7 أيام</button>
+              <p className="text-xs text-white/40">نسخة تجريبية محلية: لا يوجد دفع حقيقي أو اشتراك مالي.</p>
+            </>}
           </div>}
           {sheet === 'reset' && <div className="space-y-4 text-center"><span className="text-5xl">🗑️</span><p className="leading-7 text-white/65">{resetConfirm ? 'اضغط مرة ثانية لتأكيد إعادة ضبط تقدمك. سيبقى اسمك ومظهرك، لكن ستُمسح نقاطك ودروسك وإنجازاتك.' : 'سيتم مسح نقاط XP والمواظبة والتقدم والكلمات والإنجازات المحلية. لن يمكن التراجع.'}</p><button type="button" onClick={resetProgress} className="w-full rounded-full bg-rose-600 py-4 font-black">{resetConfirm ? 'نعم، أعد ضبط التقدم' : 'متابعة إعادة الضبط'}</button><button type="button" onClick={() => { setSheet(null); setResetConfirm(false); }} className="w-full rounded-full bg-[#292d32] py-3 font-bold">إلغاء</button></div>}
         </section>
