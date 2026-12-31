@@ -92,7 +92,11 @@ export function ProfilePage() {
   const { user, configured, signOut } = useAuth();
   const { navigate } = useRouter();
   const { units } = useContent();
-  const [data, setData] = useState<V51State>(readState);
+  const [data, setData] = useState<V51State>(() => {
+    const stored = readState();
+    const accountName = typeof user?.user_metadata.display_name === 'string' ? user.user_metadata.display_name : user?.email?.split('@')[0] || '';
+    return { ...stored, name: stored.name || accountName };
+  });
   const [sheet, setSheet] = useState<Sheet>(null);
   const [nameDraft, setNameDraft] = useState(data.name);
   const [confirmText, setConfirmText] = useState('');
@@ -128,6 +132,11 @@ export function ProfilePage() {
   ];
   const totalWords = Math.max(1, 25 * 8);
 
+  useEffect(() => {
+    if (!user || data.name) return;
+    const accountName = typeof user.user_metadata.display_name === 'string' ? user.user_metadata.display_name : user.email?.split('@')[0] || '';
+    if (accountName) setData((previous) => ({ ...previous, name: accountName }));
+  }, [user, data.name]);
   useEffect(() => {
     try { saveState(data); } catch { setError('تعذر حفظ البيانات محليًا على هذا الجهاز.'); }
     window.dispatchEvent(new CustomEvent('lingivo:profile-updated', { detail: { name: data.name, goal: data.goal, theme: data.th } }));
