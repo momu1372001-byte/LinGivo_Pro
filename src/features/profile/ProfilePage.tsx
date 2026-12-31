@@ -341,28 +341,33 @@ export function ProfilePage() {
             <button type="button" onClick={() => { setDeleteAcknowledged(false); setConfirmText(''); setError(''); setSheet('delete'); }} className="setting-row text-rose-300"><Trash2 className="setting-icon" aria-hidden="true" /> حذف الحساب نهائيًا</button>
             <button type="button" onClick={() => setSheet(null)} className="mt-4 w-full rounded-full bg-emerald-500 py-4 text-xl font-black shadow-[0_5px_0_#009b68]">إغلاق</button>
           </div>}
-          {sheet === 'language' && <div className="space-y-3">
-            <p className="mb-4 text-center text-sm text-white/55">اختر لغة الواجهة المفضلة. سيُحفظ اختيارك على هذا الجهاز.</p>
-            <p className="mb-2 rounded-2xl border border-white/5 bg-white/[0.035] px-4 py-3 text-xs leading-6 text-white/55">الأعلام التالية توضح أشهر الدول والمناطق التي تُستخدم فيها كل لغة. اختيارك يغيّر لغة واجهة التطبيق ويحفظها على هذا الجهاز.</p>
-            {[
-              { code: 'ar', flag: '🇪🇬', nativeName: 'العربية', arabicName: 'Arabic · مصر، السعودية، الإمارات', regions: ['🇪🇬', '🇸🇦', '🇦🇪', '🇯🇴', '🇲🇦'] },
-              { code: 'en', flag: '🇬🇧', nativeName: 'English', arabicName: 'الإنجليزية · بريطانيا، أمريكا، كندا، أستراليا', regions: ['🇬🇧', '🇺🇸', '🇨🇦', '🇦🇺', '🇳🇿'] },
-              { code: 'fr', flag: '🇫🇷', nativeName: 'Français', arabicName: 'الفرنسية · فرنسا، كندا، بلجيكا، سويسرا', regions: ['🇫🇷', '🇨🇦', '🇧🇪', '🇨🇭', '🇸🇳'] },
-              { code: 'es', flag: '🇪🇸', nativeName: 'Español', arabicName: 'الإسبانية · إسبانيا، المكسيك، الأرجنتين، كولومبيا', regions: ['🇪🇸', '🇲🇽', '🇦🇷', '🇨🇴', '🇵🇪'] },
-              { code: 'tr', flag: '🇹🇷', nativeName: 'Türkçe', arabicName: 'التركية · تركيا', regions: ['🇹🇷', '🇨🇾'] },
-            ].map(({ code, flag, nativeName, arabicName, regions }) => <button key={code} type="button" onClick={() => {
-              setLanguage(code); localStorage.setItem('hx_lang', code);
-              document.documentElement.lang = code; document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
-              window.dispatchEvent(new CustomEvent('lingivo:language-changed', { detail: { language: code } }));
-              setSheet('settings'); notify('تم حفظ اختيار اللغة.');
-            }} className={'w-full rounded-2xl border p-4 text-right transition active:scale-[.99] ' + (language === code ? 'border-emerald-400 bg-emerald-950/50 shadow-[0_0_0_1px_rgba(52,211,153,.12)]' : 'border-white/10 bg-[#202327] hover:bg-[#272b30]')}>
-              <span className="flex items-center gap-3">
-                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white/5 text-3xl">{flag}</span>
-                <span className="min-w-0 flex-1"><b className="block text-base">{nativeName}</b><small className="mt-1 block leading-5 text-white/50">{arabicName}</small></span>
-                {language === code ? <Check className="shrink-0 text-emerald-300" size={23} aria-label="اللغة المختارة" /> : <span className="text-white/25">›</span>}
-              </span>
-              <span className="mt-3 flex flex-wrap gap-2 border-t border-white/5 pt-3">{regions.map((region, index) => <span key={region} title={arabicName.split('·')[1]?.split('،')[index]?.trim()} className="grid size-8 place-items-center rounded-full border border-white/10 bg-black/20 text-lg">{region}</span>)}</span>
-            </button>)}
+          {sheet === 'language' && <div className="mx-auto flex max-w-[390px] flex-col items-center gap-4 pb-2 pt-1 text-center">
+            <span aria-hidden="true" className="grid size-[76px] place-items-center rounded-full bg-white/[0.04] text-[58px] leading-none">🌍</span>
+            <div className="space-y-1">
+              <h3 className="text-[22px] font-black text-white">ما هي لغتك الأم؟</h3>
+              <p className="text-sm text-white/45">ستظهر لغة التطبيق بلغتك</p>
+            </div>
+            <div className="w-full space-y-2.5">
+              {[
+                { code: 'ar', flag: '🇪🇬', nativeName: 'العربية', englishName: 'Arabic', country: 'مصر' },
+                { code: 'en', flag: '🇬🇧', nativeName: 'English', englishName: 'English', country: 'المملكة المتحدة' },
+                { code: 'fr', flag: '🇫🇷', nativeName: 'Français', englishName: 'French', country: 'فرنسا' },
+                { code: 'es', flag: '🇪🇸', nativeName: 'Español', englishName: 'Spanish', country: 'إسبانيا' },
+                { code: 'tr', flag: '🇹🇷', nativeName: 'Türkçe', englishName: 'Turkish', country: 'تركيا' },
+              ].map(({ code, flag, nativeName, englishName, country }) => <button key={code} type="button" aria-pressed={language === code} onClick={() => {
+                setLanguage(code);
+                localStorage.setItem('hx_lang', code);
+                document.documentElement.lang = code;
+                document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+                window.dispatchEvent(new CustomEvent('lingivo:language-changed', { detail: { language: code } }));
+                setSheet('settings');
+                notify('تم حفظ اختيار اللغة.');
+              }} className={'flex min-h-[66px] w-full items-center gap-3 rounded-[17px] border px-4 py-2.5 text-left transition-colors active:scale-[.99] ' + (language === code ? 'border-violet-500 bg-[#24202e] shadow-[0_0_0_1px_rgba(139,92,246,.2)]' : 'border-white/[0.06] bg-[#202327] hover:bg-[#272b30]')}>
+                <span className="grid size-10 shrink-0 place-items-center text-[27px]">{flag}</span>
+                <span className="min-w-0 flex-1"><b className="block text-[15px] font-extrabold text-white">{nativeName}</b><small className="mt-0.5 block text-[11px] text-white/45">{englishName} · {country}</small></span>
+                {language === code ? <Check className="shrink-0 text-violet-300" size={20} aria-label="اللغة المختارة" /> : null}
+              </button>)}
+            </div>
           </div>}
           {sheet === 'logout' && <div className="space-y-4 text-center">
             <span className="text-5xl">🚪</span><p className="leading-7 text-white/65">{user ? 'سيتم إنهاء جلسة حسابك والعودة إلى شاشة تسجيل الدخول. سيبقى تقدمك المحفوظ في حسابك.' : 'أنت تستخدم التطبيق كضيف. ستعود إلى شاشة الحساب ويمكنك تسجيل الدخول أو المتابعة كضيف مرة أخرى.'}</p>
