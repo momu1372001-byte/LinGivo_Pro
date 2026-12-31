@@ -125,7 +125,10 @@ export function ProfilePage() {
   ];
   const totalWords = Math.max(1, 25 * 8);
 
-  useEffect(() => { try { saveState(data); } catch { setError('تعذر حفظ البيانات محليًا على هذا الجهاز.'); } }, [data]);
+  useEffect(() => {
+    try { saveState(data); } catch { setError('تعذر حفظ البيانات محليًا على هذا الجهاز.'); }
+    window.dispatchEvent(new CustomEvent('lingivo:profile-updated', { detail: { name: data.name, goal: data.goal, theme: data.th } }));
+  }, [data]);
   useEffect(() => {
     const palette = PALETTES[data.th] || PALETTES.g;
     const root = document.documentElement;
