@@ -197,6 +197,16 @@ function CurrentScreen() {
   }, [location.name]);
 
   useEffect(() => {
+    const handleProfileUpdate = (event: Event) => {
+      const detail = (event as CustomEvent<{ name?: string; goal?: number; theme?: string }>).detail;
+      if (!detail) return;
+      setProfile((previous) => ({ ...previous, name: typeof detail.name === 'string' ? detail.name : previous.name, goal: typeof detail.goal === 'number' ? detail.goal : previous.goal, theme: typeof detail.theme === 'string' ? detail.theme : previous.theme }));
+    };
+    window.addEventListener('lingivo:profile-updated', handleProfileUpdate);
+    return () => window.removeEventListener('lingivo:profile-updated', handleProfileUpdate);
+  }, []);
+
+  useEffect(() => {
     if (status === 'loading') return;
     let removeTimer = 0;
     const timer = window.setTimeout(() => {
