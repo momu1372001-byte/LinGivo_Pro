@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { getSupabaseClient } from '@/services/supabase/client';
 import { useRouter } from '@/app/router/useRouter';
+import { useContent } from '@/content/manifest/ContentProvider';
 
 type V51State = {
   name: string; xp: number; coins: number; streak: number; last: string; sec: number; p: number;
@@ -9,7 +10,7 @@ type V51State = {
   goal: number; av: string; th: string; own: string[]; days: string[]; today: number; td: string;
   inv: { hints: number; shield: number }; sl: boolean; mute: boolean; ps: number; appearance: 'system' | 'light' | 'dark';
 };
-type Sheet = 'settings' | 'shop' | 'notifications' | 'name' | 'account' | 'goal' | 'reset' | null;
+type Sheet = 'settings' | 'shop' | 'notifications' | 'name' | 'account' | 'goal' | 'reset' | 'course' | null;
 const PROFILE_KEY = 'lingivo.user-profile.v1';
 const DEFAULT_STATE: V51State = {
   name: '', xp: 0, coins: 20, streak: 0, last: '', sec: 0, p: 0, learned: [], read: [], rd2: [], dlg: [],
@@ -90,6 +91,7 @@ function languageLevel(unit: number) { return unit < 4 ? 'A1' : unit < 13 ? 'A2'
 export function ProfilePage() {
   const { user, configured, signOut } = useAuth();
   const { navigate } = useRouter();
+  const { units } = useContent();
   const [data, setData] = useState<V51State>(readState);
   const [sheet, setSheet] = useState<Sheet>(null);
   const [nameDraft, setNameDraft] = useState(data.name);
@@ -103,7 +105,7 @@ export function ProfilePage() {
   const unit = Math.min(24, Math.floor(data.p / 3));
   const level = Math.floor(data.xp / 200) + 1;
   const levelXp = data.xp % 200;
-  const totalLessons = 75;
+  const totalLessons = units.length ? units.reduce((sum, node) => sum + Math.max(3, node.lessons.length), 0) : 75;
   const coursePercent = Math.min(100, Math.round(Math.min(data.p, totalLessons) / totalLessons * 100));
   const goal = data.goal || 50;
   const dailyPercent = Math.min(100, Math.round(data.today * 100 / goal));
@@ -271,13 +273,15 @@ export function ProfilePage() {
       <div className="grid grid-cols-2 gap-2">
         <button type="button" onClick={() => { const message = '🎓 أنا ' + data.name + ' على Lingivo!\\n📚 ' + data.learned.length + ' كلمة · ⚡ ' + data.xp + ' XP · 🔥 ' + data.streak + ' يوم متتالٍ'; if (navigator.share) void navigator.share({ text: message }).catch(() => undefined); else void navigator.clipboard?.writeText(message).then(() => notify('تم نسخ تقدمك للمشاركة.')); }} className="rounded-2xl bg-[#202327] p-4 font-bold">📤 شارك تقدّمك</button>
         <button type="button" onClick={() => { setNameDraft(data.name); setSheet('name'); }} className="rounded-2xl bg-[#202327] p-4 font-bold">✏️ تغيير الاسم</button>
+        <button type="button" onClick={() => setSheet('shop')} className="rounded-2xl bg-[#202327] p-4 font-bold">🎭 تغيير الصورة</button>
+        <button type="button" onClick={() => setSheet('course')} className="rounded-2xl bg-[#202327] p-4 font-bold">📘 المقرر كاملًا</button>
       </div>
 
       {sheet && <div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/65" onClick={(event) => { if (event.target === event.currentTarget) { setSheet(null); setError(''); setResetConfirm(false); } }}>
         <section className="relative max-h-[91dvh] w-full max-w-[480px] overflow-y-auto rounded-t-[30px] border border-white/10 bg-[#15171a] px-5 pb-8 pt-7 text-white shadow-2xl" dir="rtl">
           <div className="mx-auto mb-5 h-1.5 w-20 rounded-full bg-white/20" />
           <button type="button" onClick={() => { setSheet(null); setError(''); setResetConfirm(false); }} aria-label="إغلاق" className="absolute left-5 top-5 grid size-11 place-items-center rounded-2xl border border-white/10 bg-[#202327] text-2xl">×</button>
-          <h2 className="mb-7 text-center text-2xl font-black">{sheet === 'settings' ? 'الإعدادات' : sheet === 'shop' ? 'المتجر' : sheet === 'notifications' ? 'الإشعارات' : sheet === 'name' ? 'اسمك' : sheet === 'account' ? 'إدارة الحساب' : sheet === 'goal' ? 'الهدف اليومي' : 'إعادة ضبط التقدم'}</h2>
+          <h2 className="mb-7 text-center text-2xl font-black">{sheet === 'settings' ? 'الإعدادات' : sheet === 'shop' ? 'المتجر' : sheet === 'notifications' ? 'الإشعارات' : sheet === 'name' ? 'اسمك' : sheet === 'account' ? 'إدارة الحساب' : sheet === 'goal' ? 'الهدف اليومي' : sheet === 'course' ? 'المقرر الرئيسي' : 'إعادة ضبط التقدم'}</h2>
           {sheet === 'settings' && <div className="space-y-3">
             <div className="mb-4 flex items-center gap-4 rounded-[24px] bg-gradient-to-r from-emerald-900/70 to-[#25282c] p-4"><span className="grid size-24 shrink-0 place-items-center rounded-full bg-pink-700 text-5xl">{data.av}</span><div className="min-w-0"><b className="text-2xl">{data.name || 'متعلم Lingivo'}</b><p className="text-sm text-white/50">{user?.email || 'حساب ضيف · التقدم على هذا الجهاز فقط'}</p></div></div>
             <button type="button" onClick={() => setSheet('account')} className="setting-row">👤 إدارة الحساب والنسخ الاحتياطي</button>
@@ -305,6 +309,18 @@ export function ProfilePage() {
           {sheet === 'name' && <div className="space-y-4"><label className="block font-bold">اسمك<input value={nameDraft} maxLength={14} onChange={(event) => setNameDraft(event.target.value)} className="mt-3 w-full rounded-2xl border border-white/10 bg-[#202327] px-4 py-4 text-white outline-none focus:border-emerald-400" placeholder="اكتب اسمك" /></label>{error && <p role="alert" className="text-sm text-rose-300">{error}</p>}<button type="button" onClick={saveName} className="w-full rounded-full bg-emerald-500 py-4 font-black">حفظ</button></div>}
           {sheet === 'goal' && <div className="space-y-3">{[[30, 'عادي', '5 دقائق'], [50, 'جاد', '10 دقائق'], [100, 'مكثّف', '20 دقيقة']].map(([value, title, detail]) => <button key={value} type="button" onClick={() => { patch({ goal: Number(value) }); setSheet(null); notify('تم تحديث هدفك اليومي.'); }} className={'flex w-full items-center justify-between rounded-2xl border p-4 text-right ' + (goal === value ? 'border-emerald-400 bg-emerald-950/50' : 'border-white/10 bg-[#202327]')}><b>{title}</b><span className="text-white/55">{detail} · {value} XP</span></button>)}</div>}
           {sheet === 'account' && <div className="space-y-3"><p className="rounded-2xl bg-[#202327] p-4 text-sm text-white/65">{user ? 'الحساب المسجل: ' + (user.email || '') : 'أنت تستخدم التطبيق كضيف. بياناتك محفوظة محليًا على هذا الجهاز.'}</p><button type="button" onClick={downloadBackup} className="setting-row">📤 تصدير نسخة احتياطية JSON</button><label className="setting-row cursor-pointer">📥 استيراد نسخة احتياطية<input type="file" accept="application/json,.json" className="hidden" onChange={(event) => void importBackup(event.target.files?.[0])} /></label>{importError && <p role="alert" className="text-sm text-rose-300">{importError}</p>}<p className="text-xs leading-6 text-white/40">النسخ الاحتياطي محلي؛ لا يتم رفع البيانات إلى قاعدة بيانات أو خدمة خارجية.</p></div>}
+          {sheet === 'course' && <div className="space-y-3">
+            <p className="text-sm text-white/55">المقرر الرئيسي · إطار CEFR · تقدمك الحالي {coursePercent}%</p>
+            {units.length ? units.map((node, index) => {
+              const completed = Math.max(0, Math.min(3, data.p - index * 3));
+              const unlocked = index <= unit;
+              return <button key={node.unit.id} type="button" onClick={() => { setSheet(null); navigate('lessons', { unitId: node.unit.id }); }} className="flex w-full items-center gap-3 rounded-2xl bg-[#202327] p-4 text-right">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/10 font-black">{unlocked ? completed === 3 ? '✓' : index + 1 : '🔒'}</span>
+                <span className="min-w-0 flex-1"><b className="block">{node.unit.title}</b><small className="text-white/50">{node.unit.level} · {node.lessons.length} دروس</small></span>
+                <span className="text-xs text-white/45">{completed}/3</span>
+              </button>;
+            }) : <p className="rounded-xl bg-[#202327] p-4 text-white/50">جارٍ تحميل وحدات المقرر…</p>}
+          </div>}
           {sheet === 'reset' && <div className="space-y-4 text-center"><span className="text-5xl">🗑️</span><p className="leading-7 text-white/65">{resetConfirm ? 'اضغط مرة ثانية لتأكيد إعادة ضبط تقدمك. سيبقى اسمك ومظهرك، لكن ستُمسح نقاطك ودروسك وإنجازاتك.' : 'سيتم مسح نقاط XP والمواظبة والتقدم والكلمات والإنجازات المحلية. لن يمكن التراجع.'}</p><button type="button" onClick={resetProgress} className="w-full rounded-full bg-rose-600 py-4 font-black">{resetConfirm ? 'نعم، أعد ضبط التقدم' : 'متابعة إعادة الضبط'}</button><button type="button" onClick={() => { setSheet(null); setResetConfirm(false); }} className="w-full rounded-full bg-[#292d32] py-3 font-bold">إلغاء</button></div>}
         </section>
       </div>}
