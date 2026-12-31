@@ -259,8 +259,8 @@ function CurrentScreen() {
   const isFeatureRoute = featureRoutes.some((route) => route === location.name);
   const selectTab = (tab: PrimaryTab) => {
     setActiveTab(tab);
-    const destinations: Record<PrimaryTab, 'home' | 'dialogues' | 'stories' | 'practice' | 'progress'> = {
-      learn: 'home', immerse: 'dialogues', stories: 'stories', train: 'practice', me: 'progress',
+    const destinations: Record<PrimaryTab, 'home' | 'dialogues' | 'stories' | 'practice' | 'profile'> = {
+      learn: 'home', immerse: 'dialogues', stories: 'stories', train: 'practice', me: 'profile',
     };
     navigate(destinations[tab]);
   };
