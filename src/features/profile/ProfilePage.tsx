@@ -250,10 +250,10 @@ export function ProfilePage() {
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'تعذر حذف الحساب. حاول مرة أخرى.'); setBusy(false); }
   }
   const Stat = ({ emoji, value, label }: { emoji: string; value: string | number; label: string }) => (
-    <div className="rounded-3xl bg-[#202327] px-2 py-4 text-center shadow-sm"><div className="text-[30px] leading-tight">{emoji}</div><b className="mt-2 block text-2xl font-black text-white">{value}</b><small className="mt-1 block text-sm text-white/55">{label}</small></div>
+    <div className="min-w-0 rounded-[18px] bg-[#202327] px-1 py-3 text-center shadow-[0_2px_10px_rgba(0,0,0,.10)]"><div className="text-[26px] leading-tight">{emoji}</div><b className="mt-1 block text-xl font-black text-white">{value}</b><small className="mt-0.5 block text-xs text-white/55">{label}</small></div>
   );
   const Section = ({ title, aside, children }: { title: string; aside?: string; children: ReactNode }) => (
-    <section className="rounded-[24px] border border-white/5 bg-[#202327] p-4 shadow-[0_4px_16px_#0002]"><h3 className="mb-3 flex items-center justify-between gap-2 text-lg font-black text-white">{title}{aside && <small className="text-sm font-bold text-white/55">{aside}</small>}</h3>{children}</section>
+    <section className="rounded-[22px] bg-[#202327] p-4 shadow-[0_2px_12px_rgba(0,0,0,.10)]"><h3 className="mb-3 flex items-center justify-between gap-2 text-lg font-extrabold text-white">{title}{aside && <small className="text-sm font-semibold text-white/55">{aside}</small>}</h3>{children}</section>
   );
   return (
     <div dir="rtl" className="v51-profile-shell mx-auto min-h-full w-full max-w-[480px] space-y-3 px-3 pb-8 pt-2 text-white">
@@ -264,9 +264,9 @@ export function ProfilePage() {
         </div>
         <button type="button" onClick={() => setSheet('settings')} aria-label="الإعدادات" className="grid size-12 place-items-center rounded-2xl border border-white/5 bg-[#202327] text-white/90 shadow-lg transition hover:bg-white/10 active:scale-95"><Settings size={22} strokeWidth={2.2} aria-hidden="true" /></button>
       </div>
-      <section className="relative overflow-hidden rounded-[30px] border border-white/20 bg-[linear-gradient(118deg,#00c88e_0%,#079fd0_42%,#286df0_76%,#7952d8_100%)] p-5 shadow-[0_18px_42px_rgba(22,142,211,.30)]">
+      <section className="relative overflow-hidden rounded-[26px] border border-white/15 bg-[linear-gradient(135deg,#00c98a_0%,#1e7bff_62%,#8a55d9_100%)] p-[18px] shadow-[0_8px_24px_rgba(30,123,255,.20)]">
         <div aria-hidden="true" className="pointer-events-none absolute -left-10 -top-12 size-40 rounded-full bg-white/15 blur-3xl" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-16 right-1/3 size-44 rounded-full bg-cyan-200/15 blur-3xl" /><div aria-hidden="true" className="pointer-events-none absolute -right-12 top-1/3 size-32 rounded-full bg-violet-300/20 blur-3xl" />
-        <div className="relative flex min-h-[150px] flex-row-reverse items-center gap-4">
+        <div className="relative flex min-h-[126px] flex-row-reverse items-center gap-4">
           <div className="min-w-0 flex-1">
             <h2 className="truncate text-3xl font-black">{data.name || user?.user_metadata.display_name || user?.email?.split('@')[0] || 'متعلم Lingivo'}</h2>
             <p className="mt-1 text-white/85">{level < 3 ? '🥉 برونزي' : level < 6 ? '🥈 فضي' : level < 10 ? '🥇 ذهبي' : '💎 ماسي'}</p>
@@ -274,7 +274,7 @@ export function ProfilePage() {
             <p className="mt-2 text-sm text-white/90">{200 - levelXp} XP للمستوى {level + 1}</p>
             <span className="mt-3 inline-flex rounded-full bg-white/20 px-3 py-1 text-sm font-bold">🎓 مستوى اللغة {languageLevel(unit)}</span>
           </div>
-          <div className="relative grid size-[112px] shrink-0 place-items-center rounded-full border-[9px] border-white/45 bg-white/25 text-[58px] shadow-[0_8px_24px_rgba(15,23,42,.18)] ring-4 ring-white/10"><span>{data.av}</span><b className="absolute -bottom-2 rounded-full bg-amber-300 px-4 py-1 text-sm text-slate-900 shadow">Lv {level}</b></div>
+          <div className="relative grid size-[98px] shrink-0 place-items-center rounded-full text-[46px] shadow-[0_8px_18px_rgba(15,23,42,.16)]" style={{ background: 'conic-gradient(#ffd23a ' + Math.round(levelXp / 2) + '%,rgba(255,255,255,.25) 0)' }}><span className="grid size-[82px] place-items-center rounded-full bg-white/95">{data.av}</span><b className="absolute -bottom-2 rounded-[10px] bg-amber-300 px-3 py-0.5 text-[13px] font-extrabold text-[#4a2f00] shadow">Lv {level}</b></div>
         </div>
       </section>
       <div dir="ltr" className="grid grid-cols-3 gap-2">
@@ -317,8 +317,8 @@ export function ProfilePage() {
         <button type="button" onClick={() => setSheet('course')} className="rounded-2xl bg-[#202327] p-4 font-bold">📘 المقرر كاملًا</button>
       </div>
 
-      {sheet && <div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/65" onClick={(event) => { if (event.target === event.currentTarget) { setSheet(null); setError(''); setResetConfirm(false); } }}>
-        <section className="relative max-h-[91dvh] w-full max-w-[480px] overflow-y-auto rounded-t-[30px] border border-white/10 bg-[#15171a] px-5 pb-8 pt-7 text-white shadow-2xl" dir="rtl">
+      {sheet && <div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/70 backdrop-blur-[2px]" onClick={(event) => { if (event.target === event.currentTarget) { setSheet(null); setError(''); setResetConfirm(false); } }}>
+        <section className="relative max-h-[92dvh] w-full max-w-[480px] overflow-y-auto overscroll-contain rounded-t-[30px] border border-white/10 bg-[#15171a] px-5 pb-[calc(28px+env(safe-area-inset-bottom))] pt-7 text-white shadow-2xl" dir="rtl">
           <div className="mx-auto mb-5 h-1.5 w-20 rounded-full bg-white/20" />
           <button type="button" onClick={() => { setSheet(null); setError(''); setResetConfirm(false); }} aria-label="إغلاق" className="absolute left-5 top-5 grid size-11 place-items-center rounded-2xl border-2 border-white/10 bg-[#202327] text-white transition hover:bg-white/10 active:scale-95"><X size={25} strokeWidth={2.5} aria-hidden="true" /></button>
           <h2 className="mb-7 text-center text-2xl font-black">{sheet === 'settings' ? 'الإعدادات' : sheet === 'shop' ? 'المتجر' : sheet === 'notifications' ? 'الإشعارات' : sheet === 'name' ? 'اسمك' : sheet === 'account' ? 'إدارة الحساب' : sheet === 'goal' ? 'الهدف اليومي' : sheet === 'course' ? 'المقرر الرئيسي' : sheet === 'premium' ? 'بريميوم' : sheet === 'language' ? 'اختيار اللغة' : sheet === 'logout' ? 'تسجيل الخروج' : sheet === 'delete' ? 'حذف الحساب نهائيًا' : sheet === 'appearance' ? 'تبديل المظهر' : 'إعادة ضبط التقدم'}</h2>
@@ -391,12 +391,28 @@ export function ProfilePage() {
               ['light', 'فاتح', 'مظهر واضح ومشرق'],
             ].map(([value, label, detail]) => <button key={value} type="button" onClick={() => { patch({ appearance: value as V51State['appearance'] }); setSheet('settings'); }} className={'w-full rounded-2xl border p-4 text-right ' + (data.appearance === value ? 'border-emerald-400 bg-emerald-950/50' : 'border-white/10 bg-[#202327]')}><b>{label}</b><small className="mt-1 block text-white/45">{detail}</small></button>)}
           </div>}
-          {sheet === 'shop' && <div className="space-y-3">
-            <div className="mb-5"><h3 className="text-xl font-black">🛍️ المتجر</h3><p className="text-white/55">رصيدك: {data.coins} 🪙 · 💡 {data.inv.hints} · 🛡️ {data.inv.shield}</p></div>
-            {SHOP.map((item) => { const owned = data.own.includes(item.id); const active = (item.kind === 'theme' && 'theme' in item && item.theme === data.th) || (item.kind === 'avatar' && 'avatar' in item && item.avatar === data.av);
-              return <button key={item.id} type="button" onClick={() => buy(item)} className="flex min-h-[104px] w-full items-center gap-3 rounded-[25px] bg-[#202327] p-4 text-right transition active:scale-[.99]"><span className="text-4xl">{item.emoji}</span><span className="min-w-0 flex-1"><b className="block text-lg">{item.name}</b><small className="text-sm text-white/50">{item.detail}</small></span><span className="min-w-[76px] rounded-full bg-emerald-950 px-3 py-2 text-center text-sm font-bold text-white">{owned ? active ? '✅' : 'تفعيل' : item.price + ' 🪙'}</span></button>;
-            })}
-            <button type="button" onClick={() => setSheet(null)} className="mt-3 w-full rounded-full bg-emerald-500 py-4 font-black">إغلاق</button>
+          {sheet === 'shop' && <div className="space-y-5">
+            <div className="rounded-[22px] border border-white/5 bg-[#202327] p-4">
+              <div className="flex items-center justify-between"><h3 className="text-xl font-black">🛍️ المتجر</h3><span className="rounded-full bg-emerald-950 px-3 py-2 text-sm font-extrabold text-emerald-200">🪙 {data.coins}</span></div>
+              <p className="mt-2 text-sm text-white/55">رصيدك ومخزونك: 💡 {data.inv.hints} تلميحات · 🛡️ {data.inv.shield} دروع</p>
+            </div>
+            {([
+              { kind: 'item', title: '🧰 عناصر مساعدة', note: 'أدوات تساعدك أثناء التعلّم.' },
+              { kind: 'theme', title: '🎨 مظاهر التطبيق', note: 'اختر اللون الذي يناسبك.' },
+              { kind: 'avatar', title: '🎭 الصور الرمزية', note: 'خصص شكل ملفك الشخصي.' },
+            ] as const).map((group) => <section key={group.kind} className="space-y-2">
+              <div className="px-1"><h3 className="font-extrabold">{group.title}</h3><p className="mt-1 text-xs text-white/45">{group.note}</p></div>
+              {SHOP.filter((item) => item.kind === group.kind).map((item) => {
+                const owned = data.own.includes(item.id);
+                const active = (item.kind === 'theme' && 'theme' in item && item.theme === data.th) || (item.kind === 'avatar' && 'avatar' in item && item.avatar === data.av);
+                return <button key={item.id} type="button" onClick={() => buy(item)} className="flex min-h-[72px] w-full items-center gap-3 rounded-[20px] border border-white/[.035] bg-[#202327] px-4 py-3 text-right transition hover:border-white/10 hover:bg-[#252a2f] active:scale-[.99]">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white/[.045] text-[30px]">{item.emoji}</span>
+                  <span className="min-w-0 flex-1"><b className="block text-base">{item.name}</b><small className="mt-1 block text-xs leading-5 text-white/50">{item.detail}</small></span>
+                  <span className={'min-w-[72px] rounded-full px-3 py-2 text-center text-xs font-extrabold ' + (owned && active ? 'bg-emerald-500/15 text-emerald-300' : 'bg-emerald-950 text-white')}>{owned ? active ? '✓ مفعّل' : 'تفعيل' : item.price + ' 🪙'}</span>
+                </button>;
+              })}
+            </section>)}
+            <button type="button" onClick={() => setSheet(null)} className="w-full rounded-full bg-emerald-500 py-4 font-black shadow-[0_4px_0_#009b68]">إغلاق المتجر</button>
           </div>}
           {sheet === 'notifications' && <div className="py-8 text-center"><span className="text-5xl">🔔</span><h3 className="mt-5 text-xl font-black">الإشعارات</h3><p className="mt-2 text-white/50">لا توجد إشعارات جديدة.</p><button type="button" onClick={() => setSheet(null)} className="mt-7 w-full rounded-full bg-emerald-500 py-4 font-black">إغلاق</button></div>}
           {sheet === 'name' && <div className="space-y-4"><label className="block font-bold">اسمك<input value={nameDraft} maxLength={14} onChange={(event) => setNameDraft(event.target.value)} className="mt-3 w-full rounded-2xl border border-white/10 bg-[#202327] px-4 py-4 text-white outline-none focus:border-emerald-400" placeholder="اكتب اسمك" /></label>{error && <p role="alert" className="text-sm text-rose-300">{error}</p>}<button type="button" onClick={saveName} className="w-full rounded-full bg-emerald-500 py-4 font-black">حفظ</button></div>}
