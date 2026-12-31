@@ -3,6 +3,7 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { getSupabaseClient } from '@/services/supabase/client';
 import { useRouter } from '@/app/router/useRouter';
 import { useContent } from '@/content/manifest/ContentProvider';
+import { audioService } from '@/services/audio/audioService';
 
 type V51State = {
   name: string; xp: number; coins: number; streak: number; last: string; sec: number; p: number;
@@ -162,6 +163,10 @@ export function ProfilePage() {
     root.style.setProperty('--g', palette[0]); root.style.setProperty('--gd', palette[1]); root.style.setProperty('--gl', palette[2]);
   }, [data.th]);
   useEffect(() => {
+    audioService.setRate(data.sl ? 0.65 : ([0.65, 0.8, 0.9][data.ps] ?? 0.9));
+    audioService.setVolume(data.mute ? 0 : 1);
+  }, [data.sl, data.ps, data.mute]);
+  useEffect(() => {
     const root = document.documentElement;
     if (data.appearance === 'system') delete root.dataset.theme;
     else root.dataset.theme = data.appearance;
@@ -196,6 +201,7 @@ export function ProfilePage() {
     if (!resetConfirm) { setResetConfirm(true); return; }
     patch({ xp: 0, coins: 20, streak: 0, last: '', sec: 0, p: 0, learned: [], read: [], rd2: [], dlg: [], stars: {}, days: [], today: 0, td: '', inv: { hints: 3, shield: 0 } });
     localStorage.removeItem('lingivo.lesson-progress.v1');
+    try { const raw = JSON.parse(localStorage.getItem('he_plus') || '{}'); localStorage.setItem('he_plus', JSON.stringify({ ...raw, log: {} })); } catch { /* Other local settings remain intact. */ }
     if (user?.id) localStorage.removeItem('lingivo.lesson-progress.v1.user.' + user.id);
     setResetConfirm(false); setSheet(null); notify('تمت إعادة ضبط تقدم التعلم.');
   }
@@ -334,7 +340,7 @@ export function ProfilePage() {
           {sheet === 'notifications' && <div className="py-8 text-center"><span className="text-5xl">🔔</span><h3 className="mt-5 text-xl font-black">الإشعارات</h3><p className="mt-2 text-white/50">لا توجد إشعارات جديدة.</p><button type="button" onClick={() => setSheet(null)} className="mt-7 w-full rounded-full bg-emerald-500 py-4 font-black">إغلاق</button></div>}
           {sheet === 'name' && <div className="space-y-4"><label className="block font-bold">اسمك<input value={nameDraft} maxLength={14} onChange={(event) => setNameDraft(event.target.value)} className="mt-3 w-full rounded-2xl border border-white/10 bg-[#202327] px-4 py-4 text-white outline-none focus:border-emerald-400" placeholder="اكتب اسمك" /></label>{error && <p role="alert" className="text-sm text-rose-300">{error}</p>}<button type="button" onClick={saveName} className="w-full rounded-full bg-emerald-500 py-4 font-black">حفظ</button></div>}
           {sheet === 'goal' && <div className="space-y-3">{[[30, 'عادي', '5 دقائق'], [50, 'جاد', '10 دقائق'], [100, 'مكثّف', '20 دقيقة']].map(([value, title, detail]) => <button key={value} type="button" onClick={() => { patch({ goal: Number(value) }); setSheet(null); notify('تم تحديث هدفك اليومي.'); }} className={'flex w-full items-center justify-between rounded-2xl border p-4 text-right ' + (goal === value ? 'border-emerald-400 bg-emerald-950/50' : 'border-white/10 bg-[#202327]')}><b>{title}</b><span className="text-white/55">{detail} · {value} XP</span></button>)}</div>}
-          {sheet === 'account' && <div className="space-y-3"><p className="rounded-2xl bg-[#202327] p-4 text-sm text-white/65">{user ? 'الحساب المسجل: ' + (user.email || '') : 'أنت تستخدم التطبيق كضيف. بياناتك محفوظة محليًا على هذا الجهاز.'}</p><button type="button" onClick={downloadBackup} className="setting-row">📤 تصدير نسخة احتياطية JSON</button><label className="setting-row cursor-pointer">📥 استيراد نسخة احتياطية<input type="file" accept="application/json,.json" className="hidden" onChange={(event) => void importBackup(event.target.files?.[0])} /></label>{importError && <p role="alert" className="text-sm text-rose-300">{importError}</p>}<p className="text-xs leading-6 text-white/40">النسخ الاحتياطي محلي؛ لا يتم رفع البيانات إلى قاعدة بيانات أو خدمة خارجية.</p></div>}
+          {sheet === 'account' && <div className="space-y-3"><p className="rounded-2xl bg-[#202327] p-4 text-sm text-white/65">{user ? 'الحساب المسجل: ' + (user.email || '') : 'أنت تستخدم التطبيق كضيف. بياناتك محفوظة محليًا على هذا الجهاز.'}</p><button type="button" onClick={() => { setSheet(null); navigate('account'); }} className="setting-row">👤 فتح صفحة تسجيل الدخول وإدارة الحساب</button><button type="button" onClick={downloadBackup} className="setting-row">📤 تصدير نسخة احتياطية JSON</button><label className="setting-row cursor-pointer">📥 استيراد نسخة احتياطية<input type="file" accept="application/json,.json" className="hidden" onChange={(event) => void importBackup(event.target.files?.[0])} /></label>{importError && <p role="alert" className="text-sm text-rose-300">{importError}</p>}<p className="text-xs leading-6 text-white/40">النسخ الاحتياطي محلي؛ لا يتم رفع البيانات إلى قاعدة بيانات أو خدمة خارجية.</p></div>}
           {sheet === 'course' && <div className="space-y-3">
             <p className="text-sm text-white/55">المقرر الرئيسي · إطار CEFR · تقدمك الحالي {coursePercent}%</p>
             {units.length ? units.map((node, index) => {
