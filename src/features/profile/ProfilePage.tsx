@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Bell, Globe2, LogOut, UserRound, Pencil, Target, Timer, Turtle, Volume2, VolumeX, Moon, RotateCcw, Trash2, ShoppingBag, Settings, X, Check } from 'lucide-react';
+import { Bell, Globe2, LogOut, UserRound, Pencil, Target, Timer, Gauge, Volume2, VolumeX, Moon, RotateCcw, Trash2, ShoppingBag, Settings, X, Check } from 'lucide-react';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { getSupabaseClient } from '@/services/supabase/client';
 import { useRouter } from '@/app/router/useRouter';
@@ -334,7 +334,7 @@ export function ProfilePage() {
             <button type="button" onClick={() => { setNameDraft(data.name); setSheet('name'); }} className="setting-row"><Pencil className="setting-icon text-amber-300" aria-hidden="true" /> تغيير الاسم</button>
             <button type="button" onClick={() => setSheet('goal')} className="setting-row"><Target className="setting-icon text-rose-400" aria-hidden="true" /> الهدف اليومي: {goal} XP</button>
             <button type="button" onClick={() => patch({ ps: (data.ps + 1) % 3 })} className="setting-row"><Timer className="setting-icon text-sky-300" aria-hidden="true" /> إيقاع الدروس والاستماع: {['🐢 بطيء', '🚶 متوسط', '🏃 عادي'][data.ps]}</button>
-            <button type="button" onClick={() => patch({ sl: !data.sl })} className="setting-row"><Turtle className="setting-icon text-lime-300" aria-hidden="true" /> سرعة النطق: {data.sl ? 'بطيء' : 'عادي'}</button>
+            <button type="button" onClick={() => patch({ sl: !data.sl })} className="setting-row"><Gauge className="setting-icon text-lime-300" aria-hidden="true" /> سرعة النطق: {data.sl ? 'بطيء' : 'عادي'}</button>
             <button type="button" onClick={() => patch({ mute: !data.mute })} className="setting-row">{data.mute ? <VolumeX className="setting-icon text-slate-400" aria-hidden="true" /> : <Volume2 className="setting-icon text-cyan-300" aria-hidden="true" />} {data.mute ? 'الصوت: متوقف' : 'الصوت: يعمل'}</button>
             <button type="button" onClick={() => setSheet('appearance')} className="setting-row"><Moon className="setting-icon text-violet-300" aria-hidden="true" /> تبديل المظهر: {data.appearance === 'system' ? 'تلقائي' : data.appearance === 'dark' ? 'داكن' : 'فاتح'}</button>
             <button type="button" onClick={() => { setResetConfirm(false); setSheet('reset'); }} className="setting-row"><RotateCcw className="setting-icon text-amber-300" aria-hidden="true" /> إعادة ضبط التقدم</button>
