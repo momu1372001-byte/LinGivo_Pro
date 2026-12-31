@@ -140,7 +140,7 @@ export function ProfilePage() {
   ].map((group) => {
     const words = units.slice(group.start, group.end + 1).flatMap((node) => node.lessons.flatMap((lesson) =>
       lesson.steps.flatMap((step) => step.type === 'vocabulary' && Array.isArray(step.items)
-        ? step.items.map((word) => ({ id: word.id, english: word.english })) : [])));
+        ? step.items.map((word: unknown) => { if (!word || typeof word !== 'object') return null; const item = word as { id?: unknown; english?: unknown }; return typeof item.id === 'string' && typeof item.english === 'string' ? { id: item.id, english: item.english } : null; }).filter((word): word is { id: string; english: string } => word !== null) : [])));
     const unique = Array.from(new Map(words.map((word) => [word.id, word])).values());
     const count = unique.filter((word) => data.learned.includes(word.id) || data.learned.includes(word.english) || data.learned.includes(word.english.toLocaleLowerCase())).length;
     return { title: group.title, count, total: unique.length, color: group.color };
@@ -380,7 +380,7 @@ export function ProfilePage() {
             <label className="flex cursor-pointer items-center justify-end gap-3 rounded-2xl bg-[#202327] p-4 text-lg"><span>أفهم أن الحذف نهائي</span><input type="checkbox" checked={deleteAcknowledged} onChange={(event) => setDeleteAcknowledged(event.target.checked)} className="size-6 accent-rose-500" /></label>
             {user && <input value={confirmText} onChange={(event) => setConfirmText(event.target.value)} className="w-full rounded-xl border border-white/10 bg-[#202327] px-4 py-3 text-white outline-none focus:border-rose-400" placeholder="اكتب «حذف» للتأكيد" autoComplete="off" />}
             {error && <p role="alert" className="rounded-xl bg-rose-950/50 p-3 text-sm text-rose-300">{error}</p>}
-            <button type="button" onClick={() => void deleteAccount()} disabled={busy || !deleteAcknowledged || (user && (!configured || confirmText.trim() !== 'حذف'))} className="w-full rounded-[24px] bg-[#8f393b] py-5 text-xl font-black text-white shadow-[0_5px_0_#652729] disabled:opacity-40">{busy ? 'جارٍ حذف الحساب…' : '🗑️ حذف نهائيًا'}</button>
+            <button type="button" onClick={() => void deleteAccount()} disabled={busy || !deleteAcknowledged || (Boolean(user) && (!configured || confirmText.trim() !== 'حذف'))} className="w-full rounded-[24px] bg-[#8f393b] py-5 text-xl font-black text-white shadow-[0_5px_0_#652729] disabled:opacity-40">{busy ? 'جارٍ حذف الحساب…' : '🗑️ حذف نهائيًا'}</button>
             <button type="button" onClick={downloadBackup} className="w-full rounded-[24px] border border-white/10 bg-[#202327] py-4 text-lg font-black">💾 نسخة احتياطية قبل الحذف</button>
             <button type="button" onClick={() => { setSheet('account'); setDeleteAcknowledged(false); }} className="w-full rounded-[24px] border border-white/10 bg-[#202327] py-4 text-lg font-black">إلغاء</button>
           </div>}
