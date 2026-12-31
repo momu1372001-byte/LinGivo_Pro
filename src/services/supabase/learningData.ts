@@ -49,3 +49,11 @@ export async function saveLessonProgress(userId: string, progress: LessonProgres
   const { error } = await client.from('lesson_progress').upsert(rows, { onConflict: 'user_id,lesson_id' });
   if (error) throw error;
 }
+
+/** Permanently clears the authenticated learner's synced lesson progress. */
+export async function clearLessonProgress(userId: string): Promise<void> {
+  const client = getSupabaseClient();
+  if (!client) return;
+  const { error } = await client.from('lesson_progress').delete().eq('user_id', userId);
+  if (error) throw error;
+}
