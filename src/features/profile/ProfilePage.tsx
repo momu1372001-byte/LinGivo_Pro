@@ -250,13 +250,13 @@ export function ProfilePage() {
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'تعذر حذف الحساب. حاول مرة أخرى.'); setBusy(false); }
   }
   const Stat = ({ emoji, value, label }: { emoji: string; value: string | number; label: string }) => (
-    <div className="min-w-0 rounded-[18px] bg-[#202327] px-1 py-3 text-center shadow-[0_2px_10px_rgba(0,0,0,.10)]"><div className="text-[26px] leading-tight">{emoji}</div><b className="mt-1 block text-xl font-black text-white">{value}</b><small className="mt-0.5 block text-xs text-white/55">{label}</small></div>
+    <div className="min-w-0 rounded-[15px] border border-white/[.035] bg-[#202327] px-1 py-2 text-center shadow-[0_2px_10px_rgba(0,0,0,.10)]"><div className="text-[21px] leading-tight">{emoji}</div><b className="mt-0.5 block text-lg font-black text-white">{value}</b><small className="mt-0.5 block text-[10px] text-white/55">{label}</small></div>
   );
   const Section = ({ title, aside, children }: { title: string; aside?: string; children: ReactNode }) => (
-    <section className="rounded-[22px] bg-[#202327] p-4 shadow-[0_2px_12px_rgba(0,0,0,.10)]"><h3 className="mb-3 flex items-center justify-between gap-2 text-lg font-extrabold text-white">{title}{aside && <small className="text-sm font-semibold text-white/55">{aside}</small>}</h3>{children}</section>
+    <section className="rounded-[18px] border border-white/[.025] bg-[#202327] p-3.5 shadow-[0_2px_12px_rgba(0,0,0,.10)]"><h3 className="mb-3 flex items-center justify-between gap-2 text-lg font-extrabold text-white">{title}{aside && <small className="text-sm font-semibold text-white/55">{aside}</small>}</h3>{children}</section>
   );
   return (
-    <div dir="rtl" className="v51-profile-shell mx-auto min-h-full w-full max-w-[480px] space-y-3 px-3 pb-8 pt-2 text-white">
+    <div dir="rtl" className="v51-profile-shell mx-auto min-h-full w-full max-w-[480px] space-y-2.5 px-3 pb-24 pt-2 text-white">
       <div className="flex flex-row-reverse items-center justify-between px-1 pt-1">
         <div className="flex flex-row-reverse gap-2">
           <button type="button" onClick={() => setSheet('notifications')} aria-label="الإشعارات" className="grid size-12 place-items-center rounded-2xl border border-white/5 bg-[#202327] text-white/90 shadow-lg transition hover:bg-white/10 active:scale-95"><Bell size={22} strokeWidth={2.2} aria-hidden="true" /></button>
@@ -264,17 +264,17 @@ export function ProfilePage() {
         </div>
         <button type="button" onClick={() => setSheet('settings')} aria-label="الإعدادات" className="grid size-12 place-items-center rounded-2xl border border-white/5 bg-[#202327] text-white/90 shadow-lg transition hover:bg-white/10 active:scale-95"><Settings size={22} strokeWidth={2.2} aria-hidden="true" /></button>
       </div>
-      <section className="relative overflow-hidden rounded-[26px] border border-white/15 bg-[linear-gradient(135deg,#00c98a_0%,#1e7bff_62%,#8a55d9_100%)] p-[18px] shadow-[0_8px_24px_rgba(30,123,255,.20)]">
+      <section className="relative overflow-hidden rounded-[22px] border border-white/15 bg-[linear-gradient(115deg,#00c98a_0%,#168bdc_52%,#8050d1_100%)] p-3.5 shadow-[0_8px_24px_rgba(30,123,255,.18)]">
         <div aria-hidden="true" className="pointer-events-none absolute -left-10 -top-12 size-40 rounded-full bg-white/15 blur-3xl" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-16 right-1/3 size-44 rounded-full bg-cyan-200/15 blur-3xl" /><div aria-hidden="true" className="pointer-events-none absolute -right-12 top-1/3 size-32 rounded-full bg-violet-300/20 blur-3xl" />
-        <div className="relative flex min-h-[126px] flex-row-reverse items-center gap-4">
+        <div className="relative flex min-h-[96px] flex-row-reverse items-center gap-3">
           <div className="min-w-0 flex-1">
-            <h2 className="truncate text-3xl font-black">{data.name || user?.user_metadata.display_name || user?.email?.split('@')[0] || 'متعلم Lingivo'}</h2>
+            <h2 className="truncate text-[25px] font-black leading-tight">{data.name || user?.user_metadata.display_name || user?.email?.split('@')[0] || 'متعلم Lingivo'}</h2>
             <p className="mt-1 text-white/85">{level < 3 ? '🥉 برونزي' : level < 6 ? '🥈 فضي' : level < 10 ? '🥇 ذهبي' : '💎 ماسي'}</p>
-            <div className="mt-4 h-3 overflow-hidden rounded-full bg-white/30"><i className="block h-full rounded-full bg-white transition-all duration-500" style={{ width: (levelXp / 2) + '%' }} /></div>
-            <p className="mt-2 text-sm text-white/90">{200 - levelXp} XP للمستوى {level + 1}</p>
-            <span className="mt-3 inline-flex rounded-full bg-white/20 px-3 py-1 text-sm font-bold">🎓 مستوى اللغة {languageLevel(unit)}</span>
+            <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-white/30"><i className="block h-full rounded-full bg-white transition-all duration-500" style={{ width: (levelXp / 2) + '%' }} /></div>
+            <p className="mt-1.5 text-xs text-white/90">{200 - levelXp} XP للمستوى {level + 1}</p>
+            <span className="mt-2 inline-flex rounded-full bg-white/20 px-2.5 py-1 text-xs font-bold">🎓 مستوى اللغة {languageLevel(unit)}</span>
           </div>
-          <div className="relative grid size-[98px] shrink-0 place-items-center rounded-full text-[46px] shadow-[0_8px_18px_rgba(15,23,42,.16)]" style={{ background: 'conic-gradient(#ffd23a ' + Math.round(levelXp / 2) + '%,rgba(255,255,255,.25) 0)' }}><span className="grid size-[82px] place-items-center rounded-full bg-white/95">{data.av}</span><b className="absolute -bottom-2 rounded-[10px] bg-amber-300 px-3 py-0.5 text-[13px] font-extrabold text-[#4a2f00] shadow">Lv {level}</b></div>
+          <div className="relative grid size-[76px] shrink-0 place-items-center rounded-full text-[36px] shadow-[0_8px_18px_rgba(15,23,42,.16)]" style={{ background: 'conic-gradient(#ffd23a ' + Math.round(levelXp / 2) + '%,rgba(255,255,255,.25) 0)' }}><span className="grid size-[64px] place-items-center rounded-full bg-white/95">{data.av}</span><b className="absolute -bottom-2 rounded-[10px] bg-amber-300 px-3 py-0.5 text-[13px] font-extrabold text-[#4a2f00] shadow">Lv {level}</b></div>
         </div>
       </section>
       <div dir="ltr" className="grid grid-cols-3 gap-2">
@@ -317,11 +317,11 @@ export function ProfilePage() {
         <button type="button" onClick={() => setSheet('course')} className="rounded-2xl bg-[#202327] p-4 font-bold">📘 المقرر كاملًا</button>
       </div>
 
-      {sheet && <div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/70 backdrop-blur-[2px]" onClick={(event) => { if (event.target === event.currentTarget) { setSheet(null); setError(''); setResetConfirm(false); } }}>
-        <section className="relative max-h-[92dvh] w-full max-w-[480px] overflow-y-auto overscroll-contain rounded-t-[30px] border border-white/10 bg-[#15171a] px-5 pb-[calc(28px+env(safe-area-inset-bottom))] pt-7 text-white shadow-2xl" dir="rtl">
+      {sheet && <div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/75 backdrop-blur-[2px]" onClick={(event) => { if (event.target === event.currentTarget) { setSheet(null); setError(''); setResetConfirm(false); } }}>
+        <section className="relative max-h-[88dvh] w-full max-w-[480px] overflow-y-auto overscroll-contain rounded-t-[25px] border border-white/10 bg-[#15171a] px-4 pb-[calc(22px+env(safe-area-inset-bottom))] pt-5 text-white shadow-2xl" dir="rtl">
           <div className="mx-auto mb-5 h-1.5 w-20 rounded-full bg-white/20" />
           <button type="button" onClick={() => { setSheet(null); setError(''); setResetConfirm(false); }} aria-label="إغلاق" className="absolute left-5 top-5 grid size-11 place-items-center rounded-2xl border-2 border-white/10 bg-[#202327] text-white transition hover:bg-white/10 active:scale-95"><X size={25} strokeWidth={2.5} aria-hidden="true" /></button>
-          <h2 className="mb-7 text-center text-2xl font-black">{sheet === 'settings' ? 'الإعدادات' : sheet === 'shop' ? 'المتجر' : sheet === 'notifications' ? 'الإشعارات' : sheet === 'name' ? 'اسمك' : sheet === 'account' ? 'إدارة الحساب' : sheet === 'goal' ? 'الهدف اليومي' : sheet === 'course' ? 'المقرر الرئيسي' : sheet === 'premium' ? 'بريميوم' : sheet === 'language' ? 'اختيار اللغة' : sheet === 'logout' ? 'تسجيل الخروج' : sheet === 'delete' ? 'حذف الحساب نهائيًا' : sheet === 'appearance' ? 'تبديل المظهر' : 'إعادة ضبط التقدم'}</h2>
+          <h2 className="mb-5 text-center text-xl font-black">{sheet === 'settings' ? 'الإعدادات' : sheet === 'shop' ? 'المتجر' : sheet === 'notifications' ? 'الإشعارات' : sheet === 'name' ? 'اسمك' : sheet === 'account' ? 'إدارة الحساب' : sheet === 'goal' ? 'الهدف اليومي' : sheet === 'course' ? 'المقرر الرئيسي' : sheet === 'premium' ? 'بريميوم' : sheet === 'language' ? 'اختيار اللغة' : sheet === 'logout' ? 'تسجيل الخروج' : sheet === 'delete' ? 'حذف الحساب نهائيًا' : sheet === 'appearance' ? 'تبديل المظهر' : 'إعادة ضبط التقدم'}</h2>
           {sheet === 'settings' && <div className="space-y-3">
             <div className="mb-4 flex items-center gap-4 rounded-[24px] border border-emerald-300/10 bg-[linear-gradient(115deg,rgba(0,214,143,.18),rgba(30,123,255,.10)_52%,#25282c)] p-4 shadow-inner">
               <span className="grid size-20 shrink-0 place-items-center rounded-full bg-pink-700 text-4xl">{data.av}</span>
@@ -445,7 +445,7 @@ export function ProfilePage() {
         </section>
       </div>}
       {toast && <div role="status" className="fixed bottom-24 left-1/2 z-[120] -translate-x-1/2 rounded-2xl bg-[#25282c] px-5 py-3 font-bold text-white shadow-xl">{toast}</div>}
-      <style>{'.v51-profile-shell{background:#15171a}.setting-row{display:flex;min-height:58px;width:100%;align-items:center;justify-content:flex-start;gap:10px;border:1px solid rgba(255,255,255,.025);border-radius:22px;background:#202327;padding:14px 18px;text-align:right;font-size:16px;font-weight:600;color:#f4f4f5;transition:transform .12s,background .18s,border-color .18s}.setting-row:hover{background:#252a2f;border-color:rgba(255,255,255,.08)}.setting-row:active{transform:scale(.99)}.setting-icon{width:21px;height:21px;flex:none;stroke-width:2.1}@media(prefers-reduced-motion:reduce){.setting-row{transition:none}}'}</style>
+      <style>{'.v51-profile-shell{background:#15171a}.setting-row{display:flex;min-height:46px;width:100%;align-items:center;justify-content:flex-start;gap:10px;border:1px solid rgba(255,255,255,.025);border-radius:16px;background:#202327;padding:10px 14px;text-align:right;font-size:14px;font-weight:600;color:#f4f4f5;transition:transform .12s,background .18s,border-color .18s}.setting-row:hover{background:#252a2f;border-color:rgba(255,255,255,.08)}.setting-row:active{transform:scale(.99)}.setting-icon{width:21px;height:21px;flex:none;stroke-width:2.1}@media(prefers-reduced-motion:reduce){.setting-row{transition:none}}'}</style>
     </div>
   );
 }
