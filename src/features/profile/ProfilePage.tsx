@@ -329,13 +329,13 @@ export function ProfilePage() {
             </div>
             <button type="button" onClick={() => setSheet('account')} className="setting-row">👤 إدارة الحساب والنسخ الاحتياطي</button>
             <button type="button" onClick={() => setSheet('logout')} className="setting-row text-rose-300">🚪 تسجيل الخروج</button>
-            <button type="button" onClick={() => setSheet('language')} className="setting-row">🌐 اللغة: {{ ar: 'العربية', en: 'English', fr: 'Français', es: 'Español', tr: 'Türkçe' }[language as 'ar' | 'en' | 'fr' | 'es' | 'tr']}</button>
+            <button type="button" onClick={() => setSheet('language')} className="setting-row">🌐 اللغة: {({ ar: 'العربية', en: 'English', fr: 'Français', es: 'Español', tr: 'Türkçe' } as Record<string, string>)[language]}</button>
             <button type="button" onClick={() => { setNameDraft(data.name); setSheet('name'); }} className="setting-row">✏️ تغيير الاسم</button>
             <button type="button" onClick={() => setSheet('goal')} className="setting-row">🎯 الهدف اليومي: {goal} XP</button>
             <button type="button" onClick={() => patch({ ps: (data.ps + 1) % 3 })} className="setting-row">⏱️ إيقاع الدروس والاستماع: {['🐢 بطيء', '🚶 متوسط', '🏃 عادي'][data.ps]}</button>
             <button type="button" onClick={() => patch({ sl: !data.sl })} className="setting-row">🐢 سرعة النطق: {data.sl ? 'بطيء' : 'عادي'}</button>
             <button type="button" onClick={() => patch({ mute: !data.mute })} className="setting-row">{data.mute ? '🔇 الصوت: متوقف' : '🔊 الصوت: يعمل'}</button>
-            <button type="button" onClick={() => setSheet('appearance' as Sheet)} className="setting-row">🌓 تبديل المظهر: {data.appearance === 'system' ? 'تلقائي' : data.appearance === 'dark' ? 'داكن' : 'فاتح'}</button>
+            <button type="button" onClick={() => setSheet('appearance')} className="setting-row">🌓 تبديل المظهر: {data.appearance === 'system' ? 'تلقائي' : data.appearance === 'dark' ? 'داكن' : 'فاتح'}</button>
             <button type="button" onClick={() => { setResetConfirm(false); setSheet('reset'); }} className="setting-row">🗑️ إعادة ضبط التقدم</button>
             <button type="button" onClick={() => { setDeleteAcknowledged(false); setConfirmText(''); setError(''); setSheet('delete'); }} className="setting-row text-rose-300">🗑️ حذف الحساب نهائيًا</button>
             <button type="button" onClick={() => setSheet(null)} className="mt-4 w-full rounded-full bg-emerald-500 py-4 text-xl font-black shadow-[0_5px_0_#009b68]">إغلاق</button>
@@ -378,7 +378,7 @@ export function ProfilePage() {
             <button type="button" onClick={downloadBackup} className="w-full rounded-[24px] border border-white/10 bg-[#202327] py-4 text-lg font-black">💾 نسخة احتياطية قبل الحذف</button>
             <button type="button" onClick={() => { setSheet('account'); setDeleteAcknowledged(false); }} className="w-full rounded-[24px] border border-white/10 bg-[#202327] py-4 text-lg font-black">إلغاء</button>
           </div>}
-          {sheet === 'appearance' as Sheet && <div className="space-y-3">
+          {sheet === 'appearance' && <div className="space-y-3">
             {[
               ['system', 'تلقائي', 'حسب إعدادات الجهاز'],
               ['dark', 'داكن', 'مظهر مريح في الإضاءة المنخفضة'],
