@@ -58,6 +58,15 @@ function ContentBrowser() {
   }, [progress, progressKey]);
 
   useEffect(() => {
+    const reset = () => {
+      try { localStorage.removeItem(progressKey); } catch { /* State is still reset in memory. */ }
+      setProgressState({ storageKey: progressKey, value: {} });
+    };
+    window.addEventListener('lingivo:progress-reset', reset);
+    return () => window.removeEventListener('lingivo:progress-reset', reset);
+  }, [progressKey]);
+
+  useEffect(() => {
     if (!userId) {
       setSyncedUserId(null);
       return;
