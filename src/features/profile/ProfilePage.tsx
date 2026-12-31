@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { getSupabaseClient } from '@/services/supabase/client';
+import { useRouter } from '@/app/router/useRouter';
 
 type V51State = {
   name: string; xp: number; coins: number; streak: number; last: string; sec: number; p: number;
@@ -84,8 +85,9 @@ function saveState(state: V51State) {
 function fmtMinutes(minutes: number) { return minutes < 60 ? minutes + ' د' : (minutes / 60).toFixed(minutes < 600 ? 1 : 0) + ' س'; }
 function languageLevel(unit: number) { return unit < 4 ? 'A1' : unit < 13 ? 'A2' : unit < 19 ? 'B1' : 'B2'; }
 
-export function ProfilePage({ onNavigate }: { onNavigate?: (route: 'home' | 'account') => void }) {
+export function ProfilePage() {
   const { user, configured, signOut } = useAuth();
+  const { navigate } = useRouter();
   const [data, setData] = useState<V51State>(readState);
   const [sheet, setSheet] = useState<Sheet>(null);
   const [nameDraft, setNameDraft] = useState(data.name);
@@ -228,7 +230,7 @@ export function ProfilePage({ onNavigate }: { onNavigate?: (route: 'home' | 'acc
       <Section title="🧭 رحلتك في المقرر" aside={coursePercent + '%'}>
         <div className="h-3 overflow-hidden rounded-full bg-white/10"><i className="block h-full rounded-full bg-emerald-400 transition-all" style={{ width: coursePercent + '%' }} /></div>
         <p className="my-3 text-sm text-white/55">الوحدة {unit + 1} من 25 · {languageLevel(unit)} · تقدمك محفوظ على هذا الجهاز</p>
-        <button type="button" onClick={() => onNavigate?.('home')} className="w-full rounded-full bg-emerald-500 py-3 font-black text-white shadow-[0_4px_0_#00a66e]">▶ تابع التعلّم</button>
+        <button type="button" onClick={() => navigate('home')} className="w-full rounded-full bg-emerald-500 py-3 font-black text-white shadow-[0_4px_0_#00a66e]">▶ تابع التعلّم</button>
       </Section>
       <Section title="🎯 الهدف اليومي" aside={data.today + '/' + goal + ' XP'}>
         <div className="h-3 overflow-hidden rounded-full bg-white/10"><i className="block h-full rounded-full bg-amber-400 transition-all" style={{ width: dailyPercent + '%' }} /></div>
