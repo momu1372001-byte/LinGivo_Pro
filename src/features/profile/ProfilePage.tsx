@@ -11,7 +11,7 @@ type V51State = {
   goal: number; av: string; th: string; own: string[]; days: string[]; today: number; td: string;
   inv: { hints: number; shield: number }; sl: boolean; mute: boolean; ps: number; appearance: 'system' | 'light' | 'dark'; pru: number;
 };
-type Sheet = 'settings' | 'shop' | 'notifications' | 'name' | 'account' | 'goal' | 'reset' | 'course' | 'premium' | null;
+type Sheet = 'settings' | 'shop' | 'notifications' | 'name' | 'account' | 'goal' | 'reset' | 'course' | 'premium' | 'language' | 'logout' | 'delete' | null;
 const PROFILE_KEY = 'lingivo.user-profile.v1';
 const DEFAULT_STATE: V51State = {
   name: '', xp: 0, coins: 20, streak: 0, last: '', sec: 0, p: 0, learned: [], read: [], rd2: [], dlg: [],
@@ -64,7 +64,7 @@ function readState(): V51State {
       xp: num(x.xp), coins: num(x.coins, 20), streak: num(x.streak), sec: num(x.sec), p: num(x.p),
       learned: strings(x.learned), read: strings(x.read), rd2: strings(x.rd2), dlg: strings(x.dlg),
       stars: objectNumbers(x.stars), days: strings(x.days), own: strings(x.own).length ? strings(x.own) : ['th_g'],
-      goal: [30, 50, 100].includes(num(x.goal)) ? num(x.goal) : 50,
+      goal: [30, 50, 100, 150].includes(num(x.goal)) ? num(x.goal) : 50,
       av: typeof x.av === 'string' ? x.av : '🙂', th: typeof x.th === 'string' ? x.th : 'g',
       today: num(x.today), td: typeof x.td === 'string' ? x.td : '',
       inv: { hints: num(inv.hints, 3), shield: num(inv.shield) },
@@ -101,6 +101,11 @@ export function ProfilePage() {
   const [sheet, setSheet] = useState<Sheet>(null);
   const [nameDraft, setNameDraft] = useState(data.name);
   const [confirmText, setConfirmText] = useState('');
+  const [deleteAcknowledged, setDeleteAcknowledged] = useState(false);
+  const [language, setLanguage] = useState(() => {
+    const saved = localStorage.getItem('hx_lang');
+    return ['ar', 'en', 'fr', 'es', 'tr'].includes(saved || '') ? saved! : 'ar';
+  });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [toast, setToast] = useState('');
@@ -224,17 +229,19 @@ export function ProfilePage() {
     } catch (cause) { setImportError(cause instanceof Error ? cause.message : 'تعذر استيراد النسخة الاحتياطية.'); }
   }
   async function deleteAccount() {
-    if (!user || !configured || confirmText.trim() !== 'حذف') return;
-    if (!window.confirm('تحذير أخير: سيتم حذف حساب تسجيل الدخول نهائيًا. لا يمكن التراجع. هل تريد المتابعة؟')) return;
+    if (!deleteAcknowledged) return;
+    if (user && (!configured || confirmText.trim() !== 'حذف')) return;
     setBusy(true); setError('');
     try {
-      const client = getSupabaseClient();
-      if (!client) throw new Error('خدمة الحسابات غير مهيأة.');
-      const { error: deletionError } = await client.functions.invoke('delete-account', { method: 'POST', body: {} });
-      if (deletionError) throw deletionError;
-      ['he1', PROFILE_KEY, 'lingivo.user-settings.v1', 'he_plus', 'lingivo.lesson-progress.v1', user.id ? 'lingivo.lesson-progress.v1.user.' + user.id : ''].filter(Boolean).forEach((key) => localStorage.removeItem(key));
-      await client.auth.signOut({ scope: 'local' });
-      window.location.assign('/');
+      if (user) {
+        const client = getSupabaseClient();
+        if (!client || !configured) throw new Error('خدمة الحسابات غير مهيأة.');
+        const { error: deletionError } = await client.functions.invoke('delete-account', { method: 'POST', body: {} });
+        if (deletionError) throw deletionError;
+        await client.auth.signOut({ scope: 'local' });
+      }
+      ['he1', PROFILE_KEY, 'lingivo.user-settings.v1', 'he_plus', 'lingivo.lesson-progress.v1', user?.id ? 'lingivo.lesson-progress.v1.user.' + user.id : ''].filter(Boolean).forEach((key) => localStorage.removeItem(key));
+      window.location.assign('/?intro=1');
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'تعذر حذف الحساب. حاول مرة أخرى.'); setBusy(false); }
   }
   const Stat = ({ emoji, value, label }: { emoji: string; value: string | number; label: string }) => (
@@ -309,26 +316,70 @@ export function ProfilePage() {
         <section className="relative max-h-[91dvh] w-full max-w-[480px] overflow-y-auto rounded-t-[30px] border border-white/10 bg-[#15171a] px-5 pb-8 pt-7 text-white shadow-2xl" dir="rtl">
           <div className="mx-auto mb-5 h-1.5 w-20 rounded-full bg-white/20" />
           <button type="button" onClick={() => { setSheet(null); setError(''); setResetConfirm(false); }} aria-label="إغلاق" className="absolute left-5 top-5 grid size-11 place-items-center rounded-2xl border border-white/10 bg-[#202327] text-2xl">×</button>
-          <h2 className="mb-7 text-center text-2xl font-black">{sheet === 'settings' ? 'الإعدادات' : sheet === 'shop' ? 'المتجر' : sheet === 'notifications' ? 'الإشعارات' : sheet === 'name' ? 'اسمك' : sheet === 'account' ? 'إدارة الحساب' : sheet === 'goal' ? 'الهدف اليومي' : sheet === 'course' ? 'المقرر الرئيسي' : sheet === 'premium' ? 'بريميوم' : 'إعادة ضبط التقدم'}</h2>
+          <h2 className="mb-7 text-center text-2xl font-black">{sheet === 'settings' ? 'الإعدادات' : sheet === 'shop' ? 'المتجر' : sheet === 'notifications' ? 'الإشعارات' : sheet === 'name' ? 'اسمك' : sheet === 'account' ? 'إدارة الحساب' : sheet === 'goal' ? 'الهدف اليومي' : sheet === 'course' ? 'المقرر الرئيسي' : sheet === 'premium' ? 'بريميوم' : sheet === 'language' ? 'اختيار اللغة' : sheet === 'logout' ? 'تسجيل الخروج' : sheet === 'delete' ? 'حذف الحساب نهائيًا' : sheet === 'appearance' ? 'تبديل المظهر' : 'إعادة ضبط التقدم'}</h2>
           {sheet === 'settings' && <div className="space-y-3">
-            <div className="mb-4 flex items-center gap-4 rounded-[24px] bg-gradient-to-r from-emerald-900/70 to-[#25282c] p-4"><span className="grid size-24 shrink-0 place-items-center rounded-full bg-pink-700 text-5xl">{data.av}</span><div className="min-w-0"><b className="text-2xl">{data.name || 'متعلم Lingivo'}</b><p className="text-sm text-white/50">{user?.email || 'حساب ضيف · التقدم على هذا الجهاز فقط'}</p></div></div>
+            <div className="mb-4 flex items-center gap-4 rounded-[24px] bg-gradient-to-r from-emerald-900/70 to-[#25282c] p-4">
+              <span className="grid size-20 shrink-0 place-items-center rounded-full bg-pink-700 text-4xl">{data.av}</span>
+              <div className="min-w-0 flex-1"><b className="block truncate text-xl">{data.name || 'متعلم Lingivo'}</b><p className="truncate text-sm text-white/50">{user?.email || 'حساب ضيف · التقدم على هذا الجهاز فقط'}</p></div>
+              <button type="button" onClick={() => { setNameDraft(data.name); setSheet('name'); }} className="rounded-xl bg-white/10 px-3 py-2 text-sm font-bold">تعديل</button>
+            </div>
             <button type="button" onClick={() => setSheet('account')} className="setting-row">👤 إدارة الحساب والنسخ الاحتياطي</button>
-            {user && <button type="button" onClick={async () => { try { await signOut(); setSheet(null); notify('تم تسجيل الخروج.'); } catch (cause) { setError(cause instanceof Error ? cause.message : 'تعذر تسجيل الخروج.'); } }} className="setting-row text-rose-400">🚪 تسجيل الخروج</button>}
-            <button type="button" onClick={() => { const next = document.documentElement.lang === 'en' ? 'ar' : 'en'; localStorage.setItem('hx_lang', next); document.documentElement.lang = next; document.documentElement.dir = next === 'ar' ? 'rtl' : 'ltr'; notify(next === 'ar' ? 'تم اختيار العربية.' : 'تم اختيار الإنجليزية للواجهات الداعمة.'); }} className="setting-row">🌐 اللغة: العربية / English</button>
+            <button type="button" onClick={() => setSheet('logout')} className="setting-row text-rose-300">🚪 تسجيل الخروج</button>
+            <button type="button" onClick={() => setSheet('language')} className="setting-row">🌐 اللغة: {{ ar: 'العربية', en: 'English', fr: 'Français', es: 'Español', tr: 'Türkçe' }[language as 'ar' | 'en' | 'fr' | 'es' | 'tr']}</button>
             <button type="button" onClick={() => { setNameDraft(data.name); setSheet('name'); }} className="setting-row">✏️ تغيير الاسم</button>
             <button type="button" onClick={() => setSheet('goal')} className="setting-row">🎯 الهدف اليومي: {goal} XP</button>
             <button type="button" onClick={() => patch({ ps: (data.ps + 1) % 3 })} className="setting-row">⏱️ إيقاع الدروس والاستماع: {['🐢 بطيء', '🚶 متوسط', '🏃 عادي'][data.ps]}</button>
             <button type="button" onClick={() => patch({ sl: !data.sl })} className="setting-row">🐢 سرعة النطق: {data.sl ? 'بطيء' : 'عادي'}</button>
             <button type="button" onClick={() => patch({ mute: !data.mute })} className="setting-row">{data.mute ? '🔇 الصوت: متوقف' : '🔊 الصوت: يعمل'}</button>
-            <button type="button" onClick={() => patch({ appearance: data.appearance === 'system' ? 'dark' : data.appearance === 'dark' ? 'light' : 'system' })} className="setting-row">🌓 المظهر: {data.appearance === 'system' ? 'تلقائي' : data.appearance === 'dark' ? 'داكن' : 'فاتح'}</button>
+            <button type="button" onClick={() => setSheet('appearance' as Sheet)} className="setting-row">🌓 تبديل المظهر: {data.appearance === 'system' ? 'تلقائي' : data.appearance === 'dark' ? 'داكن' : 'فاتح'}</button>
             <button type="button" onClick={() => { setResetConfirm(false); setSheet('reset'); }} className="setting-row">🗑️ إعادة ضبط التقدم</button>
-            {user && configured && <div className="space-y-2 rounded-2xl border border-rose-900/50 bg-rose-950/20 p-3">
-              <p className="text-sm leading-6 text-rose-200/80">لحماية حسابك، اكتب كلمة «حذف» ثم اضغط زر الحذف. هذا الإجراء نهائي.</p>
-              <input value={confirmText} onChange={(event) => setConfirmText(event.target.value)} className="w-full rounded-xl border border-rose-900 bg-[#202327] px-3 py-3 text-white outline-none focus:border-rose-400" placeholder="اكتب: حذف" autoComplete="off" />
-              <button type="button" onClick={() => void deleteAccount()} disabled={busy || confirmText.trim() !== 'حذف'} className="w-full rounded-xl bg-rose-700 px-4 py-3 font-black text-white disabled:opacity-40">🗑️ {busy ? 'جارٍ حذف الحساب…' : 'حذف الحساب نهائيًا'}</button>
-            </div>}
-            {error && <p role="alert" className="rounded-xl bg-rose-950/50 p-3 text-sm text-rose-300">{error}</p>}
+            <button type="button" onClick={() => { setDeleteAcknowledged(false); setConfirmText(''); setError(''); setSheet('delete'); }} className="setting-row text-rose-300">🗑️ حذف الحساب نهائيًا</button>
             <button type="button" onClick={() => setSheet(null)} className="mt-4 w-full rounded-full bg-emerald-500 py-4 text-xl font-black shadow-[0_5px_0_#009b68]">إغلاق</button>
+          </div>}
+          {sheet === 'language' && <div className="space-y-3">
+            <p className="mb-4 text-center text-sm text-white/55">اختر لغة الواجهة المفضلة. سيُحفظ اختيارك على هذا الجهاز.</p>
+            {[
+              ['ar', '🇸🇦', 'العربية', 'Arabic'],
+              ['en', '🇬🇧', 'English', 'الإنجليزية'],
+              ['fr', '🇫🇷', 'Français', 'الفرنسية'],
+              ['es', '🇪🇸', 'Español', 'الإسبانية'],
+              ['tr', '🇹🇷', 'Türkçe', 'التركية'],
+            ].map(([code, flag, nativeName, arabicName]) => <button key={code} type="button" onClick={() => {
+              const next = code as string;
+              setLanguage(next); localStorage.setItem('hx_lang', next);
+              document.documentElement.lang = next; document.documentElement.dir = next === 'ar' ? 'rtl' : 'ltr';
+              window.dispatchEvent(new CustomEvent('lingivo:language-changed', { detail: { language: next } }));
+              setSheet('settings'); notify('تم حفظ اختيار اللغة.');
+            }} className={'flex w-full items-center gap-3 rounded-2xl border p-4 text-right ' + (language === code ? 'border-emerald-400 bg-emerald-950/50' : 'border-white/10 bg-[#202327]')}>
+              <span className="text-3xl">{flag}</span><span className="flex-1"><b className="block">{nativeName}</b><small className="text-white/45">{arabicName}</small></span>{language === code && <span className="text-xl text-emerald-300">✓</span>}
+            </button>)}
+          </div>}
+          {sheet === 'logout' && <div className="space-y-4 text-center">
+            <span className="text-5xl">🚪</span><p className="leading-7 text-white/65">{user ? 'سيتم إنهاء جلسة حسابك والعودة إلى شاشة تسجيل الدخول. سيبقى تقدمك المحفوظ في حسابك.' : 'أنت تستخدم التطبيق كضيف. ستعود إلى شاشة الحساب ويمكنك تسجيل الدخول أو المتابعة كضيف مرة أخرى.'}</p>
+            {error && <p role="alert" className="rounded-xl bg-rose-950/50 p-3 text-sm text-rose-300">{error}</p>}
+            <button type="button" disabled={busy} onClick={async () => {
+              setBusy(true); setError('');
+              try { if (user) await signOut(); setSheet(null); navigate('account'); }
+              catch (cause) { setError(cause instanceof Error ? cause.message : 'تعذر تسجيل الخروج.'); }
+              finally { setBusy(false); }
+            }} className="w-full rounded-full bg-rose-700 py-4 font-black text-white disabled:opacity-50">{busy ? 'جارٍ تسجيل الخروج…' : '🚪 تأكيد تسجيل الخروج'}</button>
+            <button type="button" onClick={() => setSheet('settings')} className="w-full rounded-full bg-[#292d32] py-3 font-bold">إلغاء</button>
+          </div>}
+          {sheet === 'delete' && <div className="space-y-5">
+            <div className="text-center"><span className="text-5xl">⚠️</span><p className="mt-4 text-lg leading-8 text-white/65">سيتم حذف حسابك وكل تقدمك وإعداداتك من هذا الجهاز. {user ? 'وسيُحذف حساب تسجيل الدخول نهائيًا من الخدمة.' : 'وسيتم مسح بيانات الضيف المحلية.'} لا يمكن التراجع عن ذلك.</p><p className="mt-2 text-white/50">بعد الحذف سيعود التطبيق كأنك تفتحه لأول مرة.</p></div>
+            <label className="flex cursor-pointer items-center justify-end gap-3 rounded-2xl bg-[#202327] p-4 text-lg"><span>أفهم أن الحذف نهائي</span><input type="checkbox" checked={deleteAcknowledged} onChange={(event) => setDeleteAcknowledged(event.target.checked)} className="size-6 accent-rose-500" /></label>
+            {user && <input value={confirmText} onChange={(event) => setConfirmText(event.target.value)} className="w-full rounded-xl border border-white/10 bg-[#202327] px-4 py-3 text-white outline-none focus:border-rose-400" placeholder="اكتب «حذف» للتأكيد" autoComplete="off" />}
+            {error && <p role="alert" className="rounded-xl bg-rose-950/50 p-3 text-sm text-rose-300">{error}</p>}
+            <button type="button" onClick={() => void deleteAccount()} disabled={busy || !deleteAcknowledged || (user && (!configured || confirmText.trim() !== 'حذف'))} className="w-full rounded-[24px] bg-[#8f393b] py-5 text-xl font-black text-white shadow-[0_5px_0_#652729] disabled:opacity-40">{busy ? 'جارٍ حذف الحساب…' : '🗑️ حذف نهائيًا'}</button>
+            <button type="button" onClick={downloadBackup} className="w-full rounded-[24px] border border-white/10 bg-[#202327] py-4 text-lg font-black">💾 نسخة احتياطية قبل الحذف</button>
+            <button type="button" onClick={() => { setSheet('account'); setDeleteAcknowledged(false); }} className="w-full rounded-[24px] border border-white/10 bg-[#202327] py-4 text-lg font-black">إلغاء</button>
+          </div>}
+          {sheet === 'appearance' as Sheet && <div className="space-y-3">
+            {[
+              ['system', 'تلقائي', 'حسب إعدادات الجهاز'],
+              ['dark', 'داكن', 'مظهر مريح في الإضاءة المنخفضة'],
+              ['light', 'فاتح', 'مظهر واضح ومشرق'],
+            ].map(([value, label, detail]) => <button key={value} type="button" onClick={() => { patch({ appearance: value as V51State['appearance'] }); setSheet('settings'); }} className={'w-full rounded-2xl border p-4 text-right ' + (data.appearance === value ? 'border-emerald-400 bg-emerald-950/50' : 'border-white/10 bg-[#202327]')}><b>{label}</b><small className="mt-1 block text-white/45">{detail}</small></button>)}
           </div>}
           {sheet === 'shop' && <div className="space-y-3">
             <div className="mb-5"><h3 className="text-xl font-black">🛍️ المتجر</h3><p className="text-white/55">رصيدك: {data.coins} 🪙 · 💡 {data.inv.hints} · 🛡️ {data.inv.shield}</p></div>
@@ -339,8 +390,8 @@ export function ProfilePage() {
           </div>}
           {sheet === 'notifications' && <div className="py-8 text-center"><span className="text-5xl">🔔</span><h3 className="mt-5 text-xl font-black">الإشعارات</h3><p className="mt-2 text-white/50">لا توجد إشعارات جديدة.</p><button type="button" onClick={() => setSheet(null)} className="mt-7 w-full rounded-full bg-emerald-500 py-4 font-black">إغلاق</button></div>}
           {sheet === 'name' && <div className="space-y-4"><label className="block font-bold">اسمك<input value={nameDraft} maxLength={14} onChange={(event) => setNameDraft(event.target.value)} className="mt-3 w-full rounded-2xl border border-white/10 bg-[#202327] px-4 py-4 text-white outline-none focus:border-emerald-400" placeholder="اكتب اسمك" /></label>{error && <p role="alert" className="text-sm text-rose-300">{error}</p>}<button type="button" onClick={saveName} className="w-full rounded-full bg-emerald-500 py-4 font-black">حفظ</button></div>}
-          {sheet === 'goal' && <div className="space-y-3">{[[30, 'عادي', '5 دقائق'], [50, 'جاد', '10 دقائق'], [100, 'مكثّف', '20 دقيقة']].map(([value, title, detail]) => <button key={value} type="button" onClick={() => { patch({ goal: Number(value) }); setSheet(null); notify('تم تحديث هدفك اليومي.'); }} className={'flex w-full items-center justify-between rounded-2xl border p-4 text-right ' + (goal === value ? 'border-emerald-400 bg-emerald-950/50' : 'border-white/10 bg-[#202327]')}><b>{title}</b><span className="text-white/55">{detail} · {value} XP</span></button>)}</div>}
-          {sheet === 'account' && <div className="space-y-3"><p className="rounded-2xl bg-[#202327] p-4 text-sm text-white/65">{user ? 'الحساب المسجل: ' + (user.email || '') : 'أنت تستخدم التطبيق كضيف. بياناتك محفوظة محليًا على هذا الجهاز.'}</p><button type="button" onClick={() => { setSheet(null); navigate('account'); }} className="setting-row">👤 فتح صفحة تسجيل الدخول وإدارة الحساب</button><button type="button" onClick={downloadBackup} className="setting-row">📤 تصدير نسخة احتياطية JSON</button><label className="setting-row cursor-pointer">📥 استيراد نسخة احتياطية<input type="file" accept="application/json,.json" className="hidden" onChange={(event) => void importBackup(event.target.files?.[0])} /></label>{importError && <p role="alert" className="text-sm text-rose-300">{importError}</p>}<p className="text-xs leading-6 text-white/40">النسخ الاحتياطي محلي؛ لا يتم رفع البيانات إلى قاعدة بيانات أو خدمة خارجية.</p></div>}
+          {sheet === 'goal' && <div className="space-y-3">{[[30, 'خفيف', '5 دقائق'], [50, 'عادي', '10 دقائق'], [100, 'جاد', '20 دقيقة'], [150, 'مكثّف', '30 دقيقة']].map(([value, title, detail]) => <button key={value} type="button" onClick={() => { patch({ goal: Number(value) }); setSheet(null); notify('تم تحديث هدفك اليومي.'); }} className={'flex w-full items-center justify-between rounded-2xl border p-4 text-right ' + (goal === value ? 'border-emerald-400 bg-emerald-950/50' : 'border-white/10 bg-[#202327]')}><b>{title}</b><span className="text-white/55">{detail} · {value} XP</span></button>)}</div>}
+          {sheet === 'account' && <div className="space-y-3"><div className="rounded-2xl bg-[#202327] p-4"><b className="block">{data.name || 'متعلم Lingivo'}</b><small className="text-white/50">{user?.email || 'حساب ضيف · هذا الجهاز فقط'}</small></div>{user && <button type="button" onClick={() => { setSheet(null); navigate('account'); }} className="setting-row">🔒 تغيير كلمة المرور وإدارة بيانات الدخول</button>}{!user && <button type="button" onClick={() => { setSheet(null); navigate('account'); }} className="setting-row">🔑 لدي حساب — تسجيل الدخول</button>}<button type="button" onClick={downloadBackup} className="setting-row">💾 تصدير نسخة احتياطية JSON</button><label className="setting-row cursor-pointer">📥 استيراد نسخة احتياطية<input type="file" accept="application/json,.json" className="hidden" onChange={(event) => void importBackup(event.target.files?.[0])} /></label><button type="button" onClick={() => { setDeleteAcknowledged(false); setConfirmText(''); setSheet('delete'); }} className="setting-row text-rose-300">🗑️ حذف الحساب نهائيًا</button>{importError && <p role="alert" className="text-sm text-rose-300">{importError}</p>}<p className="text-xs leading-6 text-white/40">النسخ الاحتياطي ملف JSON محلي يمكنك الاحتفاظ به واستعادته على هذا الجهاز.</p></div>}
           {sheet === 'course' && <div className="space-y-3">
             <p className="text-sm text-white/55">المقرر الرئيسي · إطار CEFR · تقدمك الحالي {coursePercent}%</p>
             {units.length ? units.map((node, index) => {
