@@ -1,101 +1,301 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { getSupabaseClient } from '@/services/supabase/client';
 
+type V51State = {
+  name: string; xp: number; coins: number; streak: number; last: string; sec: number; p: number;
+  learned: string[]; read: string[]; rd2: string[]; dlg: string[]; stars: Record<string, number>;
+  goal: number; av: string; th: string; own: string[]; days: string[]; today: number; td: string;
+  inv: { hints: number; shield: number }; sl: boolean; mute: boolean; ps: number;
+};
+type Sheet = 'settings' | 'shop' | 'notifications' | 'name' | 'account' | 'goal' | 'reset' | null;
 const PROFILE_KEY = 'lingivo.user-profile.v1';
-
-function readProfile() {
-  try {
-    const value: unknown = JSON.parse(localStorage.getItem(PROFILE_KEY) ?? '{}');
-    if (!value || typeof value !== 'object' || Array.isArray(value)) return { displayName: '', dailyGoal: '15' };
-    const item = value as Record<string, unknown>;
-    return {
-      displayName: typeof item.displayName === 'string' ? item.displayName : '',
-      dailyGoal: typeof item.dailyGoal === 'string' ? item.dailyGoal : '15',
-    };
-  } catch { return { displayName: '', dailyGoal: '15' }; }
+const DEFAULT_STATE: V51State = {
+  name: '', xp: 0, coins: 20, streak: 0, last: '', sec: 0, p: 0, learned: [], read: [], rd2: [], dlg: [],
+  stars: {}, goal: 50, av: '🙂', th: 'g', own: ['th_g'], days: [], today: 0, td: '',
+  inv: { hints: 3, shield: 0 }, sl: false, mute: false, ps: 2,
+};
+const BADGES = [
+  ['🗣️', 'ناطق أصلي', (s: V51State) => s.xp >= 50],
+  ['⏰', 'محترف الماراثون', (s: V51State) => s.streak >= 3],
+  ['📚', 'خبير المفردات', (s: V51State) => s.learned.length >= 10],
+  ['🔥', 'أسبوع كامل', (s: V51State) => s.streak >= 7],
+  ['💎', 'جامع العملات', (s: V51State) => s.coins >= 100],
+  ['🏅', 'المستوى 3', (s: V51State) => s.xp >= 400],
+  ['🌟', 'نجم الدروس', (s: V51State) => Object.values(s.stars).filter((v) => v === 3).length >= 3],
+  ['📖', 'قارئ نهم', (s: V51State) => s.rd2.length >= 3],
+  ['🧠', 'حافظ 30 كلمة', (s: V51State) => s.learned.length >= 30],
+  ['🚀', '1000 XP', (s: V51State) => s.xp >= 1000],
+  ['💬', 'محاور', (s: V51State) => s.dlg.length >= 3],
+  ['👑', 'المستوى 10', (s: V51State) => s.xp >= 1800],
+] as const;
+const SHOP = [
+  { id: 'hint', emoji: '💡', name: '3 تلميحات', detail: 'تكشف لك الإجابة الصحيحة في التمرين', price: 15, kind: 'item' },
+  { id: 'shield', emoji: '🛡️', name: 'درع المواظبة', detail: 'يحمي سلسلتك إذا فاتك يوم', price: 50, kind: 'item' },
+  { id: 'th_g', emoji: '🟢', name: 'مظهر أخضر', detail: 'غيّر لون التطبيق', price: 0, kind: 'theme', theme: 'g' },
+  { id: 'th_p', emoji: '🟣', name: 'مظهر بنفسجي', detail: 'غيّر لون التطبيق', price: 40, kind: 'theme', theme: 'p' },
+  { id: 'th_b', emoji: '🔵', name: 'مظهر أزرق', detail: 'غيّر لون التطبيق', price: 40, kind: 'theme', theme: 'b' },
+  { id: 'th_o', emoji: '🟠', name: 'مظهر برتقالي', detail: 'غيّر لون التطبيق', price: 40, kind: 'theme', theme: 'o' },
+  ...['🦊', '🐼', '🦁', '🐯', '🐸'].map((emoji) => ({ id: 'av_' + emoji, emoji, name: 'صورة رمزية', detail: 'تظهر في ملفك الشخصي', price: 25, kind: 'avatar', avatar: emoji })),
+] as const;
+const PALETTES: Record<string, [string, string, string]> = {
+  g: ['#00d68f', '#00b878', '#cdf7e9'], p: ['#8a55d9', '#6a3fb5', '#e3d6ff'],
+  b: ['#1e9bff', '#1478cc', '#d6e8ff'], o: ['#ff8a1a', '#cc6a0a', '#ffe0c2'], y: ['#f5a800', '#c98200', '#fff0bf'],
+};
+function num(value: unknown, fallback = 0) { return typeof value === 'number' && Number.isFinite(value) ? value : fallback; }
+function strings(value: unknown) { return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []; }
+function objectNumbers(value: unknown): Record<string, number> {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
+  return Object.fromEntries(Object.entries(value).filter(([, v]) => typeof v === 'number' && Number.isFinite(v))) as Record<string, number>;
 }
+function readState(): V51State {
+  try {
+    const raw: unknown = JSON.parse(localStorage.getItem('he1') || 'null');
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { ...DEFAULT_STATE };
+    const x = raw as Record<string, unknown>;
+    const inv = x.inv && typeof x.inv === 'object' ? x.inv as Record<string, unknown> : {};
+    return {
+      ...DEFAULT_STATE, ...x,
+      name: typeof x.name === 'string' ? x.name : '',
+      xp: num(x.xp), coins: num(x.coins, 20), streak: num(x.streak), sec: num(x.sec), p: num(x.p),
+      learned: strings(x.learned), read: strings(x.read), rd2: strings(x.rd2), dlg: strings(x.dlg),
+      stars: objectNumbers(x.stars), days: strings(x.days), own: strings(x.own).length ? strings(x.own) : ['th_g'],
+      goal: [30, 50, 100].includes(num(x.goal)) ? num(x.goal) : 50,
+      av: typeof x.av === 'string' ? x.av : '🙂', th: typeof x.th === 'string' ? x.th : 'g',
+      today: num(x.today), td: typeof x.td === 'string' ? x.td : '',
+      inv: { hints: num(inv.hints, 3), shield: num(inv.shield) },
+      sl: Boolean(x.sl), mute: Boolean(x.mute), ps: [0, 1, 2].includes(num(x.ps, 2)) ? num(x.ps, 2) : 2,
+    };
+  } catch { return { ...DEFAULT_STATE }; }
+}
+function readLog(): Record<string, { xp?: number; cards?: number }> {
+  try {
+    const raw: unknown = JSON.parse(localStorage.getItem('he_plus') || '{}');
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+    const log = (raw as Record<string, unknown>).log;
+    return log && typeof log === 'object' && !Array.isArray(log) ? log as Record<string, { xp?: number; cards?: number }> : {};
+  } catch { return {}; }
+}
+function safeName(value: string) { return value.trim().slice(0, 14); }
+function saveState(state: V51State) {
+  localStorage.setItem('he1', JSON.stringify(state));
+  localStorage.setItem(PROFILE_KEY, JSON.stringify({ displayName: state.name, dailyGoal: String(state.goal) }));
+}
+function fmtMinutes(minutes: number) { return minutes < 60 ? minutes + ' د' : (minutes / 60).toFixed(minutes < 600 ? 1 : 0) + ' س'; }
+function languageLevel(unit: number) { return unit < 4 ? 'A1' : unit < 13 ? 'A2' : unit < 19 ? 'B1' : 'B2'; }
 
-export function ProfilePage() {
-  const { user, configured } = useAuth();
-  const [profile, setProfile] = useState(readProfile);
-  const [confirmText, setConfirmText] = useState('');
+export function ProfilePage({ onNavigate }: { onNavigate?: (route: 'home' | 'account') => void }) {
+  const { user, configured, signOut } = useAuth();
+  const [data, setData] = useState<V51State>(readState);
+  const [sheet, setSheet] = useState<Sheet>(null);
+  const [nameDraft, setNameDraft] = useState(data.name);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [message, setMessage] = useState('');
+  const [toast, setToast] = useState('');
+  const [resetConfirm, setResetConfirm] = useState(false);
+  const [importError, setImportError] = useState('');
 
-  function saveProfile() {
-    try {
-      localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
-      setMessage('تم حفظ الملف الشخصي على هذا الجهاز.');
-      setError('');
-    } catch {
-      setError('تعذر حفظ التغييرات على هذا الجهاز.');
-    }
+  const log = useMemo(readLog, [data.xp, data.p, data.learned.length]);
+  const unit = Math.min(24, Math.floor(data.p / 3));
+  const level = Math.floor(data.xp / 200) + 1;
+  const levelXp = data.xp % 200;
+  const totalLessons = 75;
+  const coursePercent = Math.min(100, Math.round(Math.min(data.p, totalLessons) / totalLessons * 100));
+  const goal = data.goal || 50;
+  const dailyPercent = Math.min(100, Math.round(data.today * 100 / goal));
+  const week = useMemo(() => Array.from({ length: 7 }, (_, index) => {
+    const date = new Date(Date.now() - (6 - index) * 86400000);
+    const key = date.toLocaleDateString('sv');
+    return { label: ['ح', 'ن', 'ث', 'ر', 'خ', 'ج', 'س'][date.getDay()], xp: num(log[key]?.xp), active: data.days.includes(date.toDateString()), today: index === 6 };
+  }), [log, data.days]);
+  const weekXp = week.reduce((sum, day) => sum + day.xp, 0);
+  const activeDays = week.filter((day) => day.active || day.xp > 0).length;
+  const maxWeekXp = Math.max(30, ...week.map((day) => day.xp));
+  const badges = BADGES.map(([emoji, title, check]) => ({ emoji, title, unlocked: check(data) }));
+  const unlockedBadges = badges.filter((badge) => badge.unlocked).length;
+  const nextBadge = badges.find((badge) => !badge.unlocked);
+  const mastery = [
+    { title: 'أساسي', count: Math.min(data.learned.length, 13 * 8), color: '#00d68f' },
+    { title: 'متوسط', count: Math.max(0, Math.min(data.learned.length - 13 * 8, 6 * 8)), color: '#1e7bff' },
+    { title: 'متقدم', count: Math.max(0, data.learned.length - 19 * 8), color: '#8a55d9' },
+  ];
+  const totalWords = Math.max(1, 25 * 8);
+
+  useEffect(() => { try { saveState(data); } catch { setError('تعذر حفظ البيانات محليًا على هذا الجهاز.'); } }, [data]);
+  useEffect(() => {
+    const palette = PALETTES[data.th] || PALETTES.g;
+    document.documentElement.style.setProperty('--v51-green', palette[0]);
+    document.documentElement.style.setProperty('--v51-green-dark', palette[1]);
+    document.documentElement.style.setProperty('--v51-green-light', palette[2]);
+  }, [data.th]);
+
+  function notify(message: string) { setToast(message); window.setTimeout(() => setToast(''), 2200); }
+  function patch(value: Partial<V51State>) { setData((previous) => ({ ...previous, ...value })); }
+  function saveName() {
+    const nextName = safeName(nameDraft);
+    if (!nextName) { setError('اكتب اسمًا صحيحًا أولًا.'); return; }
+    patch({ name: nextName }); setError(''); setSheet(null); notify('تم حفظ الاسم بنجاح ✅');
   }
-
+  function buy(item: typeof SHOP[number]) {
+    const owned = data.own.includes(item.id);
+    if ((item.kind === 'theme' || item.kind === 'avatar') && owned) {
+      if (item.kind === 'theme' && 'theme' in item) patch({ th: item.theme });
+      else if (item.kind === 'avatar' && 'avatar' in item) patch({ av: item.avatar });
+      notify('تم تفعيل اختيارك ✨'); return;
+    }
+    if (data.coins < item.price) { notify('رصيدك غير كافٍ 🪙'); return; }
+    if (item.kind === 'item') {
+      if (item.id === 'hint') patch({ coins: data.coins - item.price, inv: { ...data.inv, hints: data.inv.hints + 3 } });
+      else patch({ coins: data.coins - item.price, inv: { ...data.inv, shield: data.inv.shield + 1 } });
+    } else if (item.kind === 'theme' && 'theme' in item) {
+      patch({ coins: data.coins - item.price, own: [...data.own, item.id], th: item.theme });
+    } else if (item.kind === 'avatar' && 'avatar' in item) {
+      patch({ coins: data.coins - item.price, own: [...data.own, item.id], av: item.avatar });
+    }
+    notify('تم الشراء بنجاح 🎉');
+  }
+  function resetProgress() {
+    if (!resetConfirm) { setResetConfirm(true); return; }
+    patch({ xp: 0, coins: 20, streak: 0, last: '', sec: 0, p: 0, learned: [], read: [], rd2: [], dlg: [], stars: {}, days: [], today: 0, td: '', inv: { hints: 3, shield: 0 } });
+    localStorage.removeItem('lingivo.lesson-progress.v1');
+    if (user?.id) localStorage.removeItem('lingivo.lesson-progress.v1.user.' + user.id);
+    setResetConfirm(false); setSheet(null); notify('تمت إعادة ضبط تقدم التعلم.');
+  }
+  function downloadBackup() {
+    const payload = { version: 1, createdAt: new Date().toISOString(), he1: data };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+    const anchor = document.createElement('a'); anchor.href = url; anchor.download = 'lingivo-profile-backup.json'; anchor.click(); URL.revokeObjectURL(url);
+    notify('تم تجهيز النسخة الاحتياطية.');
+  }
+  async function importBackup(file?: File) {
+    if (!file) return;
+    try {
+      const parsed: unknown = JSON.parse(await file.text());
+      if (!parsed || typeof parsed !== 'object' || !('he1' in parsed)) throw new Error('ملف النسخة الاحتياطية غير صالح.');
+      const incoming = (parsed as { he1: unknown }).he1;
+      if (!incoming || typeof incoming !== 'object' || Array.isArray(incoming)) throw new Error('بيانات النسخة الاحتياطية غير صالحة.');
+      const raw = incoming as Record<string, unknown>;
+      const next: V51State = { ...DEFAULT_STATE, ...raw, learned: strings(raw.learned), read: strings(raw.read), rd2: strings(raw.rd2), dlg: strings(raw.dlg), days: strings(raw.days), own: strings(raw.own), stars: objectNumbers(raw.stars) } as V51State;
+      saveState(next); setData(next); setSheet(null); notify('تم استيراد النسخة الاحتياطية.');
+    } catch (cause) { setImportError(cause instanceof Error ? cause.message : 'تعذر استيراد النسخة الاحتياطية.'); }
+  }
   async function deleteAccount() {
-    if (!user || confirmText.trim() !== 'حذف') return;
-    if (!window.confirm('تحذير أخير: سيتم حذف الحساب نهائيًا وجميع بياناته السحابية. لا يمكن التراجع. هل تريد المتابعة؟')) return;
-    setBusy(true);
-    setError('');
-    setMessage('');
+    if (!user || !configured) return;
+    if (!window.confirm('تحذير أخير: سيتم حذف حساب تسجيل الدخول نهائيًا. لا يمكن التراجع. هل تريد المتابعة؟')) return;
+    setBusy(true); setError('');
     try {
       const client = getSupabaseClient();
       if (!client) throw new Error('خدمة الحسابات غير مهيأة.');
       const { error: deletionError } = await client.functions.invoke('delete-account', { method: 'POST', body: {} });
       if (deletionError) throw deletionError;
-      const localKeys = [
-        'he1',
-        'lingivo.user-profile.v1',
-        'lingivo.user-settings.v1',
-        'lingivo.vocabulary-favorites.v1',
-        'lingivo.vocabulary-review.v1',
-        'lingivo.lesson-progress.v1',
-        `lingivo.lesson-progress.v1.user.${user.id}`,
-        'v51-profile',
-      ];
-      localKeys.forEach((key) => localStorage.removeItem(key));
+      ['he1', PROFILE_KEY, 'lingivo.user-settings.v1', 'he_plus', 'lingivo.lesson-progress.v1', user.id ? 'lingivo.lesson-progress.v1.user.' + user.id : ''].filter(Boolean).forEach((key) => localStorage.removeItem(key));
       await client.auth.signOut({ scope: 'local' });
       window.location.assign('/');
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'تعذر حذف الحساب. حاول مرة أخرى.');
-      setBusy(false);
-    }
+    } catch (cause) { setError(cause instanceof Error ? cause.message : 'تعذر حذف الحساب. حاول مرة أخرى.'); setBusy(false); }
   }
-
+  const Stat = ({ emoji, value, label }: { emoji: string; value: string | number; label: string }) => (
+    <div className="rounded-3xl bg-[#202327] px-2 py-4 text-center shadow-sm"><div className="text-[30px] leading-tight">{emoji}</div><b className="mt-2 block text-2xl font-black text-white">{value}</b><small className="mt-1 block text-sm text-white/55">{label}</small></div>
+  );
+  const Section = ({ title, aside, children }: { title: string; aside?: string; children: ReactNode }) => (
+    <section className="rounded-[24px] border border-white/5 bg-[#202327] p-4 shadow-[0_4px_16px_#0002]"><h3 className="mb-3 flex items-center justify-between gap-2 text-lg font-black text-white">{title}{aside && <small className="text-sm font-bold text-white/55">{aside}</small>}</h3>{children}</section>
+  );
   return (
-    <div className="space-y-5" dir="rtl">
-      <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5">
-        <div><p className="text-xs font-bold text-indigo-600">حسابي</p><h2 className="mt-1 text-xl font-black text-slate-900">الملف الشخصي</h2></div>
-        <label className="block text-sm font-semibold text-slate-800">اسم العرض
-          <input value={profile.displayName} onChange={(event) => setProfile((p) => ({ ...p, displayName: event.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-3 py-3" placeholder="اكتب اسمك" />
-        </label>
-        <label className="block text-sm font-semibold text-slate-800">هدف التعلم اليومي
-          <select value={profile.dailyGoal} onChange={(event) => setProfile((p) => ({ ...p, dailyGoal: event.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-3 py-3">
-            <option value="5">5 دقائق</option><option value="10">10 دقائق</option><option value="15">15 دقيقة</option><option value="20">20 دقيقة</option><option value="30">30 دقيقة</option>
-          </select>
-        </label>
-        <button type="button" onClick={saveProfile} className="rounded-xl bg-indigo-600 px-5 py-3 font-bold text-white">حفظ الملف الشخصي</button>
+    <div dir="rtl" className="mx-auto w-full max-w-[480px] space-y-3 pb-8 text-white">
+      <div className="flex items-center justify-between px-1 pt-1">
+        <div className="flex gap-2">
+          <button type="button" onClick={() => setSheet('notifications')} aria-label="الإشعارات" className="grid size-12 place-items-center rounded-2xl bg-[#202327] text-2xl">🔔</button>
+          <button type="button" onClick={() => setSheet('shop')} aria-label="المتجر" className="grid size-12 place-items-center rounded-2xl bg-[#202327] text-2xl">🛍️</button>
+        </div>
+        <button type="button" onClick={() => setSheet('settings')} aria-label="الإعدادات" className="grid size-12 place-items-center rounded-2xl bg-[#202327] text-2xl">⚙️</button>
+      </div>
+      <section className="relative overflow-hidden rounded-[30px] bg-gradient-to-br from-emerald-500 via-sky-500 to-indigo-600 p-5 shadow-[0_12px_32px_#168ed344]">
+        <div className="absolute -left-10 -top-12 size-36 rounded-full bg-white/10 blur-2xl" />
+        <div className="relative flex min-h-[150px] items-center gap-4">
+          <div className="min-w-0 flex-1">
+            <h2 className="truncate text-3xl font-black">{data.name || user?.user_metadata.display_name || user?.email?.split('@')[0] || 'متعلم Lingivo'}</h2>
+            <p className="mt-1 text-white/85">{level < 3 ? '🥉 برونزي' : level < 6 ? '🥈 فضي' : level < 10 ? '🥇 ذهبي' : '💎 ماسي'}</p>
+            <div className="mt-4 h-3 overflow-hidden rounded-full bg-white/30"><i className="block h-full rounded-full bg-white transition-all duration-500" style={{ width: (levelXp / 2) + '%' }} /></div>
+            <p className="mt-2 text-sm text-white/90">{200 - levelXp} XP للمستوى {level + 1}</p>
+            <span className="mt-3 inline-flex rounded-full bg-white/20 px-3 py-1 text-sm font-bold">🎓 مستوى اللغة {languageLevel(unit)}</span>
+          </div>
+          <div className="relative grid size-[112px] shrink-0 place-items-center rounded-full border-[9px] border-white/30 bg-white/20 text-[58px] shadow-inner"><span>{data.av}</span><b className="absolute -bottom-2 rounded-full bg-amber-300 px-4 py-1 text-sm text-slate-900 shadow">Lv {level}</b></div>
+        </div>
       </section>
+      <div className="grid grid-cols-3 gap-2">
+        <Stat emoji="🔥" value={data.streak} label="يوم متتالٍ" /><Stat emoji="⚡" value={data.xp} label="XP" /><Stat emoji="📚" value={data.learned.length} label="كلمة" />
+        <Stat emoji="🪙" value={data.coins} label="عملة" /><Stat emoji="🏅" value={Math.min(data.p, totalLessons)} label="درس مكتمل" /><Stat emoji="⏱️" value={fmtMinutes(Math.round(data.sec / 60))} label="وقت الدراسة" />
+      </div>
+      <Section title="🧭 رحلتك في المقرر" aside={coursePercent + '%'}>
+        <div className="h-3 overflow-hidden rounded-full bg-white/10"><i className="block h-full rounded-full bg-emerald-400 transition-all" style={{ width: coursePercent + '%' }} /></div>
+        <p className="my-3 text-sm text-white/55">الوحدة {unit + 1} من 25 · {languageLevel(unit)} · تقدمك محفوظ على هذا الجهاز</p>
+        <button type="button" onClick={() => onNavigate?.('home')} className="w-full rounded-full bg-emerald-500 py-3 font-black text-white shadow-[0_4px_0_#00a66e]">▶ تابع التعلّم</button>
+      </Section>
+      <Section title="🎯 الهدف اليومي" aside={data.today + '/' + goal + ' XP'}>
+        <div className="h-3 overflow-hidden rounded-full bg-white/10"><i className="block h-full rounded-full bg-amber-400 transition-all" style={{ width: dailyPercent + '%' }} /></div>
+        <p className="mt-2 text-xs text-white/50">{dailyPercent >= 100 ? '🎉 حققت هدفك اليومي!' : 'باقي ' + Math.max(0, goal - data.today) + ' XP لإكمال هدفك.'}</p>
+      </Section>
+      <Section title="📈 نشاطك آخر 7 أيام" aside={weekXp + ' XP · ' + activeDays + '/7 أيام'}>
+        <div className="flex h-32 items-end justify-between gap-2 pt-2">{week.map((day, index) => <div key={index} className="flex h-full flex-1 flex-col items-center justify-end gap-2"><b className="text-[11px] text-white/60">{day.xp || ''}</b><i className={'w-full max-w-8 rounded-t-xl transition-all ' + (day.today ? 'bg-emerald-400' : 'bg-sky-500')} style={{ height: day.xp ? Math.max(8, day.xp / maxWeekXp * 78) + '%' : '5%' }} /><small className="text-xs text-white/60">{day.label}{day.active ? ' 🔥' : ''}</small></div>)}</div>
+      </Section>
+      <Section title="📚 إتقان المفردات" aside={data.learned.length + '/' + totalWords}>
+        {mastery.map((item) => <div key={item.title} className="mb-3 last:mb-0"><div className="mb-1 flex justify-between text-sm"><b>{item.title}</b><small className="text-white/55">{item.count} كلمة</small></div><div className="h-2 overflow-hidden rounded-full bg-white/10"><i className="block h-full rounded-full" style={{ width: Math.min(100, item.count / totalWords * 100) + '%', background: item.color }} /></div></div>)}
+      </Section>
+      <Section title="🏆 إنجازاتك">
+        <div className="grid grid-cols-3 gap-2 text-center">
+          {[
+            ['🔥', 'أطول سلسلة', data.streak + ' يوم'], ['📅', 'أيام النشاط', data.days.length], ['📖', 'قصص قرأتها', data.read.length],
+            ['💬', 'حوارات', data.dlg.length], ['🃏', 'بطاقات راجعتها', Object.values(log).reduce((sum, item) => sum + num(item.cards), 0)],
+            ['⭐', 'نجوم الدروس', Object.values(data.stars).reduce((sum, value) => sum + value, 0)],
+          ].map(([emoji, title, value]) => <div key={String(title)} className="rounded-2xl bg-white/5 p-3"><span className="text-xl">{emoji}</span><b className="my-1 block text-lg">{value}</b><small className="text-[11px] text-white/50">{title}</small></div>)}
+        </div>
+      </Section>
+      <button type="button" onClick={() => notify('مزايا بريميوم ستُربط لاحقًا عند تجهيز الاشتراكات.')} className="w-full rounded-[22px] bg-gradient-to-r from-amber-300 via-orange-400 to-pink-500 p-4 text-right text-slate-900 shadow-lg"><b className="block text-lg">👑 جرّب بريميوم مجانًا 7 أيام</b><small>XP أكثر 50% · تلميحات غير محدودة · قصص حصرية · هدية 100 🪙</small></button>
+      <Section title="🎖️ الشارات" aside={unlockedBadges + '/' + badges.length}>
+        <div className="grid grid-cols-4 gap-3">{badges.map((badge) => <div key={badge.title} className={'rounded-2xl bg-white/5 p-2 text-center ' + (badge.unlocked ? '' : 'opacity-35 grayscale')}><span className="block text-3xl">{badge.emoji}</span><small className="mt-1 block text-[11px]">{badge.title}</small></div>)}</div>
+        <p className="mt-3 rounded-xl bg-white/5 p-3 text-sm text-white/65">{nextBadge ? '🔓 الشارة التالية: ' + nextBadge.emoji + ' ' + nextBadge.title : '🎉 جمعت كل الشارات!'}</p>
+      </Section>
+      <div className="grid grid-cols-2 gap-2">
+        <button type="button" onClick={() => { const message = '🎓 أنا ' + data.name + ' على Lingivo!\\n📚 ' + data.learned.length + ' كلمة · ⚡ ' + data.xp + ' XP · 🔥 ' + data.streak + ' يوم متتالٍ'; if (navigator.share) void navigator.share({ text: message }).catch(() => undefined); else void navigator.clipboard?.writeText(message).then(() => notify('تم نسخ تقدمك للمشاركة.')); }} className="rounded-2xl bg-[#202327] p-4 font-bold">📤 شارك تقدّمك</button>
+        <button type="button" onClick={() => { setNameDraft(data.name); setSheet('name'); }} className="rounded-2xl bg-[#202327] p-4 font-bold">✏️ تغيير الاسم</button>
+      </div>
 
-      {user && configured && <section className="space-y-3 rounded-2xl border border-rose-200 bg-white p-5">
-        <div><p className="text-xs font-bold text-rose-600">منطقة حساسة</p><h3 className="mt-1 text-lg font-black text-slate-900">حذف الحساب نهائيًا</h3></div>
-        <p className="text-sm leading-7 text-slate-600">سيؤدي هذا الإجراء إلى حذف حساب تسجيل الدخول وبياناته المرتبطة في قاعدة البيانات نهائيًا. لا يمكن استعادة الحساب بعد الحذف. بيانات التطبيق المحلية على هذا الجهاز ستُمسح أيضًا.</p>
-        <p className="rounded-xl bg-rose-50 p-3 text-sm font-semibold text-rose-800" dir="ltr">{user.email}</p>
-        <label className="block text-sm font-semibold text-slate-800">للتأكيد، اكتب كلمة «حذف» في الحقل التالي.
-          <input value={confirmText} onChange={(event) => setConfirmText(event.target.value)} className="mt-2 w-full rounded-xl border border-rose-200 px-3 py-3" placeholder="اكتب: حذف" autoComplete="off" />
-        </label>
-        {error && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-800">{error}</p>}
-        {message && <p role="status" className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800">{message}</p>}
-        <button type="button" disabled={busy || confirmText.trim() !== 'حذف'} onClick={() => void deleteAccount()} className="w-full rounded-xl bg-rose-600 px-5 py-3 font-black text-white disabled:cursor-not-allowed disabled:opacity-40">
-          {busy ? 'جارٍ حذف الحساب…' : 'حذف حسابي نهائيًا'}
-        </button>
-      </section>}
-
-      {!user && <p className="rounded-xl bg-slate-50 p-4 text-sm leading-6 text-slate-600">أنت تستخدم التطبيق كضيف. حذف الحساب السحابي متاح بعد تسجيل الدخول، ويمكنك مسح بيانات الضيف من إعدادات المتصفح.</p>}
-      {user && !configured && <p className="rounded-xl bg-amber-50 p-4 text-sm text-amber-800">خدمة الحسابات غير مهيأة؛ لا يمكن تنفيذ حذف الحساب حاليًا.</p>}
-      {error && !user && <p role="alert" className="text-sm text-rose-700">{error}</p>}
+      {sheet && <div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/65" onClick={(event) => { if (event.target === event.currentTarget) { setSheet(null); setError(''); setResetConfirm(false); } }}>
+        <section className="relative max-h-[91dvh] w-full max-w-[480px] overflow-y-auto rounded-t-[30px] border border-white/10 bg-[#15171a] px-5 pb-8 pt-7 text-white shadow-2xl" dir="rtl">
+          <div className="mx-auto mb-5 h-1.5 w-20 rounded-full bg-white/20" />
+          <button type="button" onClick={() => { setSheet(null); setError(''); setResetConfirm(false); }} aria-label="إغلاق" className="absolute left-5 top-5 grid size-11 place-items-center rounded-2xl border border-white/10 bg-[#202327] text-2xl">×</button>
+          <h2 className="mb-7 text-center text-2xl font-black">{sheet === 'settings' ? 'الإعدادات' : sheet === 'shop' ? 'المتجر' : sheet === 'notifications' ? 'الإشعارات' : sheet === 'name' ? 'اسمك' : sheet === 'account' ? 'إدارة الحساب' : sheet === 'goal' ? 'الهدف اليومي' : 'إعادة ضبط التقدم'}</h2>
+          {sheet === 'settings' && <div className="space-y-3">
+            <div className="mb-4 flex items-center gap-4 rounded-[24px] bg-gradient-to-r from-emerald-900/70 to-[#25282c] p-4"><span className="grid size-24 shrink-0 place-items-center rounded-full bg-pink-700 text-5xl">{data.av}</span><div className="min-w-0"><b className="text-2xl">{data.name || 'متعلم Lingivo'}</b><p className="text-sm text-white/50">{user?.email || 'حساب ضيف · التقدم على هذا الجهاز فقط'}</p></div></div>
+            <button type="button" onClick={() => setSheet('account')} className="setting-row">👤 إدارة الحساب والنسخ الاحتياطي</button>
+            {user && <button type="button" onClick={async () => { try { await signOut(); setSheet(null); notify('تم تسجيل الخروج.'); } catch (cause) { setError(cause instanceof Error ? cause.message : 'تعذر تسجيل الخروج.'); } }} className="setting-row text-rose-400">🚪 تسجيل الخروج</button>}
+            <button type="button" onClick={() => { const next = document.documentElement.lang === 'en' ? 'ar' : 'en'; localStorage.setItem('hx_lang', next); document.documentElement.lang = next; document.documentElement.dir = next === 'ar' ? 'rtl' : 'ltr'; notify(next === 'ar' ? 'تم اختيار العربية.' : 'تم اختيار الإنجليزية للواجهات الداعمة.'); }} className="setting-row">🌐 اللغة: العربية / English</button>
+            <button type="button" onClick={() => { setNameDraft(data.name); setSheet('name'); }} className="setting-row">✏️ تغيير الاسم</button>
+            <button type="button" onClick={() => setSheet('goal')} className="setting-row">🎯 الهدف اليومي: {goal} XP</button>
+            <button type="button" onClick={() => patch({ ps: (data.ps + 1) % 3 })} className="setting-row">⏱️ إيقاع الدروس والاستماع: {['🐢 بطيء', '🚶 متوسط', '🏃 عادي'][data.ps]}</button>
+            <button type="button" onClick={() => patch({ sl: !data.sl })} className="setting-row">🐢 سرعة النطق: {data.sl ? 'بطيء' : 'عادي'}</button>
+            <button type="button" onClick={() => patch({ mute: !data.mute })} className="setting-row">{data.mute ? '🔇 الصوت: متوقف' : '🔊 الصوت: يعمل'}</button>
+            <button type="button" onClick={() => { const themes = ['g', 'p', 'b', 'o']; const index = themes.indexOf(data.th); patch({ th: themes[(index + 1) % themes.length] }); }} className="setting-row">🌓 تبديل لون المظهر</button>
+            <button type="button" onClick={() => { setResetConfirm(false); setSheet('reset'); }} className="setting-row">🗑️ إعادة ضبط التقدم</button>
+            {user && configured && <button type="button" onClick={() => void deleteAccount()} disabled={busy} className="setting-row text-rose-400 disabled:opacity-50">🗑️ {busy ? 'جارٍ حذف الحساب…' : 'حذف الحساب نهائيًا'}</button>}
+            {error && <p role="alert" className="rounded-xl bg-rose-950/50 p-3 text-sm text-rose-300">{error}</p>}
+            <button type="button" onClick={() => setSheet(null)} className="mt-4 w-full rounded-full bg-emerald-500 py-4 text-xl font-black shadow-[0_5px_0_#009b68]">إغلاق</button>
+          </div>}
+          {sheet === 'shop' && <div className="space-y-3">
+            <div className="mb-5"><h3 className="text-xl font-black">🛍️ المتجر</h3><p className="text-white/55">رصيدك: {data.coins} 🪙 · 💡 {data.inv.hints} · 🛡️ {data.inv.shield}</p></div>
+            {SHOP.map((item) => { const owned = data.own.includes(item.id); const active = (item.kind === 'theme' && 'theme' in item && item.theme === data.th) || (item.kind === 'avatar' && 'avatar' in item && item.avatar === data.av);
+              return <button key={item.id} type="button" onClick={() => buy(item)} className="flex min-h-[104px] w-full items-center gap-3 rounded-[25px] bg-[#202327] p-4 text-right transition active:scale-[.99]"><span className="text-4xl">{item.emoji}</span><span className="min-w-0 flex-1"><b className="block text-lg">{item.name}</b><small className="text-sm text-white/50">{item.detail}</small></span><span className="min-w-[76px] rounded-full bg-emerald-950 px-3 py-2 text-center text-sm font-bold text-white">{owned ? active ? '✅' : 'تفعيل' : item.price + ' 🪙'}</span></button>;
+            })}
+            <button type="button" onClick={() => setSheet(null)} className="mt-3 w-full rounded-full bg-emerald-500 py-4 font-black">إغلاق</button>
+          </div>}
+          {sheet === 'notifications' && <div className="py-8 text-center"><span className="text-5xl">🔔</span><h3 className="mt-5 text-xl font-black">الإشعارات</h3><p className="mt-2 text-white/50">لا توجد إشعارات جديدة.</p><button type="button" onClick={() => setSheet(null)} className="mt-7 w-full rounded-full bg-emerald-500 py-4 font-black">إغلاق</button></div>}
+          {sheet === 'name' && <div className="space-y-4"><label className="block font-bold">اسمك<input value={nameDraft} maxLength={14} onChange={(event) => setNameDraft(event.target.value)} className="mt-3 w-full rounded-2xl border border-white/10 bg-[#202327] px-4 py-4 text-white outline-none focus:border-emerald-400" placeholder="اكتب اسمك" /></label>{error && <p role="alert" className="text-sm text-rose-300">{error}</p>}<button type="button" onClick={saveName} className="w-full rounded-full bg-emerald-500 py-4 font-black">حفظ</button></div>}
+          {sheet === 'goal' && <div className="space-y-3">{[[30, 'عادي', '5 دقائق'], [50, 'جاد', '10 دقائق'], [100, 'مكثّف', '20 دقيقة']].map(([value, title, detail]) => <button key={value} type="button" onClick={() => { patch({ goal: Number(value) }); setSheet(null); notify('تم تحديث هدفك اليومي.'); }} className={'flex w-full items-center justify-between rounded-2xl border p-4 text-right ' + (goal === value ? 'border-emerald-400 bg-emerald-950/50' : 'border-white/10 bg-[#202327]')}><b>{title}</b><span className="text-white/55">{detail} · {value} XP</span></button>)}</div>}
+          {sheet === 'account' && <div className="space-y-3"><p className="rounded-2xl bg-[#202327] p-4 text-sm text-white/65">{user ? 'الحساب المسجل: ' + (user.email || '') : 'أنت تستخدم التطبيق كضيف. بياناتك محفوظة محليًا على هذا الجهاز.'}</p><button type="button" onClick={downloadBackup} className="setting-row">📤 تصدير نسخة احتياطية JSON</button><label className="setting-row cursor-pointer">📥 استيراد نسخة احتياطية<input type="file" accept="application/json,.json" className="hidden" onChange={(event) => void importBackup(event.target.files?.[0])} /></label>{importError && <p role="alert" className="text-sm text-rose-300">{importError}</p>}<p className="text-xs leading-6 text-white/40">النسخ الاحتياطي محلي؛ لا يتم رفع البيانات إلى قاعدة بيانات أو خدمة خارجية.</p></div>}
+          {sheet === 'reset' && <div className="space-y-4 text-center"><span className="text-5xl">🗑️</span><p className="leading-7 text-white/65">{resetConfirm ? 'اضغط مرة ثانية لتأكيد إعادة ضبط تقدمك. سيبقى اسمك ومظهرك، لكن ستُمسح نقاطك ودروسك وإنجازاتك.' : 'سيتم مسح نقاط XP والمواظبة والتقدم والكلمات والإنجازات المحلية. لن يمكن التراجع.'}</p><button type="button" onClick={resetProgress} className="w-full rounded-full bg-rose-600 py-4 font-black">{resetConfirm ? 'نعم، أعد ضبط التقدم' : 'متابعة إعادة الضبط'}</button><button type="button" onClick={() => { setSheet(null); setResetConfirm(false); }} className="w-full rounded-full bg-[#292d32] py-3 font-bold">إلغاء</button></div>}
+        </section>
+      </div>}
+      {toast && <div role="status" className="fixed bottom-24 left-1/2 z-[120] -translate-x-1/2 rounded-2xl bg-[#25282c] px-5 py-3 font-bold text-white shadow-xl">{toast}</div>}
+      <style>{'.setting-row{display:flex;min-height:58px;width:100%;align-items:center;justify-content:flex-start;gap:10px;border-radius:22px;background:#202327;padding:14px 18px;text-align:right;font-size:16px;font-weight:600;color:#f4f4f5;transition:transform .12s}.setting-row:active{transform:scale(.99)}@media(prefers-reduced-motion:reduce){.setting-row{transition:none}}'}</style>
     </div>
   );
 }
