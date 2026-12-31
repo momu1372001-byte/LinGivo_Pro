@@ -445,7 +445,7 @@ export function ProfilePage() {
         </section>
       </div>}
       {toast && <div role="status" className="fixed bottom-24 left-1/2 z-[120] -translate-x-1/2 rounded-2xl bg-[#25282c] px-5 py-3 font-bold text-white shadow-xl">{toast}</div>}
-      <style>{'.v51-profile-shell{background:radial-gradient(ellipse at 50% 7%,rgba(0,214,143,.11),transparent 34%),radial-gradient(ellipse at 95% 55%,rgba(30,123,255,.075),transparent 38%),linear-gradient(180deg,#15171a 0%,#111317 100%)}.setting-row{display:flex;min-height:58px;width:100%;align-items:center;justify-content:flex-start;gap:10px;border:1px solid rgba(255,255,255,.025);border-radius:22px;background:#202327;padding:14px 18px;text-align:right;font-size:16px;font-weight:600;color:#f4f4f5;transition:transform .12s,background .18s,border-color .18s}.setting-row:hover{background:#252a2f;border-color:rgba(255,255,255,.08)}.setting-row:active{transform:scale(.99)}.setting-icon{width:21px;height:21px;flex:none;stroke-width:2.1}@media(prefers-reduced-motion:reduce){.setting-row{transition:none}}'}</style>
+      <style>{'.v51-profile-shell{background:#15171a}.setting-row{display:flex;min-height:58px;width:100%;align-items:center;justify-content:flex-start;gap:10px;border:1px solid rgba(255,255,255,.025);border-radius:22px;background:#202327;padding:14px 18px;text-align:right;font-size:16px;font-weight:600;color:#f4f4f5;transition:transform .12s,background .18s,border-color .18s}.setting-row:hover{background:#252a2f;border-color:rgba(255,255,255,.08)}.setting-row:active{transform:scale(.99)}.setting-icon{width:21px;height:21px;flex:none;stroke-width:2.1}@media(prefers-reduced-motion:reduce){.setting-row{transition:none}}'}</style>
     </div>
   );
 }
