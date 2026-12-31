@@ -126,12 +126,24 @@ export function ProfilePage() {
   const unlockedBadges = badges.filter((badge) => badge.unlocked).length;
   const nextBadge = badges.find((badge) => !badge.unlocked);
   const mastery = [
-    { title: 'أساسي', count: Math.min(data.learned.length, 13 * 8), color: '#00d68f' },
-    { title: 'متوسط', count: Math.max(0, Math.min(data.learned.length - 13 * 8, 6 * 8)), color: '#1e7bff' },
-    { title: 'متقدم', count: Math.max(0, data.learned.length - 19 * 8), color: '#8a55d9' },
-  ];
-  const totalWords = Math.max(1, 25 * 8);
+    { title: 'أساسي', start: 0, end: 12, color: '#00d68f' },
+    { title: 'متوسط', start: 13, end: 18, color: '#1e7bff' },
+    { title: 'متقدم', start: 19, end: 24, color: '#8a55d9' },
+  ].map((group) => {
+    const words = units.slice(group.start, group.end + 1).flatMap((node) => node.lessons.flatMap((lesson) =>
+      lesson.steps.flatMap((step) => step.type === 'vocabulary' && Array.isArray(step.items)
+        ? step.items.map((word) => ({ id: word.id, english: word.english })) : [])));
+    const unique = Array.from(new Map(words.map((word) => [word.id, word])).values());
+    const count = unique.filter((word) => data.learned.includes(word.id) || data.learned.includes(word.english) || data.learned.includes(word.english.toLocaleLowerCase())).length;
+    return { title: group.title, count, total: unique.length, color: group.color };
+  });
+  const totalWords = mastery.reduce((sum, item) => sum + item.total, 0);
+  const hasMasteryData = totalWords > 0;
 
+  useEffect(() => {
+    const today = new Date().toDateString();
+    if (data.td !== today) setData((previous) => ({ ...previous, today: !previous.td && previous.last === today ? previous.today : 0, td: today }));
+  }, [data.td, data.last]);
   useEffect(() => {
     if (!user || data.name) return;
     const accountName = typeof user.user_metadata.display_name === 'string' ? user.user_metadata.display_name : user.email?.split('@')[0] || '';
@@ -264,7 +276,7 @@ export function ProfilePage() {
         <div className="flex h-32 items-end justify-between gap-2 pt-2">{week.map((day, index) => <div key={index} className="flex h-full flex-1 flex-col items-center justify-end gap-2"><b className="text-[11px] text-white/60">{day.xp || ''}</b><i className={'w-full max-w-8 rounded-t-xl transition-all ' + (day.today ? 'bg-emerald-400' : 'bg-sky-500')} style={{ height: day.xp ? Math.max(8, day.xp / maxWeekXp * 78) + '%' : '5%' }} /><small className="text-xs text-white/60">{day.label}{day.active ? ' 🔥' : ''}</small></div>)}</div>
       </Section>
       <Section title="📚 إتقان المفردات" aside={data.learned.length + '/' + totalWords}>
-        {mastery.map((item) => <div key={item.title} className="mb-3 last:mb-0"><div className="mb-1 flex justify-between text-sm"><b>{item.title}</b><small className="text-white/55">{item.count} كلمة</small></div><div className="h-2 overflow-hidden rounded-full bg-white/10"><i className="block h-full rounded-full" style={{ width: Math.min(100, item.count / totalWords * 100) + '%', background: item.color }} /></div></div>)}
+        {hasMasteryData ? mastery.map((item) => <div key={item.title} className="mb-3 last:mb-0"><div className="mb-1 flex justify-between text-sm"><b>{item.title}</b><small className="text-white/55">{item.count}/{item.total} كلمة</small></div><div className="h-2 overflow-hidden rounded-full bg-white/10"><i className="block h-full rounded-full" style={{ width: item.total ? item.count / item.total * 100 + '%' : '0%', background: item.color }} /></div></div>) : <p className="text-sm text-white/50">لا تتوفر بيانات مفردات كافية لقياس الإتقان بعد.</p>}
       </Section>
       <Section title="🏆 إنجازاتك">
         <div className="grid grid-cols-3 gap-2 text-center">
