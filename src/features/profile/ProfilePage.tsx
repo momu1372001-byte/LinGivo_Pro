@@ -7,14 +7,14 @@ type V51State = {
   name: string; xp: number; coins: number; streak: number; last: string; sec: number; p: number;
   learned: string[]; read: string[]; rd2: string[]; dlg: string[]; stars: Record<string, number>;
   goal: number; av: string; th: string; own: string[]; days: string[]; today: number; td: string;
-  inv: { hints: number; shield: number }; sl: boolean; mute: boolean; ps: number;
+  inv: { hints: number; shield: number }; sl: boolean; mute: boolean; ps: number; appearance: 'system' | 'light' | 'dark';
 };
 type Sheet = 'settings' | 'shop' | 'notifications' | 'name' | 'account' | 'goal' | 'reset' | null;
 const PROFILE_KEY = 'lingivo.user-profile.v1';
 const DEFAULT_STATE: V51State = {
   name: '', xp: 0, coins: 20, streak: 0, last: '', sec: 0, p: 0, learned: [], read: [], rd2: [], dlg: [],
   stars: {}, goal: 50, av: '🙂', th: 'g', own: ['th_g'], days: [], today: 0, td: '',
-  inv: { hints: 3, shield: 0 }, sl: false, mute: false, ps: 2,
+  inv: { hints: 3, shield: 0 }, sl: false, mute: false, ps: 2, appearance: 'system',
 };
 const BADGES = [
   ['🗣️', 'ناطق أصلي', (s: V51State) => s.xp >= 50],
@@ -58,6 +58,7 @@ function readState(): V51State {
     return {
       ...DEFAULT_STATE, ...x,
       name: typeof x.name === 'string' ? x.name : '',
+      last: typeof x.last === 'string' ? x.last : '',
       xp: num(x.xp), coins: num(x.coins, 20), streak: num(x.streak), sec: num(x.sec), p: num(x.p),
       learned: strings(x.learned), read: strings(x.read), rd2: strings(x.rd2), dlg: strings(x.dlg),
       stars: objectNumbers(x.stars), days: strings(x.days), own: strings(x.own).length ? strings(x.own) : ['th_g'],
@@ -66,6 +67,7 @@ function readState(): V51State {
       today: num(x.today), td: typeof x.td === 'string' ? x.td : '',
       inv: { hints: num(inv.hints, 3), shield: num(inv.shield) },
       sl: Boolean(x.sl), mute: Boolean(x.mute), ps: [0, 1, 2].includes(num(x.ps, 2)) ? num(x.ps, 2) : 2,
+      appearance: x.appearance === 'dark' || x.appearance === 'light' ? x.appearance : 'system',
     };
   } catch { return { ...DEFAULT_STATE }; }
 }
@@ -129,7 +131,13 @@ export function ProfilePage() {
     document.documentElement.style.setProperty('--v51-green', palette[0]);
     document.documentElement.style.setProperty('--v51-green-dark', palette[1]);
     document.documentElement.style.setProperty('--v51-green-light', palette[2]);
+    root.style.setProperty('--g', palette[0]); root.style.setProperty('--gd', palette[1]); root.style.setProperty('--gl', palette[2]);
   }, [data.th]);
+  useEffect(() => {
+    const root = document.documentElement;
+    if (data.appearance === 'system') delete root.dataset.theme;
+    else root.dataset.theme = data.appearance;
+  }, [data.appearance]);
 
   function notify(message: string) { setToast(message); window.setTimeout(() => setToast(''), 2200); }
   function patch(value: Partial<V51State>) { setData((previous) => ({ ...previous, ...value })); }
@@ -202,9 +210,9 @@ export function ProfilePage() {
     <section className="rounded-[24px] border border-white/5 bg-[#202327] p-4 shadow-[0_4px_16px_#0002]"><h3 className="mb-3 flex items-center justify-between gap-2 text-lg font-black text-white">{title}{aside && <small className="text-sm font-bold text-white/55">{aside}</small>}</h3>{children}</section>
   );
   return (
-    <div dir="rtl" className="mx-auto w-full max-w-[480px] space-y-3 pb-8 text-white">
-      <div className="flex items-center justify-between px-1 pt-1">
-        <div className="flex gap-2">
+    <div dir="rtl" className="mx-auto min-h-full w-full max-w-[480px] space-y-3 bg-[#15171a] px-3 pb-8 pt-2 text-white">
+      <div className="flex flex-row-reverse items-center justify-between px-1 pt-1">
+        <div className="flex flex-row-reverse gap-2">
           <button type="button" onClick={() => setSheet('notifications')} aria-label="الإشعارات" className="grid size-12 place-items-center rounded-2xl bg-[#202327] text-2xl">🔔</button>
           <button type="button" onClick={() => setSheet('shop')} aria-label="المتجر" className="grid size-12 place-items-center rounded-2xl bg-[#202327] text-2xl">🛍️</button>
         </div>
@@ -212,7 +220,7 @@ export function ProfilePage() {
       </div>
       <section className="relative overflow-hidden rounded-[30px] bg-gradient-to-br from-emerald-500 via-sky-500 to-indigo-600 p-5 shadow-[0_12px_32px_#168ed344]">
         <div className="absolute -left-10 -top-12 size-36 rounded-full bg-white/10 blur-2xl" />
-        <div className="relative flex min-h-[150px] items-center gap-4">
+        <div className="relative flex min-h-[150px] flex-row-reverse items-center gap-4">
           <div className="min-w-0 flex-1">
             <h2 className="truncate text-3xl font-black">{data.name || user?.user_metadata.display_name || user?.email?.split('@')[0] || 'متعلم Lingivo'}</h2>
             <p className="mt-1 text-white/85">{level < 3 ? '🥉 برونزي' : level < 6 ? '🥈 فضي' : level < 10 ? '🥇 ذهبي' : '💎 ماسي'}</p>
@@ -223,7 +231,7 @@ export function ProfilePage() {
           <div className="relative grid size-[112px] shrink-0 place-items-center rounded-full border-[9px] border-white/30 bg-white/20 text-[58px] shadow-inner"><span>{data.av}</span><b className="absolute -bottom-2 rounded-full bg-amber-300 px-4 py-1 text-sm text-slate-900 shadow">Lv {level}</b></div>
         </div>
       </section>
-      <div className="grid grid-cols-3 gap-2">
+      <div dir="ltr" className="grid grid-cols-3 gap-2">
         <Stat emoji="🔥" value={data.streak} label="يوم متتالٍ" /><Stat emoji="⚡" value={data.xp} label="XP" /><Stat emoji="📚" value={data.learned.length} label="كلمة" />
         <Stat emoji="🪙" value={data.coins} label="عملة" /><Stat emoji="🏅" value={Math.min(data.p, totalLessons)} label="درس مكتمل" /><Stat emoji="⏱️" value={fmtMinutes(Math.round(data.sec / 60))} label="وقت الدراسة" />
       </div>
@@ -276,7 +284,7 @@ export function ProfilePage() {
             <button type="button" onClick={() => patch({ ps: (data.ps + 1) % 3 })} className="setting-row">⏱️ إيقاع الدروس والاستماع: {['🐢 بطيء', '🚶 متوسط', '🏃 عادي'][data.ps]}</button>
             <button type="button" onClick={() => patch({ sl: !data.sl })} className="setting-row">🐢 سرعة النطق: {data.sl ? 'بطيء' : 'عادي'}</button>
             <button type="button" onClick={() => patch({ mute: !data.mute })} className="setting-row">{data.mute ? '🔇 الصوت: متوقف' : '🔊 الصوت: يعمل'}</button>
-            <button type="button" onClick={() => { const themes = ['g', 'p', 'b', 'o']; const index = themes.indexOf(data.th); patch({ th: themes[(index + 1) % themes.length] }); }} className="setting-row">🌓 تبديل لون المظهر</button>
+            <button type="button" onClick={() => patch({ appearance: data.appearance === 'system' ? 'dark' : data.appearance === 'dark' ? 'light' : 'system' })} className="setting-row">🌓 المظهر: {data.appearance === 'system' ? 'تلقائي' : data.appearance === 'dark' ? 'داكن' : 'فاتح'}</button>
             <button type="button" onClick={() => { setResetConfirm(false); setSheet('reset'); }} className="setting-row">🗑️ إعادة ضبط التقدم</button>
             {user && configured && <button type="button" onClick={() => void deleteAccount()} disabled={busy} className="setting-row text-rose-400 disabled:opacity-50">🗑️ {busy ? 'جارٍ حذف الحساب…' : 'حذف الحساب نهائيًا'}</button>}
             {error && <p role="alert" className="rounded-xl bg-rose-950/50 p-3 text-sm text-rose-300">{error}</p>}
