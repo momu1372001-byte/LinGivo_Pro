@@ -4,6 +4,7 @@ import { getSupabaseClient } from '@/services/supabase/client';
 import { useRouter } from '@/app/router/useRouter';
 import { useContent } from '@/content/manifest/ContentProvider';
 import { audioService } from '@/services/audio/audioService';
+import { clearLessonProgress } from '@/services/supabase/learningData';
 
 type V51State = {
   name: string; xp: number; coins: number; streak: number; last: string; sec: number; p: number;
@@ -11,7 +12,7 @@ type V51State = {
   goal: number; av: string; th: string; own: string[]; days: string[]; today: number; td: string;
   inv: { hints: number; shield: number }; sl: boolean; mute: boolean; ps: number; appearance: 'system' | 'light' | 'dark'; pru: number;
 };
-type Sheet = 'settings' | 'shop' | 'notifications' | 'name' | 'account' | 'goal' | 'reset' | 'course' | 'premium' | 'language' | 'logout' | 'delete' | null;
+type Sheet = 'settings' | 'shop' | 'notifications' | 'name' | 'account' | 'goal' | 'reset' | 'course' | 'premium' | 'language' | 'logout' | 'delete' | 'appearance' | null;
 const PROFILE_KEY = 'lingivo.user-profile.v1';
 const DEFAULT_STATE: V51State = {
   name: '', xp: 0, coins: 20, streak: 0, last: '', sec: 0, p: 0, learned: [], read: [], rd2: [], dlg: [],
@@ -202,8 +203,11 @@ export function ProfilePage() {
     }
     notify('تم الشراء بنجاح 🎉');
   }
-  function resetProgress() {
+  async function resetProgress() {
     if (!resetConfirm) { setResetConfirm(true); return; }
+    try { if (user?.id) await clearLessonProgress(user.id); }
+    catch (cause) { setError(cause instanceof Error ? cause.message : 'تعذر حذف التقدم المتزامن.'); return; }
+    window.dispatchEvent(new CustomEvent('lingivo:progress-reset'));
     patch({ xp: 0, coins: 20, streak: 0, last: '', sec: 0, p: 0, learned: [], read: [], rd2: [], dlg: [], stars: {}, days: [], today: 0, td: '', inv: { hints: 3, shield: 0 } });
     localStorage.removeItem('lingivo.lesson-progress.v1');
     try { const raw = JSON.parse(localStorage.getItem('he_plus') || '{}'); localStorage.setItem('he_plus', JSON.stringify({ ...raw, log: {} })); } catch { /* Other local settings remain intact. */ }
