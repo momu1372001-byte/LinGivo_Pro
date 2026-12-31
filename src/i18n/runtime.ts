@@ -80,6 +80,8 @@ const localeKey = 'hx_lang';
 const supported: LingivoLocale[] = ['ar', 'en', 'fr', 'es', 'tr'];
 let observer: MutationObserver | null = null;
 let activeLocale: LingivoLocale = 'ar';
+const originalText = new WeakMap<Text, { source: string; rendered: string }>();
+const originalAttributes = new WeakMap<Element, Map<string, { source: string; rendered: string }>>();
 
 function normalize(value: string): string {
   return value.replace(/\\s+/g, ' ').trim();
@@ -93,7 +95,7 @@ function translate(value: string, locale: LingivoLocale): string {
   let result = value;
   const entries = Object.entries(dictionary).sort((a, b) => b[0].length - a[0].length);
   for (const [source, target] of entries) {
-    if (source.length > 2 && result.includes(source)) result = result.split(source).join(target);
+    if (source.length > 5 && result.includes(source)) result = result.split(source).join(target);
   }
   return result;
 }
