@@ -110,7 +110,7 @@ export function ProfilePage() {
   const unit = Math.min(24, Math.floor(data.p / 3));
   const level = Math.floor(data.xp / 200) + 1;
   const levelXp = data.xp % 200;
-  const totalLessons = units.length ? units.reduce((sum, node) => sum + Math.max(3, node.lessons.length), 0) : 75;
+  const totalLessons = units.length ? units.length * 3 : 75;
   const coursePercent = Math.min(100, Math.round(Math.min(data.p, totalLessons) / totalLessons * 100));
   const goal = data.goal || 50;
   const dailyPercent = Math.min(100, Math.round(data.today * 100 / goal));
@@ -279,7 +279,7 @@ export function ProfilePage() {
         {hasMasteryData ? mastery.map((item) => <div key={item.title} className="mb-3 last:mb-0"><div className="mb-1 flex justify-between text-sm"><b>{item.title}</b><small className="text-white/55">{item.count}/{item.total} كلمة</small></div><div className="h-2 overflow-hidden rounded-full bg-white/10"><i className="block h-full rounded-full" style={{ width: item.total ? item.count / item.total * 100 + '%' : '0%', background: item.color }} /></div></div>) : <p className="text-sm text-white/50">لا تتوفر بيانات مفردات كافية لقياس الإتقان بعد.</p>}
       </Section>
       <Section title="🏆 إنجازاتك">
-        <div className="grid grid-cols-3 gap-2 text-center">
+        <div className="grid grid-cols-2 gap-2 text-center">
           {[
             ['🔥', 'أطول سلسلة', data.streak + ' يوم'], ['📅', 'أيام النشاط', data.days.length], ['📖', 'قصص قرأتها', data.read.length],
             ['💬', 'حوارات', data.dlg.length], ['🃏', 'بطاقات راجعتها', Object.values(log).reduce((sum, item) => sum + num(item.cards), 0)],
@@ -289,7 +289,7 @@ export function ProfilePage() {
       </Section>
       <button type="button" onClick={() => setSheet('premium')} className="w-full rounded-[22px] bg-gradient-to-r from-amber-300 via-orange-400 to-pink-500 p-4 text-right text-slate-900 shadow-lg"><b className="block text-lg">👑 جرّب بريميوم مجانًا 7 أيام</b><small>XP أكثر 50% · تلميحات غير محدودة · قصص حصرية · هدية 100 🪙</small></button>
       <Section title="🎖️ الشارات" aside={unlockedBadges + '/' + badges.length}>
-        <div className="grid grid-cols-4 gap-3">{badges.map((badge) => <div key={badge.title} className={'rounded-2xl bg-white/5 p-2 text-center ' + (badge.unlocked ? '' : 'opacity-35 grayscale')}><span className="block text-3xl">{badge.emoji}</span><small className="mt-1 block text-[11px]">{badge.title}</small></div>)}</div>
+        <div className="grid grid-cols-3 gap-3">{badges.map((badge) => <div key={badge.title} className={'rounded-2xl bg-white/5 p-2 text-center ' + (badge.unlocked ? '' : 'opacity-35 grayscale')}><span className="block text-3xl">{badge.emoji}</span><small className="mt-1 block text-[11px]">{badge.title}</small></div>)}</div>
         <p className="mt-3 rounded-xl bg-white/5 p-3 text-sm text-white/65">{nextBadge ? '🔓 الشارة التالية: ' + nextBadge.emoji + ' ' + nextBadge.title : '🎉 جمعت كل الشارات!'}</p>
       </Section>
       <div className="grid grid-cols-2 gap-2">
