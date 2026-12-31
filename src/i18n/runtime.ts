@@ -253,8 +253,6 @@ const localeKey = 'hx_lang';
 const supported: LingivoLocale[] = ['ar', 'en', 'fr', 'es', 'tr'];
 let observer: MutationObserver | null = null;
 let activeLocale: LingivoLocale = 'ar';
-const originalText = new WeakMap<Text, { source: string; rendered: string }>();
-const originalAttributes = new WeakMap<Element, Map<string, { source: string; rendered: string }>>();
 
 function normalize(value: string): string {
   return value.replace(/\\s+/g, ' ').trim();
