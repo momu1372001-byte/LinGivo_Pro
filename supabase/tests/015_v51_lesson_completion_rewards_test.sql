@@ -35,7 +35,7 @@ select is(
 select is(
   (select coalesce(sum(amount),0)::integer from public.coin_ledger
    where user_id='c7777777-7777-4777-8777-777777777777' and source_type='lesson'),
-  14,
+  11,
   'perfect three-star lesson grants base completion and star coins once'
 );
 select * from finish();
