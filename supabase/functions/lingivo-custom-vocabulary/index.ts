@@ -73,5 +73,21 @@ Deno.serve(async (request: Request) => {
     console.error('Could not persist custom vocabulary word:', error.message);
     return reply({ error: 'The custom word could not be saved.' }, 409, origin);
   }
-  return reply({ ok: true, result: data }, 200, origin);
+  const result = data as Record<string, unknown>;
+  const savedWord = result.word as Record<string, unknown> | undefined;
+  if (!savedWord || typeof savedWord.word_key !== 'string'
+    || typeof savedWord.english !== 'string' || typeof savedWord.translation !== 'string') {
+    return reply({ error: 'The database returned an invalid custom word.' }, 500, origin);
+  }
+  return reply({
+    ok: true,
+    result: {
+      ...result,
+      word: {
+        id: savedWord.word_key,
+        word: savedWord.english,
+        translation: savedWord.translation,
+      },
+    },
+  }, 200, origin);
 });
