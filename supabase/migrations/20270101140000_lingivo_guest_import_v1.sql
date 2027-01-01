@@ -141,7 +141,7 @@ begin
         coalesce(v_payload->>'time_zone','UTC')
       )
       on conflict (user_id) do update set
-        preferences = public.user_preferences.preferences || excluded.preferences,
+        preferences = excluded.preferences || public.user_preferences.preferences,
         ui_locale = case when public.user_preferences.ui_locale = 'ar'
           then excluded.ui_locale else public.user_preferences.ui_locale end,
         time_zone = case when public.user_preferences.time_zone = 'UTC'
