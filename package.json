@@ -25,7 +25,8 @@
     "cap:configure:ios": "node scripts/configure-ios-permissions.mjs",
     "verify-platform-hardening": "node scripts/verify-platform-hardening.mjs",
     "verify-phase11-regression": "node scripts/verify-phase11-regression.mjs",
-    "verify-learner-repository": "node --experimental-strip-types scripts/verify-learner-repository.ts"
+    "verify-learner-repository": "node --experimental-strip-types scripts/verify-learner-repository.ts",
+    "verify-v51-roleplay-answer-key": "node scripts/verify-v51-roleplay-answer-key.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.4",
