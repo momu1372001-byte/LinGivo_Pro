@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: lingivo-database-ci-${{ github.ref }}
+  group: lingivo-database-ci-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: false
 
 jobs:
