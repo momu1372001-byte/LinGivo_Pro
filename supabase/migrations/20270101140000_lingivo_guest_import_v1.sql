@@ -112,7 +112,7 @@ begin
     v_source_key := btrim(v_item->>'source_key');
     v_payload := v_item->'payload';
     if v_source_key is null or v_source_key = '' or length(v_source_key) > 200
-      or v_domain not in ('profile','preferences','lesson_progress','favorite','story_progress','dialogue_progress','content_favorite','vocabulary_learning','legacy_srs_snapshot','custom_vocabulary') then
+      or v_domain not in ('profile','preferences','lesson_progress','lesson_node_progress','favorite','story_progress','dialogue_progress','content_favorite','vocabulary_learning','legacy_srs_snapshot','custom_vocabulary') then
       raise exception 'Unsupported guest import item' using errcode = '22023';
     end if;
 
@@ -196,6 +196,23 @@ begin
       on conflict (user_id, lesson_id) do update set
         percentage = greatest(public.lesson_progress.percentage, excluded.percentage),
         completed_at = greatest(public.lesson_progress.completed_at, excluded.completed_at);
+
+    elsif v_domain = 'lesson_node_progress' then
+      if v_payload->>'content_revision' is distinct from 'v51'
+        or v_payload->>'status' is distinct from 'completed'
+        or jsonb_typeof(v_payload->'stars') is distinct from 'number'
+        or (v_payload->>'stars')::numeric <> trunc((v_payload->>'stars')::numeric)
+        or (v_payload->>'stars')::integer < 0 or (v_payload->>'stars')::integer > 3 then
+        raise exception 'Invalid legacy lesson node payload' using errcode = '22023';
+      end if;
+      if exists (select 1 from public.lesson_node_progress where user_id=v_user_id and node_id=v_source_key and content_revision='v51') then
+        v_outcome := 'merged';
+      end if;
+      insert into public.lesson_node_progress(user_id,node_id,content_revision,status,stars)
+      values (v_user_id,v_source_key,'v51','completed',(v_payload->>'stars')::smallint)
+      on conflict (user_id,node_id,content_revision) do update set
+        status = 'completed',
+        stars = greatest(public.lesson_node_progress.stars, excluded.stars);
 
     elsif v_domain = 'favorite' then
       if length(v_source_key) > 200 then
