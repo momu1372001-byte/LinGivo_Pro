@@ -168,7 +168,7 @@ Deno.serve(async (request: Request) => {
     p_activity_type: 'lesson_completed',
     p_source_id: lessonId,
     p_operation_id: operationId,
-    p_active_seconds: durationSeconds as number,
+    p_active_seconds: 0,
     p_xp_earned: 0,
   });
   if (activityError) {
