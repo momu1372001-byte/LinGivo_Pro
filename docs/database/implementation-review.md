@@ -6,67 +6,63 @@ Stacked draft review: [PR #27](https://github.com/momu1372001-byte/LinGivo_Pro/p
 
 ## Production safety baseline
 
-The hosted Supabase project is intentionally unchanged. The last read-only inspection returned:
+The hosted Supabase project remains intentionally unchanged. The last read-only inspection recorded:
 - Project status: `ACTIVE_HEALTHY`.
 - Public application tables: none.
 - Applied migrations: none.
 - Deployed Edge Functions: none.
-- Supabase security/performance/health checks: complete with no findings returned.
 
-Do not apply any migration or deploy any Edge Function to the hosted project without a separate explicit production rollout approval.
+All migrations below have been applied and tested only against isolated local Supabase instances. No production DDL/data changes, settings changes, Edge Function deployments, or merge to `main` have occurred. A separate explicit production rollout approval is still required.
 
-## Preserved schema and additive work
+## Committed migration set
 
-- The two original migrations remain unchanged.
-- The first migration creates `profiles`, `lesson_progress`, `user_preferences`, and `vocabulary_favorites`, with owner RLS policies.
-- The second migration creates `ai_usage_events` and a service-role-only `consume_ai_request` RPC.
-- The additive learner-domain migration `20270101123918_lingivo_learner_domains_v1.sql` creates 19 additional tables and adds timezone/locale fields to `user_preferences`.
-- The learner-domain schema includes lesson attempts/node progress, vocabulary state/review events, activity days, XP/coin ledgers, inventory, claims/unlocks, story/dialogue progress, achievements, daily tasks, entitlements, import batches/items, and idempotent operation receipts.
+The implementation branch contains six migrations, in timestamp order:
 
-## Verified local CI evidence
+1. `202612280001_initial_user_data.sql` — original profiles, lesson progress, preferences, favorites.
+2. `202612280002_ai_usage_limits.sql` — original AI usage events and quota RPC baseline.
+3. `20270101123918_lingivo_learner_domains_v1.sql` — 19 learner-domain tables, timezone/locale preference fields, owner RLS, restricted economy writes.
+4. `20270101132706_lingivo_ai_quota_timezone_v1.sql` — DST-aware learner-local AI quota and v51 SRS state/RPC. Review schedule writes are restricted to the validated RPC; ease factor has no artificial upper cap.
+5. `20270101132708_lingivo_economy_reward_rpc_v1.sql` — atomic, idempotent trusted reward issuance for XP, coins, inventory and claims; once-per-period uniqueness is enforced.
+6. `20270101132903_lingivo_activity_streak_v51_v1.sql` — activity-day aggregation and v51 streak/shield state, with learner-local date handling.
 
-GitHub Actions run [#53141212407](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/53141212407) completed successfully at the time of the recorded run:
-- Supabase CLI installed and version/command checks completed.
-- Isolated local Supabase started.
-- All three then-committed migrations were applied on a clean local reset.
-- Four pgTAP files passed: 60 tests total.
-- Local Supabase was stopped after the test.
+The schema includes 20 additional learner-domain tables beyond the original four identity/progress tables and AI usage table. All exposed user-owned tables have owner RLS policies. Economy, SRS schedule, and streak mutations are not directly writable by browser clients.
 
-This result applies to the exact test/migration state at that run. It does not certify later edits automatically.
+## Verified local test evidence
 
-## Additional work after that run
+The clean local verification run [#53145048022](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/53145048022) completed successfully:
+- Supabase CLI generated the activity migration.
+- All six migrations were applied to a clean isolated local database.
+- All seven pgTAP test files passed: **141 assertions, zero failures**.
+- The suite covers two-user owner isolation, grants/RLS, timezone quota boundaries and invalid-zone fallback, v51 SRS transitions/idempotency, reward atomicity/idempotency, activity-day behavior, and shield-protected streak continuity.
+- Local Supabase was stopped after verification.
 
-- Expanded `003_learner_domains_security_test.sql` to exercise two-user visibility across all 19 learner-domain tables and assert schema/grant boundaries.
-- `004_learner_domain_owner_isolation_test.sql` contains direct two-user row-isolation and negative cross-owner write tests.
-- Added manual CI dispatch and serialized runs to `database-ci.yml`.
-- Added typed profile/preferences and vocabulary-favorites services with local fallback/retry handling.
-- Added a typed client contract for the v51 vocabulary review RPC.
-- Added a CLI-driven follow-up workflow that generates the next migration using `supabase migration new`, applies a timezone-aware AI quota function, and adds a transaction-safe, idempotent SRS RPC based on the exact v51 1/10-minute learning steps and review intervals. Direct authenticated writes to review events/state are revoked; the RPC derives the owner from `auth.uid()`.
-- Corrected the existing learner-repository test fixture so negative XP is rejected by its codec, and refactored its constructor to run under Node's strip-only TypeScript execution mode.
+Separate workflow evidence:
+- [SRS/timezone run #53144948087](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/53144948087): 113 assertions passed.
+- [Economy run #53144953402](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/53144953402): 109 assertions passed.
+- [Activity/streak run #53145048022](https://github.com/momu1372001-byte/LinGivo_Pro/actions/runs/53145048022): full seven-file suite, 141 assertions passed.
 
-**Important:** The follow-up migration is generated inside CI and is not yet committed. The most recent workflow attempt was cancelled while rapid commits were updating the branch; the latest SQL and test changes still require one uninterrupted successful run. Do not treat timezone or SRS behavior as verified until that run completes and logs are reviewed.
+The full run is the authoritative combined result because it applied all six migrations in order and ran all seven test files together.
 
-## Confirmed application integration gap
+## Application integration status
 
-The current React application still has remote persistence primarily for lesson progress:
-- `src/services/supabase/learningData.ts` reads and upserts `lesson_progress`.
-- Profile fields, UI preferences, vocabulary favorites, vocabulary review state, story/dialogue state, activity, and economy state are still primarily written to local storage in the inspected components.
-- Local storage namespaces and guest/account separation exist, but a complete server synchronization pipeline for these domains is not yet implemented.
+The database primitives are now present and locally verified, but that does not mean every feature is connected to the React UI:
+- Lesson progress has existing remote read/upsert integration in `src/services/supabase/learningData.ts`.
+- Typed profile/preferences and vocabulary-favorites services exist, with local fallback/retry handling.
+- A typed v51 vocabulary-review RPC client contract exists, but the visible review-centre/session UI has not yet been wired to it.
+- Economy and activity RPCs are restricted to `service_role`; they still need a trusted server/Edge Function that verifies the source event and calculates the allowed reward before calling them. Never accept browser-supplied XP, coin, inventory or activity claims as authoritative.
+- Story/dialogue progress, complete preferences synchronization, and guest-to-account import are not yet fully integrated.
+- The existing AI Edge Function source is not deployed; it must be verified against the new timezone-aware quota RPC before any rollout.
 
-Economy data (XP, coins, inventory, achievements, rewards) must not be trusted from a client-supplied snapshot. It needs validated, idempotent server-side operations and a provenance policy before it becomes authoritative in the database.
+## Remaining implementation work
 
-## Remaining database closure gates
+1. Build and test trusted server-side entry points for lesson/review activity and economy rewards. Derive the user from a verified JWT and compute XP/coins/inventory from server-owned rules/content; do not forward client-provided reward amounts.
+2. Integrate the v51 review service into the actual review UI and preserve local/guest fallback until cloud sync is confirmed.
+3. Implement resumable, idempotent guest-to-account import from the legacy `he1` / `he_plus` state, preserving local data until post-import verification. Never import raw XP/coin balances without verified provenance.
+4. Add story/dialogue progress sync and finish profile/preferences/favorites sync with conflict handling.
+5. Verify the AI Edge Function for auth, input validation, quota exhaustion, provider failures and server-only secrets; do not deploy it yet.
+6. Generate current database TypeScript types and run the complete app CI and combined database CI on the final branch head.
+7. Prepare a separate production rollout/rollback plan, review Supabase advisors, and request explicit approval before applying migrations or deploying functions.
 
-1. Run the latest expanded pgTAP suite from a clean local Supabase reset and inspect logs; fix any failures.
-2. Generate and verify the timezone-aware AI quota migration; test DST-aware local-midnight boundaries and invalid/missing timezone fallback.
-3. Add narrow transactional RPCs for reward/economy issuance, SRS review application, activity aggregation, and guest-data import, each with idempotency and authenticated ownership checks.
-4. Integrate the typed v51 review RPC with a user-facing review session once the current React feature surface is identified; add app-level tests for profile/preferences, favorites, and review sync while preserving guest/local fallback.
-5. Implement resumable guest-to-account import with a validated schema version, stable fingerprint, conflict rules, and duplicate protection.
-6. Verify the Edge Function against the new quota behavior and add tests for authentication, request validation, provider errors, and quota exhaustion.
-7. Generate database TypeScript types and run typecheck, lint, production build, content regression, and database tests.
-8. Review Supabase security/performance/health findings after any approved schema rollout.
-9. Only after local gates pass, prepare a separate production migration plan with backup/rollback steps and request explicit rollout approval.
+## Review status
 
-## Current review status
-
-This branch is a draft, stacked review against `docs/database-integration-gap-audit`. It is not merged to `main`. No hosted database changes or Edge Function deployments have been made.
+PR #27 remains a draft, stacked against `docs/database-integration-gap-audit`. This work is not merged to `main`. Local verification is complete for the six committed migrations, but application integration and production rollout remain open gates.

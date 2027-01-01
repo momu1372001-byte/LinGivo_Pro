@@ -1,6 +1,6 @@
-# Lingivo ERD and data contracts — v1 proposal
+# Lingivo ERD and data contracts — v1 implementation contract
 
-**Status:** design baseline for implementation review; not a deployed schema.
+**Status:** implementation contract reconciled with the locally verified migrations; hosted production remains unchanged.
 **Date:** 2027-01-01
 **Target:** PostgreSQL 17 / Supabase Auth.
 **Safety:** this document does not apply SQL, mutate production data, deploy functions, or authorize a production rollout.
@@ -30,6 +30,7 @@ erDiagram
   AUTH_USERS ||--o{ VOCABULARY_REVIEW_STATE : schedules
   AUTH_USERS ||--o{ VOCABULARY_REVIEW_EVENTS : reviews
   AUTH_USERS ||--o{ USER_ACTIVITY_DAYS : records
+  AUTH_USERS ||--|| USER_STREAK_STATE : tracks
   AUTH_USERS ||--o{ XP_LEDGER : earns
   AUTH_USERS ||--o{ COIN_LEDGER : earns
   AUTH_USERS ||--o{ USER_INVENTORY : owns
@@ -130,16 +131,17 @@ Types below are PostgreSQL types. Unless stated otherwise, tables have `created_
 - `user_id uuid not null`, `word_id text not null`, `content_revision text not null`
 - `algorithm_version text not null`, `repetitions integer not null default 0 check (repetitions >= 0)`
 - `interval_days numeric(8,3) not null default 0 check (interval_days >= 0)`
-- `ease_factor numeric(5,3) null check (ease_factor is null or ease_factor between 1.0 and 5.0)`
+- `ease_factor numeric(8,3) null check (ease_factor is null or ease_factor >= 1.0)` — no artificial upper cap; v51 increases ease by 0.15 on an easy review.
+- v51 learning state: `learning_step smallint (0..1)`, `learning_step_minutes smallint (1 or 10)`, `previous_interval_days numeric(8,3)`, `lapse_count integer`, and `learning_active boolean`.
 - `next_review_at timestamptz not null`, `last_reviewed_at timestamptz null`, `updated_at timestamptz not null default now()`
 - PK: `(user_id,word_id,content_revision)`; index `(user_id,next_review_at)`.
-- RLS: owner select/insert/update. Algorithm-specific fields are validated by the SRS service; algorithm version is mandatory for future migrations.
+- RLS: owner SELECT only. Schedule writes are revoked from authenticated clients and occur through `apply_vocabulary_review`, which derives the owner from `auth.uid()`, validates grade 0–3 and applies the exact v51 1/10-minute steps and interval rules atomically.
 
 #### `vocabulary_review_events`
 - `id uuid primary key default gen_random_uuid()`, `user_id uuid not null`, `word_id text not null`, `content_revision text not null`
-- `grade smallint not null check (grade between 0 and 5)`, `reviewed_at timestamptz not null`, `algorithm_version text not null`, `client_operation_id uuid not null`, `created_at timestamptz not null default now()`
+- `grade smallint not null`; the trusted v51 RPC accepts grades 0–3 (forgot, hard, good, easy), `reviewed_at timestamptz not null`, `algorithm_version text not null`, `client_operation_id uuid not null`, `created_at timestamptz not null default now()`
 - Unique: `(user_id,client_operation_id)`; index `(user_id,word_id,reviewed_at desc)`.
-- RLS: owner select/insert; append-only. Server/repository applies deterministic SRS transition and retries idempotently.
+- RLS: owner SELECT only; authenticated direct INSERT/UPDATE are revoked. The RPC writes the event and schedule in one transaction and rejects a reused operation ID with different review data.
 
 ### 3.4 Activity and economy
 
@@ -147,8 +149,14 @@ Types below are PostgreSQL types. Unless stated otherwise, tables have `created_
 - `user_id uuid not null`, `local_date date not null`, `time_zone text not null`
 - `active_seconds integer not null default 0 check (active_seconds >= 0)`, `xp_earned integer not null default 0 check (xp_earned >= 0)`, `activity_count integer not null default 0 check (activity_count >= 0)`, `updated_at timestamptz not null default now()`
 - PK: `(user_id,local_date)`; index `(user_id,local_date desc)`.
-- RLS: owner select; writes through a validated RPC that derives/validates local date from the stored IANA timezone. Client must not choose another user's date or claim arbitrary seconds.
-- Streak is derived from qualifying activity days and an explicit product threshold; do not store an independently mutable streak counter as authority.
+- RLS: owner SELECT only; server-side `record_learning_activity` derives the local date from the stored IANA timezone (invalid/missing zone falls back to UTC) and updates totals idempotently.
+- v51 calendar compatibility: `lesson_completed` increments `activity_count`; `review_completed` can advance the streak and totals but does not mark a lesson-day calendar square.
+
+#### `user_streak_state`
+- `user_id uuid primary key references auth.users(id) on delete cascade`
+- `current_streak integer not null default 0`, `longest_streak integer not null default 0`, `last_active_date date null`, `updated_at timestamptz not null default now()`.
+- RLS: owner SELECT only; writes only through the trusted server-side `record_learning_activity` RPC.
+- v51 rules: advance at most once per learner-local day; consecutive local days increment; after a gap, consume one owned `shield` inventory item to preserve the current streak, otherwise restart at one.
 
 #### `xp_ledger`
 - `id uuid primary key default gen_random_uuid()`, `user_id uuid not null`
@@ -171,7 +179,7 @@ Types below are PostgreSQL types. Unless stated otherwise, tables have `created_
 #### `reward_claims`
 - `id uuid primary key default gen_random_uuid()`, `user_id uuid not null`, `reward_type text not null`, `reward_id text not null`
 - `claim_period date null`, `idempotency_key uuid not null`, `claimed_at timestamptz not null default now()`, `metadata jsonb not null default '{}'::jsonb`
-- Unique: `(user_id,idempotency_key)`; add a domain-specific unique key for once-per-period rewards when the rule is confirmed (e.g. user/reward/claim_period).
+- Unique: `(user_id,idempotency_key)` plus `(user_id,reward_type,reward_id,claim_period) NULLS NOT DISTINCT` for once-per-period claims.
 - RLS: owner select only. Insert only through trusted atomic claim RPC.
 - The exact reward catalog and repeatability rules are content/product decisions; never infer them from local flags.
 
@@ -212,7 +220,7 @@ Types below are PostgreSQL types. Unless stated otherwise, tables have `created_
 - `operation text not null`, `created_at timestamptz not null default now()`, `request_id uuid not null`, `units integer not null default 1 check (units > 0)`
 - Unique: `(user_id,request_id)`; index `(user_id,created_at desc)`.
 - RLS enabled; revoke all direct access from `anon` and `authenticated`. Only trusted service role/function can insert/read for quota enforcement.
-- Daily quota uses `user_preferences.time_zone` or a clearly documented UTC policy; this design chooses user-local calendar day, calculated in a trusted function. Never use implicit `date_trunc('day',now())` without timezone.
+- The implemented `consume_ai_request` RPC uses `user_preferences.time_zone`, computes each local midnight independently (DST-safe), falls back to UTC for invalid/missing IANA zones, and is executable only by `service_role`.
 
 #### `user_entitlements`
 - `id uuid primary key default gen_random_uuid()`, `user_id uuid not null`
@@ -257,9 +265,11 @@ Types below are PostgreSQL types. Unless stated otherwise, tables have `created_
 |---|---|---|---|---|
 | profiles, user_preferences | owner | owner | owner | no client delete |
 | lesson_progress, lesson_node_progress, story/dialogue progress, vocabulary_learning_state, vocabulary_review_state, daily task progress | owner | owner or validated RPC | owner or validated RPC | no client delete |
-| lesson_attempts, vocabulary_review_events | owner | owner with validation | denied | denied |
+| lesson_attempts | owner | owner with validation | denied | denied |
+| vocabulary_review_state, vocabulary_review_events | owner | trusted `apply_vocabulary_review` RPC only | trusted RPC only | denied |
+| user_streak_state | owner | trusted activity RPC only | trusted activity RPC only | denied |
 | vocabulary_favorites | owner | owner | not needed | owner |
-| user_activity_days | owner | trusted RPC | trusted RPC | denied |
+| user_activity_days | owner | trusted `record_learning_activity` RPC only | trusted RPC only | denied |
 | XP/coin ledgers, inventory, reward claims, unlocks, achievements | owner read-only | trusted RPC only | denied | denied |
 | ai_usage_events | no direct client access | service role only | denied | denied |
 | user_entitlements | owner read-only | trusted verified provider only | trusted provider only | denied |
@@ -302,7 +312,7 @@ Implementation requirements:
 1. Validate event source and bounded duration.
 2. Derive local date from stored IANA timezone in trusted code.
 3. Upsert daily activity totals atomically and idempotently.
-4. Derive streak from qualifying dates and the product-defined minimum activity threshold; do not trust a submitted streak integer.
+4. Apply the v51 streak transition at most once per local day. Consecutive days extend the streak; after a gap consume one owned shield if available, otherwise restart at one. Lesson completion increments the activity calendar count; review completion may update the streak without marking a lesson day.
 
 ### E. AI quota
 1. Edge Function verifies JWT and derives user ID.
@@ -331,7 +341,7 @@ Implementation requirements:
 | `he1.name` | `profiles.display_name` |
 | `he1.xp` | XP ledger only through verified opening-balance provenance; otherwise do not mint balance |
 | `he1.coins` | Coin ledger only through verified opening-balance provenance; never trust raw balance |
-| `he1.streak`, `last`, `days`, `today`, `td`, `sec` | `user_activity_days`; recompute streak under documented timezone/threshold |
+| `he1.streak`, `last` | `user_streak_state` after reconciling the local date and shield inventory; `days`, `today`, `td`, `sec` | `user_activity_days` with the v51 distinction between lesson-day calendar marks and review-driven streak updates |
 | `he1.p`, `stars` | `lesson_node_progress` after stable node-ID mapping |
 | `he1.lp`, `dm`, `cs`, `cc` | lesson/dialogue progress only after field semantics and ID mapping are verified |
 | `he1.learned` | `vocabulary_learning_state` after word-ID validation |
@@ -354,8 +364,7 @@ Implementation requirements:
 ## 8. Product decisions that remain explicit gates
 
 These are not silently guessed by this schema:
-- Exact daily activity qualification threshold and whether duration is capped per event/day.
-- SRS algorithm and grading semantics (including conversion of old records).
+- Mapping from legacy SRS records to the v51 state fields, especially when only a current snapshot (not review-event history) exists.
 - Mapping from legacy path/lesson/node IDs to stable IDs and content revisions.
 - Provenance rules for importing old XP, coins, inventory and claimed rewards.
 - Story favorite storage and meanings of ambiguous legacy fields (`lp`, `ps`, `cw`, `best`, `claimed`, `ach`).
