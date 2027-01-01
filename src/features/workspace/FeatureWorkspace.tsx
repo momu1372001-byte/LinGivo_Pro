@@ -367,6 +367,7 @@ function readHe1(): Record<string, unknown> {
   } catch { return {}; }
 }
 function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: DialogueContent; source: RoleplaySource; onBack: () => void }) {
+  const { user } = useAuth();
   const initialSession = (): RoleplaySession => {
     const state = readHe1();
     const root = state.chp && typeof state.chp === 'object' && !Array.isArray(state.chp) ? state.chp as Record<string, unknown> : {};
@@ -385,6 +386,16 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     return { i: 0, m: [], tr: 0, xp: 0, w: 0, mine: [], mood: '', call: false, done: false, hint: false };
   };
   const [session, setSession] = useState<RoleplaySession>(initialSession);
+  useEffect(() => {
+    if (!user?.id) return;
+    void syncLearnerContentProgress(user.id, [], [{
+      dialogueId: dialogue.id,
+      status: session.done ? 'completed' : 'in_progress',
+      completionCount: session.done ? 1 : 0,
+    }]).catch((error: unknown) => {
+      console.error('Immersion progress sync remains pending:', error);
+    });
+  }, [user?.id, dialogue.id, session.done, session.i]);
   const [draft, setDraft] = useState('');
   const [listening, setListening] = useState(false);
   const [thinking, setThinking] = useState(false);
