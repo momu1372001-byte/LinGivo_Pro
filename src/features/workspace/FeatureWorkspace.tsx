@@ -194,7 +194,10 @@ function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: Stor
         if (!pageId || recorded.has(pageId)) continue;
         recorded.add(pageId);
         void recordMeasuredLearningEvent(storySessionId, 'story_page', pageId, pageIndex)
-          .catch((error: unknown) => console.error('Story page evidence will retry on revisit:', error));
+          .catch((error: unknown) => {
+            recorded.delete(pageId);
+            console.error('Story page evidence will retry on revisit:', error);
+          });
       }
     }, { threshold: [0.5] });
     pages.forEach((page) => observer.observe(page));
