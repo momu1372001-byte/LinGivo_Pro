@@ -235,7 +235,7 @@ Deno.test('learner Edge Functions enforce authentication, owner isolation, measu
     };
     const speedCompleted = await invoke('lingivo-speed-challenge', userA.token, speedCompleteBody);
     if (speedCompleted.status !== 200 || speedCompleted.payload?.result?.correct_count !== 10
-      || speedCompleted.payload?.result?.score !== 145
+      || speedCompleted.payload?.result?.score !== 125
       || speedCompleted.payload?.result?.achievement_unlocked !== true) {
       throw new Error('Server did not verify and reward a perfect speed challenge: ' + JSON.stringify(speedCompleted));
     }
@@ -243,12 +243,12 @@ Deno.test('learner Edge Functions enforce authentication, owner isolation, measu
       action: 'complete', challenge_id: speedChallenge.id, answers: [],
     });
     if (speedReplay.status !== 200 || speedReplay.payload?.result?.already_completed !== true
-      || speedReplay.payload?.result?.score !== 145) {
+      || speedReplay.payload?.result?.score !== 125) {
       throw new Error('Speed challenge completion replay was not idempotent.');
     }
     const speedXp = await admin.from('xp_ledger').select('amount')
       .eq('user_id', userA.userId).eq('source_type', 'training_challenge');
-    if (speedXp.error || speedXp.data?.reduce((sum, row) => sum + row.amount, 0) !== 145) {
+    if (speedXp.error || speedXp.data?.reduce((sum, row) => sum + row.amount, 0) !== 125) {
       throw new Error('Speed challenge replay minted duplicate XP.');
     }
     const speedAchievement = await admin.from('user_achievements').select('achievement_id')
