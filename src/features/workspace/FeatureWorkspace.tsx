@@ -79,14 +79,17 @@ function VocabularyView({ packs, favoritesOnly = false }: { packs: VocabularyPac
   const [favoritesReady, setFavoritesReady] = useState(!userId);
 
   useEffect(() => {
+    const storageKey = getLearnerStorageKeys(userId).favorites;
+    let localIds: string[] = [];
+    try {
+      const legacyKey = userId ? undefined : 'lingivo.vocabulary-favorites.v1';
+      const raw: unknown = JSON.parse(readScopedValue(localStorage, storageKey, legacyKey) ?? '[]');
+      if (Array.isArray(raw)) localIds = raw.filter((item): item is string => typeof item === 'string');
+    } catch { /* A malformed local favorite list must not block remote recovery. */ }
+    setFavorites(localIds);
     if (!userId) { setFavoritesReady(true); return; }
     let active = true;
     setFavoritesReady(false);
-    let localIds: string[] = [];
-    try {
-      const raw: unknown = JSON.parse(readScopedValue(localStorage, FAVORITES_KEY(), 'lingivo.vocabulary-favorites.v1') ?? '[]');
-      if (Array.isArray(raw)) localIds = raw.filter((item): item is string => typeof item === 'string');
-    } catch { /* A malformed local favorite list must not block remote recovery. */ }
     void syncVocabularyFavorites(userId, localIds).then((merged) => {
       if (!active) return;
       setFavorites(merged);
