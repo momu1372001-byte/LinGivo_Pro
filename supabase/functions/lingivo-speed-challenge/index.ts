@@ -96,7 +96,7 @@ Deno.serve(async (request: Request) => {
 
     const selected = shuffled([...V51_TRAINING_WORDS]).slice(0, 10);
     const questionSet: StoredQuestion[] = selected.map((word) => {
-      const distractors = shuffled(V51_TRAINING_WORDS.filter((item) => item.id !== word.id)).slice(0, 3);
+      const distractors = shuffled(V51_TRAINING_WORDS.filter((item) => item.id !== word.id && item.english.toLowerCase() !== word.english.toLowerCase())).slice(0, 3);
       return {
         id: crypto.randomUUID(),
         prompt: word.translation,
@@ -167,7 +167,7 @@ Deno.serve(async (request: Request) => {
     let correctCount = 0;
     for (const question of questions) {
       const submitted = answers.get(question.id);
-      const correct = submitted !== undefined && submitted.toLocaleLowerCase() === question.answer.toLocaleLowerCase();
+      const correct = submitted !== undefined && submitted.toLowerCase() === question.answer.toLowerCase();
       if (correct) {
         correctCount++;
         combo++;
