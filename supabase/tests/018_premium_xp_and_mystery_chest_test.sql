@@ -22,7 +22,7 @@ select is(
 );
 insert into public.reward_claims(user_id,reward_type,reward_id,idempotency_key)
 select 'f7777777-7777-4777-8777-777777777777','lesson_completion','fixture-'||n,
-  ('f7777777-7777-4777-8777-77777777770'||n)::uuid
+  ('f7777777-7777-4777-8777-77777777771'||n)::uuid
 from generate_series(1,3) n;
 select is(
   public.claim_v51_mystery_chest(
