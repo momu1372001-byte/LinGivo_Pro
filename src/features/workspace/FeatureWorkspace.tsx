@@ -921,6 +921,12 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
   const [quizAnswered, setQuizAnswered] = useState(false);
   const [quizFirstTry, setQuizFirstTry] = useState(0);
   const [quizDone, setQuizDone] = useState(false);
+  const [completionBusy, setCompletionBusy] = useState(false);
+  const [completionError, setCompletionError] = useState('');
+  const dialogueSessionIdRef = useRef<string | null>(null);
+  const dialogueSessionStartRef = useRef<Promise<string> | null>(null);
+  const dialogueHeartbeatRef = useRef<number | null>(null);
+  const dialogueCompletionOperationRef = useRef<string | null>(null);
   const [, refresh] = useState(0);
   const meta = dialogue.metadata ?? {};
   const state = readHe1();
@@ -962,8 +968,36 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
     const unique = [...new Set(distractors)];
     return shuffleLessonChoices([correct, ...shuffleLessonChoices(unique).slice(0, 2)]);
   };
+  const ensureDialogueLearningSession = (): Promise<string | null> => {
+    if (!user?.id) return Promise.resolve(null);
+    if (dialogueSessionIdRef.current) return Promise.resolve(dialogueSessionIdRef.current);
+    if (dialogueSessionStartRef.current) return dialogueSessionStartRef.current;
+    const pending = startMeasuredLearningSession('dialogue', 'lesson:' + dialogue.id).then((id) => {
+      dialogueSessionIdRef.current = id;
+      dialogueHeartbeatRef.current = window.setInterval(() => {
+        if (document.visibilityState !== 'visible') return;
+        void heartbeatMeasuredLearningSession(id).catch((error: unknown) => console.error('Dialogue lesson heartbeat will retry:', error));
+      }, 30000);
+      return id;
+    }).finally(() => { dialogueSessionStartRef.current = null; });
+    dialogueSessionStartRef.current = pending;
+    return pending;
+  };
+  useEffect(() => () => {
+    if (dialogueHeartbeatRef.current !== null) window.clearInterval(dialogueHeartbeatRef.current);
+    if (dialogueSessionIdRef.current) {
+      void endMeasuredLearningSession(dialogueSessionIdRef.current).catch((error: unknown) => console.error('Could not close regular dialogue session:', error));
+    }
+  }, [dialogue.id, user?.id]);
+
   const beginStep = (step: number) => {
     if (progress < step) return;
+    if (step !== 3 && user?.id) {
+      void ensureDialogueLearningSession().catch((error: unknown) => {
+        console.error('Could not start regular dialogue learning session:', error);
+        setCompletionError('تعذر بدء جلسة الحوار السحابية. تحقق من الاتصال ثم أعد المحاولة.');
+      });
+    }
     if (step === 0) { setLineIndex(0); setPlaybackDone(false); setIsPlaying(true); setView('video'); }
     else if (step === 1) setView('phrases');
     else if (step === 2) { setLineIndex(0); setPlaybackDone(false); setIsPlaying(true); setView('audio'); }
@@ -1059,12 +1093,33 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
       setQuizWrong(true);
     }
   };
-  const advanceQuiz = () => {
-    if (!quizAnswered) return;
+  const advanceQuiz = async () => {
+    if (!quizAnswered || completionBusy) return;
     if (quizIndex + 1 >= totalQuizQuestions) {
+      if (progress < 5 && user?.id) {
+        setCompletionBusy(true);
+        setCompletionError('');
+        try {
+          const sessionId = await ensureDialogueLearningSession();
+          if (!sessionId) throw new Error('A verified dialogue session is unavailable.');
+          dialogueCompletionOperationRef.current ??= crypto.randomUUID();
+          await completeV51Content('dialogue', 'lesson:' + dialogue.id, sessionId, dialogueCompletionOperationRef.current);
+          dialogueCompletionOperationRef.current = null;
+          if (dialogueHeartbeatRef.current !== null) window.clearInterval(dialogueHeartbeatRef.current);
+          dialogueHeartbeatRef.current = null;
+          dialogueSessionIdRef.current = null;
+        } catch (error) {
+          console.error('Regular dialogue completion could not be verified:', error);
+          setCompletionError('تعذر اعتماد الحوار الآن. واصل الجلسة ثم أعد المحاولة؛ لن تُمنح المكافأة قبل تحقق الخادم.');
+          return;
+        } finally {
+          setCompletionBusy(false);
+        }
+      } else if (progress < 5) {
+        // Guest mode retains the source v51 local five-coin completion reward.
+        addLessonCoins(5);
+      }
       updateLessonProgress(dialogue.id, 5);
-      // Award the source +5 coin completion reward only on the first completion.
-      if (progress < 5) addLessonCoins(5);
       setQuizDone(true);
       return;
     }
@@ -1140,7 +1195,8 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
         return <button key={index} type="button" disabled={quizAnswered} onClick={() => answerQuiz(option)} className={'w-full rounded-xl border p-4 text-left text-sm font-semibold transition ' + style} dir="ltr">{option}</button>;
       })}</div>
       {quizWrong && !quizAnswered && <p className="text-sm text-rose-700">حاول مرة أخرى.</p>}
-      {quizAnswered && <button type="button" onClick={advanceQuiz} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">{quizIndex + 1 >= totalQuizQuestions ? 'إنهاء التمرين' : 'السؤال التالي ←'}</button>}
+      {completionError && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{completionError}</p>}
+      {quizAnswered && <button type="button" disabled={completionBusy} onClick={() => void advanceQuiz()} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white disabled:bg-slate-400">{completionBusy ? 'جارٍ التحقق من إكمال الحوار…' : quizIndex + 1 >= totalQuizQuestions ? 'إنهاء التمرين' : 'السؤال التالي ←'}</button>}
     </>}
   </section>;
 
