@@ -34,14 +34,17 @@ GitHub Actions run [#53141212407](https://github.com/momu1372001-byte/LinGivo_Pr
 
 This result applies to the exact test/migration state at that run. It does not certify later edits automatically.
 
-## Additional verification added after that run
+## Additional work after that run
 
-- Expanded `003_learner_domains_security_test.sql` to exercise two-user visibility across all 19 learner-domain tables and to assert schema/grant boundaries.
-- Existing `004_learner_domain_owner_isolation_test.sql` contains direct two-user row-isolation and negative cross-owner write tests.
+- Expanded `003_learner_domains_security_test.sql` to exercise two-user visibility across all 19 learner-domain tables and assert schema/grant boundaries.
+- `004_learner_domain_owner_isolation_test.sql` contains direct two-user row-isolation and negative cross-owner write tests.
 - Added manual CI dispatch and serialized runs to `database-ci.yml`.
-- Added `database-ai-quota-timezone.yml`, a workflow intended to create the next migration using `supabase migration new`, rebuild a local database, and run a timezone regression test before committing the generated migration.
+- Added typed profile/preferences and vocabulary-favorites services with local fallback/retry handling.
+- Added a typed client contract for the v51 vocabulary review RPC.
+- Added a CLI-driven follow-up workflow that generates the next migration using `supabase migration new`, applies a timezone-aware AI quota function, and adds a transaction-safe, idempotent SRS RPC based on the exact v51 1/10-minute learning steps and review intervals. Direct authenticated writes to review events/state are revoked; the RPC derives the owner from `auth.uid()`.
+- Corrected the existing learner-repository test fixture so negative XP is rejected by its codec, and refactored its constructor to run under Node's strip-only TypeScript execution mode.
 
-**Important:** These later changes have not yet been confirmed by a new successful workflow run. The timezone migration has not yet been generated or committed. Do not treat the 54-test expansion or timezone fix as verified until the workflow completes and its logs are reviewed.
+**Important:** The follow-up migration is generated inside CI and is not yet committed. The most recent workflow attempt was cancelled while rapid commits were updating the branch; the latest SQL and test changes still require one uninterrupted successful run. Do not treat timezone or SRS behavior as verified until that run completes and logs are reviewed.
 
 ## Confirmed application integration gap
 
@@ -57,7 +60,7 @@ Economy data (XP, coins, inventory, achievements, rewards) must not be trusted f
 1. Run the latest expanded pgTAP suite from a clean local Supabase reset and inspect logs; fix any failures.
 2. Generate and verify the timezone-aware AI quota migration; test DST-aware local-midnight boundaries and invalid/missing timezone fallback.
 3. Add narrow transactional RPCs for reward/economy issuance, SRS review application, activity aggregation, and guest-data import, each with idempotency and authenticated ownership checks.
-4. Add typed client repositories for the remaining vocabulary-review, story/dialogue, activity and progress domains; add automated tests for the newly connected profile/preferences and favorites flows while preserving guest/local fallback.
+4. Integrate the typed v51 review RPC with a user-facing review session once the current React feature surface is identified; add app-level tests for profile/preferences, favorites, and review sync while preserving guest/local fallback.
 5. Implement resumable guest-to-account import with a validated schema version, stable fingerprint, conflict rules, and duplicate protection.
 6. Verify the Edge Function against the new quota behavior and add tests for authentication, request validation, provider errors, and quota exhaustion.
 7. Generate database TypeScript types and run typecheck, lint, production build, content regression, and database tests.
