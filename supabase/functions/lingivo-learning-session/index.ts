@@ -82,6 +82,9 @@ Deno.serve(async (request: Request) => {
       || !Number.isInteger(body.turn_index) || (body.turn_index as number) < 0 || (body.turn_index as number) > 100) {
       return reply({ error: 'Invalid roleplay hint request.' }, 400, origin);
     }
+    if (!V51_ROLEPLAY_ANSWER_KEY[body.dialogue_id]?.turns[body.turn_index as number]) {
+      return reply({ error: 'Roleplay turn is not supported by the v51 verifier.' }, 404, origin);
+    }
     const { data, error } = await admin.rpc('record_v51_roleplay_hint', {
       p_user_id: user.id,
       p_session_id: body.session_id,
