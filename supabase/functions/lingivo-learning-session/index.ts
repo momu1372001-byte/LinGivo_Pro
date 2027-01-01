@@ -76,12 +76,30 @@ Deno.serve(async (request: Request) => {
   const action = body.action;
   const admin = createClient(url, serviceRoleKey);
 
+  if (action === 'roleplay_hint') {
+    if (typeof body.session_id !== 'string' || !uuidPattern.test(body.session_id)
+      || typeof body.dialogue_id !== 'string' || !body.dialogue_id.trim() || body.dialogue_id.length > 200
+      || !Number.isInteger(body.turn_index) || (body.turn_index as number) < 0 || (body.turn_index as number) > 100) {
+      return reply({ error: 'Invalid roleplay hint request.' }, 400, origin);
+    }
+    const { data, error } = await admin.rpc('record_v51_roleplay_hint', {
+      p_user_id: user.id,
+      p_session_id: body.session_id,
+      p_dialogue_id: body.dialogue_id,
+      p_turn_index: body.turn_index,
+    });
+    if (error) {
+      console.error('Could not record roleplay hint usage:', error.message);
+      return reply({ error: 'Unable to record this roleplay hint.' }, 409, origin);
+    }
+    return reply({ ok: true, hint: data }, 200, origin);
+  }
+
   if (action === 'roleplay_turn') {
     if (typeof body.session_id !== 'string' || !uuidPattern.test(body.session_id)
       || typeof body.dialogue_id !== 'string' || !body.dialogue_id.trim() || body.dialogue_id.length > 200
       || !Number.isInteger(body.turn_index) || (body.turn_index as number) < 0 || (body.turn_index as number) > 100
-      || typeof body.response_text !== 'string' || !body.response_text.trim() || body.response_text.length > 1000
-      || typeof body.used_hint !== 'boolean') {
+      || typeof body.response_text !== 'string' || !body.response_text.trim() || body.response_text.length > 1000) {
       return reply({ error: 'Invalid roleplay turn evidence.' }, 400, origin);
     }
     const answerKey = V51_ROLEPLAY_ANSWER_KEY[body.dialogue_id];
@@ -110,7 +128,6 @@ Deno.serve(async (request: Request) => {
       p_turn_index: body.turn_index,
       p_word_count: wordCount,
       p_matched: matched,
-      p_used_hint: body.used_hint,
     });
     if (error) {
       console.error('Could not record verified roleplay turn:', error.message);
