@@ -251,6 +251,25 @@ Deno.test('learner Edge Functions enforce authentication, owner isolation, measu
     if (speedXp.error || speedXp.data?.reduce((sum, row) => sum + row.amount, 0) !== 125) {
       throw new Error('Speed challenge replay minted duplicate XP.');
     }
+    const zeroSpeedStart = await invoke('lingivo-speed-challenge', userA.token, {
+      action: 'start', operation_id: crypto.randomUUID(),
+    });
+    const zeroChallengeId = zeroSpeedStart.payload?.challenge?.id;
+    if (zeroSpeedStart.status !== 200 || typeof zeroChallengeId !== 'string') {
+      throw new Error('Could not start a second speed challenge for the zero-score case.');
+    }
+    const zeroSpeedResult = await invoke('lingivo-speed-challenge', userA.token, {
+      action: 'complete', challenge_id: zeroChallengeId, answers: [],
+    });
+    if (zeroSpeedResult.status !== 200 || zeroSpeedResult.payload?.result?.score !== 0
+      || zeroSpeedResult.payload?.result?.xp !== 0 || zeroSpeedResult.payload?.result?.coins !== 0) {
+      throw new Error('A zero-score attempt should complete without issuing a reward.');
+    }
+    const speedXpAfterZero = await admin.from('xp_ledger').select('amount')
+      .eq('user_id', userA.userId).eq('source_type', 'training_challenge');
+    if (speedXpAfterZero.error || speedXpAfterZero.data?.reduce((sum, row) => sum + row.amount, 0) !== 125) {
+      throw new Error('A zero-score attempt unexpectedly minted XP.');
+    }
     const speedAchievement = await admin.from('user_achievements').select('achievement_id')
       .eq('user_id', userA.userId).eq('achievement_revision', 'v51').eq('achievement_id', 'sp10');
     if (speedAchievement.error || speedAchievement.data?.length !== 1) {
