@@ -38,7 +38,7 @@ begin
   end if;
   if p_source_fingerprint is null
     or p_source_fingerprint !~ '^[a-f0-9]{64}$'
-    or p_schema_version <> 1
+    or p_schema_version is distinct from 1
     or p_items is null
     or jsonb_typeof(p_items) <> 'array'
     or jsonb_array_length(p_items) > 250
@@ -67,17 +67,17 @@ begin
   for v_item in select value from jsonb_array_elements(p_items)
   loop
     v_total := v_total + 1;
-    if jsonb_typeof(v_item) <> 'object'
-      or jsonb_typeof(v_item->'domain') <> 'string'
-      or jsonb_typeof(v_item->'source_key') <> 'string'
-      or jsonb_typeof(v_item->'payload') <> 'object' then
+    if jsonb_typeof(v_item) is distinct from 'object'
+      or jsonb_typeof(v_item->'domain') is distinct from 'string'
+      or jsonb_typeof(v_item->'source_key') is distinct from 'string'
+      or jsonb_typeof(v_item->'payload') is distinct from 'object' then
       raise exception 'Invalid guest import item' using errcode = '22023';
     end if;
 
     v_domain := v_item->>'domain';
     v_source_key := btrim(v_item->>'source_key');
     v_payload := v_item->'payload';
-    if v_source_key = '' or length(v_source_key) > 200
+    if v_source_key is null or v_source_key = '' or length(v_source_key) > 200
       or v_domain not in ('profile','preferences','lesson_progress','favorite','story_progress','dialogue_progress') then
       raise exception 'Unsupported guest import item' using errcode = '22023';
     end if;
@@ -111,7 +111,7 @@ begin
     v_outcome := 'inserted';
 
     if v_domain = 'profile' then
-      if jsonb_typeof(v_payload->'display_name') <> 'string'
+      if jsonb_typeof(v_payload->'display_name') is distinct from 'string'
         or length(v_payload->>'display_name') > 80 then
         raise exception 'Invalid profile import payload' using errcode = '22023';
       end if;
@@ -125,7 +125,7 @@ begin
           then excluded.display_name else public.profiles.display_name end;
 
     elsif v_domain = 'preferences' then
-      if jsonb_typeof(v_payload->'preferences') <> 'object'
+      if jsonb_typeof(v_payload->'preferences') is distinct from 'object'
         or (v_payload ? 'ui_locale' and v_payload->>'ui_locale' not in ('ar','en','fr','es','tr'))
         or (v_payload ? 'time_zone' and (length(v_payload->>'time_zone') < 1 or length(v_payload->>'time_zone') > 100)) then
         raise exception 'Invalid preferences import payload' using errcode = '22023';
@@ -148,10 +148,10 @@ begin
           then excluded.time_zone else public.user_preferences.time_zone end;
 
     elsif v_domain = 'lesson_progress' then
-      if jsonb_typeof(v_payload->'percentage') <> 'number'
+      if jsonb_typeof(v_payload->'percentage') is distinct from 'number'
         or (v_payload->>'percentage')::numeric < 0
         or (v_payload->>'percentage')::numeric > 100
-        or jsonb_typeof(v_payload->'completed_at') <> 'string' then
+        or jsonb_typeof(v_payload->'completed_at') is distinct from 'string' then
         raise exception 'Invalid lesson progress import payload' using errcode = '22023';
       end if;
       if exists (select 1 from public.lesson_progress where user_id = v_user_id and lesson_id = v_source_key) then
@@ -175,8 +175,8 @@ begin
       on conflict (user_id, word_id) do nothing;
 
     elsif v_domain = 'story_progress' then
-      if jsonb_typeof(v_payload->'content_revision') <> 'string'
-        or jsonb_typeof(v_payload->'status') <> 'string'
+      if jsonb_typeof(v_payload->'content_revision') is distinct from 'string'
+        or jsonb_typeof(v_payload->'status') is distinct from 'string'
         or v_payload->>'status' not in ('not_started','in_progress','completed')
         or jsonb_typeof(v_payload->'last_position') <> 'number'
         or (v_payload->>'last_position')::integer < 0 then
