@@ -94,7 +94,7 @@ jobs:
             v_activity_increment integer;
             v_result jsonb;
           begin
-            if p_user_id is null or p_operation_id is null
+            if p_user_id is null or p_operation_id is null or p_activity_type is null
               or p_activity_type not in ('lesson_completed', 'review_completed')
               or nullif(pg_catalog.btrim(p_source_id), '') is null
               or p_active_seconds is null or p_active_seconds < 0 or p_active_seconds > 86400
@@ -364,7 +364,14 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add supabase/migrations supabase/tests/007_activity_streak_v51_test.sql
           git commit -m "feat(db): add v51 activity and streak tracking"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          for attempt in 1 2 3; do
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1
 
       - name: Stop local Supabase
         if: always()
