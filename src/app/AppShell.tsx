@@ -6,6 +6,7 @@ import { ContentProvider, useContent } from '@/content/manifest/ContentProvider'
 import type { WordItem } from '@/content/schemas/types';
 import type { FeatureRoute } from '@/features/workspace/FeatureWorkspace';
 import { AuthProvider } from '@/features/auth/AuthProvider';
+import { getLearnerStorageKeys } from '@/services/storage/learnerStorage';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { saveLessonProgress, syncLessonProgress } from '@/services/supabase/learningData';
 import { persistV51Profile, readV51Profile, V51BootScreen, type V51Profile } from './V51Chrome';
@@ -122,12 +123,12 @@ function ContentBrowser() {
           const sourceNodeIndex = Number(location.params.sourceNodeIndex);
           if (Number.isInteger(sourceNodeIndex) && sourceNodeIndex >= 0) {
             try {
-              const raw: unknown = JSON.parse(localStorage.getItem('he1') ?? '{}');
+              const raw: unknown = JSON.parse(localStorage.getItem(getLearnerStorageKeys().state) ?? '{}');
               const state = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw as Record<string, unknown> : {};
               const current = typeof state.p === 'number' ? state.p : 0;
               const stars = state.stars && typeof state.stars === 'object' && !Array.isArray(state.stars) ? state.stars as Record<string, unknown> : {};
               const nextStars = Math.max(typeof stars[String(sourceNodeIndex)] === 'number' ? stars[String(sourceNodeIndex)] as number : 0, percentage >= 100 ? 3 : percentage >= 80 ? 2 : 1);
-              localStorage.setItem('he1', JSON.stringify({ ...state, p: sourceNodeIndex === current ? current + 1 : current, stars: { ...stars, [String(sourceNodeIndex)]: nextStars } }));
+              localStorage.setItem(getLearnerStorageKeys().state, JSON.stringify({ ...state, p: sourceNodeIndex === current ? current + 1 : current, stars: { ...stars, [String(sourceNodeIndex)]: nextStars } }));
             } catch { /* The lesson completion remains saved in the React progress store. */ }
           }
         }}
@@ -178,7 +179,7 @@ function tabForRoute(route: string): PrimaryTab {
 function CurrentScreen() {
   const { location, navigate } = useRouter();
   const { result, status } = useContent();
-  const { passwordRecovery, user } = useAuth();
+  const { passwordRecovery, user, loading: authLoading } = useAuth();
   const lessonProgressKey = user?.id ? `${PROGRESS_KEY}.user.${user.id}` : PROGRESS_KEY;
   const lessonProgress = readProgress(lessonProgressKey);
   const [profile, setProfile] = useState<V51Profile>(() => readV51Profile());
@@ -186,6 +187,10 @@ function CurrentScreen() {
   const [booting, setBooting] = useState(true);
   const [bootVisible, setBootVisible] = useState(true);
   const [forceIntro, setForceIntro] = useState(() => new URLSearchParams(window.location.search).has('intro'));
+
+  useEffect(() => {
+    if (!authLoading) setProfile(readV51Profile());
+  }, [authLoading, user?.id]);
 
   useEffect(() => {
     if (passwordRecovery && location.name !== 'account') navigate('account');
@@ -273,6 +278,7 @@ function CurrentScreen() {
     navigate(destinations[tab]);
   };
 
+  if (authLoading) return <V51BootScreen exiting={false} />;
   if (booting) return <V51BootScreen exiting={!bootVisible} />;
   if (forceIntro || (!profile.name && location.name !== 'account')) return <V51Intro onComplete={completeOnboarding} onAccount={() => navigate('account')} />;
 
