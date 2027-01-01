@@ -15,6 +15,10 @@ select public.heartbeat_learning_session(
   'e7777777-7777-4777-8777-777777777777',
   'e7777777-7777-4777-8777-777777777701'
 );
+select public.record_learning_session_event(
+  'e7777777-7777-4777-8777-777777777777',
+  'e7777777-7777-4777-8777-777777777701','dialogue_quiz_answer','quiz-1',0
+);
 select public.end_learning_session(
   'e7777777-7777-4777-8777-777777777777',
   'e7777777-7777-4777-8777-777777777701'
