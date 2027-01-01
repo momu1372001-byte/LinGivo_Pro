@@ -199,7 +199,8 @@ begin
 
     elsif v_domain = 'lesson_node_progress' then
       if v_payload->>'content_revision' is distinct from 'v51'
-        or v_source_key !~ '^v51-path-node-(0[0-9]|[1-6][0-9]|7[0-4])(v_payload->'stars') is distinct from 'number'
+        or v_source_key !~ '^v51-path-node-(0[0-9]|[1-6][0-9]|7[0-4])$'
+        or jsonb_typeof(v_payload->'stars') is distinct from 'number'
         or (v_payload->>'stars')::numeric <> trunc((v_payload->>'stars')::numeric)
         or (v_payload->>'stars')::integer < 0 or (v_payload->>'stars')::integer > 3 then
         raise exception 'Invalid legacy lesson node payload' using errcode = '22023';
