@@ -12,6 +12,7 @@ insert into public.xp_ledger(user_id,amount,reason,source_type,source_id,idempot
 insert into public.coin_ledger(user_id,amount,reason,source_type,source_id,idempotency_key) values ('11111111-1111-4111-8111-111111111111',2,'test','lesson','lesson-a','33333333-3333-4333-8333-000000000004');
 insert into public.user_inventory(user_id,item_id,quantity) values ('11111111-1111-4111-8111-111111111111','item-a',1);
 insert into public.reward_claims(user_id,reward_type,reward_id,idempotency_key) values ('11111111-1111-4111-8111-111111111111','test','reward-a','33333333-3333-4333-8333-000000000005');
+insert into public.user_unlocks(user_id,unlock_type,unlock_id,source_claim_id) select '11111111-1111-4111-8111-111111111111','test','unlock-a',id from public.reward_claims where user_id='11111111-1111-4111-8111-111111111111' and reward_id='reward-a';
 insert into public.user_story_progress(user_id,story_id,content_revision,status) values ('11111111-1111-4111-8111-111111111111','story-a','v1','in_progress');
 insert into public.user_dialogue_progress(user_id,dialogue_id,content_revision,status) values ('11111111-1111-4111-8111-111111111111','dialogue-a','v1','in_progress');
 insert into public.user_achievements(user_id,achievement_id,achievement_revision) values ('11111111-1111-4111-8111-111111111111','achievement-a','v1');
@@ -32,6 +33,7 @@ insert into public.xp_ledger(user_id,amount,reason,source_type,source_id,idempot
 insert into public.coin_ledger(user_id,amount,reason,source_type,source_id,idempotency_key) values ('22222222-2222-4222-8222-222222222222',2,'test','lesson','lesson-b','44444444-4444-4444-8444-000000000004');
 insert into public.user_inventory(user_id,item_id,quantity) values ('22222222-2222-4222-8222-222222222222','item-b',1);
 insert into public.reward_claims(user_id,reward_type,reward_id,idempotency_key) values ('22222222-2222-4222-8222-222222222222','test','reward-b','44444444-4444-4444-8444-000000000005');
+insert into public.user_unlocks(user_id,unlock_type,unlock_id,source_claim_id) select '22222222-2222-4222-8222-222222222222','test','unlock-b',id from public.reward_claims where user_id='22222222-2222-4222-8222-222222222222' and reward_id='reward-b';
 insert into public.user_story_progress(user_id,story_id,content_revision,status) values ('22222222-2222-4222-8222-222222222222','story-b','v1','in_progress');
 insert into public.user_dialogue_progress(user_id,dialogue_id,content_revision,status) values ('22222222-2222-4222-8222-222222222222','dialogue-b','v1','in_progress');
 insert into public.user_achievements(user_id,achievement_id,achievement_revision) values ('22222222-2222-4222-8222-222222222222','achievement-b','v1');
