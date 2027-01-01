@@ -57,7 +57,7 @@ Economy data (XP, coins, inventory, achievements, rewards) must not be trusted f
 1. Run the latest expanded pgTAP suite from a clean local Supabase reset and inspect logs; fix any failures.
 2. Generate and verify the timezone-aware AI quota migration; test DST-aware local-midnight boundaries and invalid/missing timezone fallback.
 3. Add narrow transactional RPCs for reward/economy issuance, SRS review application, activity aggregation, and guest-data import, each with idempotency and authenticated ownership checks.
-4. Add typed client repositories and integrate profile/preferences, favorites, lesson/vocabulary/story/dialogue progress, and safe sync operations while preserving guest/local fallback.
+4. Add typed client repositories for the remaining vocabulary-review, story/dialogue, activity and progress domains; add automated tests for the newly connected profile/preferences and favorites flows while preserving guest/local fallback.
 5. Implement resumable guest-to-account import with a validated schema version, stable fingerprint, conflict rules, and duplicate protection.
 6. Verify the Edge Function against the new quota behavior and add tests for authentication, request validation, provider errors, and quota exhaustion.
 7. Generate database TypeScript types and run typecheck, lint, production build, content regression, and database tests.
