@@ -3,6 +3,7 @@ import type { Session, User } from '@supabase/supabase-js';
 import { appConfig } from '@/app/configuration/appConfig';
 import { getSupabaseClient } from '@/services/supabase/client';
 import { setActiveLearnerId } from '@/services/storage/learnerStorage';
+import { importGuestSnapshot } from '@/services/supabase/guestAccountImport';
 
 interface AuthContextValue {
   configured: boolean;
@@ -58,6 +59,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       listener.subscription.unsubscribe();
     };
   }, []);
+
+  useEffect(() => {
+    const userId = session?.user.id;
+    if (!userId) return;
+    let active = true;
+    void importGuestSnapshot().then((result) => {
+      if (active && result) console.info('Guest data import verified:', result.importedItems + result.replayedItems);
+    }).catch((error: unknown) => {
+      if (active) console.error('Guest data import paused; local guest data was retained:', error);
+    });
+    return () => { active = false; };
+  }, [session?.user.id]);
 
   const value = useMemo<AuthContextValue>(() => ({
     configured: appConfig.supabase.isConfigured,
