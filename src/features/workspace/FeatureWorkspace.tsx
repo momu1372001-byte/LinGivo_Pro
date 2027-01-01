@@ -16,6 +16,7 @@ import { speechService } from '@/services/speech/speechService';
 import { SpeechPracticePanel } from '@/features/speaking/SpeechPracticePanel';
 import { calculateLessonScore, isExerciseCorrect } from '@/features/learning/lessonEngine';
 import { getLearnerStorageKeys, readScopedValue } from '@/services/storage/learnerStorage';
+import { applyVocabularyReview, loadVocabularyReviewStates, type V51ReviewGrade, type VocabularyReviewState } from '@/services/supabase/vocabularyReviewData';
 
 type FeatureRoute =
   | 'vocabulary' | 'stories' | 'dialogues' | 'speaking' | 'listening'
@@ -1227,85 +1228,126 @@ export function FeatureWorkspace({ route, params, registry, lessonProgress, onNa
   </div>;
 }
 
-type VocabularyReviewRecord = { repetitions: number; intervalDays: number; nextReviewAt: number };
-
-const VOCABULARY_REVIEW_KEY = () => getLearnerStorageKeys().review;
+type VocabularyReviewRecord = { repetitions: number; intervalDays: number; nextReviewAt: number; easeFactor: number; learningActive: boolean; learningStep: 0 | 1; previousIntervalDays: number; lapseCount: number };
+const VOCABULARY_REVIEW_KEY = (userId?: string) => getLearnerStorageKeys(userId).review + '.v51';
 
 function readVocabularyReviews(): Record<string, VocabularyReviewRecord> {
   try {
-    const raw: unknown = JSON.parse(readScopedValue(localStorage, VOCABULARY_REVIEW_KEY(), getLearnerStorageKeys().state.endsWith('.guest') ? 'lingivo.vocabulary-review.v1' : undefined) ?? '{}');
+    const raw: unknown = JSON.parse(readScopedValue(localStorage, VOCABULARY_REVIEW_KEY(), getLearnerStorageKeys().state.endsWith('.guest') ? 'lingivo.vocabulary-review.v51' : undefined) ?? '{}');
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
     return Object.fromEntries(Object.entries(raw).flatMap(([id, value]) => {
       if (!value || typeof value !== 'object' || Array.isArray(value)) return [];
       const item = value as Record<string, unknown>;
       if (typeof item.repetitions !== 'number' || typeof item.intervalDays !== 'number' || typeof item.nextReviewAt !== 'number') return [];
-      return [[id, { repetitions: Math.max(0, item.repetitions), intervalDays: Math.max(0, item.intervalDays), nextReviewAt: Math.max(0, item.nextReviewAt) }]];
+      return [[id, { repetitions: item.repetitions, intervalDays: item.intervalDays, nextReviewAt: item.nextReviewAt, easeFactor: typeof item.easeFactor === 'number' ? item.easeFactor : 2.5, learningActive: item.learningActive === true, learningStep: item.learningStep === 1 ? 1 : 0, previousIntervalDays: typeof item.previousIntervalDays === 'number' ? item.previousIntervalDays : 0, lapseCount: typeof item.lapseCount === 'number' ? item.lapseCount : 0 }]];
     }));
-  } catch {
-    return {};
-  }
+  } catch { return {}; }
+}
+function fromRemoteReview(row: VocabularyReviewState): VocabularyReviewRecord {
+  return { repetitions: row.repetitions, intervalDays: Number(row.interval_days), nextReviewAt: Date.parse(row.next_review_at), easeFactor: row.ease_factor ?? 2.5, learningActive: row.learning_active, learningStep: row.learning_step, previousIntervalDays: Number(row.previous_interval_days), lapseCount: row.lapse_count };
+}
+function guestReview(previous: VocabularyReviewRecord | undefined, grade: V51ReviewGrade, now: number): VocabularyReviewRecord {
+  let r = previous ?? { repetitions: 0, intervalDays: 0, nextReviewAt: now, easeFactor: 2.5, learningActive: true, learningStep: 0 as const, previousIntervalDays: 0, lapseCount: 0 };
+  let { repetitions, intervalDays, easeFactor, learningActive, learningStep, previousIntervalDays, lapseCount } = r;
+  let due = now;
+  if (!previous) {
+    if (grade < 2) due += 60000;
+    else if (grade === 2) { learningStep = 1; due += 600000; }
+    else { intervalDays = 4; repetitions = 1; learningActive = false; due += 4 * 86400000; }
+  } else if (learningActive) {
+    if (grade === 0) { learningStep = 0; due += 60000; }
+    else if (grade === 1) due += learningStep === 0 ? 60000 : 600000;
+    else if (grade === 2 && learningStep === 0) { learningStep = 1; due += 600000; }
+    else { intervalDays = Math.max(previousIntervalDays > 0 ? 2 : 4, Math.round(previousIntervalDays * (grade === 3 ? 0.6 : 0.4))); repetitions++; learningActive = false; learningStep = 0; due += intervalDays * 86400000; }
+  } else if (grade === 0) { lapseCount++; easeFactor = Math.max(1.3, easeFactor - 0.2); previousIntervalDays = intervalDays; learningActive = true; learningStep = 0; due += 60000; }
+  else if (grade === 1) { easeFactor = Math.max(1.3, easeFactor - 0.15); intervalDays = Math.max(intervalDays + 1, Math.round(intervalDays * 1.2)); repetitions++; due += intervalDays * 86400000; }
+  else if (grade === 2) { intervalDays = Math.max(intervalDays + 1, Math.round(intervalDays * easeFactor)); repetitions++; due += intervalDays * 86400000; }
+  else { easeFactor += 0.15; intervalDays = Math.max(intervalDays + 2, Math.round(intervalDays * easeFactor * 1.3)); repetitions++; due += intervalDays * 86400000; }
+  return { repetitions, intervalDays, nextReviewAt: due, easeFactor, learningActive, learningStep, previousIntervalDays, lapseCount };
 }
 
 function PracticeView({ packs, words: scopedWords, title = 'مراجعة متباعدة', boundedSession = false, onComplete }: { packs: VocabularyPackContent[]; words?: WordItem[]; title?: string; boundedSession?: boolean; onComplete?: () => void }) {
+  const { user } = useAuth();
+  const userId = user?.id;
   const words = useMemo(() => scopedWords ?? packs.flatMap((pack) => pack.words), [packs, scopedWords]);
-  const [reviews, setReviews] = useState<Record<string, VocabularyReviewRecord>>(readVocabularyReviews);
+  const [reviews, setReviews] = useState<Record<string, VocabularyReviewRecord>>({});
+  const [ready, setReady] = useState(false);
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [sessionReviewed, setSessionReviewed] = useState<string[]>([]);
   const [finished, setFinished] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+  const [pendingGrade, setPendingGrade] = useState<V51ReviewGrade | null>(null);
   const now = Date.now();
+
+  useEffect(() => {
+    let active = true;
+    setReady(false); setError('');
+    if (!userId) { setReviews(readVocabularyReviews()); setReady(true); return () => { active = false; }; }
+    void loadVocabularyReviewStates(words.map((word) => word.id), 'v51').then((rows) => {
+      if (active) { setReviews(Object.fromEntries(rows.map((row) => [row.word_id, fromRemoteReview(row)]))); setReady(true); }
+    }).catch((cause: unknown) => {
+      if (active) { setError(cause instanceof Error ? cause.message : 'تعذر تحميل سجل المراجعة.'); setReady(true); }
+    });
+    return () => { active = false; };
+  }, [userId, words]);
+
   const dueWords = useMemo(() => words.filter((word) => !reviews[word.id] || reviews[word.id].nextReviewAt <= now), [words, reviews, now]);
-  const orderedWords = useMemo(() => [
-    ...dueWords,
-    ...words.filter((word) => reviews[word.id] && reviews[word.id].nextReviewAt > now)
-      .sort((a, b) => reviews[a.id].nextReviewAt - reviews[b.id].nextReviewAt),
-  ], [words, dueWords, reviews, now]);
+  const orderedWords = useMemo(() => [...dueWords, ...words.filter((word) => reviews[word.id] && reviews[word.id].nextReviewAt > now).sort((a, b) => reviews[a.id].nextReviewAt - reviews[b.id].nextReviewAt)], [words, dueWords, reviews, now]);
 
   if (!words.length) return <EmptyState title="لا توجد كلمات للتدريب" description="أضف محتوى مفردات صالحًا إلى سجل المحتوى." />;
-
+  if (!ready) return <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center" dir="rtl">جارٍ تحميل سجل المراجعة…</div>;
+  if (userId && error && !orderedWords.length) return <div className="rounded-2xl border border-rose-200 bg-rose-50 p-5 text-rose-800" dir="rtl">{error}</div>;
+  if (!orderedWords.length) return <EmptyState title="لا توجد كلمات للتدريب" description="لم يتم العثور على كلمات في هذا النطاق." />;
   const activeIndex = index % orderedWords.length;
   const word = orderedWords[activeIndex];
-  const saveAssessment = (remembered: boolean) => {
-    const previous = reviews[word.id] ?? { repetitions: 0, intervalDays: 0, nextReviewAt: 0 };
-    const intervals = [1, 3, 7, 14, 30];
-    const repetitions = remembered ? previous.repetitions + 1 : 0;
-    const intervalDays = remembered ? intervals[Math.min(repetitions - 1, intervals.length - 1)] : 1;
-    const next = {
-      ...reviews,
-      [word.id]: {
-        repetitions,
-        intervalDays,
-        nextReviewAt: Date.now() + intervalDays * 24 * 60 * 60 * 1000,
-      },
-    };
-    setReviews(next);
-    try { localStorage.setItem(VOCABULARY_REVIEW_KEY(), JSON.stringify(next)); } catch { /* Practice remains available for this session. */ }
-    // The reviewed card moves to the end of the newly sorted queue; keep the same index to show the next due card.
-    const reviewed = [...new Set([...sessionReviewed, word.id])];
-    setSessionReviewed(reviewed);
-    if (boundedSession && reviewed.length >= new Set(words.map((item) => item.id)).size) setFinished(true);
-    setIndex((value) => value % orderedWords.length);
-    setRevealed(false);
+
+  const saveAssessment = async (grade: V51ReviewGrade) => {
+    if (saving) return;
+    setSaving(true); setError('');
+    try {
+      let next: VocabularyReviewRecord;
+      if (userId) {
+        const pendingKey = 'lingivo.review-pending.v1:' + userId + ':' + word.id;
+        let pending: { grade: V51ReviewGrade; operationId: string } | null = null;
+        try { const raw = localStorage.getItem(pendingKey); pending = raw ? JSON.parse(raw) as { grade: V51ReviewGrade; operationId: string } : null; }
+        catch { throw new Error('تعذر قراءة عملية المراجعة المعلّقة.'); }
+        if (pending && pending.grade !== grade) throw new Error('أعد إرسال التقييم السابق نفسه قبل اختيار تقييم مختلف.');
+        if (!pending) {
+          if (!globalThis.crypto?.randomUUID) throw new Error('تعذر إنشاء معرّف آمن لعملية المراجعة.');
+          pending = { grade, operationId: globalThis.crypto.randomUUID() };
+          try { localStorage.setItem(pendingKey, JSON.stringify(pending)); } catch { throw new Error('تعذر حفظ معرّف إعادة المحاولة.'); }
+        }
+        const result = await applyVocabularyReview(word.id, 'v51', grade, pending.operationId);
+        if (!result) throw new Error('خدمة قاعدة البيانات غير مهيأة؛ لم يتم حفظ التقييم.');
+        next = fromRemoteReview(result);
+        localStorage.removeItem(pendingKey);
+      } else {
+        next = guestReview(reviews[word.id], grade, Date.now());
+        const updated = { ...reviews, [word.id]: next };
+        localStorage.setItem(VOCABULARY_REVIEW_KEY(), JSON.stringify(updated));
+        setReviews(updated);
+      }
+      if (userId) setReviews((previous) => ({ ...previous, [word.id]: next }));
+      const reviewed = [...new Set([...sessionReviewed, word.id])];
+      setSessionReviewed(reviewed);
+      if (boundedSession && reviewed.length >= new Set(words.map((item) => item.id)).size) setFinished(true);
+      setIndex((value) => value % orderedWords.length); setRevealed(false); setPendingGrade(null);
+    } catch (cause) {
+      setPendingGrade(grade); setError(cause instanceof Error ? cause.message : 'تعذر حفظ التقييم. أعد المحاولة.');
+    } finally { setSaving(false); }
   };
 
   if (finished) return <section className="space-y-4 rounded-3xl border border-emerald-200 bg-white p-6 text-center" dir="rtl"><div className="text-4xl">✅</div><h3 className="text-xl font-black">اكتملت مراجعة كلمات الدرس</h3><p className="text-sm text-slate-600">راجعت {sessionReviewed.length} كلمة من محتوى هذا الدرس.</p><button type="button" onClick={onComplete} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">إنهاء المراجعة والعودة للمسار</button></section>;
-
   return <section className="space-y-4" dir="rtl">
-    <div className="flex flex-wrap items-center justify-between gap-2">
-      <div><h3 className="font-black text-slate-900">🧠 {title}</h3><p className="text-xs text-slate-500">تتغير مواعيد المراجعة حسب إجابتك، وتُحفظ على هذا الجهاز.</p></div>
-      <span className="rounded-full bg-indigo-50 px-3 py-2 text-xs font-bold text-indigo-700">{dueWords.length} بطاقة مستحقة</span>
-    </div>
-    <div className="rounded-3xl border border-slate-200 bg-white p-8 text-center">
-      <p className="text-xs text-slate-400">بطاقة {activeIndex + 1} من {orderedWords.length} · {word.id}</p>
-      <p dir="ltr" className="mt-6 text-3xl font-black text-slate-900">{word.english}</p>
-      {revealed ? <p className="mt-4 text-xl font-semibold text-indigo-700">{word.translation || 'لا توجد ترجمة في المصدر'}</p> : <p className="mt-4 text-sm text-slate-400">حاول تذكر المعنى قبل إظهاره</p>}
-      <button type="button" onClick={() => setRevealed((value) => !value)} className="mt-7 rounded-xl bg-indigo-600 px-5 py-3 font-bold text-white">{revealed ? 'إخفاء الإجابة' : 'إظهار الإجابة'}</button>
-    </div>
-    {revealed ? <div className="grid grid-cols-2 gap-3">
-      <button type="button" onClick={() => saveAssessment(false)} className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 font-bold text-amber-900">أحتاج إلى مراجعتها</button>
-      <button type="button" onClick={() => saveAssessment(true)} className="rounded-xl bg-emerald-600 px-4 py-3 font-bold text-white">عرفتها ✓</button>
-    </div> : <button type="button" onClick={() => { setIndex((value) => (value + 1) % orderedWords.length); setRevealed(false); }} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 font-bold text-slate-700">تخطّي البطاقة</button>}
-    <p className="text-xs leading-6 text-slate-500">عند تذكّر الكلمة تتدرج المراجعة بعد يوم ثم 3 و7 و14 و30 يومًا. وعند نسيانها تعود إلى مراجعة اليوم التالي. لا يُعد ذلك مزامنة سحابية.</p>
+    <div className="flex flex-wrap items-center justify-between gap-2"><div><h3 className="font-black text-slate-900">🧠 {title}</h3><p className="text-xs text-slate-500">{userId ? 'تُحفظ التقييمات في حسابك عبر قاعدة البيانات.' : 'تُحفظ المراجعة محليًا على هذا الجهاز.'}</p></div><span className="rounded-full bg-indigo-50 px-3 py-2 text-xs font-bold text-indigo-700">{dueWords.length} بطاقة مستحقة</span></div>
+    <div className="rounded-3xl border border-slate-200 bg-white p-8 text-center"><p className="text-xs text-slate-400">بطاقة {activeIndex + 1} من {orderedWords.length} · {word.id}</p><p dir="ltr" className="mt-6 text-3xl font-black text-slate-900">{word.english}</p>{revealed ? <p className="mt-4 text-xl font-semibold text-indigo-700">{word.translation || 'لا توجد ترجمة في المصدر'}</p> : <p className="mt-4 text-sm text-slate-400">حاول تذكر المعنى قبل إظهاره</p>}<button type="button" disabled={saving} onClick={() => setRevealed((value) => !value)} className="mt-7 rounded-xl bg-indigo-600 px-5 py-3 font-bold text-white disabled:opacity-50">{revealed ? 'إخفاء الإجابة' : 'إظهار الإجابة'}</button></div>
+    {revealed && <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{([[0,'نسيت','border-rose-200 bg-rose-50 text-rose-900'],[1,'صعبة','border-amber-200 bg-amber-50 text-amber-900'],[2,'جيدة','border-emerald-200 bg-emerald-50 text-emerald-900'],[3,'سهلة','border-indigo-200 bg-indigo-50 text-indigo-900']] as const).map(([grade,label,style]) => <button key={grade} type="button" disabled={saving || (pendingGrade !== null && pendingGrade !== grade)} onClick={() => void saveAssessment(grade)} className={'rounded-xl border px-3 py-3 font-bold disabled:opacity-50 ' + style}>{saving && pendingGrade === grade ? 'جارٍ الحفظ…' : label}</button>)}</div>}
+    {pendingGrade !== null && error && <button type="button" disabled={saving} onClick={() => void saveAssessment(pendingGrade)} className="w-full rounded-xl bg-rose-700 px-4 py-3 font-bold text-white">إعادة إرسال التقييم نفسه</button>}
+    {error && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-800">{error}</p>}
+    {!revealed && <button type="button" disabled={saving} onClick={() => { setIndex((value) => (value + 1) % orderedWords.length); setRevealed(false); }} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 font-bold text-slate-700">تخطّي البطاقة</button>}
+    <p className="text-xs leading-6 text-slate-500">تقييمات v51 الأربعة تطبق خطوات التعلّم بعد دقيقة و10 دقائق، ثم فواصل المراجعة المتدرجة. لا يُنهى درس المراجعة إلا بعد حفظ تقييم كل كلمة.</p>
   </section>;
 }
 
