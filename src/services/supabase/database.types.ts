@@ -377,6 +377,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"v51_training_challenge_attempts": {
+                  Row: {
+                    "challenge_type": string,"completed_at": string | null,"expires_at": string,"id": string,"operation_id": string,"question_set": NonNullable<Json>,"result": Json | null,"score": number | null,"started_at": string,"status": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "challenge_type": string,"completed_at"?: string | null,"expires_at": string,"id": string,"operation_id": string,"question_set": NonNullable<Json>,"result"?: Json | null,"score"?: number | null,"started_at"?: string,"status"?: string,"user_id": string
+                  }
+                  Update: {
+                    "challenge_type"?: string,"completed_at"?: string | null,"expires_at"?: string,"id"?: string,"operation_id"?: string,"question_set"?: NonNullable<Json>,"result"?: Json | null,"score"?: number | null,"started_at"?: string,"status"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"vocabulary_favorites": {
                   Row: {
                     "created_at": string,"user_id": string,"word_id": string
@@ -491,6 +505,9 @@ isOneToOne: false
                            },
 "record_learning_session_event":
 { Args: { "p_event_index": number,"p_event_key": string,"p_event_type": string,"p_session_id": string,"p_user_id": string }; Returns: Json
+                           },
+"record_v51_speed_challenge_result":
+{ Args: { "p_challenge_id": string,"p_score": number,"p_user_id": string }; Returns: Json
                            },
 "set_user_content_favorite":
 { Args: { "p_content_id": string,"p_content_revision": string,"p_content_type": string,"p_is_favorite": boolean }; Returns: boolean
