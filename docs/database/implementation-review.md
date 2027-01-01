@@ -65,4 +65,6 @@ The database primitives are now present and locally verified, but that does not 
 
 ## Review status
 
+The combined local acceptance baseline is the clean reset and 141-assertion pass in run #53145048022; this is evidence for the committed migrations only, not for hosted deployment.
+
 PR #27 remains a draft, stacked against `docs/database-integration-gap-audit`. This work is not merged to `main`. Local verification is complete for the six committed migrations, but application integration and production rollout remain open gates.
