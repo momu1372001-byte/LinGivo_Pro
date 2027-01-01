@@ -37,7 +37,7 @@ async function writeSettings(userId: string, settings: LearnerAccountSettings): 
     client.from('profiles').upsert({ id: userId, display_name: settings.displayName }, { onConflict: 'id' }),
     client.from('user_preferences').upsert({
       user_id: userId,
-      preferences: settings.preferences as unknown as Json,
+      preferences: settings.preferences as unknown as Exclude<Json, null>,
       time_zone: settings.timeZone,
       ui_locale: settings.uiLocale,
     }, { onConflict: 'user_id' }),
