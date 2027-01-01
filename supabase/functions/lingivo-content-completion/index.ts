@@ -61,6 +61,25 @@ Deno.serve(async (request: Request) => {
   }
 
   const admin = createClient(url, serviceRoleKey);
+  const { data: session, error: sessionError } = await admin
+    .from('learning_sessions')
+    .select('context_type, context_id, status, active_seconds, last_heartbeat_at')
+    .eq('id', body.session_id)
+    .eq('user_id', user.id)
+    .maybeSingle();
+  if (sessionError) {
+    console.error('Could not inspect content learning session:', sessionError.message);
+    return reply({ error: 'Unable to verify the learning session.' }, 503, origin);
+  }
+  if (!session || session.context_type !== body.context_type || session.context_id !== body.content_id || session.status !== 'active') {
+    return reply({ error: 'The learning session does not match this content.' }, 403, origin);
+  }
+  const elapsed = Math.floor((Date.now() - Date.parse(session.last_heartbeat_at)) / 1000);
+  const pendingSeconds = elapsed >= 15 && elapsed <= 75 ? Math.min(elapsed, 60) : 0;
+  if (session.active_seconds + pendingSeconds < 15) {
+    return reply({ error: 'Continue studying before completing this content.' }, 409, origin);
+  }
+
   const { error: endError } = await admin.rpc('end_learning_session', {
     p_user_id: user.id,
     p_session_id: body.session_id,
