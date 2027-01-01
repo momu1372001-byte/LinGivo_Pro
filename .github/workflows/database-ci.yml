@@ -124,7 +124,7 @@ jobs:
           source /tmp/supabase-local.env
           export SUPABASE_ANON_KEY="$ANON_KEY"
           export SUPABASE_SERVICE_ROLE_KEY="$SERVICE_ROLE_KEY"
-          deno test --no-check --allow-env --allow-net supabase/functions/tests/learner-activity.integration.test.ts
+          deno test --node-modules-dir=auto --allow-env --allow-net supabase/functions/tests/learner-activity.integration.test.ts
 
       - name: Stop local Supabase
         if: always()
