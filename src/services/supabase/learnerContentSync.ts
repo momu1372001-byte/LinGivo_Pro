@@ -77,8 +77,10 @@ function mergeProgressQueue(left: ProgressMutation, right: ProgressMutation): Pr
 function writeProgressQueue(userId: string, value: ProgressMutation): void {
   if (typeof window === 'undefined') return;
   const key = progressQueueKey(userId);
-  if (!value.stories.length && !value.dialogues.length) window.localStorage.removeItem(key);
-  else window.localStorage.setItem(key, JSON.stringify(value));
+  try {
+    if (!value.stories.length && !value.dialogues.length) window.localStorage.removeItem(key);
+    else window.localStorage.setItem(key, JSON.stringify(value));
+  } catch { /* Cloud writes must still proceed when browser storage is unavailable. */ }
 }
 function queueKey(userId: string): string {
   return FAVORITE_QUEUE_PREFIX + encodeURIComponent(userId);
@@ -96,7 +98,8 @@ function readQueue(userId: string): FavoriteMutation[] {
 }
 function writeQueue(userId: string, value: FavoriteMutation[]): void {
   if (typeof window === 'undefined') return;
-  window.localStorage.setItem(queueKey(userId), JSON.stringify(value));
+  try { window.localStorage.setItem(queueKey(userId), JSON.stringify(value)); }
+  catch { /* The online RPC remains authoritative when retry storage is unavailable. */ }
 }
 function queueFavorite(userId: string, mutation: FavoriteMutation): void {
   const next = readQueue(userId).filter((item) =>
@@ -195,8 +198,12 @@ export async function syncLearnerContentProgress(
   writeProgressQueue(userId, pending);
   const snapshot = JSON.stringify(pending);
   await writeLearnerContentProgress(userId, pending.stories, pending.dialogues);
-  if (typeof window !== 'undefined' && window.localStorage.getItem(progressQueueKey(userId)) === snapshot) {
-    writeProgressQueue(userId, { stories: [], dialogues: [] });
+  if (typeof window !== 'undefined') {
+    try {
+      if (window.localStorage.getItem(progressQueueKey(userId)) === snapshot) {
+        writeProgressQueue(userId, { stories: [], dialogues: [] });
+      }
+    } catch { /* The cloud write already succeeded; retain best-effort local state. */ }
   }
 }
 
@@ -206,9 +213,12 @@ export async function retryLearnerContentProgress(userId: string): Promise<void>
   const pending = readProgressQueue(userId);
   if (!pending.stories.length && !pending.dialogues.length) return;
   await writeLearnerContentProgress(userId, pending.stories, pending.dialogues);
-  if (typeof window !== 'undefined'
-    && window.localStorage.getItem(progressQueueKey(userId)) === JSON.stringify(pending)) {
-    writeProgressQueue(userId, { stories: [], dialogues: [] });
+  if (typeof window !== 'undefined') {
+    try {
+      if (window.localStorage.getItem(progressQueueKey(userId)) === JSON.stringify(pending)) {
+        writeProgressQueue(userId, { stories: [], dialogues: [] });
+      }
+    } catch { /* Leave the queue for a later retry if storage is temporarily blocked. */ }
   }
 }
 
