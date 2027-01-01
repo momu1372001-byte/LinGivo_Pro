@@ -37,7 +37,7 @@ revoke all on table public.user_custom_vocabulary from anon, authenticated;
 grant select on table public.user_custom_vocabulary to authenticated;
 grant all on table public.user_custom_vocabulary to service_role;
 create policy user_custom_vocabulary_select_own on public.user_custom_vocabulary
-  for select to authenticated using ((select auth.uid()));
+  for select to authenticated using ((select auth.uid()) = user_id);
 
 create or replace function public.import_guest_snapshot(
   p_source_fingerprint text,
