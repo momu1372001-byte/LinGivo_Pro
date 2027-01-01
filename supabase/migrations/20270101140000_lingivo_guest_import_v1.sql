@@ -199,7 +199,363 @@ begin
 
     elsif v_domain = 'lesson_node_progress' then
       if v_payload->>'content_revision' is distinct from 'v51'
-        or v_source_key !~ '^v51-path-node-(0[0-9]|[1-6][0-9]|7[0-4])
+        or v_source_key !~ '^v51-path-node-(0[0-9]|[1-6][0-9]|7[0-4])        or jsonb_typeof(v_payload->'stars') is distinct from 'number'
+        or (v_payload->>'stars')::numeric <> trunc((v_payload->>'stars')::numeric)
+        or (v_payload->>'stars')::integer < 0 or (v_payload->>'stars')::integer > 3 then
+        raise exception 'Invalid legacy lesson node payload' using errcode = '22023';
+      end if;
+      if exists (select 1 from public.lesson_node_progress where user_id=v_user_id and node_id=v_source_key and content_revision='v51') then
+        v_outcome := 'merged';
+      end if;
+      insert into public.lesson_node_progress(user_id,node_id,content_revision,status,stars)
+      values (v_user_id,v_source_key,'v51','completed',(v_payload->>'stars')::smallint)
+      on conflict (user_id,node_id,content_revision) do update set
+        status = 'completed',
+        stars = greatest(public.lesson_node_progress.stars, excluded.stars);
+
+    elsif v_domain = 'favorite' then
+      if length(v_source_key) > 200 then
+        raise exception 'Invalid favorite key' using errcode = '22023';
+      end if;
+      if exists (select 1 from public.vocabulary_favorites where user_id = v_user_id and word_id = v_source_key) then
+        v_outcome := 'merged';
+      end if;
+      insert into public.vocabulary_favorites(user_id, word_id)
+      values (v_user_id, v_source_key)
+      on conflict (user_id, word_id) do nothing;
+
+    elsif v_domain = 'content_favorite' then
+      if v_payload->>'content_type' is distinct from 'story' and v_payload->>'content_type' is distinct from 'dialogue'
+        or v_payload->>'content_revision' is distinct from 'v51' then
+        raise exception 'Invalid content favorite payload' using errcode = '22023';
+      end if;
+      if exists (
+        select 1 from public.user_content_favorites
+        where user_id = v_user_id and content_type = v_payload->>'content_type'
+          and content_id = v_source_key and content_revision = 'v51'
+      ) then
+        v_outcome := 'merged';
+      end if;
+      insert into public.user_content_favorites(user_id,content_type,content_id,content_revision)
+      values (v_user_id,v_payload->>'content_type',v_source_key,'v51')
+      on conflict do nothing;
+
+    elsif v_domain = 'vocabulary_learning' then
+      if v_payload->>'content_revision' is distinct from 'v51'
+        or (v_payload->>'status' is distinct from 'known' and v_payload->>'status' is distinct from 'mastered') then
+        raise exception 'Invalid vocabulary learning payload' using errcode = '22023';
+      end if;
+      if exists (
+        select 1 from public.vocabulary_learning_state
+        where user_id = v_user_id and word_id = v_source_key and content_revision = 'v51'
+      ) then
+        v_outcome := 'merged';
+      end if;
+      insert into public.vocabulary_learning_state(
+        user_id,word_id,content_revision,status,first_seen_at,last_seen_at,correct_count,incorrect_count
+      ) values (v_user_id,v_source_key,'v51',v_payload->>'status',null,null,0,0)
+      on conflict (user_id,word_id,content_revision) do update set
+        status = case
+          when public.vocabulary_learning_state.status = 'mastered' or excluded.status = 'mastered' then 'mastered'
+          when public.vocabulary_learning_state.status = 'known' or excluded.status = 'known' then 'known'
+          else public.vocabulary_learning_state.status end;
+
+    elsif v_domain = 'custom_vocabulary' then
+      if jsonb_typeof(v_payload->'english') is distinct from 'string'
+        or jsonb_typeof(v_payload->'translation') is distinct from 'string'
+        or length(btrim(v_payload->>'english')) not between 1 and 100
+        or length(btrim(v_payload->>'translation')) not between 1 and 200
+        or v_source_key is distinct from 'custom:' || lower(btrim(v_payload->>'english'))
+        or (v_payload ? 'emoji' and jsonb_typeof(v_payload->'emoji') not in ('string','null'))
+        or (v_payload ? 'ipa' and jsonb_typeof(v_payload->'ipa') not in ('string','null'))
+        or length(coalesce(v_payload->>'emoji','')) > 32
+        or length(coalesce(v_payload->>'ipa','')) > 120 then
+        raise exception 'Invalid custom vocabulary payload' using errcode = '22023';
+      end if;
+      if exists (select 1 from public.user_custom_vocabulary where user_id=v_user_id and word_key=v_source_key) then
+        v_outcome := 'merged';
+      end if;
+      insert into public.user_custom_vocabulary(user_id,word_key,english,translation,emoji,ipa)
+      values (v_user_id,v_source_key,btrim(v_payload->>'english'),btrim(v_payload->>'translation'),
+        nullif(v_payload->>'emoji',''),nullif(v_payload->>'ipa',''))
+      on conflict (user_id,word_key) do nothing;
+
+    elsif v_domain = 'legacy_srs_snapshot' then
+      if v_payload->>'legacy_algorithm' is distinct from 'he-plus-box-v1'
+        or jsonb_typeof(v_payload->'box') is distinct from 'number'
+        or (v_payload->>'box')::integer < 0 or (v_payload->>'box')::integer > 5
+        or jsonb_typeof(v_payload->'due_at') is distinct from 'string'
+        or (v_payload->>'due_at')::timestamptz is null then
+        raise exception 'Invalid legacy SRS snapshot' using errcode = '22023';
+      end if;
+      -- Keep the old schedule as an audit/recovery item only. It is NOT converted
+      -- into the v51 1/10-minute SRS schedule because the algorithms differ.
+      v_outcome := 'skipped';
+      update public.account_import_items set reason_code = 'legacy_srs_algorithm_not_compatible'
+      where id = v_item_id;
+
+    elsif v_domain = 'story_progress' then
+      if jsonb_typeof(v_payload->'content_revision') is distinct from 'string'
+        or jsonb_typeof(v_payload->'status') is distinct from 'string'
+        or v_payload->>'status' not in ('not_started','in_progress','completed')
+        or jsonb_typeof(v_payload->'last_position') is distinct from 'number'
+        or (v_payload->>'last_position')::integer < 0 then
+        raise exception 'Invalid story progress import payload' using errcode = '22023';
+      end if;
+      if exists (select 1 from public.user_story_progress where user_id = v_user_id and story_id = v_source_key and content_revision = v_payload->>'content_revision') then
+        v_outcome := 'merged';
+      end if;
+      insert into public.user_story_progress(user_id, story_id, content_revision, status, last_position, completed_at)
+      values (v_user_id, v_source_key, v_payload->>'content_revision', v_payload->>'status',
+        (v_payload->>'last_position')::integer, nullif(v_payload->>'completed_at','')::timestamptz)
+      on conflict (user_id, story_id, content_revision) do update set
+        status = case when excluded.status = 'completed' or public.user_story_progress.status = 'completed'
+          then 'completed' when excluded.status = 'in_progress' or public.user_story_progress.status = 'in_progress'
+          then 'in_progress' else 'not_started' end,
+        last_position = greatest(public.user_story_progress.last_position, excluded.last_position),
+        completed_at = coalesce(public.user_story_progress.completed_at, excluded.completed_at);
+
+    elsif v_domain = 'dialogue_progress' then
+      if jsonb_typeof(v_payload->'content_revision') is distinct from 'string'
+        or jsonb_typeof(v_payload->'status') is distinct from 'string'
+        or v_payload->>'status' not in ('not_started','in_progress','completed')
+        or (v_payload ? 'best_score' and jsonb_typeof(v_payload->'best_score') <> 'null'
+          and ((v_payload->>'best_score')::numeric < 0 or (v_payload->>'best_score')::numeric > 100))
+        or (v_payload ? 'completion_count' and ((v_payload->>'completion_count')::integer < 0 or (v_payload->>'completion_count')::integer > 100000)) then
+        raise exception 'Invalid dialogue progress import payload' using errcode = '22023';
+      end if;
+      if exists (select 1 from public.user_dialogue_progress where user_id = v_user_id and dialogue_id = v_source_key and content_revision = v_payload->>'content_revision') then
+        v_outcome := 'merged';
+      end if;
+      insert into public.user_dialogue_progress(
+        user_id, dialogue_id, content_revision, status, best_score, completion_count, completed_at
+      ) values (
+        v_user_id, v_source_key, v_payload->>'content_revision', v_payload->>'status',
+        nullif(v_payload->>'best_score','')::numeric, coalesce((v_payload->>'completion_count')::integer,0),
+        nullif(v_payload->>'completed_at','')::timestamptz
+      )
+      on conflict (user_id, dialogue_id, content_revision) do update set
+        status = case when excluded.status = 'completed' or public.user_dialogue_progress.status = 'completed'
+          then 'completed' when excluded.status = 'in_progress' or public.user_dialogue_progress.status = 'in_progress'
+          then 'in_progress' else 'not_started' end,
+        best_score = greatest(coalesce(public.user_dialogue_progress.best_score,0), coalesce(excluded.best_score,0)),
+        completion_count = greatest(public.user_dialogue_progress.completion_count, excluded.completion_count),
+        completed_at = coalesce(public.user_dialogue_progress.completed_at, excluded.completed_at);
+    end if;
+
+    update public.account_import_items
+      set outcome = v_outcome
+    where id = v_item_id;
+    v_inserted := v_inserted + 1;
+  end loop;
+
+  if p_finalize then
+    update public.account_import_batches
+      set status = 'applied', completed_at = coalesce(completed_at, now()),
+          summary = jsonb_build_object('items_seen', v_total, 'items_applied', v_inserted, 'items_replayed', v_skipped)
+    where id = v_batch_id and user_id = v_user_id;
+  end if;
+
+  select status into v_status from public.account_import_batches
+  where id = v_batch_id and user_id = v_user_id;
+  select count(*)::integer into v_completed from public.account_import_items
+  where batch_id = v_batch_id and user_id = v_user_id;
+
+  return jsonb_build_object(
+    'batch_id', v_batch_id,
+    'status', v_status,
+    'items_seen', v_total,
+    'items_applied', v_inserted,
+    'items_replayed', v_skipped,
+    'items_recorded_total', v_completed
+  );
+end;
+$lingivo_import$;
+
+revoke all on function public.import_guest_snapshot(text, integer, jsonb, boolean) from public, anon;
+grant execute on function public.import_guest_snapshot(text, integer, jsonb, boolean) to authenticated;
+comment on function public.import_guest_snapshot(text, integer, jsonb, boolean)
+  is 'Resumable, idempotent guest import for safe profile, preferences, lesson, vocabulary learning, favorites, story, dialogue and custom vocabulary data. Legacy SRS snapshots are retained for recovery but not activated under the different v51 schedule. Identity is auth.uid(); unverified economy balances, streaks, inventory and entitlements are not imported.';
+
+        or v_payload->>'status' is distinct from 'completed'
+        or jsonb_typeof(v_payload->'stars') is distinct from 'number'
+        or (v_payload->>'stars')::numeric <> trunc((v_payload->>'stars')::numeric)
+        or (v_payload->>'stars')::integer < 0 or (v_payload->>'stars')::integer > 3 then
+        raise exception 'Invalid legacy lesson node payload' using errcode = '22023';
+      end if;
+      if exists (select 1 from public.lesson_node_progress where user_id=v_user_id and node_id=v_source_key and content_revision='v51') then
+        v_outcome := 'merged';
+      end if;
+      insert into public.lesson_node_progress(user_id,node_id,content_revision,status,stars)
+      values (v_user_id,v_source_key,'v51','completed',(v_payload->>'stars')::smallint)
+      on conflict (user_id,node_id,content_revision) do update set
+        status = 'completed',
+        stars = greatest(public.lesson_node_progress.stars, excluded.stars);
+
+    elsif v_domain = 'favorite' then
+      if length(v_source_key) > 200 then
+        raise exception 'Invalid favorite key' using errcode = '22023';
+      end if;
+      if exists (select 1 from public.vocabulary_favorites where user_id = v_user_id and word_id = v_source_key) then
+        v_outcome := 'merged';
+      end if;
+      insert into public.vocabulary_favorites(user_id, word_id)
+      values (v_user_id, v_source_key)
+      on conflict (user_id, word_id) do nothing;
+
+    elsif v_domain = 'content_favorite' then
+      if v_payload->>'content_type' is distinct from 'story' and v_payload->>'content_type' is distinct from 'dialogue'
+        or v_payload->>'content_revision' is distinct from 'v51' then
+        raise exception 'Invalid content favorite payload' using errcode = '22023';
+      end if;
+      if exists (
+        select 1 from public.user_content_favorites
+        where user_id = v_user_id and content_type = v_payload->>'content_type'
+          and content_id = v_source_key and content_revision = 'v51'
+      ) then
+        v_outcome := 'merged';
+      end if;
+      insert into public.user_content_favorites(user_id,content_type,content_id,content_revision)
+      values (v_user_id,v_payload->>'content_type',v_source_key,'v51')
+      on conflict do nothing;
+
+    elsif v_domain = 'vocabulary_learning' then
+      if v_payload->>'content_revision' is distinct from 'v51'
+        or (v_payload->>'status' is distinct from 'known' and v_payload->>'status' is distinct from 'mastered') then
+        raise exception 'Invalid vocabulary learning payload' using errcode = '22023';
+      end if;
+      if exists (
+        select 1 from public.vocabulary_learning_state
+        where user_id = v_user_id and word_id = v_source_key and content_revision = 'v51'
+      ) then
+        v_outcome := 'merged';
+      end if;
+      insert into public.vocabulary_learning_state(
+        user_id,word_id,content_revision,status,first_seen_at,last_seen_at,correct_count,incorrect_count
+      ) values (v_user_id,v_source_key,'v51',v_payload->>'status',null,null,0,0)
+      on conflict (user_id,word_id,content_revision) do update set
+        status = case
+          when public.vocabulary_learning_state.status = 'mastered' or excluded.status = 'mastered' then 'mastered'
+          when public.vocabulary_learning_state.status = 'known' or excluded.status = 'known' then 'known'
+          else public.vocabulary_learning_state.status end;
+
+    elsif v_domain = 'custom_vocabulary' then
+      if jsonb_typeof(v_payload->'english') is distinct from 'string'
+        or jsonb_typeof(v_payload->'translation') is distinct from 'string'
+        or length(btrim(v_payload->>'english')) not between 1 and 100
+        or length(btrim(v_payload->>'translation')) not between 1 and 200
+        or v_source_key is distinct from 'custom:' || lower(btrim(v_payload->>'english'))
+        or (v_payload ? 'emoji' and jsonb_typeof(v_payload->'emoji') not in ('string','null'))
+        or (v_payload ? 'ipa' and jsonb_typeof(v_payload->'ipa') not in ('string','null'))
+        or length(coalesce(v_payload->>'emoji','')) > 32
+        or length(coalesce(v_payload->>'ipa','')) > 120 then
+        raise exception 'Invalid custom vocabulary payload' using errcode = '22023';
+      end if;
+      if exists (select 1 from public.user_custom_vocabulary where user_id=v_user_id and word_key=v_source_key) then
+        v_outcome := 'merged';
+      end if;
+      insert into public.user_custom_vocabulary(user_id,word_key,english,translation,emoji,ipa)
+      values (v_user_id,v_source_key,btrim(v_payload->>'english'),btrim(v_payload->>'translation'),
+        nullif(v_payload->>'emoji',''),nullif(v_payload->>'ipa',''))
+      on conflict (user_id,word_key) do nothing;
+
+    elsif v_domain = 'legacy_srs_snapshot' then
+      if v_payload->>'legacy_algorithm' is distinct from 'he-plus-box-v1'
+        or jsonb_typeof(v_payload->'box') is distinct from 'number'
+        or (v_payload->>'box')::integer < 0 or (v_payload->>'box')::integer > 5
+        or jsonb_typeof(v_payload->'due_at') is distinct from 'string'
+        or (v_payload->>'due_at')::timestamptz is null then
+        raise exception 'Invalid legacy SRS snapshot' using errcode = '22023';
+      end if;
+      -- Keep the old schedule as an audit/recovery item only. It is NOT converted
+      -- into the v51 1/10-minute SRS schedule because the algorithms differ.
+      v_outcome := 'skipped';
+      update public.account_import_items set reason_code = 'legacy_srs_algorithm_not_compatible'
+      where id = v_item_id;
+
+    elsif v_domain = 'story_progress' then
+      if jsonb_typeof(v_payload->'content_revision') is distinct from 'string'
+        or jsonb_typeof(v_payload->'status') is distinct from 'string'
+        or v_payload->>'status' not in ('not_started','in_progress','completed')
+        or jsonb_typeof(v_payload->'last_position') is distinct from 'number'
+        or (v_payload->>'last_position')::integer < 0 then
+        raise exception 'Invalid story progress import payload' using errcode = '22023';
+      end if;
+      if exists (select 1 from public.user_story_progress where user_id = v_user_id and story_id = v_source_key and content_revision = v_payload->>'content_revision') then
+        v_outcome := 'merged';
+      end if;
+      insert into public.user_story_progress(user_id, story_id, content_revision, status, last_position, completed_at)
+      values (v_user_id, v_source_key, v_payload->>'content_revision', v_payload->>'status',
+        (v_payload->>'last_position')::integer, nullif(v_payload->>'completed_at','')::timestamptz)
+      on conflict (user_id, story_id, content_revision) do update set
+        status = case when excluded.status = 'completed' or public.user_story_progress.status = 'completed'
+          then 'completed' when excluded.status = 'in_progress' or public.user_story_progress.status = 'in_progress'
+          then 'in_progress' else 'not_started' end,
+        last_position = greatest(public.user_story_progress.last_position, excluded.last_position),
+        completed_at = coalesce(public.user_story_progress.completed_at, excluded.completed_at);
+
+    elsif v_domain = 'dialogue_progress' then
+      if jsonb_typeof(v_payload->'content_revision') is distinct from 'string'
+        or jsonb_typeof(v_payload->'status') is distinct from 'string'
+        or v_payload->>'status' not in ('not_started','in_progress','completed')
+        or (v_payload ? 'best_score' and jsonb_typeof(v_payload->'best_score') <> 'null'
+          and ((v_payload->>'best_score')::numeric < 0 or (v_payload->>'best_score')::numeric > 100))
+        or (v_payload ? 'completion_count' and ((v_payload->>'completion_count')::integer < 0 or (v_payload->>'completion_count')::integer > 100000)) then
+        raise exception 'Invalid dialogue progress import payload' using errcode = '22023';
+      end if;
+      if exists (select 1 from public.user_dialogue_progress where user_id = v_user_id and dialogue_id = v_source_key and content_revision = v_payload->>'content_revision') then
+        v_outcome := 'merged';
+      end if;
+      insert into public.user_dialogue_progress(
+        user_id, dialogue_id, content_revision, status, best_score, completion_count, completed_at
+      ) values (
+        v_user_id, v_source_key, v_payload->>'content_revision', v_payload->>'status',
+        nullif(v_payload->>'best_score','')::numeric, coalesce((v_payload->>'completion_count')::integer,0),
+        nullif(v_payload->>'completed_at','')::timestamptz
+      )
+      on conflict (user_id, dialogue_id, content_revision) do update set
+        status = case when excluded.status = 'completed' or public.user_dialogue_progress.status = 'completed'
+          then 'completed' when excluded.status = 'in_progress' or public.user_dialogue_progress.status = 'in_progress'
+          then 'in_progress' else 'not_started' end,
+        best_score = greatest(coalesce(public.user_dialogue_progress.best_score,0), coalesce(excluded.best_score,0)),
+        completion_count = greatest(public.user_dialogue_progress.completion_count, excluded.completion_count),
+        completed_at = coalesce(public.user_dialogue_progress.completed_at, excluded.completed_at);
+    end if;
+
+    update public.account_import_items
+      set outcome = v_outcome
+    where id = v_item_id;
+    v_inserted := v_inserted + 1;
+  end loop;
+
+  if p_finalize then
+    update public.account_import_batches
+      set status = 'applied', completed_at = coalesce(completed_at, now()),
+          summary = jsonb_build_object('items_seen', v_total, 'items_applied', v_inserted, 'items_replayed', v_skipped)
+    where id = v_batch_id and user_id = v_user_id;
+  end if;
+
+  select status into v_status from public.account_import_batches
+  where id = v_batch_id and user_id = v_user_id;
+  select count(*)::integer into v_completed from public.account_import_items
+  where batch_id = v_batch_id and user_id = v_user_id;
+
+  return jsonb_build_object(
+    'batch_id', v_batch_id,
+    'status', v_status,
+    'items_seen', v_total,
+    'items_applied', v_inserted,
+    'items_replayed', v_skipped,
+    'items_recorded_total', v_completed
+  );
+end;
+$lingivo_import$;
+
+revoke all on function public.import_guest_snapshot(text, integer, jsonb, boolean) from public, anon;
+grant execute on function public.import_guest_snapshot(text, integer, jsonb, boolean) to authenticated;
+comment on function public.import_guest_snapshot(text, integer, jsonb, boolean)
+  is 'Resumable, idempotent guest import for safe profile, preferences, lesson, vocabulary learning, favorites, story, dialogue and custom vocabulary data. Legacy SRS snapshots are retained for recovery but not activated under the different v51 schedule. Identity is auth.uid(); unverified economy balances, streaks, inventory and entitlements are not imported.';
+
         or jsonb_typeof(v_payload->'stars') is distinct from 'number'
         or (v_payload->>'stars')::numeric <> trunc((v_payload->>'stars')::numeric)
         or (v_payload->>'stars')::integer < 0 or (v_payload->>'stars')::integer > 3 then
