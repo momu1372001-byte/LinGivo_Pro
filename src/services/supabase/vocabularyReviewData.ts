@@ -75,3 +75,42 @@ export async function applyVocabularyReview(
   }
   return data;
 }
+
+/** Loads only the authenticated learner's v51 review state (RLS enforces ownership). */
+export async function loadVocabularyReviewStates(
+  wordIds: string[],
+  contentRevision = 'v51',
+): Promise<VocabularyReviewState[]> {
+  const client = getSupabaseClient();
+  if (!client) return [];
+  const uniqueIds = [...new Set(wordIds.filter((id) => typeof id === 'string' && id.trim().length > 0))];
+  if (!uniqueIds.length) return [];
+  const { data, error } = await client
+    .from('vocabulary_review_state')
+    .select('user_id,word_id,content_revision,algorithm_version,repetitions,interval_days,ease_factor,next_review_at,last_reviewed_at,learning_step,learning_step_minutes,previous_interval_days,lapse_count,learning_active,updated_at')
+    .eq('content_revision', contentRevision)
+    .in('word_id', uniqueIds);
+  if (error) throw error;
+  if (!Array.isArray(data) || !data.every((row) => {
+    if (!row || typeof row !== 'object') return false;
+    const value = row as Record<string, unknown>;
+    return typeof value.user_id === 'string'
+      && typeof value.word_id === 'string'
+      && typeof value.content_revision === 'string'
+      && typeof value.algorithm_version === 'string'
+      && typeof value.repetitions === 'number'
+      && typeof value.interval_days === 'number'
+      && (value.ease_factor === null || typeof value.ease_factor === 'number')
+      && typeof value.next_review_at === 'string'
+      && (value.last_reviewed_at === null || typeof value.last_reviewed_at === 'string')
+      && (value.learning_step === 0 || value.learning_step === 1)
+      && (value.learning_step_minutes === 1 || value.learning_step_minutes === 10)
+      && typeof value.previous_interval_days === 'number'
+      && typeof value.lapse_count === 'number'
+      && typeof value.learning_active === 'boolean'
+      && typeof value.updated_at === 'string';
+  })) {
+    throw new Error('The database returned invalid vocabulary review records.');
+  }
+  return data as VocabularyReviewState[];
+}
