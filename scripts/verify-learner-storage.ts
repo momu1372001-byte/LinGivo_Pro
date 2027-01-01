@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
-import { getLearnerStorageKeys, readScopedValue, writeScopedValue } from '../src/services/storage/learnerStorage.ts';
+import { getLearnerStorageKeys, readScopedValue, setActiveLearnerId, writeScopedValue } from '../src/services/storage/learnerStorage.ts';
 
+setActiveLearnerId(null);
 const guest = getLearnerStorageKeys();
 const accountA = getLearnerStorageKeys('account-a');
 const accountB = getLearnerStorageKeys('account-b');
@@ -11,6 +12,11 @@ assert.notEqual(accountA.profile, accountB.profile);
 assert.notEqual(accountA.activityLog, accountB.activityLog);
 assert.ok(guest.state.endsWith('.guest'));
 assert.ok(accountA.state.includes('user.account-a'));
+setActiveLearnerId('account-a');
+assert.equal(getLearnerStorageKeys().state, accountA.state, 'active identity selects the account namespace');
+setActiveLearnerId('account-b');
+assert.equal(getLearnerStorageKeys().state, accountB.state, 'switching identities changes the namespace');
+setActiveLearnerId(null);
 
 const values = new Map<string, string>([['he1', '{"xp":10}']]);
 const storage = {
