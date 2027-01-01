@@ -256,6 +256,48 @@ Deno.test('learner Edge Functions enforce authentication, owner isolation, measu
     if (speedAchievement.error || speedAchievement.data?.length !== 1) {
       throw new Error('A verified speed score of ten or more did not unlock sp10 exactly once.');
     }
+
+    const customWords = [
+      { word: 'integration-word-one', translation: 'كلمة اختبار أولى' },
+      { word: 'integration-word-two', translation: 'كلمة اختبار ثانية' },
+      { word: 'integration-word-three', translation: 'كلمة اختبار ثالثة' },
+    ];
+    let thirdCustomOperation = '';
+    for (let index = 0; index < customWords.length; index++) {
+      const operationId = crypto.randomUUID();
+      if (index === 2) thirdCustomOperation = operationId;
+      const createdWord = await invoke('lingivo-custom-vocabulary', userA.token, {
+        ...customWords[index], operation_id: operationId,
+      });
+      if (createdWord.status !== 200 || createdWord.payload?.result?.created !== true
+        || createdWord.payload?.result?.word_count !== index + 1) {
+        throw new Error('Trusted custom vocabulary word was not persisted: ' + JSON.stringify(createdWord));
+      }
+      if (index === 2 && createdWord.payload?.result?.achievement_unlocked !== true) {
+        throw new Error('The third custom word did not unlock cw3.');
+      }
+    }
+    const customReplay = await invoke('lingivo-custom-vocabulary', userA.token, {
+      ...customWords[2], operation_id: thirdCustomOperation,
+    });
+    if (customReplay.status !== 200 || customReplay.payload?.result?.already_applied !== true) {
+      throw new Error('Custom vocabulary operation replay was not idempotent.');
+    }
+    const customRows = await admin.from('user_custom_vocabulary').select('id')
+      .eq('user_id', userA.userId);
+    if (customRows.error || customRows.data?.length !== 3) {
+      throw new Error('Custom vocabulary replay created duplicate entries.');
+    }
+    const customAchievement = await admin.from('user_achievements').select('achievement_id')
+      .eq('user_id', userA.userId).eq('achievement_revision', 'v51').eq('achievement_id', 'cw3');
+    if (customAchievement.error || customAchievement.data?.length !== 1) {
+      throw new Error('cw3 was not persisted exactly once.');
+    }
+    const customCoins = await admin.from('coin_ledger').select('amount')
+      .eq('user_id', userA.userId).eq('source_type', 'achievement').eq('source_id', 'cw3');
+    if (customCoins.error || customCoins.data?.reduce((sum, row) => sum + Number(row.amount), 0) !== 10) {
+      throw new Error('The cw3 achievement bonus was not granted exactly once.');
+    }
   } finally {
     await admin.auth.admin.deleteUser(userA.userId);
     await admin.auth.admin.deleteUser(userB.userId);
