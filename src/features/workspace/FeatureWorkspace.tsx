@@ -519,28 +519,36 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   const activeRef = useRef(true);
   const learningSessionIdRef = useRef<string | null>(null);
   const learningSessionStartedRef = useRef(false);
+  const learningSessionPromiseRef = useRef<Promise<string | null> | null>(null);
+  const learningEventPromiseRef = useRef<Promise<void> | null>(null);
   const learningHeartbeatTimerRef = useRef<number | null>(null);
   const update = (next: RoleplaySession) => { sessionRef.current = next; setSession(next); };
   const persist = (patch: Record<string, unknown>) => {
     try { localStorage.setItem(getLearnerStorageKeys().state, JSON.stringify({ ...readHe1(), ...patch })); } catch { /* Local session remains available. */ }
   };
-  const startDialogueLearningSession = () => {
-    if (!user?.id || learningSessionStartedRef.current) return;
+  const startDialogueLearningSession = (): Promise<string | null> => {
+    if (!user?.id) return Promise.resolve(null);
+    if (learningSessionIdRef.current) return Promise.resolve(learningSessionIdRef.current);
+    if (learningSessionPromiseRef.current) return learningSessionPromiseRef.current;
     learningSessionStartedRef.current = true;
-    void startMeasuredLearningSession('dialogue', dialogue.id).then((id) => {
+    const pending = startMeasuredLearningSession('dialogue', dialogue.id).then((id) => {
       if (!activeRef.current) {
         void endMeasuredLearningSession(id).catch((error: unknown) => console.error('Could not close inactive dialogue session:', error));
-        return;
+        return null;
       }
       learningSessionIdRef.current = id;
       learningHeartbeatTimerRef.current = window.setInterval(() => {
         if (document.visibilityState !== 'visible') return;
         void heartbeatMeasuredLearningSession(id).catch((error: unknown) => console.error('Dialogue session heartbeat will retry:', error));
       }, 30000);
+      return id;
     }).catch((error: unknown) => {
       learningSessionStartedRef.current = false;
       console.error('Server-measured dialogue time is unavailable:', error);
-    });
+      return null;
+    }).finally(() => { learningSessionPromiseRef.current = null; });
+    learningSessionPromiseRef.current = pending;
+    return pending;
   };
   const claimDialogueReward = async () => {
     if (!user?.id) return;
@@ -553,6 +561,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     setRewardBusy(true);
     setRewardError('');
     try {
+      if (learningEventPromiseRef.current) await learningEventPromiseRef.current;
       await completeV51Content('dialogue', dialogue.id, id);
       setRewardClaimed(true);
     } catch (error) {
@@ -653,7 +662,15 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     const current = sessionRef.current;
     const text = rawText.trim();
     if (!text || current.done) return;
-    if (user?.id) startDialogueLearningSession();
+    if (user?.id) {
+      const eventIndex = current.m.filter((message) => message.u === 1).length;
+      learningEventPromiseRef.current = startDialogueLearningSession().then((id) => {
+        if (!id) return;
+        return recordMeasuredLearningEvent(id, 'dialogue_turn', 'turn-' + eventIndex, eventIndex);
+      }).catch((error: unknown) => {
+        console.error('Dialogue turn evidence could not be recorded:', error);
+      });
+    }
     setDraft('');
     const messages: RoleplayMessage[] = [...current.m, { u: 1, t: text }];
     if (/[\u0600-\u06FF]/.test(text)) {
