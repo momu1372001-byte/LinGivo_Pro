@@ -120,3 +120,37 @@ $lingivo_custom_vocabulary_delete$;
 
 revoke all on function public.delete_user_custom_vocabulary(text) from public, anon;
 grant execute on function public.delete_user_custom_vocabulary(text) to authenticated;
+
+-- Preserve monotonic learner progress when multiple devices synchronize concurrently.
+create or replace function public.preserve_content_progress()
+returns trigger
+language plpgsql
+set search_path = ''
+as $lingivo_progress$
+begin
+  if tg_table_name = 'user_story_progress' then
+    if old.status = 'completed' or new.status = 'completed' then
+      new.status := 'completed';
+    end if;
+    new.last_position := greatest(old.last_position, new.last_position);
+    new.completed_at := coalesce(old.completed_at, new.completed_at);
+  elsif tg_table_name = 'user_dialogue_progress' then
+    if old.status = 'completed' or new.status = 'completed' then
+      new.status := 'completed';
+    end if;
+    new.best_score := greatest(coalesce(old.best_score, 0), coalesce(new.best_score, 0));
+    new.completion_count := greatest(old.completion_count, new.completion_count);
+    new.completed_at := coalesce(old.completed_at, new.completed_at);
+  end if;
+  return new;
+end;
+$lingivo_progress$;
+
+drop trigger if exists user_story_progress_preserve_monotonic on public.user_story_progress;
+create trigger user_story_progress_preserve_monotonic
+  before update on public.user_story_progress
+  for each row execute function public.preserve_content_progress();
+drop trigger if exists user_dialogue_progress_preserve_monotonic on public.user_dialogue_progress;
+create trigger user_dialogue_progress_preserve_monotonic
+  before update on public.user_dialogue_progress
+  for each row execute function public.preserve_content_progress();
