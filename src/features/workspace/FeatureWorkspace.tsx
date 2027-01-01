@@ -178,15 +178,12 @@ function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: Stor
     if (!user?.id) { setCloudReadyOwner(null); return; }
     let active = true;
     setCloudReadyOwner(null);
-    void loadLearnerContentSnapshot(user.id).then((remote) => {
+    void retryLearnerContentFavorites(user.id).then(() => loadLearnerContentSnapshot(user.id)).then((remote) => {
       if (!active) return;
       const local = readState();
       const remoteCompleted = new Set(remote.stories.filter((item) => item.status === 'completed').map((item) => item.storyId));
       const remoteOpened = new Set(remote.stories.map((item) => item.storyId));
-      const favorites = new Set([
-        ...local.fav.filter((item) => item.startsWith('st')),
-        ...remote.storyFavorites.map((id) => 'st' + id),
-      ]);
+      const favorites = new Set(remote.storyFavorites.map((id) => 'st' + id));
       const merged: V51StoryState = {
         ...local,
         fav: [...favorites],
@@ -204,9 +201,6 @@ function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: Stor
     }).catch((error: unknown) => {
       console.error('Cloud story state could not be loaded; local progress was preserved:', error);
       if (active) setCloudReady(true);
-    });
-    void retryLearnerContentFavorites(user.id).catch((error: unknown) => {
-      console.error('Content favorite sync remains queued:', error);
     });
     return () => { active = false; };
   }, [user?.id]);
@@ -1081,7 +1075,7 @@ function DialogueView({ dialogues, vocabulary, selectedId, onSelect }: { dialogu
   useEffect(() => {
     if (!user?.id) return;
     let active = true;
-    void loadLearnerContentSnapshot(user.id).then((remote) => {
+    void retryLearnerContentFavorites(user.id).then(() => loadLearnerContentSnapshot(user.id)).then((remote) => {
       if (!active) return;
       const current = readHe1();
       const localFavorites = Array.isArray(current.favD) ? current.favD.filter((item): item is string => typeof item === 'string') : [];
@@ -1101,7 +1095,7 @@ function DialogueView({ dialogues, vocabulary, selectedId, onSelect }: { dialogu
       }
       const next = {
         ...current,
-        favD: [...new Set([...localFavorites, ...remote.dialogueFavorites])],
+        favD: [...new Set(remote.dialogueFavorites)],
         lp: nextProgress,
         dm: nextMastery,
       };
