@@ -20,7 +20,7 @@ import { applyVocabularyReview, loadVocabularyReviewStates, recordVocabularyRevi
 import { loadLearnerContentSnapshot, retryLearnerContentFavorites, setLearnerContentFavorite, syncLearnerContentProgress } from '@/services/supabase/learnerContentSync';
 import { claimV51DailyTask, claimV51MysteryChest, loadTrustedEconomyBalance, type V51DailyTaskId, type V51DailyTaskResult, type V51MysteryChestResult } from '@/services/supabase/dailyTasks';
 import { completeV51Content } from '@/services/supabase/contentCompletion';
-import { endMeasuredLearningSession, heartbeatMeasuredLearningSession, startMeasuredLearningSession } from '@/services/supabase/learningSessions';
+import { endMeasuredLearningSession, heartbeatMeasuredLearningSession, recordMeasuredLearningEvent, startMeasuredLearningSession } from '@/services/supabase/learningSessions';
 
 type FeatureRoute =
   | 'vocabulary' | 'stories' | 'dialogues' | 'speaking' | 'listening'
@@ -181,6 +181,26 @@ function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: Stor
   const [storyCompleting, setStoryCompleting] = useState(false);
   const [storyCompletionError, setStoryCompletionError] = useState('');
   const storyCompletionOperationIdRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!user?.id || !storySessionId || !reading || !selected) return;
+    const pages = Array.from(document.querySelectorAll<HTMLElement>('[data-lingivo-story-page]'));
+    if (!pages.length) return;
+    const recorded = new Set<string>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting || entry.intersectionRatio < 0.5) continue;
+        const pageId = (entry.target as HTMLElement).dataset.lingivoStoryPage;
+        const pageIndex = Number((entry.target as HTMLElement).dataset.lingivoStoryPageIndex);
+        if (!pageId || recorded.has(pageId)) continue;
+        recorded.add(pageId);
+        void recordMeasuredLearningEvent(storySessionId, 'story_page', pageId, pageIndex)
+          .catch((error: unknown) => console.error('Story page evidence will retry on revisit:', error));
+      }
+    }, { threshold: [0.5] });
+    pages.forEach((page) => observer.observe(page));
+    return () => observer.disconnect();
+  }, [user?.id, storySessionId, reading, selectedId]);
+
   useEffect(() => {
     if (!user?.id || !selectedId || !reading) { setStorySessionId(null); return; }
     let active = true;
@@ -388,7 +408,7 @@ function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: Stor
         </div>
       </div>
       <h2 className="text-center text-xl font-black" dir="ltr">{selected.title}</h2>
-      {selected.pages.map((page, index) => <section key={page.id} className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5">
+      {selected.pages.map((page, index) => <section key={page.id} data-lingivo-story-page={page.id} data-lingivo-story-page-index={index} className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5">
         <p className="text-xs text-slate-400">الفقرة {index + 1} / {selected.pages.length}</p>
         <p dir="ltr" className="text-left font-medium leading-[1.9] text-slate-900" style={{ fontSize }}>{page.text}</p>
         {showTranslation && page.translation && <p className="border-t border-slate-100 pt-3 text-right leading-8 text-slate-600">{page.translation}</p>}
