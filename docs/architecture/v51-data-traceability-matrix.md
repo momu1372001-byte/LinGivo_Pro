@@ -179,3 +179,33 @@ Its feature modules also derive values such as due cards, skills, weak units/wor
 ## 10. Evolving reference versions — interpretation rule
 
 The v51 material above is a baseline snapshot, not the final or exclusive product specification. The owner has newer developed HTML versions that may contain expanded, corrected, or redesigned workflows. When those versions are supplied, audit them as additional first-class evidence: inventory their screens/actions and persistence behavior, compare them with v51 and the current React implementation, and update statuses and data requirements accordingly. Do not mark features as out of scope solely because they are absent from v51. If two reference versions conflict, defer to the version explicitly designated current by the owner; otherwise record the conflict as unresolved. The database design must support the approved evolving product, not mechanically reproduce v51's storage model.
+
+
+## 11. Consolidated current-code audit and execution implications
+
+| Domain | Current repository finding | Execution implication |
+|---|---|---|
+| Runtime structure | React modular monolith; AppShell composes routes; many feature routes use shared FeatureWorkspace. | Keep modular monolith, but extract feature services/components incrementally before adding persistence. |
+| Auth | Supabase Auth lifecycle is implemented. | Keep Auth as credential/session authority; add profile provisioning, account-scoped repositories and guest migration. |
+| Onboarding | Wizard progress is local under hx_intro_d; final profile stored locally. | Define which onboarding fields are profile attributes, learning preferences or transient answers. |
+| Lessons | JSON content pipeline and exercise engine work; exercise responses are in-memory; summary progress is local + cloud. | Add resumable/attempt records only where required; define best/latest/completion semantics. |
+| Vocabulary/SRS | Favorites and review data are local; favorites table is unused by current view. | Integrate repository and sync; version SRS algorithm and migrate old schedules. |
+| Stories/dialogues | Local he1 state holds reading, favorites, ratings, dialogue and roleplay progress, and some rewards. | Separate reading completion, dialogue progress, roleplay checkpoints and reward claims. |
+| Progress/economy | XP/coins and shop ownership are client-mutated. | First security-critical milestone: server-authoritative idempotent ledger/transactions. |
+| Achievements/daily tasks | Partial derivation and separate local claim concepts. | Define stable rule and claim IDs; prevent duplicate grants. |
+| Notifications | Empty state only; no delivery/inbox backend observed. | Product decision required before schema or implementation. |
+| Settings | Split across he1, settings key and language key. | Typed preference model with device/account scope. |
+| Premium | Local demo trial only; real payments disabled. | Decide providers/platform billing and server entitlement verification before tables. |
+| AI | Authenticated Edge Function and quota enforcement; no React chat-history persistence found. | Preserve server quota; add conversation persistence only after privacy/retention decision. |
+| Backup/delete | Backup covers he1 only; account deletion cleanup covers selected keys. | Introduce versioned complete export/import and centralized data-cleanup registry. |
+
+### Execution order recommended from this audit
+1. **Foundation and identity isolation:** define canonical learner identity, guest namespace, account namespace, profile provisioning and migration/merge behavior. This prevents new features from adding more data to shared he1.
+2. **Persistence boundary:** add typed domain repositories and local storage adapters; stop feature components from directly mutating he1 and multiple independent keys. Preserve offline use.
+3. **Core learning data:** integrate favorites and design lesson progress/attempt summary contracts, then add SRS versioning and review sync.
+4. **Trusted economy:** implement idempotent server-side reward and purchase operations before treating XP/coins/inventory as account-wide or valuable.
+5. **Other product domains:** achievements/daily challenges, immersion checkpoints, story state, preferences and notifications according to confirmed product rules.
+6. **Premium and AI history:** only after provider and privacy decisions.
+7. **ERD/migrations and validation:** finalize relational model, RLS policies, Edge Function/RPC contracts, migrations and automated tests after domain rules are settled.
+
+This order is a design recommendation, not authorization to deploy schema or modify production Supabase. Newer owner-developed HTML references must be compared before UI parity requirements are frozen.
