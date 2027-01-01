@@ -20,6 +20,21 @@ grant all on table public.roleplay_turn_evidence to service_role;
 create policy roleplay_turn_evidence_select_own on public.roleplay_turn_evidence
   for select to authenticated using ((select auth.uid())=user_id);
 
+create table public.roleplay_turn_hints (
+  session_id uuid not null references public.learning_sessions(id) on delete cascade,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  dialogue_id text not null,
+  turn_index integer not null check (turn_index between 0 and 100),
+  requested_at timestamptz not null default clock_timestamp(),
+  primary key(session_id,turn_index)
+);
+alter table public.roleplay_turn_hints enable row level security;
+revoke all on table public.roleplay_turn_hints from anon,authenticated;
+grant select on table public.roleplay_turn_hints to authenticated;
+grant all on table public.roleplay_turn_hints to service_role;
+create policy roleplay_turn_hints_select_own on public.roleplay_turn_hints
+  for select to authenticated using ((select auth.uid())=user_id);
+
 create table public.user_daily_roleplay_bonus_claims (
   user_id uuid not null references auth.users(id) on delete cascade,
   local_date date not null,
@@ -34,14 +49,53 @@ grant all on table public.user_daily_roleplay_bonus_claims to service_role;
 create policy user_daily_roleplay_bonus_claims_select_own on public.user_daily_roleplay_bonus_claims
   for select to authenticated using ((select auth.uid())=user_id);
 
+create or replace function public.record_v51_roleplay_hint(
+  p_user_id uuid,
+  p_session_id uuid,
+  p_dialogue_id text,
+  p_turn_index integer
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $lingivo_roleplay_hint$
+declare
+  v_session public.learning_sessions%rowtype;
+  v_inserted uuid;
+begin
+  if p_user_id is null or p_session_id is null
+    or p_dialogue_id is null or pg_catalog.length(pg_catalog.btrim(p_dialogue_id)) not between 1 and 200
+    or p_turn_index is null or p_turn_index not between 0 and 100 then
+    raise exception 'Invalid roleplay hint request' using errcode = '22023';
+  end if;
+  select * into v_session from public.learning_sessions
+  where id=p_session_id and user_id=p_user_id for update;
+  if not found or v_session.status<>'active'
+    or v_session.context_type<>'dialogue' or v_session.context_id<>p_dialogue_id then
+    raise exception 'An active owned roleplay session is required' using errcode = '42501';
+  end if;
+  insert into public.roleplay_turn_hints(session_id,user_id,dialogue_id,turn_index)
+  values(p_session_id,p_user_id,p_dialogue_id,p_turn_index)
+  on conflict(session_id,turn_index) do nothing
+  returning session_id into v_inserted;
+  return pg_catalog.jsonb_build_object(
+    'turn_index',p_turn_index,'hint_recorded',true,'already_recorded',v_inserted is null
+  );
+end;
+$lingivo_roleplay_hint$;
+revoke all on function public.record_v51_roleplay_hint(uuid,uuid,text,integer)
+  from public,anon,authenticated;
+grant execute on function public.record_v51_roleplay_hint(uuid,uuid,text,integer)
+  to service_role;
+
 create or replace function public.record_v51_roleplay_turn_evidence(
   p_user_id uuid,
   p_session_id uuid,
   p_dialogue_id text,
   p_turn_index integer,
   p_word_count integer,
-  p_matched boolean,
-  p_used_hint boolean
+  p_matched boolean
 )
 returns jsonb
 language plpgsql
@@ -53,12 +107,13 @@ declare
   v_existing public.roleplay_turn_evidence%rowtype;
   v_recorded_count integer := 0;
   v_evidence_id uuid;
+  v_used_hint boolean := false;
 begin
   if p_user_id is null or p_session_id is null
     or p_dialogue_id is null or pg_catalog.length(pg_catalog.btrim(p_dialogue_id)) not between 1 and 200
     or p_turn_index is null or p_turn_index not between 0 and 100
     or p_word_count is null or p_word_count not between 1 and 200
-    or p_matched is null or p_used_hint is null then
+    or p_matched is null then
     raise exception 'Invalid roleplay turn evidence' using errcode = '22023';
   end if;
 
@@ -69,12 +124,16 @@ begin
     raise exception 'An active owned roleplay session is required' using errcode = '42501';
   end if;
 
+  select exists(select 1 from public.roleplay_turn_hints
+    where session_id=p_session_id and user_id=p_user_id and dialogue_id=p_dialogue_id and turn_index=p_turn_index
+  ) into v_used_hint;
+
   select * into v_existing from public.roleplay_turn_evidence
   where session_id=p_session_id and turn_index=p_turn_index;
   if found then
     if v_existing.user_id<>p_user_id or v_existing.dialogue_id<>p_dialogue_id
       or v_existing.word_count<>p_word_count or v_existing.matched<>p_matched
-      or v_existing.used_hint<>p_used_hint then
+      or v_existing.used_hint<>v_used_hint then
       raise exception 'Roleplay turn index was already recorded with different evidence' using errcode = '22023';
     end if;
     return pg_catalog.jsonb_build_object(
@@ -92,7 +151,7 @@ begin
   insert into public.roleplay_turn_evidence(
     session_id,user_id,dialogue_id,turn_index,word_count,matched,used_hint
   ) values (
-    p_session_id,p_user_id,p_dialogue_id,p_turn_index,p_word_count,p_matched,p_used_hint
+    p_session_id,p_user_id,p_dialogue_id,p_turn_index,p_word_count,p_matched,v_used_hint
   ) returning id into v_evidence_id;
 
   insert into public.learning_session_events(
@@ -106,9 +165,9 @@ begin
   );
 end;
 $lingivo_roleplay_turn$;
-revoke all on function public.record_v51_roleplay_turn_evidence(uuid,uuid,text,integer,integer,boolean,boolean)
+revoke all on function public.record_v51_roleplay_turn_evidence(uuid,uuid,text,integer,integer,boolean)
   from public,anon,authenticated;
-grant execute on function public.record_v51_roleplay_turn_evidence(uuid,uuid,text,integer,integer,boolean,boolean)
+grant execute on function public.record_v51_roleplay_turn_evidence(uuid,uuid,text,integer,integer,boolean)
   to service_role;
 
 drop function public.grant_v51_content_completion_reward(uuid,text,text,uuid,uuid);
@@ -212,11 +271,24 @@ begin
     v_progress_bonus:=case when pg_catalog.left(p_content_id,2)='L_' then 10 else 0 end;
     v_xp:=20+v_turn_xp+v_progress_bonus;
     v_coins:=v_stars*3+5;
+    v_reward_type:='dialogue_completion';
+
+    select * into v_existing from public.reward_claims
+    where user_id=p_user_id and reward_type=v_reward_type
+      and reward_id=p_content_id and claim_period is null;
+    if found then
+      return pg_catalog.jsonb_build_object(
+        'content_type',p_context_type,'content_id',p_content_id,
+        'xp',0,'coins',0,'stars',v_stars,'trust',v_trust,
+        'already_claimed',true
+      );
+    end if;
 
     if pg_catalog.left(p_content_id,2)='L_' then
       select coalesce(p.time_zone,'UTC') into v_time_zone
       from public.user_preferences p where p.user_id=p_user_id;
       v_time_zone:=coalesce(v_time_zone,'UTC');
+      if not exists(select 1 from pg_catalog.pg_timezone_names where name=v_time_zone) then v_time_zone:='UTC'; end if;
       v_local_date:=(pg_catalog.clock_timestamp() at time zone v_time_zone)::date;
       insert into public.user_daily_roleplay_bonus_claims(user_id,local_date,time_zone)
       values(p_user_id,v_local_date,v_time_zone)
