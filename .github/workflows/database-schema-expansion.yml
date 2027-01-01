@@ -382,26 +382,14 @@ jobs:
 
           echo "Generated migration: $MIGRATION"
           test -s "$MIGRATION"
+          echo "MIGRATION=$MIGRATION" >> "$GITHUB_ENV"
 
-      - name: Start isolated local Supabase
-        run: supabase start
-
-      - name: Recreate local database and apply all migrations
-        run: supabase db reset
-
-      - name: Run database contract and RLS tests
-        run: supabase test db
-
-      - name: Stop local Supabase
-        if: always()
-        run: supabase stop --no-backup
-
-      - name: Commit verified migration and domain tests
+      - name: Create learner-domain security tests
         shell: bash
         run: |
           cat > supabase/tests/003_learner_domains_security_test.sql <<'SQL'
           begin;
-          select plan(15);
+          select plan(16);
 
           select is(
             (select count(*)::integer
@@ -547,7 +535,23 @@ jobs:
           rollback;
           SQL
 
-          git add "$MIGRATION" supabase/tests/003_learner_domains_security_test.sql
+      - name: Start isolated local Supabase
+        run: supabase start
+
+      - name: Recreate local database and apply all migrations
+        run: supabase db reset
+
+      - name: Run database contract and RLS tests
+        run: supabase test db
+
+      - name: Stop local Supabase
+        if: always()
+        run: supabase stop --no-backup
+
+      - name: Commit verified migration and domain tests
+        shell: bash
+        run: |
+          git add supabase/migrations/*_lingivo_learner_domains_v1.sql supabase/tests/003_learner_domains_security_test.sql
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "database: add learner domain schema"
