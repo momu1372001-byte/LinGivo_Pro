@@ -4,6 +4,7 @@ import { appConfig } from '@/app/configuration/appConfig';
 import { getSupabaseClient } from '@/services/supabase/client';
 import { setActiveLearnerId } from '@/services/storage/learnerStorage';
 import { importGuestSnapshot } from '@/services/supabase/guestAccountImport';
+import { retryLearnerAccountSettings } from '@/services/supabase/learnerAccountData';
 
 interface AuthContextValue {
   configured: boolean;
@@ -68,6 +69,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (active && result) console.info('Guest data import verified:', result.importedItems + result.replayedItems);
     }).catch((error: unknown) => {
       if (active) console.error('Guest data import paused; local guest data was retained:', error);
+    });
+    void retryLearnerAccountSettings(userId).catch((error: unknown) => {
+      if (active) console.error('Account settings sync remains queued for retry:', error);
     });
     return () => { active = false; };
   }, [session?.user.id]);
