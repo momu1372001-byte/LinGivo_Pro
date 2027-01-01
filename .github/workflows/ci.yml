@@ -80,6 +80,9 @@ jobs:
       - name: Verify lesson engine
         run: npm run verify-lesson-engine
 
+      - name: Verify trusted lesson answer key
+        run: npm run verify-trusted-lesson-key
+
       - name: Verify audio services
         run: npm run verify-audio-services
 
