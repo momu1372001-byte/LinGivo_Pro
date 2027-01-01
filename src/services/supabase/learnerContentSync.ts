@@ -168,6 +168,9 @@ export async function syncLegacyCustomVocabulary(userId: string): Promise<void> 
   if (!userId || typeof window === 'undefined') return;
   let legacy: Record<string, unknown> = {};
   try {
+    const ownerRaw = window.localStorage.getItem('lingivo.guest-import-owner.v1');
+    const owner = ownerRaw ? JSON.parse(ownerRaw) as { userId?: unknown } : null;
+    if (!owner || owner.userId !== userId) return;
     const raw: unknown = JSON.parse(window.localStorage.getItem('he_plus') ?? 'null');
     if (raw && typeof raw === 'object' && !Array.isArray(raw)) legacy = raw as Record<string, unknown>;
   } catch { return; }
@@ -182,4 +185,33 @@ export async function syncLegacyCustomVocabulary(userId: string): Promise<void> 
     }];
   });
   await syncLearnerCustomVocabulary(userId, entries);
+}
+
+
+/** Reads only the authenticated owner's custom vocabulary under table RLS. */
+export async function loadLearnerCustomVocabulary(userId: string): Promise<CustomVocabularyEntry[]> {
+  if (!userId) throw new Error('Authenticated learner id is required.');
+  const client = getSupabaseClient();
+  if (!client) return [];
+  const { data, error } = await client
+    .from('user_custom_vocabulary')
+    .select('english,translation,emoji,ipa')
+    .eq('user_id', userId)
+    .order('english', { ascending: true });
+  if (error) throw error;
+  return (data ?? []).flatMap((row) =>
+    typeof row.english === 'string' && typeof row.translation === 'string'
+      ? [{ english: row.english, translation: row.translation, emoji: row.emoji, ipa: row.ipa }]
+      : []);
+}
+
+/** Removes one custom word using the auth.uid()-scoped delete RPC. */
+export async function deleteLearnerCustomVocabulary(userId: string, english: string): Promise<void> {
+  if (!userId || !english.trim()) throw new Error('Learner and word identifiers are required.');
+  const client = getSupabaseClient();
+  if (!client) return;
+  const { error } = await client.rpc('delete_user_custom_vocabulary', {
+    p_word_key: 'custom:' + english.trim().toLowerCase(),
+  });
+  if (error) throw error;
 }
