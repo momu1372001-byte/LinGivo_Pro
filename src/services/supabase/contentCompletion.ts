@@ -5,11 +5,11 @@ export async function completeV51Content(
   contentId: string,
   sessionId: string,
   operationId: string = crypto.randomUUID(),
-): Promise<{ reward: { xp: number; coins: number; already_claimed: boolean } }> {
+): Promise<{ reward: { xp: number; coins: number; already_claimed: boolean; stars?: number; trust?: number; turn_xp?: number; progress_bonus?: number; daily_bonus?: number } }> {
   const client = getSupabaseClient();
   if (!client) throw new Error('Supabase is not configured for verified content completion.');
   const { data, error } = await client.functions.invoke<{
-    reward: { xp: number; coins: number; already_claimed: boolean };
+    reward: { xp: number; coins: number; already_claimed: boolean; stars?: number; trust?: number; turn_xp?: number; progress_bonus?: number; daily_bonus?: number };
   }>('lingivo-content-completion', {
     body: { context_type: contextType, content_id: contentId, session_id: sessionId, operation_id: operationId },
   });
