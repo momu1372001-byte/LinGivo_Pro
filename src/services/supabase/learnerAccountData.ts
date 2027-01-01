@@ -25,7 +25,8 @@ function normalizeSettings(settings: LearnerAccountSettings): LearnerAccountSett
 
 function savePendingSettings(userId: string, settings: LearnerAccountSettings): void {
   if (typeof window === 'undefined') return;
-  window.localStorage.setItem(pendingSettingsKey(userId), JSON.stringify(settings));
+  try { window.localStorage.setItem(pendingSettingsKey(userId), JSON.stringify(settings)); }
+  catch { /* A blocked storage backend must not prevent an immediate cloud write. */ }
 }
 
 async function writeSettings(userId: string, settings: LearnerAccountSettings): Promise<void> {
