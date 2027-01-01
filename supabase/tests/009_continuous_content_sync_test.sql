@@ -1,5 +1,5 @@
 begin;
-select plan(14);
+select plan(15);
 
 insert into auth.users(id,email) values
  ('c3333333-3333-4333-8333-333333333333','continuous-sync-a@example.test'),
