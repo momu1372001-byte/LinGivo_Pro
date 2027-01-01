@@ -45,10 +45,16 @@ assert.doesNotMatch(immersionRuntime, /window\.speechSynthesis|SpeechRecognition
 // and must not create replacement learning content.
 assert.match(workspace, /const VOCABULARY_REVIEW_KEY = \(\) => getLearnerStorageKeys\(\)\.review/,
   'Spaced vocabulary review must use the active learner-scoped versioned persistence key');
-assert.match(workspace, /nextReviewAt: Date\.now\(\) \+ intervalDays \* 24 \* 60 \* 60 \* 1000/,
-  'Review assessments must persist a concrete next-review date');
-assert.match(workspace, /const intervals = \[1, 3, 7, 14, 30\]/,
-  'Review intervals must remain explicit and deterministic');
+assert.match(workspace, /loadVocabularyReviewStates\(wordIds, 'v51'\)/,
+  'Signed-in review sessions must load the learner-owned v51 schedule from Supabase');
+assert.match(workspace, /applyVocabularyReview\(word\.id, 'v51', grade, pending\.operationId\)/,
+  'Signed-in review grades must be applied through the idempotent v51 database RPC');
+assert.match(workspace, /\[\[0,'نسيت'/,
+  'The v51 review UI must expose the four source-compatible review grades');
+assert.match(workspace, /nextReviewAt: due/,
+  'Guest review assessments must persist the v51-calculated next-review date');
+assert.match(workspace, /const VOCABULARY_REVIEW_V51_KEY/,
+  'Guest v51 review state must be stored separately from the incompatible legacy scheduler');
 assert.match(workspace, /if \(progress < 5\) addLessonCoins\(5\)/,
   'Completing the same source lesson quiz repeatedly must not farm completion coins');
 assert.match(workspace, /function ProgressView\(\{ registry, lessonProgress \}/,
