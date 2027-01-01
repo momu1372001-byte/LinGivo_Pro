@@ -20,7 +20,7 @@ import { applyVocabularyReview, loadVocabularyReviewStates, recordVocabularyRevi
 import { loadLearnerContentSnapshot, retryLearnerContentFavorites, setLearnerContentFavorite, syncLearnerContentProgress } from '@/services/supabase/learnerContentSync';
 import { claimV51DailyTask, claimV51MysteryChest, loadTrustedEconomyBalance, type V51DailyTaskId, type V51DailyTaskResult, type V51MysteryChestResult } from '@/services/supabase/dailyTasks';
 import { loadTrustedAchievements } from '@/services/supabase/achievements';
-import { completeV51Content } from '@/services/supabase/contentCompletion';
+import { completeV51Content, hasV51DialogueRewardClaim } from '@/services/supabase/contentCompletion';
 import { endMeasuredLearningSession, heartbeatMeasuredLearningSession, recordMeasuredLearningEvent, startMeasuredLearningSession } from '@/services/supabase/learningSessions';
 import { recordRoleplayHint, recordRoleplayTurnEvidence } from '@/services/supabase/roleplayEvidence';
 
@@ -498,6 +498,25 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   const [rewardError, setRewardError] = useState('');
   const [rewardBusy, setRewardBusy] = useState(false);
   const [rewardClaimed, setRewardClaimed] = useState(false);
+  const [rewardClaimReady, setRewardClaimReady] = useState(!user?.id);
+  useEffect(() => {
+    if (!user?.id) {
+      setRewardClaimReady(true);
+      return;
+    }
+    let active = true;
+    setRewardClaimReady(false);
+    void hasV51DialogueRewardClaim(user.id, dialogue.id).then((claimed) => {
+      if (!active) return;
+      setRewardClaimed(claimed);
+      setRewardClaimReady(true);
+    }).catch((error: unknown) => {
+      if (!active) return;
+      console.error('Could not check trusted dialogue reward status:', error);
+      setRewardClaimReady(true);
+    });
+    return () => { active = false; };
+  }, [user?.id, dialogue.id]);
   useEffect(() => {
     if (!user?.id) return;
     void syncLearnerContentProgress(user.id, [], [{
@@ -557,7 +576,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     return pending;
   };
   const flushRoleplayTurnEvidence = async () => {
-    if (!user?.id) return;
+    if (!user?.id || pendingRoleplayTurnsRef.current.length === 0) return;
     const id = await startDialogueLearningSession();
     if (!id) throw new Error('The server-measured roleplay session is unavailable.');
     while (pendingRoleplayTurnsRef.current.length) {
@@ -569,6 +588,11 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   };
   const claimDialogueReward = async () => {
     if (!user?.id) return;
+    if (!rewardClaimReady) {
+      setRewardError('جارٍ التحقق من حالة مكافأة الحوار. انتظر لحظة ثم أعد المحاولة.');
+      return;
+    }
+    if (rewardClaimed) return;
     const id = await startDialogueLearningSession();
     if (!id) {
       setRewardError('تعذر تجهيز جلسة الحوار الآمنة. أعد المحاولة.');
@@ -696,7 +720,11 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
       const response = 'No problem! Look at the ideas below.';
       deliverBotReply({ ...current, hint: true, m: messages }, response); return;
     }
-    if (user?.id) {
+    if (user?.id && !rewardClaimed) {
+      if (!rewardClaimReady) {
+        setRewardError('جارٍ التحقق من حالة مكافأة الحوار. انتظر لحظة ثم أعد المحاولة.');
+        return;
+      }
       pendingRoleplayTurnsRef.current.push({ turnIndex: current.i, responseText: text, usedHint: fromHint });
       learningEventPromiseRef.current = (learningEventPromiseRef.current ?? Promise.resolve())
         .catch(() => undefined)
@@ -790,7 +818,23 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     persist({ sl: next });
     setSlowSpeech(next);
   };
-  const close = () => {
+  const close = async () => {
+    const current = sessionRef.current;
+    if (!current.done) {
+      const root = readHe1();
+      const old = root.chp && typeof root.chp === 'object' && !Array.isArray(root.chp) ? root.chp as Record<string, unknown> : {};
+      persist({ chp: { ...old, [dialogue.id]: { i: current.i, m: current.m, tr: current.tr, xp: current.xp, w: current.w, mine: current.mine, mood: current.mood, call: current.call } } });
+    }
+    if (user?.id && !rewardClaimed && pendingRoleplayTurnsRef.current.length) {
+      try {
+        if (learningEventPromiseRef.current) await learningEventPromiseRef.current.catch(() => undefined);
+        await flushRoleplayTurnEvidence();
+      } catch (error) {
+        console.error('Could not flush roleplay evidence before closing:', error);
+        setRewardError('تعذر حفظ إجابات الحوار على الخادم. أبقِ الشاشة مفتوحة ثم أعد المحاولة.');
+        return;
+      }
+    }
     activeRef.current = false;
     if (botTimerRef.current !== null) { window.clearTimeout(botTimerRef.current); botTimerRef.current = null; }
     speechService.stopRecognition();
@@ -799,10 +843,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   };
   const pause = () => {
     if (thinking) return;
-    const current = sessionRef.current, root = readHe1();
-    const old = root.chp && typeof root.chp === 'object' && !Array.isArray(root.chp) ? root.chp as Record<string, unknown> : {};
-    persist({ chp: { ...old, [dialogue.id]: { i: current.i, m: current.m, tr: current.tr, xp: current.xp, w: current.w, mine: current.mine, mood: current.mood, call: current.call } } });
-    close();
+    void close();
   };
   const currentTurn = source.T[Math.min(session.i, source.T.length - 1)];
   const stars = 1 + Number(session.tr >= 40) + Number(session.tr >= 75);
