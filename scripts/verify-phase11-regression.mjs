@@ -43,8 +43,8 @@ assert.doesNotMatch(immersionRuntime, /window\.speechSynthesis|SpeechRecognition
  
 // Practice, progress, rewards, and achievements must use persisted v51/user state
 // and must not create replacement learning content.
-assert.match(workspace, /const VOCABULARY_REVIEW_KEY = 'lingivo\.vocabulary-review\.v1'/,
-  'Spaced vocabulary review must have a versioned persistence key');
+assert.match(workspace, /const VOCABULARY_REVIEW_KEY = \(\) => getLearnerStorageKeys\(\)\.review/,
+  'Spaced vocabulary review must use the active learner-scoped versioned persistence key');
 assert.match(workspace, /nextReviewAt: Date\.now\(\) \+ intervalDays \* 24 \* 60 \* 60 \* 1000/,
   'Review assessments must persist a concrete next-review date');
 assert.match(workspace, /const intervals = \[1, 3, 7, 14, 30\]/,
