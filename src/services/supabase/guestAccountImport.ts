@@ -1,7 +1,7 @@
 import { getLearnerStorageKeys } from '@/services/storage/learnerStorage';
 import { getSupabaseClient } from './client';
 
-type ImportDomain = 'profile' | 'preferences' | 'lesson_progress' | 'favorite' | 'story_progress' | 'dialogue_progress' | 'content_favorite' | 'vocabulary_learning' | 'legacy_srs_snapshot' | 'custom_vocabulary';
+type ImportDomain = 'profile' | 'preferences' | 'lesson_progress' | 'lesson_node_progress' | 'favorite' | 'story_progress' | 'dialogue_progress' | 'content_favorite' | 'vocabulary_learning' | 'legacy_srs_snapshot' | 'custom_vocabulary';
 interface ImportItem { domain: ImportDomain; source_key: string; payload: Record<string, unknown>; }
 interface ImportResult { batchId: string; importedItems: number; replayedItems: number; }
 
@@ -111,6 +111,24 @@ function buildGuestItems(): ImportItem[] {
     items.push({
       domain: 'custom_vocabulary', source_key: `custom:${key}`,
       payload: { english, translation, emoji, ipa },
+    });
+  }
+
+  // The legacy course path uses a zero-based node index matching the 25 ordered
+  // v51 lesson files. Only completed nodes are imported; no timestamp/score is invented.
+  const legacyStars = legacyState.stars && typeof legacyState.stars === 'object' && !Array.isArray(legacyState.stars)
+    ? legacyState.stars as Record<string, unknown> : {};
+  const completedNodeCount = typeof legacyState.p === 'number' && Number.isInteger(legacyState.p)
+    ? Math.max(0, Math.min(25, legacyState.p)) : 0;
+  for (let index = 0; index < 25; index += 1) {
+    const rawStars = legacyStars[String(index)];
+    const stars = typeof rawStars === 'number' && Number.isInteger(rawStars) && rawStars >= 0 && rawStars <= 3
+      ? rawStars : 0;
+    if (index >= completedNodeCount && stars === 0) continue;
+    const lessonId = `v51-lesson-${String(index + 1).padStart(2, '0')}`;
+    items.push({
+      domain: 'lesson_node_progress', source_key: lessonId,
+      payload: { content_revision: 'v51', status: 'completed', stars },
     });
   }
 
