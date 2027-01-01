@@ -1,4 +1,4 @@
-name: Lingivo timezone-aware AI quota migration
+name: Lingivo timezone-aware AI quota and v51 SRS migration
 
 on:
   push:
