@@ -62,7 +62,9 @@ jobs:
 
       - name: Verify committed database types on pull requests
         if: github.event_name == 'pull_request'
-        run: git diff --exit-code -- src/services/supabase/database.types.ts
+        run: |
+          test -f src/services/supabase/database.types.ts
+          git diff --exit-code -- src/services/supabase/database.types.ts
 
 
       - name: Run pgTAP database tests
