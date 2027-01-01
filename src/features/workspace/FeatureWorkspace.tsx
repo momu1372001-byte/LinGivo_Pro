@@ -180,6 +180,7 @@ function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: Stor
   const [storySessionId, setStorySessionId] = useState<string | null>(null);
   const [storyCompleting, setStoryCompleting] = useState(false);
   const [storyCompletionError, setStoryCompletionError] = useState('');
+  const storyCompletionOperationIdRef = useRef<string | null>(null);
   useEffect(() => {
     if (!user?.id || !selectedId || !reading) { setStorySessionId(null); return; }
     let active = true;
@@ -292,7 +293,9 @@ function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: Stor
         setStoryCompleting(true);
         setStoryCompletionError('');
         try {
-          await completeV51Content('story', selected.id, storySessionId);
+          storyCompletionOperationIdRef.current ??= crypto.randomUUID();
+          await completeV51Content('story', selected.id, storySessionId, storyCompletionOperationIdRef.current);
+          storyCompletionOperationIdRef.current = null;
           persist({ ...sourceState, rd2: [...sourceState.rd2, selected.id] });
           setReading(false);
         } catch (error) {
