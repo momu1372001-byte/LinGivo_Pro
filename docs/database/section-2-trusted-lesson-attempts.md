@@ -43,7 +43,10 @@
 ## Release gates
 1. Finish server-verifiable daily training-plan and challenge evidence, and port the remaining roleplay bonus formula without accepting client-supplied amounts.
 2. Add trusted backend signals for the remaining custom-vocabulary and speed-challenge achievements.
-3. Complete the current local database/pgTAP and Edge Function integration workflow on the latest branch head.
-4. Configure the `supabase-staging` GitHub environment secrets, manually run the staging workflow, and complete hosted authenticated and two-account offline-retry tests.
+3. Configure the `supabase-staging` GitHub environment secrets, manually run the staging workflow, and complete hosted authenticated and two-account offline-retry tests.
+
+## Latest local verification
+- On commit `0e73ed33148d9972af1b91c8224d529a3fdd56c8`, the push-triggered local database workflow completed successfully: migrations reset, generated database types committed, all 249 pgTAP assertions passed, Edge Functions started, and the authenticated two-user integration test passed.
+- The pull-request workflow on the same commit also passed database type comparison, all 249 pgTAP assertions, and the authenticated Edge Function integration test. Cleanup was still running at the time this note was added.
 
 Section 2 is not declared complete until these gates pass. No merge to `main` or production deployment is included.
