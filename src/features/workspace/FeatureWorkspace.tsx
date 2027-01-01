@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useAuth } from '@/features/auth/AuthProvider';
+import { syncVocabularyFavorites, setVocabularyFavorite } from '@/services/supabase/vocabularyFavorites';
 import type {
   DialogueContent,
   ExerciseItem,
@@ -68,21 +70,46 @@ function EmptyState({ title, description }: { title: string; description: string
 
 function VocabularyView({ packs, favoritesOnly = false }: { packs: VocabularyPackContent[]; favoritesOnly?: boolean }) {
   const [query, setQuery] = useState('');
+  const { user } = useAuth();
+  const userId = user?.id;
   const [favorites, setFavorites] = useState<string[]>(() => {
     try { return JSON.parse(readScopedValue(localStorage, FAVORITES_KEY(), getLearnerStorageKeys().state.endsWith('.guest') ? 'lingivo.vocabulary-favorites.v1' : undefined) ?? '[]') as string[]; }
     catch { return []; }
   });
+  const [favoritesReady, setFavoritesReady] = useState(!userId);
+
+  useEffect(() => {
+    if (!userId) { setFavoritesReady(true); return; }
+    let active = true;
+    setFavoritesReady(false);
+    void syncVocabularyFavorites(userId, favorites).then((merged) => {
+      if (!active) return;
+      setFavorites(merged);
+      try { localStorage.setItem(FAVORITES_KEY(), JSON.stringify(merged)); } catch { /* Keep the in-memory favorites. */ }
+      setFavoritesReady(true);
+    }).catch((error: unknown) => {
+      if (!active) return;
+      console.error('Could not synchronize vocabulary favorites:', error);
+      setFavoritesReady(true);
+    });
+    return () => { active = false; };
+  }, [userId]);
+
   const words = useMemo(() => packs.flatMap((pack) => pack.words.map((word) => ({ ...word, packTitle: pack.title, packLevel: pack.level }))), [packs]);
   const visible = words.filter((word) => {
     const matches = !query || word.english.toLocaleLowerCase().includes(query.toLocaleLowerCase()) || word.translation.includes(query);
     return matches && (!favoritesOnly || favorites.includes(word.id));
   });
   function toggleFavorite(id: string) {
-    setFavorites((previous) => {
-      const next = previous.includes(id) ? previous.filter((item) => item !== id) : [...previous, id];
-      try { localStorage.setItem(FAVORITES_KEY(), JSON.stringify(next)); } catch { /* session state remains usable */ }
-      return next;
-    });
+    const isFavorite = !favorites.includes(id);
+    const next = isFavorite ? [...favorites, id] : favorites.filter((item) => item !== id);
+    setFavorites(next);
+    try { localStorage.setItem(FAVORITES_KEY(), JSON.stringify(next)); } catch { /* session state remains usable */ }
+    if (userId) {
+      void setVocabularyFavorite(userId, id, isFavorite).catch((error: unknown) => {
+        console.error('Vocabulary favorite change queued for retry:', error);
+      });
+    }
   }
   return (
     <section className="space-y-4" dir="rtl">
@@ -100,7 +127,7 @@ function VocabularyView({ packs, favoritesOnly = false }: { packs: VocabularyPac
                 <div className="mt-3"><AudioActionButton text={word.english} audio={word.pronunciation?.audio} options={{ language: 'en', dialect: 'US' }} /></div>
                 <p className="mt-2 text-xs text-slate-400">{word.packTitle} · {word.packLevel}</p>
               </div>
-              <button type="button" onClick={() => toggleFavorite(word.id)} aria-label={favorites.includes(word.id) ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة'} className="rounded-lg p-2 text-xl hover:bg-amber-50">{favorites.includes(word.id) ? '★' : '☆'}</button>
+              <button type="button" disabled={!favoritesReady} onClick={() => toggleFavorite(word.id)} aria-label={favorites.includes(word.id) ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة'} className="rounded-lg p-2 text-xl hover:bg-amber-50 disabled:cursor-wait disabled:opacity-50">{favorites.includes(word.id) ? '★' : '☆'}</button>
             </div>
           </article>)}
         </div>}
