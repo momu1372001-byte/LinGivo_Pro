@@ -99,6 +99,26 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"learning_session_events": {
+                  Row: {
+                    "created_at": string,"event_index": number,"event_key": string,"event_type": string,"id": string,"session_id": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"event_index": number,"event_key": string,"event_type": string,"id"?: string,"session_id": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"event_index"?: number,"event_key"?: string,"event_type"?: string,"id"?: string,"session_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "learning_session_events_session_id_fkey"
+      columns: ["session_id"]
+isOneToOne: false
+      referencedRelation: "learning_sessions"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"learning_sessions": {
                   Row: {
                     "active_seconds": number,"context_id": string,"context_type": string,"created_at": string,"ended_at": string | null,"id": string,"last_heartbeat_at": string,"started_at": string,"status": string,"user_id": string
@@ -442,6 +462,9 @@ isOneToOne: false
 "claim_v51_daily_task":
 { Args: { "p_operation_id": string,"p_task_id": string,"p_user_id": string }; Returns: Json
                            },
+"claim_v51_mystery_chest":
+{ Args: { "p_operation_id": string,"p_user_id": string }; Returns: Json
+                           },
 "consume_ai_request":
 { Args: { "p_daily_limit"?: number,"p_user_id": string }; Returns: boolean
                            },
@@ -465,6 +488,9 @@ isOneToOne: false
                            },
 "record_learning_activity":
 { Args: { "p_active_seconds"?: number,"p_activity_type": string,"p_operation_id": string,"p_source_id": string,"p_user_id": string,"p_xp_earned"?: number }; Returns: Json
+                           },
+"record_learning_session_event":
+{ Args: { "p_event_index": number,"p_event_key": string,"p_event_type": string,"p_session_id": string,"p_user_id": string }; Returns: Json
                            },
 "set_user_content_favorite":
 { Args: { "p_content_id": string,"p_content_revision": string,"p_content_type": string,"p_is_favorite": boolean }; Returns: boolean
