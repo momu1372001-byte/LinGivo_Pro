@@ -302,7 +302,7 @@ Deno.test('learner Edge Functions enforce authentication, owner isolation, measu
     if (customReplay.status !== 200 || customReplay.payload?.result?.already_applied !== true) {
       throw new Error('Custom vocabulary operation replay was not idempotent.');
     }
-    const customRows = await admin.from('user_custom_vocabulary').select('id')
+    const customRows = await admin.from('user_custom_vocabulary').select('word_key')
       .eq('user_id', userA.userId);
     if (customRows.error || customRows.data?.length !== 3) {
       throw new Error('Custom vocabulary replay created duplicate entries.');
