@@ -284,7 +284,7 @@ function CurrentScreen() {
 
   return (
     <div className="v51-app" dir="rtl">
-      <main className="v51-scroll" key={location.name}>
+      <main className="v51-scroll" key={`${location.name}:${user?.id ?? "guest"}`}>
         <Suspense fallback={<p role="status" className="rounded-2xl bg-white p-6 text-center text-sm text-slate-500">جارٍ تحميل القسم…</p>}>
           {location.name === 'account' ? <AuthPage onBack={() => navigate('home')} />
             : location.name === 'tutor' ? <AiTutorPage onBack={() => navigate('home')} />
