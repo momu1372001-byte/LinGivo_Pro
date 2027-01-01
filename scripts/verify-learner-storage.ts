@@ -10,6 +10,8 @@ assert.notEqual(guest.state, accountA.state);
 assert.notEqual(accountA.state, accountB.state);
 assert.notEqual(accountA.profile, accountB.profile);
 assert.notEqual(accountA.activityLog, accountB.activityLog);
+assert.notEqual(accountA.customVocabulary, accountB.customVocabulary, 'custom vocabulary must be isolated per account');
+assert.notEqual(guest.customVocabulary, accountA.customVocabulary, 'guest custom vocabulary must not leak into an account namespace');
 assert.ok(guest.state.endsWith('.guest'));
 assert.ok(accountA.state.includes('user.account-a'));
 setActiveLearnerId('account-a');
