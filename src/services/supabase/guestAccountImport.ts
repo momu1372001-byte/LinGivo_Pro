@@ -87,12 +87,26 @@ async function fingerprint(items: ImportItem[]): Promise<string> {
 }
 
 /** Retryable guest import. Local guest keys are intentionally never deleted. */
-export async function importGuestSnapshot(): Promise<ImportResult | null> {
+export async function importGuestSnapshot(userId: string): Promise<ImportResult | null> {
+  if (!userId) throw new Error('Authenticated user id is required for guest import.');
   const client = getSupabaseClient();
   if (!client) return null;
   const items = buildGuestItems();
   if (!items.length) return null;
   const sourceFingerprint = await fingerprint(items);
+  const ownerMarkerKey = 'lingivo.guest-import-owner.v1';
+  let ownerMarker: { userId: string; fingerprint?: string } | null = null;
+  try {
+    const raw = window.localStorage.getItem(ownerMarkerKey);
+    ownerMarker = raw ? JSON.parse(raw) as { userId: string; fingerprint?: string } : null;
+  } catch {
+    throw new Error('Guest import ownership marker is unreadable; local data was retained.');
+  }
+  if (ownerMarker?.userId && ownerMarker.userId !== userId) return null;
+  // Bind this guest snapshot to the first account before sending any chunk. This
+  // prevents the same shared browser guest data from silently copying to another account.
+  try { window.localStorage.setItem(ownerMarkerKey, JSON.stringify({ userId, fingerprint: sourceFingerprint })); }
+  catch { throw new Error('Could not safely lock guest import to this account; local data was retained.'); }
   const chunks: ImportItem[][] = [];
   for (let index = 0; index < items.length; index += 100) chunks.push(items.slice(index, index + 100));
 
@@ -123,5 +137,7 @@ export async function importGuestSnapshot(): Promise<ImportResult | null> {
     .select('id', { count: 'exact', head: true }).eq('batch_id', batchId);
   if (countError) throw countError;
   if (count !== items.length) throw new Error('Guest import count mismatch; local data was retained.');
+  try { window.localStorage.setItem(ownerMarkerKey, JSON.stringify({ userId, fingerprint: sourceFingerprint, status: 'verified' })); }
+  catch { throw new Error('Import succeeded, but its local ownership receipt could not be saved. Guest data was retained.'); }
   return { batchId, importedItems, replayedItems };
 }
