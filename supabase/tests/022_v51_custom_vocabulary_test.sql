@@ -11,11 +11,11 @@ select ok(
   'learners can read their own custom words but cannot write directly'
 );
 select ok(
-  not has_function_privilege('authenticated','public.create_v51_custom_vocabulary_word(uuid,text,text,uuid)','execute'),
+  not has_function_privilege('authenticated','public.create_v51_custom_vocabulary_word(uuid,text,text,uuid,text,text)','execute'),
   'browser clients cannot execute the trusted custom vocabulary writer'
 );
 select ok(
-  has_function_privilege('service_role','public.create_v51_custom_vocabulary_word(uuid,text,text,uuid)','execute'),
+  has_function_privilege('service_role','public.create_v51_custom_vocabulary_word(uuid,text,text,uuid,text,text)','execute'),
   'trusted Edge Function can create custom vocabulary'
 );
 
