@@ -318,7 +318,14 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add supabase/migrations supabase/tests/006_economy_reward_rpc_test.sql
           git commit -m "feat(db): add trusted idempotent economy rewards"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          for attempt in 1 2 3; do
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1
 
       - name: Stop local Supabase
         if: always()
