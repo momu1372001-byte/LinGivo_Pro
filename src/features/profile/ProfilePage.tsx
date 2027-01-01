@@ -6,6 +6,7 @@ import { useRouter } from '@/app/router/useRouter';
 import { useContent } from '@/content/manifest/ContentProvider';
 import { audioService } from '@/services/audio/audioService';
 import { clearLessonProgress } from '@/services/supabase/learningData';
+import { getLearnerStorageKeys, readScopedValue, writeScopedValue } from '@/services/storage/learnerStorage';
 
 type V51State = {
   name: string; xp: number; coins: number; streak: number; last: string; sec: number; p: number;
@@ -14,7 +15,7 @@ type V51State = {
   inv: { hints: number; shield: number }; sl: boolean; mute: boolean; ps: number; appearance: 'system' | 'light' | 'dark'; pru: number;
 };
 type Sheet = 'settings' | 'shop' | 'notifications' | 'name' | 'account' | 'goal' | 'reset' | 'course' | 'premium' | 'language' | 'logout' | 'delete' | 'appearance' | null;
-const PROFILE_KEY = 'lingivo.user-profile.v1';
+const LEGACY_PROFILE_KEY = 'lingivo.user-profile.v1';
 const DEFAULT_STATE: V51State = {
   name: '', xp: 0, coins: 20, streak: 0, last: '', sec: 0, p: 0, learned: [], read: [], rd2: [], dlg: [],
   stars: {}, goal: 50, av: '🙂', th: 'g', own: ['th_g'], days: [], today: 0, td: '',
@@ -53,9 +54,10 @@ function objectNumbers(value: unknown): Record<string, number> {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
   return Object.fromEntries(Object.entries(value).filter(([, v]) => typeof v === 'number' && Number.isFinite(v))) as Record<string, number>;
 }
-function readState(): V51State {
+function readState(storageKey: string): V51State {
   try {
-    const raw: unknown = JSON.parse(localStorage.getItem('he1') || 'null');
+    const legacyKey = storageKey === getLearnerStorageKeys().state ? 'he1' : undefined;
+    const raw: unknown = JSON.parse(readScopedValue(localStorage, storageKey, legacyKey) || 'null');
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { ...DEFAULT_STATE };
     const x = raw as Record<string, unknown>;
     const inv = x.inv && typeof x.inv === 'object' ? x.inv as Record<string, unknown> : {};
@@ -75,31 +77,35 @@ function readState(): V51State {
     };
   } catch { return { ...DEFAULT_STATE }; }
 }
-function readLog(): Record<string, { xp?: number; cards?: number }> {
+function readLog(storageKey: string): Record<string, { xp?: number; cards?: number }> {
   try {
-    const raw: unknown = JSON.parse(localStorage.getItem('he_plus') || '{}');
+    const legacyKey = storageKey === getLearnerStorageKeys().activityLog ? 'he_plus' : undefined;
+    const raw: unknown = JSON.parse(readScopedValue(localStorage, storageKey, legacyKey) || '{}');
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
     const log = (raw as Record<string, unknown>).log;
     return log && typeof log === 'object' && !Array.isArray(log) ? log as Record<string, { xp?: number; cards?: number }> : {};
   } catch { return {}; }
 }
 function safeName(value: string) { return value.trim().slice(0, 14); }
-function saveState(state: V51State) {
-  localStorage.setItem('he1', JSON.stringify(state));
-  localStorage.setItem(PROFILE_KEY, JSON.stringify({ displayName: state.name, dailyGoal: String(state.goal) }));
+function saveState(state: V51State, userId?: string | null) {
+  const keys = getLearnerStorageKeys(userId);
+  writeScopedValue(localStorage, keys.state, JSON.stringify(state));
+  writeScopedValue(localStorage, keys.profile, JSON.stringify({ displayName: state.name, dailyGoal: String(state.goal) }));
 }
 function fmtMinutes(minutes: number) { return minutes < 60 ? minutes + ' د' : (minutes / 60).toFixed(minutes < 600 ? 1 : 0) + ' س'; }
 function languageLevel(unit: number) { return unit < 4 ? 'A1' : unit < 13 ? 'A2' : unit < 19 ? 'B1' : 'B2'; }
 
 export function ProfilePage() {
-  const { user, configured, signOut } = useAuth();
+  const { user, configured, signOut, loading: authLoading } = useAuth();
   const { navigate } = useRouter();
   const { units } = useContent();
+  const ownerKey = user?.id ?? 'guest';
   const [data, setData] = useState<V51State>(() => {
-    const stored = readState();
+    const stored = readState(getLearnerStorageKeys(user?.id).state);
     const accountName = typeof user?.user_metadata.display_name === 'string' ? user.user_metadata.display_name : user?.email?.split('@')[0] || '';
     return { ...stored, name: stored.name || accountName };
   });
+  const [hydratedOwner, setHydratedOwner] = useState<string | null>(() => authLoading ? null : ownerKey);
   const [sheet, setSheet] = useState<Sheet>(null);
   const [nameDraft, setNameDraft] = useState(data.name);
   const [confirmText, setConfirmText] = useState('');
@@ -114,7 +120,7 @@ export function ProfilePage() {
   const [resetConfirm, setResetConfirm] = useState(false);
   const [importError, setImportError] = useState('');
 
-  const log = useMemo(readLog, [data.xp, data.p, data.learned.length]);
+  const log = useMemo(() => readLog(getLearnerStorageKeys(user?.id).activityLog), [ownerKey, data.xp, data.p, data.learned.length]);
   const unit = Math.min(24, Math.floor(data.p / 3));
   const level = Math.floor(data.xp / 200) + 1;
   const levelXp = data.xp % 200;
@@ -149,18 +155,22 @@ export function ProfilePage() {
   const hasMasteryData = totalWords > 0;
 
   useEffect(() => {
+    if (authLoading) return;
+    const stored = readState(getLearnerStorageKeys(user?.id).state);
+    const accountName = typeof user?.user_metadata.display_name === 'string' ? user.user_metadata.display_name : user?.email?.split('@')[0] || '';
+    setData({ ...stored, name: stored.name || accountName });
+    setHydratedOwner(ownerKey);
+  }, [authLoading, ownerKey, user?.email, user?.user_metadata.display_name]);
+
+  useEffect(() => {
     const today = new Date().toDateString();
     if (data.td !== today) setData((previous) => ({ ...previous, today: !previous.td && previous.last === today ? previous.today : 0, td: today }));
   }, [data.td, data.last]);
   useEffect(() => {
-    if (!user || data.name) return;
-    const accountName = typeof user.user_metadata.display_name === 'string' ? user.user_metadata.display_name : user.email?.split('@')[0] || '';
-    if (accountName) setData((previous) => ({ ...previous, name: accountName }));
-  }, [user, data.name]);
-  useEffect(() => {
-    try { saveState(data); } catch { setError('تعذر حفظ البيانات محليًا على هذا الجهاز.'); }
+    if (authLoading || hydratedOwner !== ownerKey) return;
+    try { saveState(data, user?.id); } catch { setError('تعذر حفظ البيانات محليًا على هذا الجهاز.'); }
     window.dispatchEvent(new CustomEvent('lingivo:profile-updated', { detail: { name: data.name, goal: data.goal, theme: data.th } }));
-  }, [data]);
+  }, [data, authLoading, hydratedOwner, ownerKey, user?.id]);
   useEffect(() => {
     const palette = PALETTES[data.th] || PALETTES.g;
     const root = document.documentElement;
@@ -210,9 +220,13 @@ export function ProfilePage() {
     catch (cause) { setError(cause instanceof Error ? cause.message : 'تعذر حذف التقدم المتزامن.'); return; }
     window.dispatchEvent(new CustomEvent('lingivo:progress-reset'));
     patch({ xp: 0, coins: 20, streak: 0, last: '', sec: 0, p: 0, learned: [], read: [], rd2: [], dlg: [], stars: {}, days: [], today: 0, td: '', inv: { hints: 3, shield: 0 } });
-    localStorage.removeItem('lingivo.lesson-progress.v1');
-    try { const raw = JSON.parse(localStorage.getItem('he_plus') || '{}'); localStorage.setItem('he_plus', JSON.stringify({ ...raw, log: {} })); } catch { /* Other local settings remain intact. */ }
+    const keys = getLearnerStorageKeys(user?.id);
     if (user?.id) localStorage.removeItem('lingivo.lesson-progress.v1.user.' + user.id);
+    else localStorage.removeItem('lingivo.lesson-progress.v1');
+    try {
+      const raw = JSON.parse(readScopedValue(localStorage, keys.activityLog, user?.id ? undefined : 'he_plus') || '{}');
+      writeScopedValue(localStorage, keys.activityLog, JSON.stringify({ ...raw, log: {} }));
+    } catch { /* Preserve unrelated learner data if the activity log is malformed. */ }
     setResetConfirm(false); setSheet(null); notify('تمت إعادة ضبط تقدم التعلم.');
   }
   function downloadBackup() {
@@ -230,7 +244,7 @@ export function ProfilePage() {
       if (!incoming || typeof incoming !== 'object' || Array.isArray(incoming)) throw new Error('بيانات النسخة الاحتياطية غير صالحة.');
       const raw = incoming as Record<string, unknown>;
       const next: V51State = { ...DEFAULT_STATE, ...raw, learned: strings(raw.learned), read: strings(raw.read), rd2: strings(raw.rd2), dlg: strings(raw.dlg), days: strings(raw.days), own: strings(raw.own), stars: objectNumbers(raw.stars) } as V51State;
-      saveState(next); setData(next); setSheet(null); notify('تم استيراد النسخة الاحتياطية.');
+      saveState(next, user?.id); setData(next); setSheet(null); notify('تم استيراد النسخة الاحتياطية.');
     } catch (cause) { setImportError(cause instanceof Error ? cause.message : 'تعذر استيراد النسخة الاحتياطية.'); }
   }
   async function deleteAccount() {
@@ -245,7 +259,8 @@ export function ProfilePage() {
         if (deletionError) throw deletionError;
         await client.auth.signOut({ scope: 'local' });
       }
-      ['he1', PROFILE_KEY, 'lingivo.user-settings.v1', 'he_plus', 'lingivo.lesson-progress.v1', user?.id ? 'lingivo.lesson-progress.v1.user.' + user.id : ''].filter(Boolean).forEach((key) => localStorage.removeItem(key));
+      const keys = getLearnerStorageKeys(user?.id);
+      [keys.state, keys.profile, keys.activityLog, keys.preferences, user?.id ? 'lingivo.lesson-progress.v1.user.' + user.id : 'lingivo.lesson-progress.v1', ...(!user ? ['he1', LEGACY_PROFILE_KEY, 'he_plus', 'lingivo.user-settings.v1'] : [])].forEach((key) => localStorage.removeItem(key));
       window.location.assign('/?intro=1');
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'تعذر حذف الحساب. حاول مرة أخرى.'); setBusy(false); }
   }
