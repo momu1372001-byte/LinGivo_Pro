@@ -7,6 +7,7 @@ on:
   pull_request:
     branches:
       - main
+      - docs/database-integration-gap-audit
     paths:
       - "supabase/**"
       - ".github/workflows/database-ci.yml"
