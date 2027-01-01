@@ -1,0 +1,328 @@
+name: Lingivo economy and reward transaction verification
+
+on:
+  push:
+    branches:
+      - database/implementation-free-plan
+    paths:
+      - .github/workflows/database-economy-rewards.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lingivo-economy-rewards
+  cancel-in-progress: false
+
+jobs:
+  generate-and-test:
+    name: Generate and verify trusted economy RPC
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out implementation branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Set up Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: 3.8.0
+
+      - name: Verify CLI migration command
+        run: |
+          supabase --version
+          supabase migration new --help
+
+      - name: Generate economy migration with Supabase CLI
+        shell: bash
+        run: |
+          supabase migration new lingivo_economy_reward_rpc_v1
+          MIGRATION="$(find supabase/migrations -maxdepth 1 -type f -name '*_lingivo_economy_reward_rpc_v1.sql' -print | sort | tail -n 1)"
+          test -n "$MIGRATION"
+          cat > "$MIGRATION" <<'SQL'
+          -- Trusted reward issuance only. Browser clients cannot execute this RPC.
+          create unique index if not exists reward_claims_user_reward_period_uidx
+            on public.reward_claims (user_id, reward_type, reward_id, claim_period) nulls not distinct;
+
+          create or replace function public.apply_economy_reward(
+            p_user_id uuid,
+            p_reward_type text,
+            p_reward_id text,
+            p_claim_period date,
+            p_xp_delta integer,
+            p_coin_delta bigint,
+            p_inventory_delta jsonb,
+            p_idempotency_key uuid,
+            p_source_type text,
+            p_source_id text,
+            p_reason text
+          )
+          returns jsonb
+          language plpgsql
+          security definer
+          set search_path = ''
+          as $lingivo_economy$
+          declare
+            v_request jsonb;
+            v_existing public.reward_claims%rowtype;
+            v_claim_id uuid;
+            v_item record;
+          begin
+            if p_user_id is null or p_idempotency_key is null
+              or nullif(pg_catalog.btrim(p_reward_type), '') is null
+              or nullif(pg_catalog.btrim(p_reward_id), '') is null
+              or nullif(pg_catalog.btrim(p_source_type), '') is null
+              or nullif(pg_catalog.btrim(p_source_id), '') is null
+              or nullif(pg_catalog.btrim(p_reason), '') is null then
+              raise exception 'Reward identity and provenance are required' using errcode = '22023';
+            end if;
+
+            if p_xp_delta is null or p_xp_delta < 0 or p_xp_delta > 100000
+              or p_coin_delta is null or p_coin_delta < 0 or p_coin_delta > 1000000000
+              or p_inventory_delta is null
+              or pg_catalog.jsonb_typeof(p_inventory_delta) <> 'object' then
+              raise exception 'Invalid reward amounts or inventory payload' using errcode = '22023';
+            end if;
+
+            if exists (
+              select 1
+              from pg_catalog.jsonb_each(p_inventory_delta) e
+              where nullif(pg_catalog.btrim(e.key), '') is null
+                or pg_catalog.jsonb_typeof(e.value) <> 'number'
+                or (e.value #>> '{}') !~ '^[1-9][0-9]*$'
+                or (e.value #>> '{}')::numeric > 2147483647
+            ) then
+              raise exception 'Inventory rewards must be positive integer quantities' using errcode = '22023';
+            end if;
+
+            if p_xp_delta = 0 and p_coin_delta = 0 and p_inventory_delta = '{}'::jsonb then
+              raise exception 'A reward must contain at least one positive grant' using errcode = '22023';
+            end if;
+
+            v_request := pg_catalog.jsonb_build_object(
+              'reward_type', p_reward_type,
+              'reward_id', p_reward_id,
+              'claim_period', p_claim_period,
+              'xp_delta', p_xp_delta,
+              'coin_delta', p_coin_delta,
+              'inventory_delta', p_inventory_delta,
+              'source_type', p_source_type,
+              'source_id', p_source_id,
+              'reason', p_reason
+            );
+
+            perform pg_catalog.pg_advisory_xact_lock(
+              pg_catalog.hashtextextended(p_user_id::text || ':' || p_idempotency_key::text, 0)
+            );
+
+            select * into v_existing
+            from public.reward_claims
+            where user_id = p_user_id and idempotency_key = p_idempotency_key;
+
+            if found then
+              if v_existing.metadata -> 'request' is distinct from v_request then
+                raise exception 'Idempotency key was already used for a different reward' using errcode = '22023';
+              end if;
+              return v_existing.metadata || pg_catalog.jsonb_build_object(
+                'claim_id', v_existing.id,
+                'already_applied', true
+              );
+            end if;
+
+            if exists (
+              select 1 from public.reward_claims
+              where user_id = p_user_id
+                and reward_type = p_reward_type
+                and reward_id = p_reward_id
+                and claim_period is not distinct from p_claim_period
+            ) then
+              raise exception 'Reward was already claimed for this period' using errcode = '22023';
+            end if;
+
+            insert into public.reward_claims (
+              user_id, reward_type, reward_id, claim_period, idempotency_key, metadata
+            ) values (
+              p_user_id, p_reward_type, p_reward_id, p_claim_period, p_idempotency_key,
+              pg_catalog.jsonb_build_object('request', v_request)
+            ) returning id into v_claim_id;
+
+            if p_xp_delta > 0 then
+              insert into public.xp_ledger (
+                user_id, amount, reason, source_type, source_id, idempotency_key, metadata
+              ) values (
+                p_user_id, p_xp_delta, p_reason, p_source_type, p_source_id, p_idempotency_key,
+                pg_catalog.jsonb_build_object('claim_id', v_claim_id, 'reward_id', p_reward_id)
+              );
+            end if;
+
+            if p_coin_delta > 0 then
+              insert into public.coin_ledger (
+                user_id, amount, reason, source_type, source_id, idempotency_key, metadata
+              ) values (
+                p_user_id, p_coin_delta, p_reason, p_source_type, p_source_id, p_idempotency_key,
+                pg_catalog.jsonb_build_object('claim_id', v_claim_id, 'reward_id', p_reward_id)
+              );
+            end if;
+
+            for v_item in
+              select e.key as item_id, (e.value #>> '{}')::integer as quantity
+              from pg_catalog.jsonb_each(p_inventory_delta) e
+            loop
+              insert into public.user_inventory (user_id, item_id, quantity)
+              values (p_user_id, v_item.item_id, v_item.quantity)
+              on conflict (user_id, item_id) do update
+                set quantity = public.user_inventory.quantity + excluded.quantity,
+                    updated_at = pg_catalog.clock_timestamp();
+            end loop;
+
+            return pg_catalog.jsonb_build_object(
+              'claim_id', v_claim_id,
+              'reward_type', p_reward_type,
+              'reward_id', p_reward_id,
+              'xp_delta', p_xp_delta,
+              'coin_delta', p_coin_delta,
+              'inventory_delta', p_inventory_delta,
+              'already_applied', false
+            );
+          end;
+          $lingivo_economy$;
+
+          revoke all on function public.apply_economy_reward(
+            uuid, text, text, date, integer, bigint, jsonb, uuid, text, text, text
+          ) from public, anon, authenticated;
+          grant execute on function public.apply_economy_reward(
+            uuid, text, text, date, integer, bigint, jsonb, uuid, text, text, text
+          ) to service_role;
+          comment on function public.apply_economy_reward(
+            uuid, text, text, date, integer, bigint, jsonb, uuid, text, text, text
+          ) is 'Atomic, idempotent trusted reward issuance. Execute only from a server-side trusted component after validating the reward source.';
+          SQL
+
+      - name: Add economy regression tests
+        shell: bash
+        run: |
+          cat > supabase/tests/006_economy_reward_rpc_test.sql <<'SQL'
+          begin;
+          select plan(10);
+
+          insert into auth.users (id, email)
+          values ('76666666-6666-4666-8666-666666666666', 'lingivo-economy@example.test')
+          on conflict (id) do nothing;
+
+          select ok(
+            not has_function_privilege(
+              'authenticated',
+              'public.apply_economy_reward(uuid,text,text,date,integer,bigint,jsonb,uuid,text,text,text)',
+              'execute'
+            ),
+            'authenticated clients cannot execute the economy reward RPC'
+          );
+          select ok(
+            has_function_privilege(
+              'service_role',
+              'public.apply_economy_reward(uuid,text,text,date,integer,bigint,jsonb,uuid,text,text,text)',
+              'execute'
+            ),
+            'only the trusted service role is granted reward execution'
+          );
+
+          set local role service_role;
+          select is(
+            (public.apply_economy_reward(
+              '76666666-6666-4666-8666-666666666666','daily','task-2027-01-01',date '2027-01-01',
+              25,40,'{"hint":3,"shield":1}'::jsonb,
+              '86666666-6666-4666-8666-666666666601','daily_task','task-2027-01-01','Daily task reward'
+            )->>'xp_delta')::integer,
+            25,
+            'trusted reward call returns the granted XP'
+          );
+          select is(
+            (select coalesce(sum(amount),0)::bigint from public.xp_ledger
+             where user_id='76666666-6666-4666-8666-666666666666'),
+            25::bigint,
+            'XP is recorded in the immutable ledger'
+          );
+          select is(
+            (select coalesce(sum(amount),0)::bigint from public.coin_ledger
+             where user_id='76666666-6666-4666-8666-666666666666'),
+            40::bigint,
+            'coins are recorded in the immutable ledger'
+          );
+          select is(
+            (select quantity from public.user_inventory
+             where user_id='76666666-6666-4666-8666-666666666666' and item_id='hint'),
+            3,
+            'inventory quantities are granted atomically'
+          );
+          select ok(
+            (public.apply_economy_reward(
+              '76666666-6666-4666-8666-666666666666','daily','task-2027-01-01',date '2027-01-01',
+              25,40,'{"hint":3,"shield":1}'::jsonb,
+              '86666666-6666-4666-8666-666666666601','daily_task','task-2027-01-01','Daily task reward'
+            )->>'already_applied')::boolean,
+            'repeating the same operation is idempotent'
+          );
+          select is(
+            (select count(*)::integer from public.reward_claims
+             where user_id='76666666-6666-4666-8666-666666666666'),
+            1,
+            'duplicate request creates no second reward claim'
+          );
+          select throws_ok(
+            $sql$select public.apply_economy_reward(
+              '76666666-6666-4666-8666-666666666666','daily','task-2027-01-01',date '2027-01-01',
+              26,40,'{"hint":3,"shield":1}'::jsonb,
+              '86666666-6666-4666-8666-666666666601','daily_task','task-2027-01-01','Daily task reward'
+            )$sql$,
+            '22023', null,
+            'reusing an idempotency key with changed reward data is rejected'
+          );
+          select throws_ok(
+            $sql$select public.apply_economy_reward(
+              '76666666-6666-4666-8666-666666666666','daily','task-2027-01-01',date '2027-01-01',
+              25,40,'{"hint":3}'::jsonb,
+              '86666666-6666-4666-8666-666666666602','daily_task','task-2027-01-01','Daily task reward'
+            )$sql$,
+            '22023', null,
+            'same reward cannot be claimed twice in the same period'
+          );
+          select throws_ok(
+            $sql$select public.apply_economy_reward(
+              '76666666-6666-4666-8666-666666666666','daily','invalid',date '2027-01-01',
+              0,0,'{"hint":-1}'::jsonb,
+              '86666666-6666-4666-8666-666666666603','daily_task','invalid','Invalid inventory grant'
+            )$sql$,
+            '22023', null,
+            'negative inventory quantities are rejected before any grant'
+          );
+
+          select * from finish();
+          rollback;
+          SQL
+
+      - name: Start isolated local Supabase
+        run: supabase start
+
+      - name: Rebuild schema and run all database tests
+        run: |
+          supabase db reset
+          supabase test db
+
+      - name: Commit the CLI-generated economy migration and test
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add supabase/migrations supabase/tests/006_economy_reward_rpc_test.sql
+          git commit -m "feat(db): add trusted idempotent economy rewards"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Stop local Supabase
+        if: always()
+        run: |
+          if command -v supabase >/dev/null 2>&1; then
+            supabase stop --no-backup
+          fi
