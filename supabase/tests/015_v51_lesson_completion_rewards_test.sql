@@ -32,11 +32,11 @@ select is(
   53,
   'lesson reward is written once to the trusted XP ledger'
 );
-select is(
+select ok(
   (select coalesce(sum(amount),0)::integer from public.coin_ledger
-   where user_id='c7777777-7777-4777-8777-777777777777' and source_type='lesson'),
-  11,
-  'perfect three-star lesson grants base completion and star coins once'
+   where user_id='c7777777-7777-4777-8777-777777777777' and source_type='lesson')
+  between 11 and 23,
+  'perfect three-star lesson grants base completion, star coins and server-randomized v51 luck coins once'
 );
 select * from finish();
 rollback;
