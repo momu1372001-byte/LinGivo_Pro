@@ -47,6 +47,6 @@
 
 ## Latest local verification
 - On commit `0e73ed33148d9972af1b91c8224d529a3fdd56c8`, the push-triggered local database workflow completed successfully: migrations reset, generated database types committed, all 249 pgTAP assertions passed, Edge Functions started, and the authenticated two-user integration test passed.
-- The pull-request workflow on the same commit also passed database type comparison, all 249 pgTAP assertions, and the authenticated Edge Function integration test. Cleanup was still running at the time this note was added.
+- The pull-request workflow on the same commit also completed successfully, including database type comparison, all 249 pgTAP assertions, and the authenticated Edge Function integration test.
 
 Section 2 is not declared complete until these gates pass. No merge to `main` or production deployment is included.
