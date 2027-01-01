@@ -75,6 +75,13 @@ begin
     or v_session.context_type<>'dialogue' or v_session.context_id<>p_dialogue_id then
     raise exception 'An active owned roleplay session is required' using errcode = '42501';
   end if;
+  perform pg_catalog.pg_advisory_xact_lock(
+    pg_catalog.hashtextextended(p_user_id::text || ':roleplay:' || p_dialogue_id,0)
+  );
+  if exists(select 1 from public.roleplay_turn_evidence
+    where user_id=p_user_id and dialogue_id=p_dialogue_id and turn_index=p_turn_index) then
+    raise exception 'Roleplay hint cannot be recorded after the turn was submitted' using errcode = '22023';
+  end if;
   insert into public.roleplay_turn_hints(session_id,user_id,dialogue_id,turn_index)
   values(p_session_id,p_user_id,p_dialogue_id,p_turn_index)
   on conflict(user_id,dialogue_id,turn_index) do nothing
