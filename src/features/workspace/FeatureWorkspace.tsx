@@ -17,7 +17,7 @@ import { SpeechPracticePanel } from '@/features/speaking/SpeechPracticePanel';
 import { calculateLessonScore, isExerciseCorrect } from '@/features/learning/lessonEngine';
 import { getLearnerStorageKeys, readScopedValue } from '@/services/storage/learnerStorage';
 import { applyVocabularyReview, loadVocabularyReviewStates, type V51ReviewGrade, type VocabularyReviewState } from '@/services/supabase/vocabularyReviewData';
-import { retryLearnerContentFavorites, setLearnerContentFavorite, syncLearnerContentProgress } from '@/services/supabase/learnerContentSync';
+import { loadLearnerContentSnapshot, retryLearnerContentFavorites, setLearnerContentFavorite, syncLearnerContentProgress } from '@/services/supabase/learnerContentSync';
 
 type FeatureRoute =
   | 'vocabulary' | 'stories' | 'dialogues' | 'speaking' | 'listening'
@@ -168,13 +168,50 @@ function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: Stor
     } catch { return fallback; }
   };
   const [sourceState, setSourceState] = useState<V51StoryState>(readState);
+  const [cloudReady, setCloudReady] = useState(!user?.id);
   const [section, setSection] = useState<'home' | 'mine'>('home');
   const [level, setLevel] = useState('all');
   const [reading, setReading] = useState(false);
   const [showTranslation, setShowTranslation] = useState(false);
   const [fontSize, setFontSize] = useState(24);
   useEffect(() => {
-    if (!user?.id) return;
+    if (!user?.id) { setCloudReady(true); return; }
+    let active = true;
+    setCloudReady(false);
+    void loadLearnerContentSnapshot(user.id).then((remote) => {
+      if (!active) return;
+      const local = readState();
+      const remoteCompleted = new Set(remote.stories.filter((item) => item.status === 'completed').map((item) => item.storyId));
+      const remoteOpened = new Set(remote.stories.map((item) => item.storyId));
+      const favorites = new Set([
+        ...local.fav.filter((item) => item.startsWith('st')),
+        ...remote.storyFavorites.map((id) => 'st' + id),
+      ]);
+      const merged: V51StoryState = {
+        ...local,
+        fav: [...favorites],
+        read: [...new Set([...local.read, ...remoteOpened])],
+        rd2: [...new Set([...local.rd2, ...remoteCompleted])],
+      };
+      setSourceState(merged);
+      try {
+        const key = getLearnerStorageKeys(user.id).state;
+        const raw: unknown = JSON.parse(readScopedValue(localStorage, key) ?? '{}');
+        const current = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw as Record<string, unknown> : {};
+        localStorage.setItem(key, JSON.stringify({ ...current, fav: merged.fav, read: merged.read, rd2: merged.rd2 }));
+      } catch { /* Keep merged cloud data in memory when local storage is unavailable. */ }
+      setCloudReady(true);
+    }).catch((error: unknown) => {
+      console.error('Cloud story state could not be loaded; local progress was preserved:', error);
+      if (active) setCloudReady(true);
+    });
+    void retryLearnerContentFavorites(user.id).catch((error: unknown) => {
+      console.error('Content favorite sync remains queued:', error);
+    });
+    return () => { active = false; };
+  }, [user?.id]);
+  useEffect(() => {
+    if (!user?.id || !cloudReady) return;
     const completed = new Set(sourceState.rd2);
     const opened = new Set(sourceState.read);
     const snapshot = [...new Set([...opened, ...completed])].map((storyId) => ({
@@ -182,13 +219,10 @@ function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: Stor
       status: completed.has(storyId) ? 'completed' as const : 'in_progress' as const,
       lastPosition: 0,
     }));
-    void retryLearnerContentFavorites(user.id).catch((error: unknown) => {
-      console.error('Content favorite sync remains queued:', error);
-    });
     void syncLearnerContentProgress(user.id, snapshot, []).catch((error: unknown) => {
       console.error('Story progress sync remains pending:', error);
     });
-  }, [user?.id, sourceState.read, sourceState.rd2]);
+  }, [user?.id, cloudReady, sourceState.read, sourceState.rd2]);
   const selected = stories.find((story) => story.id === selectedId);
   const storyEmoji = (story: StoryContent) => typeof story.metadata?.emoji === 'string' ? story.metadata.emoji : '📖';
   const storyColor = (story: StoryContent) => typeof story.metadata?.color === 'string' ? story.metadata.color : '#d6e8ff';
