@@ -6,7 +6,7 @@ import { ContentProvider, useContent } from '@/content/manifest/ContentProvider'
 import type { WordItem } from '@/content/schemas/types';
 import type { FeatureRoute } from '@/features/workspace/FeatureWorkspace';
 import { AuthProvider } from '@/features/auth/AuthProvider';
-import { getLearnerStorageKeys } from '@/services/storage/learnerStorage';
+import { getLearnerStorageKeys, readScopedValue } from '@/services/storage/learnerStorage';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { saveLessonProgress, syncLessonProgress } from '@/services/supabase/learningData';
 import { persistV51Profile, readV51Profile, V51BootScreen, type V51Profile } from './V51Chrome';
@@ -123,7 +123,7 @@ function ContentBrowser() {
           const sourceNodeIndex = Number(location.params.sourceNodeIndex);
           if (Number.isInteger(sourceNodeIndex) && sourceNodeIndex >= 0) {
             try {
-              const raw: unknown = JSON.parse(localStorage.getItem(getLearnerStorageKeys().state) ?? '{}');
+              const raw: unknown = JSON.parse(readScopedValue(localStorage, getLearnerStorageKeys().state, getLearnerStorageKeys().state.endsWith('.guest') ? 'he1' : undefined) ?? '{}');
               const state = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw as Record<string, unknown> : {};
               const current = typeof state.p === 'number' ? state.p : 0;
               const stars = state.stars && typeof state.stars === 'object' && !Array.isArray(state.stars) ? state.stars as Record<string, unknown> : {};
