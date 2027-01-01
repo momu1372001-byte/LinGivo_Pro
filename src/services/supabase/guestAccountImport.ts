@@ -114,18 +114,18 @@ function buildGuestItems(): ImportItem[] {
     });
   }
 
-  // The legacy course path uses a zero-based node index matching the 25 ordered
-  // v51 lesson files. Only completed nodes are imported; no timestamp/score is invented.
+  // The v51 course path has 25 ordered lesson units and three distinct nodes per unit
+  // (learn, practice, review): 75 zero-based path nodes in total. Preserve each node index.
   const legacyStars = legacyState.stars && typeof legacyState.stars === 'object' && !Array.isArray(legacyState.stars)
     ? legacyState.stars as Record<string, unknown> : {};
   const completedNodeCount = typeof legacyState.p === 'number' && Number.isInteger(legacyState.p)
-    ? Math.max(0, Math.min(25, legacyState.p)) : 0;
-  for (let index = 0; index < 25; index += 1) {
+    ? Math.max(0, Math.min(75, legacyState.p)) : 0;
+  for (let index = 0; index < 75; index += 1) {
     const rawStars = legacyStars[String(index)];
     const stars = typeof rawStars === 'number' && Number.isInteger(rawStars) && rawStars >= 0 && rawStars <= 3
       ? rawStars : 0;
     if (index >= completedNodeCount && stars === 0) continue;
-    const lessonId = `v51-lesson-${String(index + 1).padStart(2, '0')}`;
+    const lessonId = `v51-path-node-${String(index).padStart(2, '0')}`;
     items.push({
       domain: 'lesson_node_progress', source_key: lessonId,
       payload: { content_revision: 'v51', status: 'completed', stars },
