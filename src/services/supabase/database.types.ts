@@ -482,6 +482,9 @@ isOneToOne: false
 "consume_ai_request":
 { Args: { "p_daily_limit"?: number,"p_user_id": string }; Returns: boolean
                            },
+"create_v51_custom_vocabulary_word":
+{ Args: { "p_emoji"?: string,"p_ipa"?: string,"p_operation_id": string,"p_translation": string,"p_user_id": string,"p_word": string }; Returns: Json
+                           },
 "delete_user_custom_vocabulary":
 { Args: { "p_word_key": string }; Returns: boolean
                            },
