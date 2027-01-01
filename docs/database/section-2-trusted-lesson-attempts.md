@@ -56,6 +56,6 @@
 ## Latest local verification
 - On commit `814a8e5`, the pull-request database workflow completed successfully: local migrations reset, committed database types matched the migrated schema, pgTAP passed, and the authenticated two-user Edge Function integration test passed.
 - The regular CI workflow on the same commit passed answer-key verification, TypeScript, ESLint, and the production build.
-- The push-triggered database workflow for the same commit was still running when this status was updated; its final result is not claimed here.
+- The push-triggered database workflow on the same code commit also completed successfully, including local migration reset, database type generation/verification, pgTAP, and the authenticated Edge Function integration test.
 
 Section 2 is not declared complete until the release gates above pass. PR #27 remains unmerged; no production deployment is included.
