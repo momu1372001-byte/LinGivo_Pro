@@ -149,7 +149,7 @@ jobs:
             v_existing public.vocabulary_review_events%rowtype;
             v_state public.vocabulary_review_state%rowtype;
             v_has_state boolean := false;
-            v_now timestamptz := now();
+            v_now timestamptz;
             v_interval numeric(8,3);
             v_previous numeric(8,3);
             v_ease numeric(5,3);
@@ -170,6 +170,12 @@ jobs:
               or p_grade is null or p_grade < 0 or p_grade > 3 then
               raise exception 'Invalid vocabulary review input' using errcode = '22023';
             end if;
+
+            -- Serialize reviews for the same learner/word/revision, including first-review races.
+            perform pg_advisory_xact_lock(hashtextextended(
+              v_user_id::text || ':' || p_word_id || ':' || p_content_revision, 0
+            ));
+            v_now := clock_timestamp();
 
             insert into public.vocabulary_review_events(
               user_id, word_id, content_revision, grade, reviewed_at, algorithm_version, client_operation_id
