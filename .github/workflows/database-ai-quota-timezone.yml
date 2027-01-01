@@ -117,6 +117,13 @@ jobs:
             add column if not exists lapse_count integer not null default 0 check (lapse_count >= 0),
             add column if not exists learning_active boolean not null default false;
 
+          -- All schedule writes go through the validated, idempotent RPC below.
+          revoke insert on table public.vocabulary_review_events from authenticated;
+          drop policy if exists vocabulary_review_events_insert_own on public.vocabulary_review_events;
+          revoke insert, update on table public.vocabulary_review_state from authenticated;
+          drop policy if exists vocabulary_review_state_insert_own on public.vocabulary_review_state;
+          drop policy if exists vocabulary_review_state_update_own on public.vocabulary_review_state;
+
           create or replace function public.apply_vocabulary_review(
             p_word_id text,
             p_content_revision text,
@@ -125,7 +132,7 @@ jobs:
           )
           returns jsonb
           language plpgsql
-          security invoker
+          security definer
           set search_path = ''
           as $lingivo_srs$
           declare
@@ -356,7 +363,7 @@ jobs:
           cat >> supabase/tests/005_ai_quota_timezone_test.sql <<'SQL'
 
           begin;
-          select plan(6);
+          select plan(7);
           insert into auth.users (id, email)
           values ('55555555-5555-4555-8555-555555555555', 'lingivo-srs@example.test')
           on conflict (id) do nothing;
@@ -388,8 +395,11 @@ jobs:
             'duplicate operation does not create another review event'
           );
           select ok(
-            not has_table_privilege('authenticated','public.vocabulary_review_state','delete'),
-            'clients cannot delete review schedules directly'
+            not has_table_privilege('authenticated','public.vocabulary_review_state','delete')
+            and not has_table_privilege('authenticated','public.vocabulary_review_state','insert')
+            and not has_table_privilege('authenticated','public.vocabulary_review_state','update')
+            and not has_table_privilege('authenticated','public.vocabulary_review_events','insert'),
+            'clients cannot write review events or schedules outside the validated RPC'
           );
           select * from finish();
           rollback;
