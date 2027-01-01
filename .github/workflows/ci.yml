@@ -83,6 +83,9 @@ jobs:
       - name: Verify authentication integration
         run: npm run verify-auth
 
+      - name: Verify learner storage isolation
+        run: npm run verify-learner-storage
+
       - name: Verify AI integration
         run: npm run verify-ai
 
