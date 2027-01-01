@@ -10,6 +10,7 @@ import { getLearnerStorageKeys, readScopedValue } from '@/services/storage/learn
 import { useAuth } from '@/features/auth/AuthProvider';
 import { saveLessonProgress, syncLessonProgress } from '@/services/supabase/learningData';
 import { submitTrustedLessonAttempt } from '@/services/supabase/lessonAttempts';
+import { endMeasuredLearningSession, heartbeatMeasuredLearningSession, startMeasuredLearningSession } from '@/services/supabase/learningSessions';
 import { persistV51Profile, readV51Profile, V51BootScreen, type V51Profile } from './V51Chrome';
 import { V51Intro, type V51IntroResult } from './V51Intro';
 import { V51LearnHome } from '@/features/learning/V51LearnHome';
@@ -92,6 +93,38 @@ function ContentBrowser() {
       });
     }
   }, [progress, progressKey, userId, syncedUserId]);
+
+  useEffect(() => {
+    const activeLessonId = location.name === 'learning' ? location.params.lessonId : undefined;
+    if (!userId || !activeLessonId) return;
+    let active = true;
+    let sessionId: string | undefined;
+    let heartbeatTimer: number | undefined;
+    void startMeasuredLearningSession('lesson', activeLessonId).then((id) => {
+      if (!active) {
+        void endMeasuredLearningSession(id).catch((error: unknown) => console.error('Could not close inactive learning session:', error));
+        return;
+      }
+      sessionId = id;
+      heartbeatTimer = window.setInterval(() => {
+        if (document.visibilityState !== 'visible') return;
+        void heartbeatMeasuredLearningSession(id).catch((error: unknown) => {
+          console.error('Learning session heartbeat will retry:', error);
+        });
+      }, 30000);
+    }).catch((error: unknown) => {
+      console.error('Server-measured learning time is unavailable:', error);
+    });
+    return () => {
+      active = false;
+      if (heartbeatTimer !== undefined) window.clearInterval(heartbeatTimer);
+      if (sessionId) {
+        void endMeasuredLearningSession(sessionId).catch((error: unknown) => {
+          console.error('Could not close learning session:', error);
+        });
+      }
+    };
+  }, [userId, location.name, location.params.lessonId]);
 
   const registry = result?.registry;
   const dictionary = useMemo(() => {
