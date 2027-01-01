@@ -13,6 +13,7 @@ import { audioService } from '@/services/audio/audioService';
 import { speechService } from '@/services/speech/speechService';
 import { SpeechPracticePanel } from '@/features/speaking/SpeechPracticePanel';
 import { calculateLessonScore, isExerciseCorrect } from '@/features/learning/lessonEngine';
+import { getLearnerStorageKeys, readScopedValue } from '@/services/storage/learnerStorage';
 
 type FeatureRoute =
   | 'vocabulary' | 'stories' | 'dialogues' | 'speaking' | 'listening'
@@ -27,9 +28,9 @@ interface FeatureWorkspaceProps {
   onNavigate: (route: 'home' | 'lessons' | 'learning' | FeatureRoute, params?: Record<string, string>) => void;
 }
 
-const FAVORITES_KEY = 'lingivo.vocabulary-favorites.v1';
-const SETTINGS_KEY = 'lingivo.user-settings.v1';
-const PROFILE_KEY = 'lingivo.user-profile.v1';
+const FAVORITES_KEY = () => getLearnerStorageKeys().favorites;
+const SETTINGS_KEY = () => getLearnerStorageKeys().preferences;
+const PROFILE_KEY = () => getLearnerStorageKeys().profile;
 
 function readJson<T>(key: string, fallback: T): T {
   try {
@@ -66,7 +67,7 @@ function EmptyState({ title, description }: { title: string; description: string
 function VocabularyView({ packs, favoritesOnly = false }: { packs: VocabularyPackContent[]; favoritesOnly?: boolean }) {
   const [query, setQuery] = useState('');
   const [favorites, setFavorites] = useState<string[]>(() => {
-    try { return JSON.parse(localStorage.getItem(FAVORITES_KEY) ?? '[]') as string[]; }
+    try { return JSON.parse(localStorage.getItem(FAVORITES_KEY()) ?? '[]') as string[]; }
     catch { return []; }
   });
   const words = useMemo(() => packs.flatMap((pack) => pack.words.map((word) => ({ ...word, packTitle: pack.title, packLevel: pack.level }))), [packs]);
@@ -77,7 +78,7 @@ function VocabularyView({ packs, favoritesOnly = false }: { packs: VocabularyPac
   function toggleFavorite(id: string) {
     setFavorites((previous) => {
       const next = previous.includes(id) ? previous.filter((item) => item !== id) : [...previous, id];
-      try { localStorage.setItem(FAVORITES_KEY, JSON.stringify(next)); } catch { /* session state remains usable */ }
+      try { localStorage.setItem(FAVORITES_KEY(), JSON.stringify(next)); } catch { /* session state remains usable */ }
       return next;
     });
   }
@@ -110,7 +111,7 @@ function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: Stor
   const readState = (): V51StoryState => {
     const fallback: V51StoryState = { fav: [], read: [], rd2: [], xp: 0, today: 0, coins: 0, last: '', td: '' };
     try {
-      const raw: unknown = JSON.parse(localStorage.getItem('he1') ?? 'null');
+      const raw: unknown = JSON.parse(readScopedValue(localStorage, getLearnerStorageKeys().state, getLearnerStorageKeys().state.endsWith('.guest') ? 'he1' : undefined) ?? 'null');
       if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return fallback;
       const value = raw as Record<string, unknown>;
       return {
@@ -141,7 +142,7 @@ function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: Stor
     try {
       const raw: unknown = JSON.parse(localStorage.getItem('he1') ?? '{}');
       const current = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw as Record<string, unknown> : {};
-      localStorage.setItem('he1', JSON.stringify({ ...current, fav: next.fav, read: next.read, rd2: next.rd2, xp: next.xp, today: next.today, coins: next.coins, last: next.last, td: next.td }));
+      localStorage.setItem(getLearnerStorageKeys().state, JSON.stringify({ ...current, fav: next.fav, read: next.read, rd2: next.rd2, xp: next.xp, today: next.today, coins: next.coins, last: next.last, td: next.td }));
     } catch { /* Keep story navigation available for this session if storage is unavailable. */ }
   };
   const toggleFavorite = (story: StoryContent) => {
@@ -1126,8 +1127,8 @@ function ListeningView({ stories, dialogues }: { stories: StoryContent[]; dialog
 }
 
 export function FeatureWorkspace({ route, params, registry, lessonProgress, onNavigate }: FeatureWorkspaceProps) {
-  const [profile, setProfile] = useState(() => readJson(PROFILE_KEY, { displayName: '', dailyGoal: '15' }));
-  const [settings, setSettings] = useState(() => readJson(SETTINGS_KEY, { fontScale: 'normal', reduceMotion: false, showTranslations: true, playbackRate: 1, volume: 1 }));
+  const [profile, setProfile] = useState(() => readJson(PROFILE_KEY(), { displayName: '', dailyGoal: '15' }));
+  const [settings, setSettings] = useState(() => readJson(SETTINGS_KEY(), { fontScale: 'normal', reduceMotion: false, showTranslations: true, playbackRate: 1, volume: 1 }));
   const stories = registry.stories.filter((item): item is StoryContent => item.type === 'story');
   const dialogues = registry.dialogues.filter((item): item is DialogueContent => item.type === 'dialogue');
   const vocabulary = registry.vocabulary.filter((item): item is VocabularyPackContent => item.type === 'vocabulary-pack');
@@ -1191,11 +1192,11 @@ export function FeatureWorkspace({ route, params, registry, lessonProgress, onNa
 
 type VocabularyReviewRecord = { repetitions: number; intervalDays: number; nextReviewAt: number };
 
-const VOCABULARY_REVIEW_KEY = 'lingivo.vocabulary-review.v1';
+const VOCABULARY_REVIEW_KEY = () => getLearnerStorageKeys().review;
 
 function readVocabularyReviews(): Record<string, VocabularyReviewRecord> {
   try {
-    const raw: unknown = JSON.parse(localStorage.getItem(VOCABULARY_REVIEW_KEY) ?? '{}');
+    const raw: unknown = JSON.parse(localStorage.getItem(VOCABULARY_REVIEW_KEY()) ?? '{}');
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
     return Object.fromEntries(Object.entries(raw).flatMap(([id, value]) => {
       if (!value || typeof value !== 'object' || Array.isArray(value)) return [];
@@ -1241,7 +1242,7 @@ function PracticeView({ packs, words: scopedWords, title = 'مراجعة متب�
       },
     };
     setReviews(next);
-    try { localStorage.setItem(VOCABULARY_REVIEW_KEY, JSON.stringify(next)); } catch { /* Practice remains available for this session. */ }
+    try { localStorage.setItem(VOCABULARY_REVIEW_KEY(), JSON.stringify(next)); } catch { /* Practice remains available for this session. */ }
     // The reviewed card moves to the end of the newly sorted queue; keep the same index to show the next due card.
     const reviewed = [...new Set([...sessionReviewed, word.id])];
     setSessionReviewed(reviewed);
