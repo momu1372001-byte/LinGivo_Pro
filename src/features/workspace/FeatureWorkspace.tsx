@@ -498,6 +498,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   const [rewardError, setRewardError] = useState('');
   const [rewardBusy, setRewardBusy] = useState(false);
   const [rewardClaimed, setRewardClaimed] = useState(false);
+  const [cloudReward, setCloudReward] = useState<{ xp: number; coins: number; stars?: number; trust?: number } | null>(null);
   const [rewardClaimReady, setRewardClaimReady] = useState(!user?.id);
   useEffect(() => {
     if (!user?.id) {
@@ -614,7 +615,8 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     try {
       if (learningEventPromiseRef.current) await learningEventPromiseRef.current.catch(() => undefined);
       await flushRoleplayTurnEvidence();
-      await completeV51Content('dialogue', dialogue.id, id);
+      const completed = await completeV51Content('dialogue', dialogue.id, id);
+      setCloudReward(completed.reward);
       setRewardClaimed(true);
     } catch (error) {
       console.error('Dialogue completion reward could not be verified:', error);
@@ -891,9 +893,9 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
       {thinking && <div className="chb b">• • •</div>}
       {session.done && <div className="chs">
         <b>أحسنت! اكتملت المهمة</b>
-        <div className="ch-stars">{'⭐'.repeat(stars)}{'☆'.repeat(3 - stars)}</div>
-        <div>ثقة {source.n} بك: {session.tr}%</div>
-        <div>{user?.id ? 'مكافأة الحساب السحابي: 20 XP و5 عملات بعد التحقق' : '+' + session.xp + ' XP'} · {session.mine.length} ردود · {session.w} كلمة قلتها</div>
+        <div className="ch-stars">{'⭐'.repeat(user?.id && cloudReward?.stars ? cloudReward.stars : stars)}{'☆'.repeat(3 - (user?.id && cloudReward?.stars ? cloudReward.stars : stars))}</div>
+        <div>ثقة {source.n} بك: {user?.id && cloudReward?.trust !== undefined ? cloudReward.trust : session.tr}%</div>
+        <div>{user?.id ? cloudReward ? `مكافأتك المعتمدة: +${cloudReward.xp} XP و+${cloudReward.coins} عملة` : rewardClaimed ? 'تم اعتماد مكافأة الحساب السحابي' : 'مكافأة الحساب السحابي بانتظار التحقق من إجاباتك' : '+' + session.xp + ' XP'} · {session.mine.length} ردود · {session.w} كلمة قلتها</div>
         {user?.id && <div className="mt-3 space-y-2 rounded-xl bg-white/80 p-3 text-sm">
           <button type="button" disabled={rewardBusy || rewardClaimed} onClick={() => void claimDialogueReward()} className="rounded-lg bg-indigo-600 px-4 py-2 font-bold text-white disabled:bg-emerald-600">
             {rewardBusy ? 'جارٍ التحقق…' : rewardClaimed ? '✓ تم اعتماد المكافأة' : 'اعتماد المكافأة السحابية'}
