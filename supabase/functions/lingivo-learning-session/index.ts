@@ -58,6 +58,28 @@ Deno.serve(async (request: Request) => {
   const action = body.action;
   const admin = createClient(url, serviceRoleKey);
 
+  if (action === 'event') {
+    const eventTypes = ['story_page','dialogue_line','dialogue_quiz_answer','dialogue_turn'];
+    if (typeof body.session_id !== 'string' || !uuidPattern.test(body.session_id)
+      || typeof body.event_type !== 'string' || !eventTypes.includes(body.event_type)
+      || typeof body.event_key !== 'string' || !body.event_key.trim() || body.event_key.length > 200
+      || !Number.isInteger(body.event_index) || (body.event_index as number) < 0 || (body.event_index as number) > 1000) {
+      return reply({ error: 'Invalid learning session event.' }, 400, origin);
+    }
+    const { data, error } = await admin.rpc('record_learning_session_event', {
+      p_user_id: user.id,
+      p_session_id: body.session_id,
+      p_event_type: body.event_type,
+      p_event_key: body.event_key,
+      p_event_index: body.event_index,
+    });
+    if (error) {
+      console.error('Could not record learning session event:', error.message);
+      return reply({ error: 'Unable to record this learning event.' }, 409, origin);
+    }
+    return reply({ ok: true, event: data }, 200, origin);
+  }
+
   if (action === 'start') {
     if (typeof body.context_type !== 'string' || !['lesson','story','dialogue','review'].includes(body.context_type)
       || typeof body.context_id !== 'string' || !body.context_id.trim() || body.context_id.length > 200) {
