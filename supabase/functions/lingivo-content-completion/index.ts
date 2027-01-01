@@ -57,7 +57,8 @@ Deno.serve(async (request: Request) => {
   }
   if ((body.context_type !== 'story' && body.context_type !== 'dialogue')
     || typeof body.content_id !== 'string' || !body.content_id.trim() || body.content_id.length > 200
-    || typeof body.session_id !== 'string' || !uuidPattern.test(body.session_id)) {
+    || typeof body.session_id !== 'string' || !uuidPattern.test(body.session_id)
+    || typeof body.operation_id !== 'string' || !uuidPattern.test(body.operation_id)) {
     return reply({ error: 'Invalid content completion payload.' }, 400, origin);
   }
 
@@ -72,29 +73,31 @@ Deno.serve(async (request: Request) => {
     console.error('Could not inspect content learning session:', sessionError.message);
     return reply({ error: 'Unable to verify the learning session.' }, 503, origin);
   }
-  if (!session || session.context_type !== body.context_type || session.context_id !== body.content_id || session.status !== 'active') {
+  if (!session || session.context_type !== body.context_type || session.context_id !== body.content_id || !['active','completed'].includes(session.status)) {
     return reply({ error: 'The learning session does not match this content.' }, 403, origin);
   }
   const elapsed = Math.floor((Date.now() - Date.parse(session.last_heartbeat_at)) / 1000);
-  const pendingSeconds = elapsed >= 15 && elapsed <= 75 ? Math.min(elapsed, 60) : 0;
+  const pendingSeconds = session.status === 'active' && elapsed >= 15 && elapsed <= 75 ? Math.min(elapsed, 60) : 0;
   if (session.active_seconds + pendingSeconds < 15) {
     return reply({ error: 'Continue studying before completing this content.' }, 409, origin);
   }
 
-  const { error: endError } = await admin.rpc('end_learning_session', {
-    p_user_id: user.id,
-    p_session_id: body.session_id,
-  });
-  if (endError) {
-    console.error('Could not close content learning session:', endError.message);
-    return reply({ error: 'Unable to verify the learning session.' }, 503, origin);
+  if (session.status === 'active') {
+    const { error: endError } = await admin.rpc('end_learning_session', {
+      p_user_id: user.id,
+      p_session_id: body.session_id,
+    });
+    if (endError) {
+      console.error('Could not close content learning session:', endError.message);
+      return reply({ error: 'Unable to verify the learning session.' }, 503, origin);
+    }
   }
   const { data, error } = await admin.rpc('grant_v51_content_completion_reward', {
     p_user_id: user.id,
     p_context_type: body.context_type,
     p_content_id: body.content_id,
     p_session_id: body.session_id,
-    p_operation_id: crypto.randomUUID(),
+    p_operation_id: body.operation_id,
   });
   if (error) {
     console.error('Could not grant content completion reward:', error.message);
