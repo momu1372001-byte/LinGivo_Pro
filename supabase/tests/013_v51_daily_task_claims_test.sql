@@ -17,7 +17,7 @@ insert into public.xp_ledger(user_id,amount,reason,source_type,source_id,idempot
 values ('a7777777-7777-4777-8777-777777777777',30,'test verified XP','test','lesson-1',
  'a7777777-7777-4777-8777-777777777701');
 insert into public.vocabulary_review_events(user_id,word_id,content_revision,grade,reviewed_at,algorithm_version,client_operation_id)
-select 'a7777777-7777-4777-8777-777777777777','word-'||n,'v51',4,now(),'v51','a7777777-7777-4777-8777-77777777770'||n
+select 'a7777777-7777-4777-8777-777777777777','word-'||n,'v51',4,now(),'v51',('a7777777-7777-4777-8777-77777777770'||n)::uuid
 from generate_series(1,5) n;
 insert into public.user_activity_days(user_id,local_date,time_zone,active_seconds)
 values ('a7777777-7777-4777-8777-777777777777',current_date,'UTC',299)
