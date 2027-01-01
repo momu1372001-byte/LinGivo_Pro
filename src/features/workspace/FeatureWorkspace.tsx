@@ -82,7 +82,12 @@ function VocabularyView({ packs, favoritesOnly = false }: { packs: VocabularyPac
     if (!userId) { setFavoritesReady(true); return; }
     let active = true;
     setFavoritesReady(false);
-    void syncVocabularyFavorites(userId, favorites).then((merged) => {
+    let localIds: string[] = [];
+    try {
+      const raw: unknown = JSON.parse(readScopedValue(localStorage, FAVORITES_KEY(), 'lingivo.vocabulary-favorites.v1') ?? '[]');
+      if (Array.isArray(raw)) localIds = raw.filter((item): item is string => typeof item === 'string');
+    } catch { /* A malformed local favorite list must not block remote recovery. */ }
+    void syncVocabularyFavorites(userId, localIds).then((merged) => {
       if (!active) return;
       setFavorites(merged);
       try { localStorage.setItem(FAVORITES_KEY(), JSON.stringify(merged)); } catch { /* Keep the in-memory favorites. */ }
