@@ -54,7 +54,7 @@ select is(
 select is(
   (select coalesce(sum(amount),0)::bigint from public.coin_ledger
    where user_id='a7777777-7777-4777-8777-777777777777' and source_type='daily_task'),
-  30,
+  30::bigint,
   'three different daily task claims grant exactly ten coins each'
 );
 select is(
