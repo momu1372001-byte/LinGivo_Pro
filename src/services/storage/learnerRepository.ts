@@ -19,8 +19,8 @@ export interface LearnerCodec<T> {
 }
 
 export class LearnerRepositoryError extends Error {
-  constructor(message: string, options?: ErrorOptions) {
-    super(message, options);
+  constructor(message: string) {
+    super(message);
     this.name = 'LearnerRepositoryError';
   }
 }
@@ -45,8 +45,8 @@ export class LearnerRepository<T> {
     let record: unknown;
     try {
       record = JSON.parse(raw);
-    } catch (cause) {
-      throw new LearnerRepositoryError(`Stored learner data is not valid JSON (${this.key}).`, { cause });
+    } catch {
+      throw new LearnerRepositoryError(`Stored learner data is not valid JSON (${this.key}).`);
     }
 
     if (!isVersionedRecord(record)) {
@@ -78,8 +78,8 @@ export class LearnerRepository<T> {
 
     try {
       this.storage.setItem(this.key, JSON.stringify(next));
-    } catch (cause) {
-      throw new LearnerRepositoryError(`Unable to persist learner data (${this.key}).`, { cause });
+    } catch {
+      throw new LearnerRepositoryError(`Unable to persist learner data (${this.key}).`);
     }
     return next;
   }
@@ -92,8 +92,8 @@ export class LearnerRepository<T> {
 function isVersionedRecord(value: unknown): value is VersionedRecord<unknown> {
   if (typeof value !== 'object' || value === null) return false;
   const record = value as Record<string, unknown>;
-  return Number.isInteger(record.schemaVersion)
-    && Number.isInteger(record.revision)
+  return typeof record.schemaVersion === 'number' && Number.isInteger(record.schemaVersion)
+    && typeof record.revision === 'number' && Number.isInteger(record.revision)
     && (record.revision as number) >= 1
     && typeof record.updatedAt === 'string'
     && typeof record.payload !== 'undefined';
