@@ -99,7 +99,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       void retryLearnerContentProgress(userId).catch((error: unknown) => {
         if (active) console.error('Content progress retry failed:', error);
       });
-      void syncLegacyCustomVocabulary(userId).catch((error: unknown) => {
+      void refreshLearnerCustomVocabulary(userId).catch((error: unknown) => {
         if (active) console.error('Custom vocabulary retry failed:', error);
       });
     };
