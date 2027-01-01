@@ -59,7 +59,7 @@ interface LessonPlayerProps {
   lesson: LessonContent;
   dictionary: ReadonlyMap<string, WordItem>;
   onBack: () => void;
-  onComplete: (lessonId: string, percentage: number) => void;
+  onComplete: (lessonId: string, percentage: number, answers: Record<string, string>, durationSeconds: number, operationId: string) => Promise<void> | void;
 }
 
 function resolveWord(word: WordItem, dictionary: ReadonlyMap<string, WordItem>): WordItem {
@@ -173,6 +173,10 @@ export function LessonPlayer({ lesson, dictionary, onBack, onComplete }: LessonP
   const [checked, setChecked] = useState(false);
   const [responses, setResponses] = useState<Record<string, string>>({});
   const [finished, setFinished] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [startedAt] = useState(() => Date.now());
+  const [operationId] = useState(() => crypto.randomUUID());
   const exercises = useMemo(() => collectLessonExercises(lesson), [lesson]);
   const step = lesson.steps[stepIndex];
   const stepExercises = step && (step.type === 'exercises' || step.type === 'review')
@@ -186,6 +190,22 @@ export function LessonPlayer({ lesson, dictionary, onBack, onComplete }: LessonP
     if (currentExercise) setResponses((previous) => ({ ...previous, [currentExercise.id]: value }));
   };
 
+  const completeLesson = async () => {
+    if (submitting) return;
+    const score = calculateLessonScore(exercises, responses);
+    setSubmitting(true);
+    setSubmitError('');
+    try {
+      await onComplete(lesson.id, score.percentage, responses, Math.max(0, Math.round((Date.now() - startedAt) / 1000)), operationId);
+      setFinished(true);
+    } catch (error) {
+      console.error('Lesson completion could not be verified or saved:', error);
+      setSubmitError('تعذر التحقق من نتيجة الدرس أو حفظها. تحقق من الاتصال ثم أعد المحاولة؛ لن تفقد إجاباتك.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   const advance = () => {
     if (stepIndex < lesson.steps.length - 1) {
       setStepIndex((value) => value + 1);
@@ -194,9 +214,7 @@ export function LessonPlayer({ lesson, dictionary, onBack, onComplete }: LessonP
       setChecked(false);
       return;
     }
-    const score = calculateLessonScore(exercises, responses);
-    setFinished(true);
-    onComplete(lesson.id, score.percentage);
+    void completeLesson();
   };
 
   const continueExercise = () => {
@@ -241,6 +259,8 @@ export function LessonPlayer({ lesson, dictionary, onBack, onComplete }: LessonP
           <div className="h-full rounded-full bg-indigo-600 transition-all" style={{ width: `${progress}%` }} />
         </div>
       </header>
+      {submitError && <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">{submitError}<button type="button" disabled={submitting} onClick={() => void completeLesson()} className="mt-3 block rounded-lg bg-rose-700 px-4 py-2 font-bold text-white disabled:opacity-50">{submitting ? 'جارٍ التحقق والحفظ…' : 'إعادة المحاولة'}</button></div>}
+      {submitting && <p role="status" className="text-center text-sm text-slate-500">جارٍ التحقق من الإجابات وحفظ المحاولة…</p>}
       <div className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-7">
         {step.type === 'vocabulary' && (
           <div className="space-y-4">
