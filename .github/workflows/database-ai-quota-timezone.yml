@@ -364,21 +364,21 @@ jobs:
           select set_config('request.jwt.claims','{"sub":"55555555-5555-4555-8555-555555555555","role":"authenticated"}',true);
 
           select is(
-            (public.apply_vocabulary_review('word-v51','v51',2,'66666666-6666-4666-8666-666666666601')->>'learning_step')::integer,
+            (public.apply_vocabulary_review('word-v51','v51',2::smallint,'66666666-6666-4666-8666-666666666601')->>'learning_step')::integer,
             1,
             'v51 good grade advances the first 1-minute step to the 10-minute step'
           );
           select is(
-            (public.apply_vocabulary_review('word-v51','v51',2,'66666666-6666-4666-8666-666666666602')->>'interval_days')::numeric,
+            (public.apply_vocabulary_review('word-v51','v51',2::smallint,'66666666-6666-4666-8666-666666666602')->>'interval_days')::numeric,
             4::numeric,
             'v51 good grade after the 10-minute step graduates to a 4-day interval'
           );
           select ok(
-            (public.apply_vocabulary_review('word-v51','v51',2,'66666666-6666-4666-8666-666666666602')->>'already_applied')::boolean,
+            (public.apply_vocabulary_review('word-v51','v51',2::smallint,'66666666-6666-4666-8666-666666666602')->>'already_applied')::boolean,
             'repeating the same operation id is idempotent'
           );
           select throws_ok(
-            $sql$select public.apply_vocabulary_review('word-v51','v51',3,'66666666-6666-4666-8666-666666666602')$sql$,
+            $sql$select public.apply_vocabulary_review('word-v51','v51',3::smallint,'66666666-6666-4666-8666-666666666602')$sql$,
             '22023', null,
             'reusing an idempotency key with a different grade is rejected'
           );
