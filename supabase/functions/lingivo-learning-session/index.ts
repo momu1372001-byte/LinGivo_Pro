@@ -1,4 +1,22 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { V51_ROLEPLAY_ANSWER_KEY_PART_1 } from '../_shared/v51RoleplayAnswerKey1.ts';
+import { V51_ROLEPLAY_ANSWER_KEY_PART_2 } from '../_shared/v51RoleplayAnswerKey2.ts';
+import { V51_ROLEPLAY_ANSWER_KEY_PART_3 } from '../_shared/v51RoleplayAnswerKey3.ts';
+import { V51_ROLEPLAY_ANSWER_KEY_PART_4 } from '../_shared/v51RoleplayAnswerKey4.ts';
+import { V51_ROLEPLAY_ANSWER_KEY_PART_5 } from '../_shared/v51RoleplayAnswerKey5.ts';
+import { V51_ROLEPLAY_ANSWER_KEY_PART_6 } from '../_shared/v51RoleplayAnswerKey6.ts';
+import { V51_ROLEPLAY_ANSWER_KEY_PART_7 } from '../_shared/v51RoleplayAnswerKey7.ts';
+
+type RoleplayAnswerKey = Record<string, { turns: readonly (readonly string[])[] }>;
+const V51_ROLEPLAY_ANSWER_KEY: RoleplayAnswerKey = {
+  ...V51_ROLEPLAY_ANSWER_KEY_PART_1,
+  ...V51_ROLEPLAY_ANSWER_KEY_PART_2,
+  ...V51_ROLEPLAY_ANSWER_KEY_PART_3,
+  ...V51_ROLEPLAY_ANSWER_KEY_PART_4,
+  ...V51_ROLEPLAY_ANSWER_KEY_PART_5,
+  ...V51_ROLEPLAY_ANSWER_KEY_PART_6,
+  ...V51_ROLEPLAY_ANSWER_KEY_PART_7,
+};
 
 const allowedOrigins = new Set([
   'capacitor://localhost',
@@ -57,6 +75,49 @@ Deno.serve(async (request: Request) => {
   }
   const action = body.action;
   const admin = createClient(url, serviceRoleKey);
+
+  if (action === 'roleplay_turn') {
+    if (typeof body.session_id !== 'string' || !uuidPattern.test(body.session_id)
+      || typeof body.dialogue_id !== 'string' || !body.dialogue_id.trim() || body.dialogue_id.length > 200
+      || !Number.isInteger(body.turn_index) || (body.turn_index as number) < 0 || (body.turn_index as number) > 100
+      || typeof body.response_text !== 'string' || !body.response_text.trim() || body.response_text.length > 1000
+      || typeof body.used_hint !== 'boolean') {
+      return reply({ error: 'Invalid roleplay turn evidence.' }, 400, origin);
+    }
+    const answerKey = V51_ROLEPLAY_ANSWER_KEY[body.dialogue_id];
+    const patterns = answerKey?.turns[body.turn_index as number];
+    if (!answerKey || !patterns) return reply({ error: 'Roleplay content is not supported by the v51 verifier.' }, 404, origin);
+
+    const { data: session, error: sessionError } = await admin.from('learning_sessions')
+      .select('id, context_type, context_id, status')
+      .eq('id', body.session_id)
+      .eq('user_id', user.id)
+      .maybeSingle();
+    if (sessionError) return reply({ error: 'Unable to verify the roleplay session.' }, 503, origin);
+    if (!session || session.context_type !== 'dialogue' || session.context_id !== body.dialogue_id || session.status !== 'active') {
+      return reply({ error: 'An active owned roleplay session is required.' }, 403, origin);
+    }
+
+    const responseText = body.response_text.trim();
+    const wordCount = responseText.split(/\\s+/).filter(Boolean).length;
+    const matched = patterns.some((pattern) => {
+      try { return new RegExp(pattern, 'i').test(responseText); } catch { return false; }
+    });
+    const { data, error } = await admin.rpc('record_v51_roleplay_turn_evidence', {
+      p_user_id: user.id,
+      p_session_id: body.session_id,
+      p_dialogue_id: body.dialogue_id,
+      p_turn_index: body.turn_index,
+      p_word_count: wordCount,
+      p_matched: matched,
+      p_used_hint: body.used_hint,
+    });
+    if (error) {
+      console.error('Could not record verified roleplay turn:', error.message);
+      return reply({ error: 'Unable to record this verified roleplay turn.' }, 409, origin);
+    }
+    return reply({ ok: true, evidence: data, matched, word_count: wordCount }, 200, origin);
+  }
 
   if (action === 'event') {
     const eventTypes = ['story_page','dialogue_line','dialogue_quiz_answer','dialogue_turn'];
