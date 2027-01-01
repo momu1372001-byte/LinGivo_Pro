@@ -1,5 +1,6 @@
 import { getLearnerStorageKeys } from '@/services/storage/learnerStorage';
 import { getSupabaseClient } from './client';
+import type { Json } from './database.types';
 
 type ImportDomain = 'profile' | 'preferences' | 'lesson_progress' | 'lesson_node_progress' | 'favorite' | 'story_progress' | 'dialogue_progress' | 'content_favorite' | 'vocabulary_learning' | 'legacy_srs_snapshot' | 'custom_vocabulary';
 interface ImportItem { domain: ImportDomain; source_key: string; payload: Record<string, unknown>; }
@@ -256,7 +257,7 @@ export async function importGuestSnapshot(userId: string): Promise<ImportResult 
   for (let index = 0; index < chunks.length; index += 1) {
     const { data, error } = await client.rpc('import_guest_snapshot', {
       p_source_fingerprint: sourceFingerprint, p_schema_version: 1,
-      p_items: chunks[index], p_finalize: index === chunks.length - 1,
+      p_items: chunks[index] as unknown as Json, p_finalize: index === chunks.length - 1,
     });
     if (error) throw error;
     if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Invalid guest import response.');
