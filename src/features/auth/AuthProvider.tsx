@@ -64,7 +64,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const userId = session?.user.id;
     if (!userId) return;
     let active = true;
-    void importGuestSnapshot().then((result) => {
+    void importGuestSnapshot(userId).then((result) => {
       if (active && result) console.info('Guest data import verified:', result.importedItems + result.replayedItems);
     }).catch((error: unknown) => {
       if (active) console.error('Guest data import paused; local guest data was retained:', error);
