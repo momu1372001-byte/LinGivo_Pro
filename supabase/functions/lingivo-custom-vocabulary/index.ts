@@ -68,6 +68,8 @@ Deno.serve(async (request: Request) => {
     p_word: body.word.trim(),
     p_translation: body.translation.trim(),
     p_operation_id: body.operation_id,
+    p_emoji: null,
+    p_ipa: null,
   });
   if (error) {
     console.error('Could not persist custom vocabulary word:', error.message);
