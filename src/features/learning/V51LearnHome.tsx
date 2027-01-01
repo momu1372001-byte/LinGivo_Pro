@@ -66,7 +66,7 @@ function readGameState(): GameState {
 
 function saveGameState(next: GameState) {
   try {
-    const raw: unknown = JSON.parse(localStorage.getItem('he1') ?? 'null');
+    const raw: unknown = JSON.parse(readScopedValue(localStorage, getLearnerStorageKeys().state, getLearnerStorageKeys().state.endsWith('.guest') ? 'he1' : undefined) ?? 'null');
     const previous = raw && typeof raw === 'object' && !Array.isArray(raw)
       ? raw as Record<string, unknown> : {};
     localStorage.setItem(getLearnerStorageKeys().state, JSON.stringify({ ...previous, ...next }));
@@ -232,7 +232,7 @@ export function V51LearnHome({ registry, onNavigate }: Props) {
 
 function readName(): string {
   try {
-    const raw: unknown = JSON.parse(localStorage.getItem('he1') ?? 'null');
+    const raw: unknown = JSON.parse(readScopedValue(localStorage, getLearnerStorageKeys().state, getLearnerStorageKeys().state.endsWith('.guest') ? 'he1' : undefined) ?? 'null');
     if (raw && typeof raw === 'object' && !Array.isArray(raw) && typeof (raw as Record<string, unknown>).name === 'string') {
       return (raw as Record<string, unknown>).name as string;
     }
