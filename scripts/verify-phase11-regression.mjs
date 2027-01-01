@@ -67,8 +67,10 @@ assert.match(workspace, /function RewardsView\(\)/,
   'Rewards must display persisted user balances rather than static placeholders');
 assert.match(workspace, /function AchievementsView\(\{ data, registry, lessonProgress \}/,
   'Achievements must be evaluated from the source-defined achievement list');
-assert.match(workspace, /const unsupported = new Set\(\['cw3', 'sp10', 'tm60'\]\)/,
-  'Achievements without runtime tracking must remain explicitly unverified');
+assert.match(workspace, /const unsupported = new Set\(\['cw3', 'sp10'\]\)/,
+  'Only achievements without trusted backend signals must remain explicitly unverified');
+assert.match(workspace, /loadTrustedAchievements\(user\.id\)/,
+  'Signed-in achievement status must be loaded from the trusted user achievement ledger');
 assert.match(workspace, /function readHe1\(\)/,
   'Progress and rewards must share the existing v51 local state record');
 assert.match(workspace, /function SourceLessonPracticeView\(\{ lesson, onBack, onComplete \}/,
