@@ -144,6 +144,10 @@ Deno.serve(async (request: Request) => {
       return reply({ result: { ...(attempt.result as Record<string, unknown>), already_completed: true } }, 200, origin);
     }
     if (attempt.status !== 'active' || Date.now() > Date.parse(attempt.expires_at) + 15_000) {
+      if (attempt.status === 'active') {
+        await admin.from('v51_training_challenge_attempts').update({ status: 'expired' })
+          .eq('id', attempt.id).eq('user_id', user.id).eq('status', 'active');
+      }
       return reply({ error: 'The speed challenge has expired.' }, 409, origin);
     }
 
