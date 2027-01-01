@@ -285,8 +285,8 @@ export async function syncLearnerCustomVocabulary(
       p_word_key: 'custom:' + key,
       p_english: entry.english,
       p_translation: entry.translation,
-      p_emoji: entry.emoji ?? null,
-      p_ipa: entry.ipa ?? null,
+      p_emoji: entry.emoji ?? undefined,
+      p_ipa: entry.ipa ?? undefined,
     });
     if (error) throw error;
   }
