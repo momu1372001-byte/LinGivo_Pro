@@ -29,6 +29,13 @@ declare
   v_streak_bonus integer := 0;
   v_first_activity_bonus integer := 0;
   v_luck_bonus integer := 0;
+  v_badge_bonus integer := 0;
+  v_badge_ids text[] := array[]::text[];
+  v_badge_id text;
+  v_total_coins_before integer := 0;
+  v_learned_count integer := 0;
+  v_reviewed_words_count integer := 0;
+  v_active_seconds integer := 0;
   v_streak integer := 0;
   v_local_date date;
   v_time_zone text := 'UTC';
@@ -113,9 +120,60 @@ begin
     end if;
   end loop;
 
+  select coalesce(sum(amount),0)::integer into v_total_coins_before
+  from public.coin_ledger where user_id=p_user_id;
+  select count(distinct word_id)::integer into v_learned_count
+  from public.vocabulary_learning_state
+  where user_id=p_user_id and status in ('learning','known','mastered');
+  select count(distinct word_id)::integer into v_reviewed_words_count
+  from public.vocabulary_review_state where user_id=p_user_id;
+  select coalesce(sum(active_seconds),0)::integer into v_active_seconds
+  from public.user_activity_days where user_id=p_user_id;
+
+  if v_total_xp_before+v_xp>=100 and not exists(
+    select 1 from public.user_achievements where user_id=p_user_id and achievement_id='xp100' and achievement_revision='v51'
+  ) then v_badge_ids:=pg_catalog.array_append(v_badge_ids,'xp100'); end if;
+  if v_total_xp_before+v_xp>=500 and not exists(
+    select 1 from public.user_achievements where user_id=p_user_id and achievement_id='xp500' and achievement_revision='v51'
+  ) then v_badge_ids:=pg_catalog.array_append(v_badge_ids,'xp500'); end if;
+  if v_total_xp_before+v_xp>=1000 and not exists(
+    select 1 from public.user_achievements where user_id=p_user_id and achievement_id='xp1000' and achievement_revision='v51'
+  ) then v_badge_ids:=pg_catalog.array_append(v_badge_ids,'xp1000'); end if;
+  if v_streak>=3 and not exists(
+    select 1 from public.user_achievements where user_id=p_user_id and achievement_id='st3' and achievement_revision='v51'
+  ) then v_badge_ids:=pg_catalog.array_append(v_badge_ids,'st3'); end if;
+  if v_streak>=7 and not exists(
+    select 1 from public.user_achievements where user_id=p_user_id and achievement_id='st7' and achievement_revision='v51'
+  ) then v_badge_ids:=pg_catalog.array_append(v_badge_ids,'st7'); end if;
+  if v_streak>=30 and not exists(
+    select 1 from public.user_achievements where user_id=p_user_id and achievement_id='st30' and achievement_revision='v51'
+  ) then v_badge_ids:=pg_catalog.array_append(v_badge_ids,'st30'); end if;
+  if v_learned_count>=10 and not exists(
+    select 1 from public.user_achievements where user_id=p_user_id and achievement_id='lw10' and achievement_revision='v51'
+  ) then v_badge_ids:=pg_catalog.array_append(v_badge_ids,'lw10'); end if;
+  if v_learned_count>=25 and not exists(
+    select 1 from public.user_achievements where user_id=p_user_id and achievement_id='lw25' and achievement_revision='v51'
+  ) then v_badge_ids:=pg_catalog.array_append(v_badge_ids,'lw25'); end if;
+  if v_total_coins_before>=100 and not exists(
+    select 1 from public.user_achievements where user_id=p_user_id and achievement_id='c100' and achievement_revision='v51'
+  ) then v_badge_ids:=pg_catalog.array_append(v_badge_ids,'c100'); end if;
+  if v_reviewed_words_count>=10 and not exists(
+    select 1 from public.user_achievements where user_id=p_user_id and achievement_id='cd10' and achievement_revision='v51'
+  ) then v_badge_ids:=pg_catalog.array_append(v_badge_ids,'cd10'); end if;
+  if v_active_seconds>=3600 and not exists(
+    select 1 from public.user_achievements where user_id=p_user_id and achievement_id='tm60' and achievement_revision='v51'
+  ) then v_badge_ids:=pg_catalog.array_append(v_badge_ids,'tm60'); end if;
+
+  v_badge_bonus := pg_catalog.cardinality(v_badge_ids)*10;
+  foreach v_badge_id in array v_badge_ids loop
+    insert into public.user_achievements(user_id,achievement_id,achievement_revision,metadata)
+    values(p_user_id,v_badge_id,'v51',pg_catalog.jsonb_build_object('source','lesson_completion','lesson_id',p_lesson_id))
+    on conflict(user_id,achievement_id,achievement_revision) do nothing;
+  end loop;
+
   v_coins := 5 + v_stars*2
     + case when p_best_combo>=5 then 3 else 0 end
-    + v_level_bonus + v_first_activity_bonus + v_streak_bonus + v_luck_bonus;
+    + v_level_bonus + v_first_activity_bonus + v_streak_bonus + v_luck_bonus + v_badge_bonus;
 
   v_reward := public.apply_economy_reward(
     p_user_id,'lesson_completion',p_lesson_id,null,v_xp,v_coins,'{}'::jsonb,
@@ -127,8 +185,9 @@ begin
     'score',v_score,'stars',v_stars,'xp',v_xp,'base_xp',v_base_xp,
     'coins',v_coins,'bonus_coins',pg_catalog.jsonb_build_object(
       'level_up',v_level_bonus,'first_activity',v_first_activity_bonus,
-      'streak_milestone',v_streak_bonus,'luck',v_luck_bonus
+      'streak_milestone',v_streak_bonus,'luck',v_luck_bonus,'achievements',v_badge_bonus
     ),
+    'new_achievements',pg_catalog.to_jsonb(v_badge_ids),
     'premium_multiplier_applied',v_premium,
     'already_claimed',false,'ledger_result',v_reward
   );
