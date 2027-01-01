@@ -1,5 +1,5 @@
 begin;
-select plan(7);
+select plan(5);
 insert into auth.users(id,email) values
  ('a9777777-7777-4777-8777-777777777777','session-events-test@example.test')
 on conflict(id) do nothing;
