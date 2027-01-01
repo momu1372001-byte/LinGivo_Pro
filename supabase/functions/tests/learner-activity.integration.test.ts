@@ -58,6 +58,12 @@ Deno.test('learner Edge Functions enforce authentication, owner isolation, measu
       throw new Error('Authenticated learner could not start a measured story session: ' + JSON.stringify(started));
     }
 
+    const storyPageEvent = await invoke('lingivo-learning-session', userA.token, {
+      action: 'event', session_id: sessionId, event_type: 'story_page',
+      event_key: 'page-1', event_index: 0,
+    });
+    if (storyPageEvent.status !== 200) throw new Error('Story page evidence was not recorded.');
+
     const crossAccount = await invoke('lingivo-content-completion', userB.token, {
       context_type: 'story',
       content_id: 'edge-story',
@@ -117,6 +123,17 @@ Deno.test('learner Edge Functions enforce authentication, owner isolation, measu
       .eq('id', dialogueSessionId)
       .eq('user_id', userA.userId);
     if (dialogueElapsedError) throw new Error('Could not prepare dialogue session fixture.');
+    const dialogueLineEvent = await invoke('lingivo-learning-session', userA.token, {
+      action: 'event', session_id: dialogueSessionId, event_type: 'dialogue_line',
+      event_key: 'line-1', event_index: 0,
+    });
+    const dialogueAnswerEvent = await invoke('lingivo-learning-session', userA.token, {
+      action: 'event', session_id: dialogueSessionId, event_type: 'dialogue_quiz_answer',
+      event_key: 'quiz-1', event_index: 0,
+    });
+    if (dialogueLineEvent.status !== 200 || dialogueAnswerEvent.status !== 200) {
+      throw new Error('Regular dialogue line and quiz evidence were not recorded.');
+    }
     const dialogueHeartbeat = await invoke('lingivo-learning-session', userA.token, {
       action: 'heartbeat', session_id: dialogueSessionId,
     });
@@ -129,6 +146,34 @@ Deno.test('learner Edge Functions enforce authentication, owner isolation, measu
     });
     if (dialogueReward.status !== 200 || dialogueReward.payload?.reward?.xp !== 0 || dialogueReward.payload?.reward?.coins !== 5) {
       throw new Error('Regular dialogue did not preserve its v51 five-coin reward policy.');
+    }
+
+    const roleplayStarted = await invoke('lingivo-learning-session', userA.token, {
+      action: 'start', context_type: 'dialogue', context_id: 'edge-roleplay',
+    });
+    const roleplaySessionId = roleplayStarted.payload?.session?.session_id;
+    if (roleplayStarted.status !== 200 || typeof roleplaySessionId !== 'string') {
+      throw new Error('Authenticated learner could not start a roleplay session.');
+    }
+    const roleplayTurn = await invoke('lingivo-learning-session', userA.token, {
+      action: 'event', session_id: roleplaySessionId, event_type: 'dialogue_turn',
+      event_key: 'turn-1', event_index: 0,
+    });
+    if (roleplayTurn.status !== 200) throw new Error('Roleplay dialogue turn evidence was not recorded.');
+    const { error: roleplayElapsedError } = await admin.from('learning_sessions')
+      .update({ last_heartbeat_at: new Date(Date.now() - 30000).toISOString() })
+      .eq('id', roleplaySessionId).eq('user_id', userA.userId);
+    if (roleplayElapsedError) throw new Error('Could not prepare roleplay session fixture.');
+    const roleplayHeartbeat = await invoke('lingivo-learning-session', userA.token, {
+      action: 'heartbeat', session_id: roleplaySessionId,
+    });
+    if (roleplayHeartbeat.status !== 200) throw new Error('Roleplay session time was not measured.');
+    const roleplayReward = await invoke('lingivo-content-completion', userA.token, {
+      context_type: 'dialogue', content_id: 'edge-roleplay', session_id: roleplaySessionId,
+      operation_id: crypto.randomUUID(),
+    });
+    if (roleplayReward.status !== 200 || roleplayReward.payload?.reward?.xp !== 20) {
+      throw new Error('Roleplay completion did not require and grant its trusted base reward.');
     }
 
     const fixtureClaims = [1, 2, 3, 4].map((number) => ({
