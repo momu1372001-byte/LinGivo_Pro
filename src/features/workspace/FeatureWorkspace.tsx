@@ -467,7 +467,6 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     return { i: 0, m: [], tr: 0, xp: 0, w: 0, mine: [], mood: '', call: false, done: false, hint: false };
   };
   const [session, setSession] = useState<RoleplaySession>(initialSession);
-  const [learningSessionId, setLearningSessionId] = useState<string | null>(null);
   const [rewardError, setRewardError] = useState('');
   const [rewardBusy, setRewardBusy] = useState(false);
   const [rewardClaimed, setRewardClaimed] = useState(false);
@@ -511,7 +510,6 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
         return;
       }
       learningSessionIdRef.current = id;
-      setLearningSessionId(id);
       learningHeartbeatTimerRef.current = window.setInterval(() => {
         if (document.visibilityState !== 'visible') return;
         void heartbeatMeasuredLearningSession(id).catch((error: unknown) => console.error('Dialogue session heartbeat will retry:', error));
@@ -578,7 +576,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     translation: source.T[0][1],
     delay: resumed ? 0 : 900,
   });
-  const finish = async (completed: RoleplaySession) => {
+  const finish = (completed: RoleplaySession) => {
     const state = readHe1();
     const stars = 1 + Number(completed.tr >= 40) + Number(completed.tr >= 75);
     const oldStars = state.cs && typeof state.cs === 'object' && !Array.isArray(state.cs) ? state.cs as Record<string, unknown> : {};
