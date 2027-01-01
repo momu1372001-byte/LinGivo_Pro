@@ -924,7 +924,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
         {session.mine.map((item, index) => <div key={index} className="chq"><span dir="ltr">{item[0]}</span><br /><small>{item[1]}</small></div>)}
         <button type="button" disabled={rewardBusy || (!!user?.id && !rewardClaimed)} onClick={() => {
           const root = readHe1(), saved = root.chp && typeof root.chp === 'object' && !Array.isArray(root.chp) ? { ...(root.chp as Record<string, unknown>) } : {};
-          delete saved[dialogue.id]; persist({ chp: saved }); setDraft('');
+          delete saved[dialogue.id]; persist({ chp: saved }); setDraft(''); setCloudReward(null);
           deliverBotReply({ i: 0, m: [], tr: 0, xp: 0, w: 0, mine: [], mood: '', call: false, done: false, hint: false }, source.T[0][0], source.T[0][1]);
         }} className="chx">&#x1F501; أعد المحادثة</button>
       </div>}
