@@ -80,7 +80,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     void syncLegacyCustomVocabulary(userId).catch((error: unknown) => {
       if (active) console.error('Custom vocabulary sync remains queued for retry:', error);
     });
-    return () => { active = false; };
+    const retryPending = () => {
+      if (!active) return;
+      void retryLearnerAccountSettings(userId).catch((error: unknown) => {
+        if (active) console.error('Account settings retry failed:', error);
+      });
+      void retryLearnerContentFavorites(userId).catch((error: unknown) => {
+        if (active) console.error('Content favorites retry failed:', error);
+      });
+      void syncLegacyCustomVocabulary(userId).catch((error: unknown) => {
+        if (active) console.error('Custom vocabulary retry failed:', error);
+      });
+    };
+    const retryWhenVisible = () => {
+      if (document.visibilityState === 'visible') retryPending();
+    };
+    window.addEventListener('online', retryPending);
+    document.addEventListener('visibilitychange', retryWhenVisible);
+    return () => {
+      active = false;
+      window.removeEventListener('online', retryPending);
+      document.removeEventListener('visibilitychange', retryWhenVisible);
+    };
   }, [session?.user.id]);
 
   const value = useMemo<AuthContextValue>(() => ({
