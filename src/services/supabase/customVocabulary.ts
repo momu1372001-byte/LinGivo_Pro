@@ -18,12 +18,12 @@ export async function loadV51CustomVocabulary(): Promise<V51CustomVocabularyWord
   if (!client) return [];
   const { data, error } = await client
     .from('user_custom_vocabulary')
-    .select('id, word, translation')
+    .select('word_key, english, translation')
     .order('created_at', { ascending: false });
   if (error) throw error;
   return (data ?? []).map((row) => ({
-    id: row.id,
-    word: row.word,
+    id: row.word_key,
+    word: row.english,
     translation: row.translation,
   }));
 }
