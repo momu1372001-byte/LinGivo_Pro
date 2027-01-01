@@ -86,6 +86,20 @@ begin
     if v_new_achievement then v_coins := v_coins + 10; end if;
   end if;
 
+  if p_score = 0 then
+    v_result := pg_catalog.jsonb_build_object(
+      'challenge_id',p_challenge_id,'score',0,'xp',0,'coins',0,
+      'previous_best',v_previous_best,'best_score',v_previous_best,
+      'new_record',false,'achievement_unlocked',false,
+      'already_completed',false
+    );
+    update public.v51_training_challenge_attempts
+    set status='completed', completed_at=pg_catalog.clock_timestamp(),
+        score=0, result=v_result
+    where id=p_challenge_id and user_id=p_user_id;
+    return v_result;
+  end if;
+
   v_reward := public.apply_economy_reward(
     p_user_id,
     'speed_challenge',
