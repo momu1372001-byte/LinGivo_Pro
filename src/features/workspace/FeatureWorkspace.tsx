@@ -34,7 +34,9 @@ const PROFILE_KEY = () => getLearnerStorageKeys().profile;
 
 function readJson<T>(key: string, fallback: T): T {
   try {
-    const raw = localStorage.getItem(key);
+    const keys = getLearnerStorageKeys();
+    const legacyKey = key === keys.profile ? 'lingivo.user-profile.v1' : key === keys.preferences ? 'lingivo.user-settings.v1' : undefined;
+    const raw = readScopedValue(localStorage, key, key.endsWith('.guest') ? legacyKey : undefined);
     return raw ? { ...fallback, ...JSON.parse(raw) } : fallback;
   } catch {
     return fallback;
@@ -67,7 +69,7 @@ function EmptyState({ title, description }: { title: string; description: string
 function VocabularyView({ packs, favoritesOnly = false }: { packs: VocabularyPackContent[]; favoritesOnly?: boolean }) {
   const [query, setQuery] = useState('');
   const [favorites, setFavorites] = useState<string[]>(() => {
-    try { return JSON.parse(localStorage.getItem(FAVORITES_KEY()) ?? '[]') as string[]; }
+    try { return JSON.parse(readScopedValue(localStorage, FAVORITES_KEY(), getLearnerStorageKeys().state.endsWith('.guest') ? 'lingivo.vocabulary-favorites.v1' : undefined) ?? '[]') as string[]; }
     catch { return []; }
   });
   const words = useMemo(() => packs.flatMap((pack) => pack.words.map((word) => ({ ...word, packTitle: pack.title, packLevel: pack.level }))), [packs]);
@@ -1196,7 +1198,7 @@ const VOCABULARY_REVIEW_KEY = () => getLearnerStorageKeys().review;
 
 function readVocabularyReviews(): Record<string, VocabularyReviewRecord> {
   try {
-    const raw: unknown = JSON.parse(localStorage.getItem(VOCABULARY_REVIEW_KEY()) ?? '{}');
+    const raw: unknown = JSON.parse(readScopedValue(localStorage, VOCABULARY_REVIEW_KEY(), getLearnerStorageKeys().state.endsWith('.guest') ? 'lingivo.vocabulary-review.v1' : undefined) ?? '{}');
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
     return Object.fromEntries(Object.entries(raw).flatMap(([id, value]) => {
       if (!value || typeof value !== 'object' || Array.isArray(value)) return [];
