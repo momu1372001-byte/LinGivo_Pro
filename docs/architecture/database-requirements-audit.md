@@ -223,3 +223,61 @@ Only after that matrix is reviewed should the team write the complete relational
 ## 9. Evolving reference coverage and next evidence source
 
 This audit is not bounded by v51. The currently inspected v51 HTML is a baseline snapshot used to discover existing product behavior and legacy data. Newer developed HTML versions supplied by the product owner must be added as separate evidence sources, compared for changed/new/removed workflows, and used to revise the requirements before the ERD is approved. The current React repository remains the implementation under audit; neither an older HTML snapshot nor a newer prototype is automatically proof of shipped behavior.
+
+
+## 10. Consolidated current-repository implementation audit
+
+The current React repository was re-inspected across runtime composition, route dispatch, authentication, content loading, lesson execution, profile, workspace persistence, AI, audio/speech adapters, Supabase client/data service, Edge Functions and existing migrations. Findings below describe observed implementation, not intended future behavior.
+
+### 10.1 Runtime and feature boundaries
+- The app is a React + TypeScript + Vite modular monolith. AppShell composes routing, authentication/content providers, lesson progress synchronization and primary navigation.
+- Dedicated modules exist for authentication, lesson experience, profile, AI tutor, speech and audio adapters. Several other product routes are dispatched through one large FeatureWorkspace component (about 1,429 lines at the inspected baseline); route presence is not evidence of an independently implemented end-to-end workflow.
+- FeatureWorkspace directly reads/writes legacy he1 for story and immersion state while also maintaining separate local keys for vocabulary favorites, settings and profile. These multiple persistence paths need consolidation behind domain services before reliable cross-device sync.
+- Content is loaded from typed JSON assets through the manifest/registry loader, with an optional remote JSON base URL. This is a content-delivery boundary, not evidence of Supabase Storage or database-managed content.
+
+### 10.2 Confirmed persistence and integration findings
+
+| Area | Confirmed current behavior | Review result |
+|---|---|---|
+| Authentication | Supabase Auth restores session and handles sign-in, sign-up, sign-out, password reset and password update. | Real auth exists, but learner profile and learner state are not consistently bound to authenticated identity. |
+| Onboarding | V51Intro persists wizard progress locally under hx_intro_d; completion writes learner profile locally. | Onboarding answers are not modeled as cloud profile/preferences; decide which are durable and which are setup inputs. |
+| Lesson progress | Guest and signed-in users use separate local keys; signed-in progress is read/merged/upserted to lesson_progress. One row per user/lesson stores percentage and completion timestamp. | Strongest existing sync path, but no attempt history, answer history, score history, duration or robust conflict/version semantics. |
+| Lesson attempts | Exercise answers and checked state are React component state; completion persists only aggregate percentage and timestamp. | No durable attempt or response model is present. |
+| Main profile | ProfilePage reads/writes he1 and also writes lingivo.user-profile.v1. AppShell separately reads/persists onboarding profile data. | Global he1 is not namespaced per authenticated user. Duplicate snapshots and cross-account leakage risk must be addressed before cloud sync. |
+| Vocabulary | Favorites use lingivo.vocabulary-favorites.v1 in local storage. | Existing vocabulary_favorites table is not integrated with the view. No complete learned-word/mistake service was confirmed. |
+| Review/SRS | Workspace contains local lingivo.vocabulary-review.v1 review state. | Local only; scheduling fields differ from v51 box/due-time model. Algorithm and conversion need a product decision. |
+| Stories | Read/favorite/finished state and some rewards mutate he1 locally. Story quiz is not connected to lesson exercise engine. | Partial; story progress and reward claims are not cloud-authoritative. |
+| Dialogues/immersion | Favorites, ratings, paused roleplay and dialogue progress are stored in he1; audio/speech adapters are used. | Partial; separate progress semantics and resumable state need explicit data contracts. |
+| Shop/economy | Shop catalog is local/static; client purchase logic deducts local coins and changes ownership/equipped state. Story/dialogue paths also mutate XP/coins locally. | Unsafe as authoritative economy. Requires server-validated, idempotent transactions and ledgers before real account sync or monetized value. |
+| Achievements/rewards | Achievements are derived from a limited subset of current local totals; unsupported achievements and some claim flows are not fully tracked. | Keep definitions in content/config; persist unlocks and claims after rule IDs and grant semantics are specified. |
+| Notifications | Current notifications surface is an empty-state message; no inbox/delivery service or persistence was found. | Do not create notification inbox schema until scope (local reminders, push, inbox) is decided. |
+| Preferences/language | Several settings are stored in he1, lingivo.user-settings.v1 or hx_lang. | Define account-wide versus device-only preferences and consolidate behind a typed settings service. |
+| Premium | Trial action is local demo behavior and can change local premium timestamp, coins and theme/ownership. Real payments are disabled in app configuration. | No entitlement authority exists in this client path. Local trial flags are not proof of subscription. |
+| AI tutor | Client sends message/history to authenticated Edge Function; server consumes a daily quota. Chat history remains in UI state in inspected React flow. | Quota enforcement exists; durable conversations/corrections are not established in this repository. |
+| Account deletion | Edge Function validates caller and uses Supabase admin deletion. Client clears a selected list of local keys after success. | As tables/storage are added, deletion coverage and local cleanup must be expanded and tested. |
+| Backup/restore | Profile export/import uses a versioned JSON wrapper but currently exports/imports only he1. | Not a full account backup; omits other keys, lesson progress, review, favorites, settings and remote data. |
+
+### 10.3 Critical cross-cutting risks
+1. **Account isolation:** he1 remains a shared browser key even when lesson progress is namespaced by user ID. Signing out or switching accounts can leave profile/economy/feature data visible to another account on the same device.
+2. **Competing sources of truth:** profile values are duplicated between he1, lingivo.user-profile.v1, onboarding state and derived UI state. Vocabulary favorites and settings also have separate local stores.
+3. **Non-transactional economy:** local coin/XP writes and purchase claims are replayable/tamperable. No client-originated balance may be accepted as authoritative.
+4. **Incomplete backup/reset/deletion coverage:** current operations cover selected keys, not a unified registry of all local and remote user data.
+5. **Progress semantics:** current lesson summary uses a completed timestamp with a percentage; best score/latest attempt/in-progress semantics are not separated.
+6. **Offline merge:** local-first is viable, but sync needs per-domain versioning, idempotency and explicit conflict policies. Generic last-timestamp-wins is insufficient for ledgers, SRS and achievements.
+7. **Feature workspace coupling:** multiple workflows share one component and mutate legacy state directly. Extract domain service boundaries rather than adding more direct storage writes.
+
+### 10.4 Recommended target architecture (design direction, not approved schema)
+- **Content plane:** versioned JSON/content packs, stable IDs, manifest version and optional CDN/object storage for media. Keep authored lesson/story/dialogue/question content out of user-owned relational tables by default.
+- **Identity plane:** Supabase Auth for credentials/session; one profile row per auth user; explicit guest identity/snapshot on device and controlled, idempotent guest-to-account transfer.
+- **Learner data plane:** domain-specific repositories for profile/preferences, lesson progress/attempt summaries, vocabulary/favorites, SRS, activity/goals/streaks, achievements and resumable immersion state. Use local-first storage and sync queues for offline learning.
+- **Trusted transaction plane:** Edge Functions/RPCs for XP/coin grants and spending, reward claims, shop purchases, premium entitlement changes and AI quota. Use idempotency keys and server-side validation; balances should be derivable from append-only ledger events or transactionally maintained with a ledger.
+- **Media plane:** Supabase Storage or dedicated object/CDN provider only for assets needing upload/private access; public course media may remain static/CDN-hosted.
+- **Privacy plane:** explicit retention/deletion policies for AI conversation content, exercise responses and analytics. Do not store raw microphone audio by default.
+
+### 10.5 Audit exit criteria
+This completes the **current repository baseline review**, not the final product specification. Still required before final ERD approval:
+- compare newer developed HTML reference versions the owner mentioned, when supplied;
+- resolve guest merge, account switching, SRS conversion, progress semantics, economy rules, streak timezone, notification scope, payment provider and privacy retention;
+- then prepare ERD, RLS matrix, transaction/RPC contracts, migration sequence and test plan.
+
+No live Supabase schema was accessed and no migration was applied.
