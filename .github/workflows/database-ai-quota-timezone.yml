@@ -371,7 +371,7 @@ jobs:
           cat >> supabase/tests/005_ai_quota_timezone_test.sql <<'SQL'
 
           begin;
-          select plan(7);
+          select plan(11);
           insert into auth.users (id, email)
           values ('55555555-5555-4555-8555-555555555555', 'lingivo-srs@example.test')
           on conflict (id) do nothing;
@@ -401,6 +401,26 @@ jobs:
             (select count(*)::integer from public.vocabulary_review_events where user_id='55555555-5555-4555-8555-555555555555'),
             2,
             'duplicate operation does not create another review event'
+          );
+          select is(
+            (public.apply_vocabulary_review('lapse-v51','v51',3::smallint,'66666666-6666-4666-8666-666666666603')->>'interval_days')::numeric,
+            4::numeric,
+            'easy grade on a new card graduates directly to four days'
+          );
+          select ok(
+            (public.apply_vocabulary_review('lapse-v51','v51',0::smallint,'66666666-6666-4666-8666-666666666604')->>'learning_active')::boolean
+            and (public.apply_vocabulary_review('lapse-v51','v51',0::smallint,'66666666-6666-4666-8666-666666666604')->>'lapse_count')::integer = 1,
+            'forgotten graduated card returns to the one-minute learning steps'
+          );
+          select is(
+            (public.apply_vocabulary_review('lapse-v51','v51',2::smallint,'66666666-6666-4666-8666-666666666605')->>'learning_step')::integer,
+            1,
+            'good grade after lapse advances to the ten-minute step'
+          );
+          select is(
+            (public.apply_vocabulary_review('lapse-v51','v51',2::smallint,'66666666-6666-4666-8666-666666666606')->>'interval_days')::numeric,
+            2::numeric,
+            'good grade after both learning steps restores at 40 percent of the previous interval'
           );
           select ok(
             not has_table_privilege('authenticated','public.vocabulary_review_state','delete')
