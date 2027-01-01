@@ -9,7 +9,7 @@ create table public.roleplay_turn_evidence (
   matched boolean not null,
   used_hint boolean not null,
   created_at timestamptz not null default clock_timestamp(),
-  unique(session_id,turn_index)
+  unique(user_id,dialogue_id,turn_index)
 );
 create index roleplay_turn_evidence_user_created_idx
   on public.roleplay_turn_evidence(user_id,created_at desc);
@@ -26,7 +26,7 @@ create table public.roleplay_turn_hints (
   dialogue_id text not null,
   turn_index integer not null check (turn_index between 0 and 100),
   requested_at timestamptz not null default clock_timestamp(),
-  primary key(session_id,turn_index)
+  primary key(user_id,dialogue_id,turn_index)
 );
 alter table public.roleplay_turn_hints enable row level security;
 revoke all on table public.roleplay_turn_hints from anon,authenticated;
@@ -77,7 +77,7 @@ begin
   end if;
   insert into public.roleplay_turn_hints(session_id,user_id,dialogue_id,turn_index)
   values(p_session_id,p_user_id,p_dialogue_id,p_turn_index)
-  on conflict(session_id,turn_index) do nothing
+  on conflict(user_id,dialogue_id,turn_index) do nothing
   returning session_id into v_inserted;
   return pg_catalog.jsonb_build_object(
     'turn_index',p_turn_index,'hint_recorded',true,'already_recorded',v_inserted is null
@@ -124,12 +124,15 @@ begin
     raise exception 'An active owned roleplay session is required' using errcode = '42501';
   end if;
 
+  perform pg_catalog.pg_advisory_xact_lock(
+    pg_catalog.hashtextextended(p_user_id::text || ':roleplay:' || p_dialogue_id,0)
+  );
   select exists(select 1 from public.roleplay_turn_hints
-    where session_id=p_session_id and user_id=p_user_id and dialogue_id=p_dialogue_id and turn_index=p_turn_index
+    where user_id=p_user_id and dialogue_id=p_dialogue_id and turn_index=p_turn_index
   ) into v_used_hint;
 
   select * into v_existing from public.roleplay_turn_evidence
-  where session_id=p_session_id and turn_index=p_turn_index;
+  where user_id=p_user_id and dialogue_id=p_dialogue_id and turn_index=p_turn_index;
   if found then
     if v_existing.user_id<>p_user_id or v_existing.dialogue_id<>p_dialogue_id
       or v_existing.word_count<>p_word_count or v_existing.matched<>p_matched
@@ -143,7 +146,7 @@ begin
 
   select count(*)::integer into v_recorded_count
   from public.roleplay_turn_evidence
-  where session_id=p_session_id and user_id=p_user_id;
+  where user_id=p_user_id and dialogue_id=p_dialogue_id;
   if p_turn_index<>v_recorded_count then
     raise exception 'Roleplay turns must be recorded sequentially' using errcode = '22023';
   end if;
@@ -260,7 +263,7 @@ begin
       ),0))::integer
     into v_turn_count,v_turn_xp,v_trust
     from public.roleplay_turn_evidence
-    where session_id=p_session_id and user_id=p_user_id and dialogue_id=p_content_id;
+    where user_id=p_user_id and dialogue_id=p_content_id;
 
     if v_turn_count<>p_expected_turn_count then
       raise exception 'Every server-defined roleplay turn must have verified evidence' using errcode = '42501';
