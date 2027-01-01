@@ -29,3 +29,18 @@ export async function claimV51DailyTask(
   }
   return data;
 }
+
+export async function loadTrustedEconomyBalance(userId: string): Promise<{ xp: number; coins: number }> {
+  const client = getSupabaseClient();
+  if (!client) throw new Error('Supabase is not configured.');
+  const [xpResult, coinResult] = await Promise.all([
+    client.from('xp_ledger').select('amount').eq('user_id', userId),
+    client.from('coin_ledger').select('amount').eq('user_id', userId),
+  ]);
+  if (xpResult.error) throw xpResult.error;
+  if (coinResult.error) throw coinResult.error;
+  return {
+    xp: (xpResult.data ?? []).reduce((sum, row) => sum + row.amount, 0),
+    coins: (coinResult.data ?? []).reduce((sum, row) => sum + Number(row.amount), 0),
+  };
+}
