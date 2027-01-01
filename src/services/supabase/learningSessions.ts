@@ -33,3 +33,25 @@ export async function endMeasuredLearningSession(sessionId: string): Promise<voi
   });
   if (error) throw error;
 }
+
+export type V51LearningEventType = 'story_page' | 'dialogue_line' | 'dialogue_quiz_answer' | 'dialogue_turn';
+
+export async function recordMeasuredLearningEvent(
+  sessionId: string,
+  eventType: V51LearningEventType,
+  eventKey: string,
+  eventIndex: number,
+): Promise<void> {
+  const client = getSupabaseClient();
+  if (!client) throw new Error('Supabase is not configured.');
+  const { error } = await client.functions.invoke('lingivo-learning-session', {
+    body: {
+      action: 'event',
+      session_id: sessionId,
+      event_type: eventType,
+      event_key: eventKey,
+      event_index: eventIndex,
+    },
+  });
+  if (error) throw error;
+}
