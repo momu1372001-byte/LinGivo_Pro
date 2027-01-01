@@ -33,7 +33,7 @@ select is(
       {"domain":"preferences","source_key":"preferences","payload":{"preferences":{"theme":"dark","goal":50},"ui_locale":"ar","time_zone":"Africa/Cairo"}},
       {"domain":"lesson_progress","source_key":"lesson-1","payload":{"percentage":70,"completed_at":"2027-01-01T10:00:00Z"}},
       {"domain":"favorite","source_key":"word-1","payload":{}},
-      {"domain":"story_progress","source_key":"story-1","payload":{"content_revision":"v51","status":"in_progress","last_position":4}},
+      {"domain":"story_progress","source_key":"s1","payload":{"content_revision":"v51","status":"in_progress","last_position":4}},
       {"domain":"dialogue_progress","source_key":"d1","payload":{"content_revision":"v51","status":"completed","completion_count":1}},
       {"domain":"content_favorite","source_key":"s1","payload":{"content_type":"story","content_revision":"v51"}},
       {"domain":"content_favorite","source_key":"d1","payload":{"content_type":"dialogue","content_revision":"v51"}},
@@ -51,7 +51,7 @@ select is((select ui_locale from public.user_preferences where user_id=auth.uid(
 select is((select preferences->>'theme' from public.user_preferences where user_id=auth.uid()),'light','existing account preference values win conflicts');
 select is((select percentage from public.lesson_progress where user_id=auth.uid() and lesson_id='lesson-1'),85,'lesson progress merge never reduces existing account progress');
 select is((select count(*)::integer from public.vocabulary_favorites where user_id=auth.uid()),1,'favorite is imported');
-select is((select last_position from public.user_story_progress where user_id=auth.uid() and story_id='story-1'),4,'story progress is imported');
+select is((select last_position from public.user_story_progress where user_id=auth.uid() and story_id='s1'),4,'story progress is imported');
 select is((select status from public.user_dialogue_progress where user_id=auth.uid() and dialogue_id='d1'),'completed','legacy dialogue completion maps to the exact v51 dialogue id');
 select is((select status from public.vocabulary_learning_state where user_id=auth.uid() and word_id='v51-word-hello' and content_revision='v51'),'known','legacy learned words map through the v51 dictionary id');
 select is((select count(*)::integer from public.user_content_favorites where user_id=auth.uid()),2,'story and dialogue favorites are imported into the typed content favorites table');
