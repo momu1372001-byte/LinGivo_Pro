@@ -17,3 +17,18 @@ export async function completeV51Content(
   if (!data?.reward) throw new Error('The server returned an invalid content reward response.');
   return data;
 }
+
+export async function hasV51DialogueRewardClaim(userId: string, dialogueId: string): Promise<boolean> {
+  const client = getSupabaseClient();
+  if (!client) return false;
+  const { data, error } = await client
+    .from('reward_claims')
+    .select('id')
+    .eq('user_id', userId)
+    .eq('reward_type', 'dialogue_completion')
+    .eq('reward_id', dialogueId)
+    .is('claim_period', null)
+    .limit(1);
+  if (error) throw error;
+  return (data?.length ?? 0) > 0;
+}
