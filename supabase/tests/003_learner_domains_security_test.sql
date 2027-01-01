@@ -62,7 +62,7 @@ select ok(has_table_privilege('service_role','public.xp_ledger','insert') and ha
 
 select is((select count(*)::integer from public.lesson_attempts),2,'fixtures exist for both users');
 set local role authenticated;
-select set_config('request.jwt.claims','{"sub":'11111111-1111-4111-8111-111111111111',"role":"authenticated"}',true);
+select set_config('request.jwt.claims','{"sub":"11111111-1111-4111-8111-111111111111","role":"authenticated"}',true);
 select is((select count(*)::integer from public.lesson_attempts),1,'user A sees only own lesson_attempts row');
 select is((select count(*)::integer from public.lesson_node_progress),1,'user A sees only own lesson_node_progress row');
 select is((select count(*)::integer from public.vocabulary_learning_state),1,'user A sees only own vocabulary_learning_state row');
@@ -82,7 +82,7 @@ select is((select count(*)::integer from public.user_entitlements),1,'user A see
 select is((select count(*)::integer from public.account_import_batches),1,'user A sees only own account_import_batches row');
 select is((select count(*)::integer from public.account_import_items),1,'user A sees only own account_import_items row');
 select is((select count(*)::integer from public.user_operation_receipts),1,'user A sees only own user_operation_receipts row');
-select set_config('request.jwt.claims','{"sub":'22222222-2222-4222-8222-222222222222',"role":"authenticated"}',true);
+select set_config('request.jwt.claims','{"sub":"22222222-2222-4222-8222-222222222222","role":"authenticated"}',true);
 select is((select count(*)::integer from public.lesson_attempts),1,'user B sees only own lesson_attempts row');
 select is((select count(*)::integer from public.lesson_node_progress),1,'user B sees only own lesson_node_progress row');
 select is((select count(*)::integer from public.vocabulary_learning_state),1,'user B sees only own vocabulary_learning_state row');
