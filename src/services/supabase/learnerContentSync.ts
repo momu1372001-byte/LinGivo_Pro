@@ -212,6 +212,48 @@ export async function retryLearnerContentProgress(userId: string): Promise<void>
   }
 }
 
+/** Loads the authenticated learner's cloud story/dialogue progress and favorites. */
+export async function loadLearnerContentSnapshot(userId: string): Promise<ProgressMutation & {
+  storyFavorites: string[];
+  dialogueFavorites: string[];
+}> {
+  if (!userId) throw new Error('Authenticated learner id is required.');
+  const client = getSupabaseClient();
+  if (!client) return { stories: [], dialogues: [], storyFavorites: [], dialogueFavorites: [] };
+  const [storiesResult, dialoguesResult, favoritesResult] = await Promise.all([
+    client.from('user_story_progress')
+      .select('story_id,status,last_position')
+      .eq('user_id', userId)
+      .eq('content_revision', 'v51'),
+    client.from('user_dialogue_progress')
+      .select('dialogue_id,status,best_score,completion_count')
+      .eq('user_id', userId)
+      .eq('content_revision', 'v51'),
+    client.from('user_content_favorites')
+      .select('content_type,content_id')
+      .eq('user_id', userId)
+      .eq('content_revision', 'v51'),
+  ]);
+  if (storiesResult.error) throw storiesResult.error;
+  if (dialoguesResult.error) throw dialoguesResult.error;
+  if (favoritesResult.error) throw favoritesResult.error;
+  const stories: StoryProgressSnapshot[] = (storiesResult.data ?? []).flatMap((row) =>
+    typeof row.story_id === 'string' && (row.status === 'completed' || row.status === 'in_progress')
+      ? [{ storyId: row.story_id, status: row.status, lastPosition: row.last_position ?? 0 }]
+      : []);
+  const dialogues: DialogueProgressSnapshot[] = (dialoguesResult.data ?? []).flatMap((row) =>
+    typeof row.dialogue_id === 'string' && (row.status === 'completed' || row.status === 'in_progress')
+      ? [{ dialogueId: row.dialogue_id, status: row.status, bestScore: row.best_score, completionCount: row.completion_count }]
+      : []);
+  const storyFavorites = (favoritesResult.data ?? [])
+    .filter((row) => row.content_type === 'story' && typeof row.content_id === 'string')
+    .map((row) => row.content_id);
+  const dialogueFavorites = (favoritesResult.data ?? [])
+    .filter((row) => row.content_type === 'dialogue' && typeof row.content_id === 'string')
+    .map((row) => row.content_id);
+  return { stories, dialogues, storyFavorites, dialogueFavorites };
+}
+
 /** Validates and upserts custom words through an auth.uid()-scoped RPC. */
 export async function syncLearnerCustomVocabulary(
   userId: string,
