@@ -44,3 +44,33 @@ export async function loadTrustedEconomyBalance(userId: string): Promise<{ xp: n
     coins: (coinResult.data ?? []).reduce((sum, row) => sum + Number(row.amount), 0),
   };
 }
+
+export interface V51MysteryChestResult {
+  chest: {
+    status: 'in_progress' | 'claimed';
+    chest_number: number;
+    completed_lessons?: number;
+    required_lessons?: number;
+    already_claimed?: boolean;
+    premium_double_coins?: boolean;
+    reward?: {
+      xp_delta?: number;
+      coin_delta?: number;
+      inventory_delta?: Record<string, number>;
+    };
+  };
+}
+
+export async function claimV51MysteryChest(operationId: string): Promise<V51MysteryChestResult> {
+  const client = getSupabaseClient();
+  if (!client) throw new Error('Supabase is not configured for mystery chest claims.');
+  const { data, error } = await client.functions.invoke<V51MysteryChestResult>(
+    'lingivo-mystery-chest-claim',
+    { body: { operation_id: operationId } },
+  );
+  if (error) throw error;
+  if (!data?.chest || !['in_progress', 'claimed'].includes(data.chest.status)) {
+    throw new Error('The server returned an invalid mystery chest response.');
+  }
+  return data;
+}
