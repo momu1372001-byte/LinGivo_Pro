@@ -1,7 +1,7 @@
 import { getLearnerStorageKeys } from '@/services/storage/learnerStorage';
 import { getSupabaseClient } from './client';
 
-type ImportDomain = 'profile' | 'preferences' | 'lesson_progress' | 'favorite' | 'story_progress' | 'dialogue_progress' | 'content_favorite' | 'vocabulary_learning' | 'legacy_srs_snapshot';
+type ImportDomain = 'profile' | 'preferences' | 'lesson_progress' | 'favorite' | 'story_progress' | 'dialogue_progress' | 'content_favorite' | 'vocabulary_learning' | 'legacy_srs_snapshot' | 'custom_vocabulary';
 interface ImportItem { domain: ImportDomain; source_key: string; payload: Record<string, unknown>; }
 interface ImportResult { batchId: string; importedItems: number; replayedItems: number; }
 
@@ -30,10 +30,10 @@ function embeddedObject(value: unknown): Record<string, unknown> {
 function uniqueIds(value: unknown): string[] {
   return readArrayOfStrings(value).sort();
 }
-function legacyWordId(value: string): string | null {
+function legacyWordId(value: string, customWordKeys: Set<string> = new Set()): string | null {
   const key = value.trim().toLowerCase();
   const sourceKey = LEGACY_WORD_KEY_BY_ENGLISH[key] ?? key;
-  return V51_WORD_IDS[sourceKey] ?? null;
+  return V51_WORD_IDS[sourceKey] ?? (customWordKeys.has(sourceKey) ? `custom:${sourceKey}` : null);
 }
 
 function readArrayOfStrings(value: unknown): string[] {
@@ -95,6 +95,25 @@ function buildGuestItems(): ImportItem[] {
     });
   }
 
+  // Preserve user-created PLUS words as custom vocabulary, never as fixed dictionary content.
+  const customWordKeys = new Set<string>();
+  const customWords = Array.isArray(plus.cw) ? plus.cw : [];
+  for (const raw of customWords) {
+    if (!Array.isArray(raw) || typeof raw[0] !== 'string' || typeof raw[1] !== 'string') continue;
+    const english = raw[0].trim();
+    const translation = raw[1].trim();
+    if (!english || english.length > 100 || !translation || translation.length > 200) continue;
+    const key = english.toLowerCase();
+    if (customWordKeys.has(key)) continue;
+    const emoji = typeof raw[2] === 'string' && raw[2].length <= 32 ? raw[2] : '';
+    const ipa = typeof raw[3] === 'string' && raw[3].length <= 120 ? raw[3] : '';
+    customWordKeys.add(key);
+    items.push({
+      domain: 'custom_vocabulary', source_key: `custom:${key}`,
+      payload: { english, translation, emoji, ipa },
+    });
+  }
+
   // v51 stories: IDs are preserved verbatim in the extracted content manifest.
   const completedStories = new Set(uniqueIds(legacyState.rd2).filter((id) => V51_STORY_IDS.has(id)));
   const openedStories = new Set(uniqueIds(legacyState.read).filter((id) => V51_STORY_IDS.has(id)));
@@ -128,7 +147,7 @@ function buildGuestItems(): ImportItem[] {
     ? legacyState.mx as Record<string, unknown> : {};
   const learnedKeys = uniqueIds(legacyState.learned);
   for (const key of learnedKeys) {
-    const wordId = legacyWordId(key);
+    const wordId = legacyWordId(key, customWordKeys);
     if (!wordId) continue;
     items.push({
       domain: 'vocabulary_learning', source_key: wordId,
@@ -143,7 +162,7 @@ function buildGuestItems(): ImportItem[] {
   for (const [legacyWord, raw] of Object.entries(oldSrs).sort(([a], [b]) => a.localeCompare(b))) {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) continue;
     const row = raw as Record<string, unknown>;
-    const wordId = legacyWordId(legacyWord);
+    const wordId = legacyWordId(legacyWord, customWordKeys);
     if (!wordId || typeof row.b !== 'number' || !Number.isInteger(row.b) || row.b < 0 || row.b > 5
       || typeof row.d !== 'number' || !Number.isFinite(row.d) || row.d <= 0 || Math.abs(row.d) > 8.64e15) continue;
     items.push({
