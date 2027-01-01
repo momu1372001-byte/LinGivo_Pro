@@ -704,6 +704,10 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     const current = sessionRef.current;
     const text = rawText.trim();
     if (!text || current.done) return;
+    if (user?.id && !rewardClaimed && !rewardClaimReady) {
+      setRewardError('جارٍ التحقق من حالة مكافأة الحوار. انتظر لحظة ثم أعد المحاولة.');
+      return;
+    }
     setDraft('');
     const messages: RoleplayMessage[] = [...current.m, { u: 1, t: text }];
     if (/[\u0600-\u06FF]/.test(text)) {
@@ -721,10 +725,6 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
       deliverBotReply({ ...current, hint: true, m: messages }, response); return;
     }
     if (user?.id && !rewardClaimed) {
-      if (!rewardClaimReady) {
-        setRewardError('جارٍ التحقق من حالة مكافأة الحوار. انتظر لحظة ثم أعد المحاولة.');
-        return;
-      }
       pendingRoleplayTurnsRef.current.push({ turnIndex: current.i, responseText: text, usedHint: fromHint });
       learningEventPromiseRef.current = (learningEventPromiseRef.current ?? Promise.resolve())
         .catch(() => undefined)
@@ -892,7 +892,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
         </div>}
         <b>مراجعة جملك:</b>
         {session.mine.map((item, index) => <div key={index} className="chq"><span dir="ltr">{item[0]}</span><br /><small>{item[1]}</small></div>)}
-        <button type="button" onClick={() => {
+        <button type="button" disabled={rewardBusy || (!!user?.id && !rewardClaimed)} onClick={() => {
           const root = readHe1(), saved = root.chp && typeof root.chp === 'object' && !Array.isArray(root.chp) ? { ...(root.chp as Record<string, unknown>) } : {};
           delete saved[dialogue.id]; persist({ chp: saved }); setDraft('');
           deliverBotReply({ i: 0, m: [], tr: 0, xp: 0, w: 0, mine: [], mood: '', call: false, done: false, hint: false }, source.T[0][0], source.T[0][1]);
