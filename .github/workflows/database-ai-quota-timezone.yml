@@ -378,7 +378,7 @@ jobs:
             'repeating the same operation id is idempotent'
           );
           select throws_ok(
-            $select public.apply_vocabulary_review('word-v51','v51',3,'66666666-6666-4666-8666-666666666602')$,
+            $sql$select public.apply_vocabulary_review('word-v51','v51',3,'66666666-6666-4666-8666-666666666602')$sql$,
             '22023', null,
             'reusing an idempotency key with a different grade is rejected'
           );
