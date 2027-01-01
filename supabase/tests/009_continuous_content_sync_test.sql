@@ -1,5 +1,5 @@
 begin;
-select plan(15);
+select plan(20);
 
 insert into auth.users(id,email) values
  ('c3333333-3333-4333-8333-333333333333','continuous-sync-a@example.test'),
@@ -49,6 +49,25 @@ select is((select status from public.user_story_progress where user_id='c3333333
   'story completion cannot be downgraded by a stale device');
 select is((select last_position from public.user_story_progress where user_id='c3333333-3333-4333-8333-333333333333' and story_id='s2'),7,
   'story position never moves backwards during synchronization');
+
+insert into public.user_dialogue_progress(user_id,dialogue_id,content_revision,status,best_score,completion_count)
+values (auth.uid(),'d1','v51','completed',80,3)
+on conflict (user_id,dialogue_id,content_revision) do update
+set status=excluded.status,best_score=excluded.best_score,completion_count=excluded.completion_count;
+update public.user_dialogue_progress
+set status='in_progress',best_score=10,completion_count=1
+where user_id='c3333333-3333-4333-8333-333333333333' and dialogue_id='d1' and content_revision='v51';
+select is((select status from public.user_dialogue_progress where user_id='c3333333-3333-4333-8333-333333333333' and dialogue_id='d1'),'completed',
+  'dialogue completion cannot be downgraded by a stale device');
+select is((select best_score from public.user_dialogue_progress where user_id='c3333333-3333-4333-8333-333333333333' and dialogue_id='d1'),80::numeric,
+  'dialogue best score never decreases during synchronization');
+select is((select completion_count from public.user_dialogue_progress where user_id='c3333333-3333-4333-8333-333333333333' and dialogue_id='d1'),3,
+  'dialogue completion count never decreases during synchronization');
+select is(public.delete_user_custom_vocabulary('custom:hello-world'),true,
+  'learner can delete their own custom vocabulary item');
+select is((select count(*)::integer from public.user_custom_vocabulary
+  where user_id=auth.uid() and word_key='custom:hello-world'),0,
+  'custom vocabulary deletion is persisted');
 
 reset role;
 select is((select count(*)::integer from public.user_custom_vocabulary
