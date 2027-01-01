@@ -38,7 +38,7 @@ export function readScopedValue(
   legacyGuestKey?: string,
 ): string | null {
   const current = storage.getItem(key);
-  if (current !== null || !legacyGuestKey) return current;
+  if (current !== null || !legacyGuestKey || !key.endsWith('.guest')) return current;
   return storage.getItem(legacyGuestKey);
 }
 
