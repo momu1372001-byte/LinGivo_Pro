@@ -78,6 +78,13 @@ begin
   perform pg_catalog.pg_advisory_xact_lock(
     pg_catalog.hashtextextended(p_user_id::text || ':roleplay:' || p_dialogue_id,0)
   );
+  if exists(select 1 from public.reward_claims
+    where user_id=p_user_id and reward_type='dialogue_completion'
+      and reward_id=p_dialogue_id and claim_period is null) then
+    return pg_catalog.jsonb_build_object(
+      'turn_index',p_turn_index,'hint_recorded',true,'already_recorded',true
+    );
+  end if;
   if exists(select 1 from public.roleplay_turn_evidence
     where user_id=p_user_id and dialogue_id=p_dialogue_id and turn_index=p_turn_index) then
     raise exception 'Roleplay hint cannot be recorded after the turn was submitted' using errcode = '22023';
