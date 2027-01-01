@@ -12,6 +12,7 @@ export interface LearnerStorageKeys {
   preferences: string;
   favorites: string;
   review: string;
+  customVocabulary: string;
 }
 
 let activeLearnerId: string | null = null;
@@ -29,6 +30,7 @@ export function getLearnerStorageKeys(userId: string | null | undefined = active
     preferences: `lingivo.preferences.v1.${scope}`,
     favorites: `lingivo.vocabulary-favorites.v2.${scope}`,
     review: `lingivo.vocabulary-review.v2.${scope}`,
+    customVocabulary: `lingivo.custom-vocabulary.v1.${scope}`,
   };
 }
 
