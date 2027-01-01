@@ -365,7 +365,7 @@ Implementation requirements:
 
 These are not silently guessed by this schema:
 - Mapping from legacy SRS records to the v51 state fields, especially when only a current snapshot (not review-event history) exists.
-- Mapping from legacy path/lesson/node IDs to stable IDs and content revisions.
+- Historical score and completion timestamps for legacy course-path nodes are unavailable in the browser snapshot; the import preserves only verified completed-node status and recorded stars across all 75 path nodes.
 - Provenance rules for importing old XP, coins, inventory and claimed rewards.
 - Story favorite storage and meanings of ambiguous legacy fields (`lp`, `ps`, `cw`, `best`, `claimed`, `ach`).
 - Guest preference conflict UI and exact merge behavior for non-monotonic state.
