@@ -23,7 +23,7 @@ declare
   v_reward jsonb;
   v_status text;
 begin
-  if p_user_id is null or p_operation_id is null
+  if p_user_id is null or p_operation_id is null or p_task_id is null
     or p_task_id not in ('xp','cd','mn') then
     raise exception 'Invalid daily task claim payload' using errcode = '22023';
   end if;
