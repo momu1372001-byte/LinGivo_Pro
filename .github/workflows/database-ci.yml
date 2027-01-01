@@ -73,6 +73,46 @@ jobs:
       - name: Run pgTAP database tests
         run: supabase test db
 
+      - name: Set up Deno for Edge Function integration tests
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Start local Supabase Edge Functions
+        shell: bash
+        run: |
+          supabase status -o env > /tmp/supabase-local.env
+          set -a
+          source /tmp/supabase-local.env
+          set +a
+          cat > /tmp/lingivo-functions.env <<EOF
+          SUPABASE_URL=$API_URL
+          SUPABASE_ANON_KEY=$ANON_KEY
+          SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY
+          EOF
+          supabase functions serve --env-file /tmp/lingivo-functions.env > /tmp/lingivo-functions.log 2>&1 &
+          echo $! > /tmp/lingivo-functions.pid
+          for attempt in $(seq 1 60); do
+            status=$(curl -s -o /dev/null -w "%{http_code}" -X POST http://127.0.0.1:54321/functions/v1/lingivo-learning-session -H "Content-Type: application/json" -d '{}')
+            if [ "$status" = "401" ] || [ "$status" = "400" ]; then
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/lingivo-functions.log
+          exit 1
+
+      - name: Test authenticated Edge Function boundaries and idempotent rewards
+        env:
+          SUPABASE_URL: http://127.0.0.1:54321
+          SUPABASE_FUNCTIONS_URL: http://127.0.0.1:54321/functions/v1
+        shell: bash
+        run: |
+          source /tmp/supabase-local.env
+          export SUPABASE_ANON_KEY="$ANON_KEY"
+          export SUPABASE_SERVICE_ROLE_KEY="$SERVICE_ROLE_KEY"
+          deno test --allow-env --allow-net supabase/functions/tests/learner-activity.integration.test.ts
+
       - name: Stop local Supabase
         if: always()
         run: |
