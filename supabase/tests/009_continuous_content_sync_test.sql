@@ -1,0 +1,47 @@
+begin;
+select plan(12);
+
+insert into auth.users(id,email) values
+ ('c3333333-3333-4333-8333-333333333333','continuous-sync-a@example.test'),
+ ('d4444444-4444-4444-8444-444444444444','continuous-sync-b@example.test')
+on conflict (id) do nothing;
+
+select ok(has_function_privilege('authenticated','public.set_user_content_favorite(text,text,text,boolean)','execute'),
+  'authenticated learners can use the scoped content-favorite RPC');
+select ok(not has_function_privilege('anon','public.set_user_content_favorite(text,text,text,boolean)','execute'),
+  'anonymous users cannot mutate content favorites');
+select ok(has_function_privilege('authenticated','public.upsert_user_custom_vocabulary(text,text,text,text,text)','execute'),
+  'authenticated learners can use the scoped custom-vocabulary RPC');
+select ok(not has_function_privilege('anon','public.upsert_user_custom_vocabulary(text,text,text,text,text)','execute'),
+  'anonymous users cannot mutate custom vocabulary');
+select ok(not has_table_privilege('authenticated','public.user_content_favorites','insert'),
+  'direct content-favorite table writes remain revoked');
+select ok(not has_table_privilege('authenticated','public.user_custom_vocabulary','insert'),
+  'direct custom-vocabulary table writes remain revoked');
+
+set local role authenticated;
+select set_config('request.jwt.claim.sub','c3333333-3333-4333-8333-333333333333',true);
+
+select is(public.set_user_content_favorite('story','s1','v51',true),true,
+  'learner can add an owned story favorite');
+select is((select count(*)::integer from public.user_content_favorites
+  where user_id=auth.uid() and content_type='story' and content_id='s1'),1,
+  'favorite insertion is idempotent');
+select is(public.set_user_content_favorite('story','s1','v51',false),true,
+  'learner can remove an owned story favorite');
+select is((select count(*)::integer from public.user_content_favorites
+  where user_id=auth.uid() and content_type='story' and content_id='s1'),0,
+  'favorite removal is persisted');
+
+select is(public.upsert_user_custom_vocabulary('custom:hello-world','Hello-World','مرحبا','👋','/həˈloʊ/')->>'translation',
+  'مرحبا','custom vocabulary is upserted under the authenticated owner');
+select throws_ok(
+  $$select public.upsert_user_custom_vocabulary('custom:forged','Actual','ترجمة',null,null)$$,
+  '22023', null, 'custom vocabulary key must match normalized English text'
+);
+
+reset role;
+select is((select count(*)::integer from public.user_custom_vocabulary
+  where user_id='d4444444-4444-4444-8444-444444444444'),0,
+  'custom vocabulary is not written into another learner account');
+rollback;
