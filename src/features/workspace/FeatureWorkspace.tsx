@@ -140,7 +140,7 @@ function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: Stor
   const persist = (next: V51StoryState) => {
     setSourceState(next);
     try {
-      const raw: unknown = JSON.parse(localStorage.getItem('he1') ?? '{}');
+      const raw: unknown = JSON.parse(readScopedValue(localStorage, getLearnerStorageKeys().state, getLearnerStorageKeys().state.endsWith('.guest') ? 'he1' : undefined) ?? '{}');
       const current = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw as Record<string, unknown> : {};
       localStorage.setItem(getLearnerStorageKeys().state, JSON.stringify({ ...current, fav: next.fav, read: next.read, rd2: next.rd2, xp: next.xp, today: next.today, coins: next.coins, last: next.last, td: next.td }));
     } catch { /* Keep story navigation available for this session if storage is unavailable. */ }
@@ -301,7 +301,7 @@ function roleplaySource(dialogue: DialogueContent): RoleplaySource | null {
 }
 function readHe1(): Record<string, unknown> {
   try {
-    const raw: unknown = JSON.parse(localStorage.getItem('he1') ?? '{}');
+    const raw: unknown = JSON.parse(readScopedValue(localStorage, getLearnerStorageKeys().state, getLearnerStorageKeys().state.endsWith('.guest') ? 'he1' : undefined) ?? '{}');
     return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw as Record<string, unknown> : {};
   } catch { return {}; }
 }
@@ -340,7 +340,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   const activeRef = useRef(true);
   const update = (next: RoleplaySession) => { sessionRef.current = next; setSession(next); };
   const persist = (patch: Record<string, unknown>) => {
-    try { localStorage.setItem('he1', JSON.stringify({ ...readHe1(), ...patch })); } catch { /* Local session remains available. */ }
+    try { localStorage.setItem(getLearnerStorageKeys().state, JSON.stringify({ ...readHe1(), ...patch })); } catch { /* Local session remains available. */ }
   };
   const speak = (text: string, autoListen = true) => {
     let completed = false;
@@ -404,7 +404,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
       } : {}),
       chp: saved,
     };
-    try { localStorage.setItem('he1', JSON.stringify(result)); } catch { /* Completion stays visible in this session. */ }
+    try { localStorage.setItem(getLearnerStorageKeys().state, JSON.stringify(result)); } catch { /* Completion stays visible in this session. */ }
     setThinking(false);
     update({ ...completed, done: true, hint: false, mood: '😍' });
     audioService.stop();
@@ -657,7 +657,7 @@ function updateLessonProgress(id: string, target: number) {
     today: todayBase + 10,
     td: today,
   };
-  try { localStorage.setItem('he1', JSON.stringify(next)); } catch { /* The lesson remains usable without persistence. */ }
+  try { localStorage.setItem(getLearnerStorageKeys().state, JSON.stringify(next)); } catch { /* The lesson remains usable without persistence. */ }
 }
 function completeSourcePathNode(lesson: LessonContent, nodeOffset: number, percentage = 100) {
   const state = readHe1();
@@ -668,7 +668,7 @@ function completeSourcePathNode(lesson: LessonContent, nodeOffset: number, perce
   const earnedStars = percentage >= 100 ? 3 : percentage >= 80 ? 2 : 1;
   const nextStars = Math.max(typeof stars[String(nodeIndex)] === 'number' ? stars[String(nodeIndex)] as number : 0, earnedStars);
   try {
-    localStorage.setItem('he1', JSON.stringify({
+    localStorage.setItem(getLearnerStorageKeys().state, JSON.stringify({
       ...state,
       p: nodeIndex === current ? current + 1 : current,
       stars: { ...stars, [String(nodeIndex)]: nextStars },
@@ -678,7 +678,7 @@ function completeSourcePathNode(lesson: LessonContent, nodeOffset: number, perce
 
 function addLessonCoins(amount: number) {
   const state = readHe1();
-  try { localStorage.setItem('he1', JSON.stringify({ ...state, coins: (typeof state.coins === 'number' ? state.coins : 0) + amount })); }
+  try { localStorage.setItem(getLearnerStorageKeys().state, JSON.stringify({ ...state, coins: (typeof state.coins === 'number' ? state.coins : 0) + amount })); }
   catch { /* Keep the current lesson available if storage is unavailable. */ }
 }
 function shuffleLessonChoices(values: string[]) {
@@ -750,13 +750,13 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
     const current = readHe1();
     const list = Array.isArray(current.favD) ? current.favD.filter((item): item is string => typeof item === 'string') : [];
     const next = list.includes(dialogue.id) ? list.filter((item) => item !== dialogue.id) : [...list, dialogue.id];
-    try { localStorage.setItem('he1', JSON.stringify({ ...current, favD: next })); } catch { /* optional */ }
+    try { localStorage.setItem(getLearnerStorageKeys().state, JSON.stringify({ ...current, favD: next })); } catch { /* optional */ }
     refresh((value) => value + 1);
   };
   const setRating = (value: number) => {
     const current = readHe1();
     const ratings = current.lr && typeof current.lr === 'object' && !Array.isArray(current.lr) ? current.lr as Record<string, unknown> : {};
-    try { localStorage.setItem('he1', JSON.stringify({ ...current, lr: { ...ratings, [dialogue.id]: value } })); } catch { /* optional */ }
+    try { localStorage.setItem(getLearnerStorageKeys().state, JSON.stringify({ ...current, lr: { ...ratings, [dialogue.id]: value } })); } catch { /* optional */ }
     refresh((item) => item + 1);
   };
   const completeVideoOrAudio = () => {
@@ -1024,7 +1024,7 @@ function DialogueView({ dialogues, vocabulary, selectedId, onSelect }: { dialogu
     const paused = current.chp && typeof current.chp === 'object' && !Array.isArray(current.chp)
       ? { ...(current.chp as Record<string, unknown>) } : {};
     delete paused[key];
-    try { localStorage.setItem('he1', JSON.stringify({ ...current, chp: paused })); } catch { /* current screen remains usable */ }
+    try { localStorage.setItem(getLearnerStorageKeys().state, JSON.stringify({ ...current, chp: paused })); } catch { /* current screen remains usable */ }
     forceRefresh((value) => value + 1);
   };
   return <section className="space-y-4" dir="rtl">
@@ -1175,7 +1175,7 @@ export function FeatureWorkspace({ route, params, registry, lessonProgress, onNa
     {route === 'profile' && <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5" dir="rtl">
       <label className="block text-sm font-semibold">اسم العرض<input value={profile.displayName} onChange={(event) => setProfile((p) => ({ ...p, displayName: event.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-3 py-3" placeholder="اكتب اسمك" /></label>
       <label className="block text-sm font-semibold">هدف التعلم اليومي<select value={profile.dailyGoal} onChange={(event) => setProfile((p) => ({ ...p, dailyGoal: event.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-3 py-3"><option value="5">5 دقائق</option><option value="10">10 دقائق</option><option value="15">15 دقيقة</option><option value="20">20 دقيقة</option><option value="30">30 دقيقة</option></select></label>
-      <button type="button" onClick={() => { try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch { /* local preference */ } }} className="rounded-xl bg-indigo-600 px-5 py-3 font-bold text-white">حفظ الملف الشخصي</button>
+      <button type="button" onClick={() => { try { localStorage.setItem(PROFILE_KEY(), JSON.stringify(profile)); } catch { /* local preference */ } }} className="rounded-xl bg-indigo-600 px-5 py-3 font-bold text-white">حفظ الملف الشخصي</button>
       <p className="text-xs text-slate-500">هذه بيانات محلية وليست حسابًا سحابيًا. تسجيل الدخول والمزامنة ضمن المرحلة الثامنة.</p>
     </section>}
     {route === 'settings' && <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5" dir="rtl">
@@ -1184,7 +1184,7 @@ export function FeatureWorkspace({ route, params, registry, lessonProgress, onNa
       <label className="block border-t border-slate-100 pt-4 text-sm font-semibold">مستوى الصوت: {Math.round(Number(settings.volume) * 100)}%<input type="range" min="0" max="1" step="0.05" value={settings.volume} onChange={(event) => { const value = Number(event.target.value); setSettings((p) => ({ ...p, volume: value })); audioService.setVolume(value); }} className="mt-3 w-full" /></label>
       <label className="flex items-center justify-between gap-3 border-t border-slate-100 pt-4 text-sm"><span>إظهار الترجمات</span><input type="checkbox" checked={settings.showTranslations} onChange={(event) => setSettings((p) => ({ ...p, showTranslations: event.target.checked }))} /></label>
       <label className="flex items-center justify-between gap-3 border-t border-slate-100 pt-4 text-sm"><span>تقليل الحركة</span><input type="checkbox" checked={settings.reduceMotion} onChange={(event) => setSettings((p) => ({ ...p, reduceMotion: event.target.checked }))} /></label>
-      <button type="button" onClick={() => { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* local preference */ } }} className="rounded-xl bg-indigo-600 px-5 py-3 font-bold text-white">حفظ التفضيلات</button>
+      <button type="button" onClick={() => { try { localStorage.setItem(SETTINGS_KEY(), JSON.stringify(settings)); } catch { /* local preference */ } }} className="rounded-xl bg-indigo-600 px-5 py-3 font-bold text-white">حفظ التفضيلات</button>
     </section>}
     {route === 'premium' && <EmptyState title="خدمة الاشتراك غير مهيأة" description="لا يوجد مزود دفع أو حالة اشتراك موثقة في المشروع حتى الآن." />}
   </div>;
