@@ -152,7 +152,7 @@ jobs:
             v_now timestamptz;
             v_interval numeric(8,3);
             v_previous numeric(8,3);
-            v_ease numeric(5,3);
+            v_ease numeric(8,3);
             v_step smallint;
             v_minutes smallint;
             v_repetitions integer;
@@ -325,7 +325,7 @@ jobs:
         run: |
           cat > supabase/tests/005_ai_quota_timezone_test.sql <<'SQL'
           begin;
-          select plan(5);
+          select plan(15);
 
           insert into auth.users (id, email)
           values
@@ -371,13 +371,9 @@ jobs:
             'quota history retains previous-day event and records one current-day request'
           );
 
-          select * from finish();
-          rollback;
           SQL
           cat >> supabase/tests/005_ai_quota_timezone_test.sql <<'SQL'
 
-          begin;
-          select plan(10);
           insert into auth.users (id, email)
           values ('55555555-5555-4555-8555-555555555555', 'lingivo-srs@example.test')
           on conflict (id) do nothing;
@@ -454,7 +450,14 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add supabase/migrations supabase/tests/005_ai_quota_timezone_test.sql
           git commit -m "feat(db): enforce learner-local AI quota days"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          for attempt in 1 2 3; do
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1
 
       - name: Stop local Supabase
         if: always()
