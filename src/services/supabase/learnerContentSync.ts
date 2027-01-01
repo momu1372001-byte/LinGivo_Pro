@@ -21,6 +21,7 @@ export interface CustomVocabularyEntry {
 }
 
 const FAVORITE_QUEUE_PREFIX = 'lingivo.content-favorite-queue.v1.user.';
+const PROGRESS_QUEUE_PREFIX = 'lingivo.content-progress-queue.v1.user.';
 
 interface FavoriteMutation {
   contentType: ContentFavoriteKind;
@@ -28,6 +29,57 @@ interface FavoriteMutation {
   isFavorite: boolean;
 }
 
+interface ProgressMutation {
+  stories: StoryProgressSnapshot[];
+  dialogues: DialogueProgressSnapshot[];
+}
+function progressQueueKey(userId: string): string {
+  return PROGRESS_QUEUE_PREFIX + encodeURIComponent(userId);
+}
+function readProgressQueue(userId: string): ProgressMutation {
+  if (typeof window === 'undefined') return { stories: [], dialogues: [] };
+  try {
+    const raw: unknown = JSON.parse(window.localStorage.getItem(progressQueueKey(userId)) ?? 'null');
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { stories: [], dialogues: [] };
+    const value = raw as Record<string, unknown>;
+    return {
+      stories: Array.isArray(value.stories) ? value.stories.filter((item): item is StoryProgressSnapshot =>
+        !!item && typeof item === 'object' && typeof (item as StoryProgressSnapshot).storyId === 'string'
+        && ((item as StoryProgressSnapshot).status === 'in_progress' || (item as StoryProgressSnapshot).status === 'completed')) : [],
+      dialogues: Array.isArray(value.dialogues) ? value.dialogues.filter((item): item is DialogueProgressSnapshot =>
+        !!item && typeof item === 'object' && typeof (item as DialogueProgressSnapshot).dialogueId === 'string'
+        && ((item as DialogueProgressSnapshot).status === 'in_progress' || (item as DialogueProgressSnapshot).status === 'completed')) : [],
+    };
+  } catch { return { stories: [], dialogues: [] }; }
+}
+function mergeProgressQueue(left: ProgressMutation, right: ProgressMutation): ProgressMutation {
+  const stories = new Map<string, StoryProgressSnapshot>();
+  for (const item of [...left.stories, ...right.stories]) {
+    const previous = stories.get(item.storyId);
+    stories.set(item.storyId, {
+      storyId: item.storyId,
+      status: previous?.status === 'completed' || item.status === 'completed' ? 'completed' : 'in_progress',
+      lastPosition: Math.max(previous?.lastPosition ?? 0, item.lastPosition ?? 0),
+    });
+  }
+  const dialogues = new Map<string, DialogueProgressSnapshot>();
+  for (const item of [...left.dialogues, ...right.dialogues]) {
+    const previous = dialogues.get(item.dialogueId);
+    dialogues.set(item.dialogueId, {
+      dialogueId: item.dialogueId,
+      status: previous?.status === 'completed' || item.status === 'completed' ? 'completed' : 'in_progress',
+      bestScore: Math.max(previous?.bestScore ?? 0, item.bestScore ?? 0),
+      completionCount: Math.max(previous?.completionCount ?? 0, item.completionCount ?? 0),
+    });
+  }
+  return { stories: [...stories.values()], dialogues: [...dialogues.values()] };
+}
+function writeProgressQueue(userId: string, value: ProgressMutation): void {
+  if (typeof window === 'undefined') return;
+  const key = progressQueueKey(userId);
+  if (!value.stories.length && !value.dialogues.length) window.localStorage.removeItem(key);
+  else window.localStorage.setItem(key, JSON.stringify(value));
+}
 function queueKey(userId: string): string {
   return FAVORITE_QUEUE_PREFIX + encodeURIComponent(userId);
 }
@@ -94,15 +146,13 @@ export async function retryLearnerContentFavorites(userId: string): Promise<void
  * Continuously upserts the local story/dialogue learning state. Completion is
  * monotonic, positions/scores never decrease, and all writes are RLS owner-scoped.
  */
-export async function syncLearnerContentProgress(
+async function writeLearnerContentProgress(
   userId: string,
   stories: StoryProgressSnapshot[],
   dialogues: DialogueProgressSnapshot[],
 ): Promise<void> {
-  if (!userId) throw new Error('Authenticated learner id is required.');
   const client = getSupabaseClient();
   if (!client) return;
-
   if (stories.length) {
     const rows = stories.map((item) => ({
       user_id: userId,
@@ -117,7 +167,6 @@ export async function syncLearnerContentProgress(
     });
     if (error) throw error;
   }
-
   if (dialogues.length) {
     const rows = dialogues.map((item) => ({
       user_id: userId,
@@ -132,6 +181,34 @@ export async function syncLearnerContentProgress(
       onConflict: 'user_id,dialogue_id,content_revision',
     });
     if (error) throw error;
+  }
+}
+
+/** Queues local progress before sending, so offline and failed writes are retried safely. */
+export async function syncLearnerContentProgress(
+  userId: string,
+  stories: StoryProgressSnapshot[],
+  dialogues: DialogueProgressSnapshot[],
+): Promise<void> {
+  if (!userId) throw new Error('Authenticated learner id is required.');
+  const pending = mergeProgressQueue(readProgressQueue(userId), { stories, dialogues });
+  writeProgressQueue(userId, pending);
+  const snapshot = JSON.stringify(pending);
+  await writeLearnerContentProgress(userId, pending.stories, pending.dialogues);
+  if (typeof window !== 'undefined' && window.localStorage.getItem(progressQueueKey(userId)) === snapshot) {
+    writeProgressQueue(userId, { stories: [], dialogues: [] });
+  }
+}
+
+/** Retries durable story/dialogue progress queued for this account. */
+export async function retryLearnerContentProgress(userId: string): Promise<void> {
+  if (!userId) return;
+  const pending = readProgressQueue(userId);
+  if (!pending.stories.length && !pending.dialogues.length) return;
+  await writeLearnerContentProgress(userId, pending.stories, pending.dialogues);
+  if (typeof window !== 'undefined'
+    && window.localStorage.getItem(progressQueueKey(userId)) === JSON.stringify(pending)) {
+    writeProgressQueue(userId, { stories: [], dialogues: [] });
   }
 }
 
