@@ -1,5 +1,5 @@
 begin;
-select plan(6);
+select plan(5);
 insert into auth.users(id,email) values
  ('d7777777-7777-4777-8777-777777777777','content-reward-a@example.test')
 on conflict (id) do nothing;
