@@ -114,7 +114,8 @@ jobs:
             add column if not exists learning_step smallint not null default 0 check (learning_step between 0 and 1),
             add column if not exists learning_step_minutes smallint not null default 1 check (learning_step_minutes in (1, 10)),
             add column if not exists previous_interval_days numeric(8,3) not null default 0 check (previous_interval_days >= 0),
-            add column if not exists lapse_count integer not null default 0 check (lapse_count >= 0);
+            add column if not exists lapse_count integer not null default 0 check (lapse_count >= 0),
+            add column if not exists learning_active boolean not null default false;
 
           create or replace function public.apply_vocabulary_review(
             p_word_id text,
@@ -141,6 +142,7 @@ jobs:
             v_minutes smallint;
             v_repetitions integer;
             v_lapses integer;
+            v_learning_active boolean;
             v_due timestamptz;
             v_algorithm constant text := 'v51-sm2-steps-v1';
           begin
@@ -193,6 +195,7 @@ jobs:
               v_minutes := 1;
               v_repetitions := 0;
               v_lapses := 0;
+              v_learning_active := true;
               v_due := v_now + interval '1 minute';
               if p_grade = 0 then
                 v_step := 0;
@@ -206,6 +209,7 @@ jobs:
               else
                 v_interval := 4;
                 v_repetitions := 1;
+                v_learning_active := false;
                 v_step := 0;
                 v_minutes := 1;
                 v_due := v_now + interval '4 days';
@@ -218,8 +222,9 @@ jobs:
               v_minutes := v_state.learning_step_minutes;
               v_repetitions := v_state.repetitions;
               v_lapses := v_state.lapse_count;
+              v_learning_active := v_state.learning_active;
 
-              if v_interval = 0 then
+              if v_learning_active then
                 if p_grade = 0 then
                   v_step := 0; v_minutes := 1; v_due := v_now + interval '1 minute';
                 elsif p_grade = 1 then
@@ -228,28 +233,35 @@ jobs:
                 elsif p_grade = 2 and v_step = 0 then
                   v_step := 1; v_minutes := 10; v_due := v_now + interval '10 minutes';
                 else
-                  v_interval := 4;
+                  v_interval := greatest(case when v_previous > 0 then 2 else 4 end,
+                    round(v_previous * case when p_grade = 3 then 0.6 else 0.4 end));
                   v_repetitions := v_repetitions + 1;
-                  v_step := 0; v_minutes := 1; v_due := v_now + interval '4 days';
+                  v_learning_active := false;
+                  v_step := 0; v_minutes := 1;
+                  v_due := v_now + make_interval(secs => (v_interval * 86400)::integer);
                 end if;
               elsif p_grade = 0 then
                 v_lapses := v_lapses + 1;
                 v_ease := greatest(1.3, v_ease - 0.2);
                 v_previous := v_interval;
+                v_learning_active := true;
                 v_step := 0; v_minutes := 1; v_due := v_now + interval '1 minute';
               elsif p_grade = 1 then
                 v_ease := greatest(1.3, v_ease - 0.15);
                 v_interval := greatest(v_interval + 1, round(v_interval * 1.2));
                 v_repetitions := v_repetitions + 1;
+                v_learning_active := false;
                 v_due := v_now + make_interval(secs => (v_interval * 86400)::integer);
               elsif p_grade = 2 then
                 v_interval := greatest(v_interval + 1, round(v_interval * v_ease));
                 v_repetitions := v_repetitions + 1;
+                v_learning_active := false;
                 v_due := v_now + make_interval(secs => (v_interval * 86400)::integer);
               else
                 v_ease := least(5.0, v_ease + 0.15);
                 v_interval := greatest(v_interval + 2, round(v_interval * v_ease * 1.3));
                 v_repetitions := v_repetitions + 1;
+                v_learning_active := false;
                 v_due := v_now + make_interval(secs => (v_interval * 86400)::integer);
               end if;
             end if;
@@ -257,10 +269,10 @@ jobs:
             insert into public.vocabulary_review_state(
               user_id, word_id, content_revision, algorithm_version, repetitions, interval_days,
               ease_factor, next_review_at, last_reviewed_at, learning_step, learning_step_minutes,
-              previous_interval_days, lapse_count, updated_at
+              previous_interval_days, lapse_count, learning_active, updated_at
             ) values (
               v_user_id, p_word_id, p_content_revision, v_algorithm, v_repetitions, v_interval,
-              v_ease, v_due, v_now, v_step, v_minutes, v_previous, v_lapses, v_now
+              v_ease, v_due, v_now, v_step, v_minutes, v_previous, v_lapses, v_learning_active, v_now
             )
             on conflict (user_id, word_id, content_revision) do update set
               algorithm_version = excluded.algorithm_version,
@@ -273,6 +285,7 @@ jobs:
               learning_step_minutes = excluded.learning_step_minutes,
               previous_interval_days = excluded.previous_interval_days,
               lapse_count = excluded.lapse_count,
+              learning_active = excluded.learning_active,
               updated_at = excluded.updated_at
             returning * into v_state;
 
