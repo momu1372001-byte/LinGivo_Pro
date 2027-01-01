@@ -104,6 +104,32 @@ Deno.test('learner Edge Functions enforce authentication, owner isolation, measu
     if (balance.error || balance.data?.reduce((sum, row) => sum + row.amount, 0) !== 15) {
       throw new Error('Story completion replay minted duplicate XP.');
     }
+
+    const dialogueStarted = await invoke('lingivo-learning-session', userA.token, {
+      action: 'start', context_type: 'dialogue', context_id: 'lesson:edge-dialogue',
+    });
+    const dialogueSessionId = dialogueStarted.payload?.session?.session_id;
+    if (dialogueStarted.status !== 200 || typeof dialogueSessionId !== 'string') {
+      throw new Error('Authenticated learner could not start a regular dialogue session.');
+    }
+    const { error: dialogueElapsedError } = await admin.from('learning_sessions')
+      .update({ last_heartbeat_at: new Date(Date.now() - 30000).toISOString() })
+      .eq('id', dialogueSessionId)
+      .eq('user_id', userA.userId);
+    if (dialogueElapsedError) throw new Error('Could not prepare dialogue session fixture.');
+    const dialogueHeartbeat = await invoke('lingivo-learning-session', userA.token, {
+      action: 'heartbeat', session_id: dialogueSessionId,
+    });
+    if (dialogueHeartbeat.status !== 200) throw new Error('Regular dialogue time was not measured.');
+    const dialogueReward = await invoke('lingivo-content-completion', userA.token, {
+      context_type: 'dialogue',
+      content_id: 'lesson:edge-dialogue',
+      session_id: dialogueSessionId,
+      operation_id: crypto.randomUUID(),
+    });
+    if (dialogueReward.status !== 200 || dialogueReward.payload?.reward?.xp !== 0 || dialogueReward.payload?.reward?.coins !== 5) {
+      throw new Error('Regular dialogue did not preserve its v51 five-coin reward policy.');
+    }
   } finally {
     await admin.auth.admin.deleteUser(userA.userId);
     await admin.auth.admin.deleteUser(userB.userId);
