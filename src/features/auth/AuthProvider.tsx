@@ -5,6 +5,7 @@ import { getSupabaseClient } from '@/services/supabase/client';
 import { setActiveLearnerId } from '@/services/storage/learnerStorage';
 import { importGuestSnapshot } from '@/services/supabase/guestAccountImport';
 import { retryLearnerAccountSettings } from '@/services/supabase/learnerAccountData';
+import { retryLearnerContentFavorites, syncLegacyCustomVocabulary } from '@/services/supabase/learnerContentSync';
 
 interface AuthContextValue {
   configured: boolean;
@@ -72,6 +73,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
     void retryLearnerAccountSettings(userId).catch((error: unknown) => {
       if (active) console.error('Account settings sync remains queued for retry:', error);
+    });
+    void retryLearnerContentFavorites(userId).catch((error: unknown) => {
+      if (active) console.error('Content favorites sync remains queued for retry:', error);
+    });
+    void syncLegacyCustomVocabulary(userId).catch((error: unknown) => {
+      if (active) console.error('Custom vocabulary sync remains queued for retry:', error);
     });
     return () => { active = false; };
   }, [session?.user.id]);
