@@ -551,6 +551,16 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   const persist = (patch: Record<string, unknown>) => {
     try { localStorage.setItem(getLearnerStorageKeys().state, JSON.stringify({ ...readHe1(), ...patch })); } catch { /* Local session remains available. */ }
   };
+  useEffect(() => {
+    if (session.done) return;
+    const root = readHe1();
+    const old = root.chp && typeof root.chp === 'object' && !Array.isArray(root.chp)
+      ? root.chp as Record<string, unknown> : {};
+    persist({ chp: { ...old, [dialogue.id]: {
+      i: session.i, m: session.m, tr: session.tr, xp: session.xp, w: session.w,
+      mine: session.mine, mood: session.mood, call: session.call,
+    } } });
+  }, [session, dialogue.id]);
   const startDialogueLearningSession = (): Promise<string | null> => {
     if (!user?.id) return Promise.resolve(null);
     if (learningSessionIdRef.current) return Promise.resolve(learningSessionIdRef.current);
