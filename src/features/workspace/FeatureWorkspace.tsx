@@ -19,6 +19,7 @@ import { getLearnerStorageKeys, readScopedValue } from '@/services/storage/learn
 import { applyVocabularyReview, loadVocabularyReviewStates, recordVocabularyReviewActivity, type V51ReviewGrade, type VocabularyReviewState } from '@/services/supabase/vocabularyReviewData';
 import { loadLearnerContentSnapshot, retryLearnerContentFavorites, setLearnerContentFavorite, syncLearnerContentProgress } from '@/services/supabase/learnerContentSync';
 import { claimV51DailyTask, claimV51MysteryChest, loadTrustedEconomyBalance, type V51DailyTaskId, type V51DailyTaskResult, type V51MysteryChestResult } from '@/services/supabase/dailyTasks';
+import { loadTrustedAchievements } from '@/services/supabase/achievements';
 import { completeV51Content } from '@/services/supabase/contentCompletion';
 import { endMeasuredLearningSession, heartbeatMeasuredLearningSession, recordMeasuredLearningEvent, startMeasuredLearningSession } from '@/services/supabase/learningSessions';
 
@@ -1940,6 +1941,27 @@ function RewardsView() {
 }
 
 function AchievementsView({ data, registry, lessonProgress }: { data?: unknown; registry: ContentRegistry; lessonProgress: Record<string, { percentage: number; completedAt: string }> }) {
+  const { user } = useAuth();
+  const [trustedAchievementIds, setTrustedAchievementIds] = useState<string[]>([]);
+  const [trustedAchievementsReady, setTrustedAchievementsReady] = useState(!user?.id);
+  useEffect(() => {
+    if (!user?.id) {
+      setTrustedAchievementIds([]);
+      setTrustedAchievementsReady(true);
+      return;
+    }
+    let active = true;
+    setTrustedAchievementsReady(false);
+    void loadTrustedAchievements(user.id).then((rows) => {
+      if (active) setTrustedAchievementIds(rows.map((row) => row.achievement_id));
+    }).catch((error: unknown) => {
+      console.error('Could not load trusted achievements:', error);
+      if (active) setTrustedAchievementIds([]);
+    }).finally(() => {
+      if (active) setTrustedAchievementsReady(true);
+    });
+    return () => { active = false; };
+  }, [user?.id]);
   if (!data || typeof data !== 'object' || Array.isArray(data)) return <EmptyState title="بيانات الإنجازات غير متاحة" description="لم يتم العثور على ملف إنجازات صالح في سجل المحتوى." />;
   const metadata = (data as Record<string, unknown>).metadata;
   const achievements = metadata && typeof metadata === 'object' && !Array.isArray(metadata)
@@ -1966,22 +1988,22 @@ function AchievementsView({ data, registry, lessonProgress }: { data?: unknown; 
     xp100: xp >= 100, xp500: xp >= 500, xp1000: xp >= 1000,
     st3: streak >= 3, st7: streak >= 7, st30: streak >= 30,
     lw10: learnedCount >= 10, lw25: learnedCount >= 25,
-    c100: coins >= 100, cd10: reviewCount >= 10,
+    c100: coins >= 100, cd10: reviewCount >= 10, tm60: (typeof state.sec === 'number' ? state.sec : 0) >= 3600,
   };
-  const unsupported = new Set(['cw3', 'sp10', 'tm60']);
+  const unsupported = new Set(['cw3', 'sp10']);
   return <section className="grid gap-3 sm:grid-cols-2" dir="rtl">
     {achievements.map((item) => {
       if (!item || typeof item !== 'object' || Array.isArray(item)) return null;
       const achievement = item as Record<string, unknown>;
       if (typeof achievement.id !== 'string' || typeof achievement.title !== 'string') return null;
       const available = Object.prototype.hasOwnProperty.call(supported, achievement.id);
-      const unlocked = available && supported[achievement.id];
-      const notTracked = unsupported.has(achievement.id);
+      const unlocked = user?.id ? trustedAchievementIds.includes(achievement.id) : available && supported[achievement.id];
+      const notTracked = unsupported.has(achievement.id) && !unlocked;
       return <article key={achievement.id} className="rounded-2xl border border-slate-200 bg-white p-4">
-        <div className="flex items-center gap-3"><span className="text-2xl">{typeof achievement.icon === 'string' ? achievement.icon : '🏅'}</span><div className="min-w-0 flex-1"><b className="block text-sm text-slate-900">{achievement.title}</b><span className="text-xs text-slate-500">{unlocked ? 'تم فتح الإنجاز' : notTracked ? 'يتطلب تفعيل مقياسه' : 'لم يتحقق الشرط بعد'}</span></div><span>{unlocked ? '✓' : notTracked ? '—' : '🔒'}</span></div>
+        <div className="flex items-center gap-3"><span className="text-2xl">{typeof achievement.icon === 'string' ? achievement.icon : '🏅'}</span><div className="min-w-0 flex-1"><b className="block text-sm text-slate-900">{achievement.title}</b><span className="text-xs text-slate-500">{user?.id && !trustedAchievementsReady ? 'جارٍ تحميل إنجازات الحساب…' : unlocked ? 'تم فتح الإنجاز' : notTracked ? 'يتطلب تفعيل مقياسه' : 'لم يتحقق الشرط بعد'}</span></div><span>{user?.id && !trustedAchievementsReady ? '…' : unlocked ? '✓' : notTracked ? '—' : '🔒'}</span></div>
       </article>;
     })}
-    <p className="text-xs leading-6 text-slate-500 sm:col-span-2">شروط الإنجازات مأخوذة من قائمة v51. لا نعرض الإنجازات غير المدعومة على أنها مكتملة؛ بعض المقاييس مثل تحدّي السرعة ووقت الدراسة لم تُفعّل بعد.</p>
+    <p className="text-xs leading-6 text-slate-500 sm:col-span-2">شروط الإنجازات مأخوذة من قائمة v51. لا نعرض الإنجازات غير المدعومة على أنها مكتملة؛ بعض المقاييس مثل الكلمات المخصصة وتحدّي السرعة تحتاج إلى ربطها بإشارات موثوقة من الخادم.</p>
   </section>;
 }
 
