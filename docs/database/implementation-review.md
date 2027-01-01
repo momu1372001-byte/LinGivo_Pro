@@ -16,14 +16,14 @@ All migrations below have been applied and tested only against isolated local Su
 
 ## Committed migration set
 
-The implementation branch contains six migrations, in timestamp order:
+The implementation branch contains seven migrations, in timestamp order:
 
 1. `202612280001_initial_user_data.sql` — original profiles, lesson progress, preferences, favorites.
 2. `202612280002_ai_usage_limits.sql` — original AI usage events and quota RPC baseline.
 3. `20270101123918_lingivo_learner_domains_v1.sql` — 19 learner-domain tables, timezone/locale preference fields, owner RLS, restricted economy writes.
 4. `20270101132706_lingivo_ai_quota_timezone_v1.sql` — DST-aware learner-local AI quota and v51 SRS state/RPC. Review schedule writes are restricted to the validated RPC; ease factor has no artificial upper cap.
 5. `20270101132708_lingivo_economy_reward_rpc_v1.sql` — atomic, idempotent trusted reward issuance for XP, coins, inventory and claims; once-per-period uniqueness is enforced.
-6. `20270101132903_lingivo_activity_streak_v51_v1.sql` — activity-day aggregation and v51 streak/shield state, with learner-local date handling.
+6. `20270101132903_lingivo_activity_streak_v51_v1.sql` — activity-day aggregation and v51 streak/shield state, with learner-local date handling.\n7. `20270101140000_lingivo_guest_import_v1.sql` — resumable, idempotent guest snapshot import for profile, preferences, lesson progress, favorites, story progress and dialogue progress. Batch ownership derives from `auth.uid()`; item payloads are validated and replayed safely.
 
 The schema includes 20 additional learner-domain tables beyond the original four identity/progress tables and AI usage table. All exposed user-owned tables have owner RLS policies. Economy, SRS schedule, and streak mutations are not directly writable by browser clients.
 
@@ -47,7 +47,7 @@ The full run is the authoritative combined result because it applied all six mig
 
 The database primitives are now present and locally verified, but that does not mean every feature is connected to the React UI:
 - Lesson progress has existing remote read/upsert integration in `src/services/supabase/learningData.ts`.
-- Typed profile/preferences and vocabulary-favorites services exist, with local fallback/retry handling.
+- Typed profile/preferences and vocabulary-favorites services exist, with local fallback/retry handling.\n- Guest-to-account import now runs after an authenticated session is established. It imports only supported namespaced profile, preference, lesson-progress and favorite records, uses a stable SHA-256 fingerprint and chunked idempotent RPC calls, verifies the completed batch and item count, and retains all local guest keys. A browser-side owner marker prevents the same guest snapshot from silently copying into a different account. Legacy SRS, ambiguous legacy identifiers, XP, coins, streaks, inventory, rewards and entitlements are not promoted into authoritative account data.
 - A typed v51 vocabulary-review RPC client contract exists, but the visible review-centre/session UI has not yet been wired to it.
 - Economy and activity RPCs are restricted to `service_role`; they still need a trusted server/Edge Function that verifies the source event and calculates the allowed reward before calling them. Never accept browser-supplied XP, coin, inventory or activity claims as authoritative.
 - Story/dialogue progress, complete preferences synchronization, and guest-to-account import are not yet fully integrated.
@@ -57,7 +57,7 @@ The database primitives are now present and locally verified, but that does not 
 
 1. Build and test trusted server-side entry points for lesson/review activity and economy rewards. Derive the user from a verified JWT and compute XP/coins/inventory from server-owned rules/content; do not forward client-provided reward amounts.
 2. Integrate the v51 review service into the actual review UI and preserve local/guest fallback until cloud sync is confirmed.
-3. Implement resumable, idempotent guest-to-account import from the legacy `he1` / `he_plus` state, preserving local data until post-import verification. Never import raw XP/coin balances without verified provenance.
+3. Extend the safe guest import with reviewed semantic mappings for legacy `he1` / `he_plus` learning, story/dialogue and SRS records. Current ambiguous legacy IDs and the legacy SRS schedule remain local and untouched; never import raw XP/coin balances without verified provenance.
 4. Add story/dialogue progress sync and finish profile/preferences/favorites sync with conflict handling.
 5. Verify the AI Edge Function for auth, input validation, quota exhaustion, provider failures and server-only secrets; do not deploy it yet.
 6. Generate current database TypeScript types and run the complete app CI and combined database CI on the final branch head.
@@ -65,6 +65,6 @@ The database primitives are now present and locally verified, but that does not 
 
 ## Review status
 
-The combined local acceptance baseline is the clean reset and 141-assertion pass in run #53145048022; this is evidence for the committed migrations only, not for hosted deployment.
+The combined local acceptance baseline for the prior six-migration set is the clean reset and 141-assertion pass in run #53145048022. The new guest-import migration and 17-assertion pgTAP suite are awaiting their first combined CI run; they are not yet considered verified. No hosted deployment has occurred.
 
 PR #27 remains a draft, stacked against `docs/database-integration-gap-audit`. This work is not merged to `main`. Local verification is complete for the six committed migrations, but application integration and production rollout remain open gates.
