@@ -317,6 +317,28 @@ Deno.test('learner Edge Functions enforce authentication, owner isolation, measu
     if (customCoins.error || customCoins.data?.reduce((sum, row) => sum + Number(row.amount), 0) !== 10) {
       throw new Error('The cw3 achievement bonus was not granted exactly once.');
     }
+    const legacyCustomClient = createClient(url, anonKey, {
+      global: { headers: { Authorization: 'Bearer ' + userB.token } },
+      auth: { autoRefreshToken: false, persistSession: false },
+    });
+    for (const [index, word] of ['legacy-alpha', 'legacy-beta', 'legacy-gamma'].entries()) {
+      const { error } = await legacyCustomClient.rpc('upsert_user_custom_vocabulary', {
+        p_word_key: 'custom:' + word,
+        p_english: word,
+        p_translation: 'ترجمة ' + (index + 1),
+        p_emoji: null,
+        p_ipa: null,
+      });
+      if (error) throw new Error('The existing authenticated custom vocabulary RPC stopped working: ' + error.message);
+    }
+    const legacyAchievement = await admin.from('user_achievements').select('achievement_id')
+      .eq('user_id', userB.userId).eq('achievement_revision', 'v51').eq('achievement_id', 'cw3');
+    const legacyCoins = await admin.from('coin_ledger').select('amount')
+      .eq('user_id', userB.userId).eq('source_type', 'achievement').eq('source_id', 'cw3');
+    if (legacyAchievement.error || legacyAchievement.data?.length !== 1
+      || legacyCoins.error || legacyCoins.data?.reduce((sum, row) => sum + Number(row.amount), 0) !== 10) {
+      throw new Error('The legacy authenticated custom vocabulary RPC did not route through the trusted cw3 reward.');
+    }
   } finally {
     await admin.auth.admin.deleteUser(userA.userId);
     await admin.auth.admin.deleteUser(userB.userId);
