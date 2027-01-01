@@ -21,10 +21,12 @@ const finishStart = workspace.indexOf('const finish = (completed: RoleplaySessio
 const finishEnd = workspace.indexOf('const deliverBotReply', finishStart);
 assert.ok(finishStart >= 0 && finishEnd > finishStart, 'Immersion roleplay completion handler must remain inspectable');
 const finishHandler = workspace.slice(finishStart, finishEnd);
-assert.match(finishHandler, /xp:\s*\(typeof state\.xp === 'number' \? state\.xp : 0\) \+ completed\.xp \+ 20 \+ progressBonus/,
-  'Lifetime XP must include the source +20 completion bonus');
-assert.match(finishHandler, /today:\s*todayBase \+ completed\.xp \+ progressBonus/,
-  'Daily XP must exclude the source +20 lifetime-only completion bonus');
+assert.match(finishHandler, /if \(user\?\.id\) void claimDialogueReward\(\)/,
+  'Authenticated dialogue rewards must be granted by the trusted server path');
+assert.match(finishHandler, /xp:\s*\(typeof state\.xp === 'number' \? state\.xp : 0\) \+ \(user\?\.id \? 0 : completed\.xp \+ 20 \+ progressBonus\)/,
+  'Guest lifetime XP must retain the source +20 completion bonus without minting authenticated client XP');
+assert.match(finishHandler, /today:\s*todayBase \+ \(user\?\.id \? 0 : completed\.xp \+ progressBonus\)/,
+  'Daily XP must exclude the source +20 lifetime-only completion bonus and authenticated browser reward writes');
 assert.doesNotMatch(finishHandler, /today:\s*todayBase \+ completed\.xp \+ 20/,
   'The lifetime-only completion bonus must not inflate daily XP');
 
