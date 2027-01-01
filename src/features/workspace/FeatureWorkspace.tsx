@@ -1338,7 +1338,7 @@ function PracticeView({ packs, words: scopedWords, title = 'مراجعة متب�
       if (boundedSession && reviewed.length >= new Set(words.map((item) => item.id)).size) setFinished(true);
       setIndex((value) => value % orderedWords.length); setRevealed(false); setPendingGrade(null);
     } catch (cause) {
-      setPendingGrade(grade); setError(cause instanceof Error ? cause.message : 'تعذر حفظ التقييم. أعد المحاولة.');
+      setPendingGrade((current) => current ?? grade); setError(cause instanceof Error ? cause.message : 'تعذر حفظ التقييم. أعد المحاولة.');
     } finally { setSaving(false); }
   };
 
