@@ -10,9 +10,14 @@ on:
     paths:
       - "supabase/**"
       - ".github/workflows/database-ci.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: lingivo-database-ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   local-database:
