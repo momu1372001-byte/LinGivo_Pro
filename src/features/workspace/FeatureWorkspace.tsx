@@ -17,6 +17,7 @@ import { SpeechPracticePanel } from '@/features/speaking/SpeechPracticePanel';
 import { calculateLessonScore, isExerciseCorrect } from '@/features/learning/lessonEngine';
 import { getLearnerStorageKeys, readScopedValue } from '@/services/storage/learnerStorage';
 import { applyVocabularyReview, loadVocabularyReviewStates, type V51ReviewGrade, type VocabularyReviewState } from '@/services/supabase/vocabularyReviewData';
+import { retryLearnerContentFavorites, setLearnerContentFavorite, syncLearnerContentProgress } from '@/services/supabase/learnerContentSync';
 
 type FeatureRoute =
   | 'vocabulary' | 'stories' | 'dialogues' | 'speaking' | 'listening'
@@ -145,6 +146,7 @@ function VocabularyView({ packs, favoritesOnly = false }: { packs: VocabularyPac
 }
 
 function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: StoryContent[]; selectedId?: string; onSelect: (id: string) => void; onPremium: () => void }) {
+  const { user } = useAuth();
   type V51StoryState = { fav: string[]; read: string[]; rd2: string[]; xp: number; today: number; coins: number; last: string; td: string };
   const readState = (): V51StoryState => {
     const fallback: V51StoryState = { fav: [], read: [], rd2: [], xp: 0, today: 0, coins: 0, last: '', td: '' };
@@ -171,6 +173,22 @@ function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: Stor
   const [reading, setReading] = useState(false);
   const [showTranslation, setShowTranslation] = useState(false);
   const [fontSize, setFontSize] = useState(24);
+  useEffect(() => {
+    if (!user?.id) return;
+    const completed = new Set(sourceState.rd2);
+    const opened = new Set(sourceState.read);
+    const snapshot = [...new Set([...opened, ...completed])].map((storyId) => ({
+      storyId,
+      status: completed.has(storyId) ? 'completed' as const : 'in_progress' as const,
+      lastPosition: 0,
+    }));
+    void retryLearnerContentFavorites(user.id).catch((error: unknown) => {
+      console.error('Content favorite sync remains queued:', error);
+    });
+    void syncLearnerContentProgress(user.id, snapshot, []).catch((error: unknown) => {
+      console.error('Story progress sync remains pending:', error);
+    });
+  }, [user?.id, sourceState.read, sourceState.rd2]);
   const selected = stories.find((story) => story.id === selectedId);
   const storyEmoji = (story: StoryContent) => typeof story.metadata?.emoji === 'string' ? story.metadata.emoji : '📖';
   const storyColor = (story: StoryContent) => typeof story.metadata?.color === 'string' ? story.metadata.color : '#d6e8ff';
@@ -187,6 +205,11 @@ function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: Stor
     const key = 'st' + story.id;
     const fav = sourceState.fav.includes(key) ? sourceState.fav.filter((item) => item !== key) : [...sourceState.fav, key];
     persist({ ...sourceState, fav });
+    if (user?.id) {
+      void setLearnerContentFavorite(user.id, 'story', story.id, !sourceState.fav.includes(key)).catch((error: unknown) => {
+        console.error('Story favorite queued for retry:', error);
+      });
+    }
   };
   const openStory = (story: StoryContent) => {
     if (story.premium) { onPremium(); return; }
@@ -731,6 +754,7 @@ function shuffleLessonChoices(values: string[]) {
 function ImmersionLessonView({ dialogue, dialogues, onBack }: {
   dialogue: DialogueContent; dialogues: DialogueContent[]; onBack: () => void;
 }) {
+  const { user } = useAuth();
   type LessonView = 'detail' | 'video' | 'phrases' | 'audio' | 'chat' | 'quiz';
   const [view, setView] = useState<LessonView>('detail');
   const [lineIndex, setLineIndex] = useState(0);
@@ -754,6 +778,17 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
   const rating = typeof ratingMap[dialogue.id] === 'number' ? ratingMap[dialogue.id] as number : 0;
   const masteryMap = state.dm && typeof state.dm === 'object' && !Array.isArray(state.dm) ? state.dm as Record<string, unknown> : {};
   const bestStars = typeof masteryMap[dialogue.id] === 'number' ? Math.max(0, Math.min(3, masteryMap[dialogue.id] as number)) : 0;
+  useEffect(() => {
+    if (!user?.id) return;
+    void syncLearnerContentProgress(user.id, [], [{
+      dialogueId: dialogue.id,
+      status: progress >= 5 ? 'completed' : 'in_progress',
+      bestScore: bestStars * 100 / 3,
+      completionCount: progress >= 5 ? 1 : 0,
+    }]).catch((error: unknown) => {
+      console.error('Dialogue progress sync remains pending:', error);
+    });
+  }, [user?.id, dialogue.id, progress, bestStars]);
   const pausedMap = state.chp && typeof state.chp === 'object' && !Array.isArray(state.chp) ? state.chp as Record<string, unknown> : {};
   const paused = !!pausedMap['L_' + dialogue.id];
   const topicTitle = typeof meta.topic === 'string' ? meta.topic : 'محادثة تعليمية';
@@ -789,6 +824,11 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
     const list = Array.isArray(current.favD) ? current.favD.filter((item): item is string => typeof item === 'string') : [];
     const next = list.includes(dialogue.id) ? list.filter((item) => item !== dialogue.id) : [...list, dialogue.id];
     try { localStorage.setItem(getLearnerStorageKeys().state, JSON.stringify({ ...current, favD: next })); } catch { /* optional */ }
+    if (user?.id) {
+      void setLearnerContentFavorite(user.id, 'dialogue', dialogue.id, !list.includes(dialogue.id)).catch((error: unknown) => {
+        console.error('Dialogue favorite queued for retry:', error);
+      });
+    }
     refresh((value) => value + 1);
   };
   const setRating = (value: number) => {
