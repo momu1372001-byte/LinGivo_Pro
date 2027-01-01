@@ -882,10 +882,10 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   return <section className={`chov ${source.dk ? 'dk' : 'chlt'}`} dir="rtl" style={{ background: source.g ?? source.c, color: source.dk ? '#fff' : '#222' }}>
     <div className="chsc">{Array.from({ length: 5 }, (_, index) => <span key={index} style={{ left: (index * 22 + 4) + '%', animationDelay: (index * 1.6) + 's' }}>{sceneIcons[index % sceneIcons.length]}</span>)}</div>
     <header className="chhd">
-      <button type="button" onClick={close} aria-label="إغلاق المحادثة">&#x2715;</button>
+      <button type="button" onClick={close} disabled={rewardBusy} aria-label="إغلاق المحادثة">&#x2715;</button>
       <span className={`cav ${thinking ? 'tk' : ''}`}>{source.e}<i>{session.mood}</i></span>
       <div><b>{source.n} {session.mood}</b><small>{thinking ? 'يكتب…' : 'متصل'} · سؤال {Math.min(session.i + 1, source.T.length)} / {source.T.length}</small></div>
-      {!session.done && <button type="button" onClick={pause} disabled={thinking} aria-label="إيقاف مؤقت" title="إيقاف مؤقت">&#x23F8;</button>}
+      {!session.done && <button type="button" onClick={pause} disabled={thinking || rewardBusy} aria-label="إيقاف مؤقت" title="إيقاف مؤقت">&#x23F8;</button>}
       <button type="button" onClick={toggleCallMode} aria-label="وضع المكالمة">{session.call ? String.fromCodePoint(0x1F4DE, 0x2705) : String.fromCodePoint(0x1F4DE)}</button>
       <button type="button" onClick={toggleSpeechSpeed} aria-label={slowSpeech ? 'إلغاء إبطاء النطق' : 'إبطاء النطق'}>{slowSpeech ? String.fromCodePoint(0x1F422) : String.fromCodePoint(0x1F407)}</button>
     </header>
