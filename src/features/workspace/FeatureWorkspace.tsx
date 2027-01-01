@@ -1229,11 +1229,12 @@ export function FeatureWorkspace({ route, params, registry, lessonProgress, onNa
 }
 
 type VocabularyReviewRecord = { repetitions: number; intervalDays: number; nextReviewAt: number; easeFactor: number; learningActive: boolean; learningStep: 0 | 1; previousIntervalDays: number; lapseCount: number };
-const VOCABULARY_REVIEW_KEY = (userId?: string) => getLearnerStorageKeys(userId).review + '.v51';
+const VOCABULARY_REVIEW_KEY = () => getLearnerStorageKeys().review;
+const VOCABULARY_REVIEW_V51_KEY = (userId?: string) => getLearnerStorageKeys(userId).review + '.v51';
 
 function readVocabularyReviews(): Record<string, VocabularyReviewRecord> {
   try {
-    const raw: unknown = JSON.parse(readScopedValue(localStorage, VOCABULARY_REVIEW_KEY(), getLearnerStorageKeys().state.endsWith('.guest') ? 'lingivo.vocabulary-review.v51' : undefined) ?? '{}');
+    const raw: unknown = JSON.parse(readScopedValue(localStorage, VOCABULARY_REVIEW_V51_KEY(), getLearnerStorageKeys().state.endsWith('.guest') ? 'lingivo.vocabulary-review.v51' : undefined) ?? '{}');
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
     return Object.fromEntries(Object.entries(raw).flatMap(([id, value]) => {
       if (!value || typeof value !== 'object' || Array.isArray(value)) return [];
@@ -1328,7 +1329,7 @@ function PracticeView({ packs, words: scopedWords, title = 'مراجعة متب�
       } else {
         next = guestReview(reviews[word.id], grade, Date.now());
         const updated = { ...reviews, [word.id]: next };
-        localStorage.setItem(VOCABULARY_REVIEW_KEY(), JSON.stringify(updated));
+        localStorage.setItem(VOCABULARY_REVIEW_V51_KEY(), JSON.stringify(updated));
         setReviews(updated);
       }
       if (userId) setReviews((previous) => ({ ...previous, [word.id]: next }));
