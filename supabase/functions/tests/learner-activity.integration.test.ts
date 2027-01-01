@@ -28,7 +28,7 @@ async function invoke(name: string, token: string | null, body: unknown, origin?
       'Content-Type': 'application/json',
       ...(token ? { Authorization: 'Bearer ' + token } : {}),
       ...(origin ? { Origin: origin } : {}),
-      apikey: anonKey,
+      apikey: anonKey!,
     },
     body: JSON.stringify(body),
   });
