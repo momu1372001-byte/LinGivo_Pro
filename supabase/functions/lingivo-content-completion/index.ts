@@ -5,6 +5,7 @@ const allowedOrigins = new Set([
   'https://localhost',
   'http://localhost',
   'http://localhost:5173',
+  'https://lin-givo-pro.vercel.app',
   ...(Deno.env.get('APP_ORIGIN') ?? '').split(',').map((value) => value.trim()).filter(Boolean),
 ]);
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
