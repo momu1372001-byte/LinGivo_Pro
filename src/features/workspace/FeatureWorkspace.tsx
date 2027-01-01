@@ -467,6 +467,10 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     return { i: 0, m: [], tr: 0, xp: 0, w: 0, mine: [], mood: '', call: false, done: false, hint: false };
   };
   const [session, setSession] = useState<RoleplaySession>(initialSession);
+  const [learningSessionId, setLearningSessionId] = useState<string | null>(null);
+  const [rewardError, setRewardError] = useState('');
+  const [rewardBusy, setRewardBusy] = useState(false);
+  const [rewardClaimed, setRewardClaimed] = useState(false);
   useEffect(() => {
     if (!user?.id) return;
     void syncLearnerContentProgress(user.id, [], [{
@@ -491,10 +495,59 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   const micRef = useRef<() => void>(() => {});
   const chatScrollRef = useRef<HTMLDivElement | null>(null);
   const activeRef = useRef(true);
+  const learningSessionIdRef = useRef<string | null>(null);
+  const learningSessionStartedRef = useRef(false);
+  const learningHeartbeatTimerRef = useRef<number | null>(null);
   const update = (next: RoleplaySession) => { sessionRef.current = next; setSession(next); };
   const persist = (patch: Record<string, unknown>) => {
     try { localStorage.setItem(getLearnerStorageKeys().state, JSON.stringify({ ...readHe1(), ...patch })); } catch { /* Local session remains available. */ }
   };
+  const startDialogueLearningSession = () => {
+    if (!user?.id || learningSessionStartedRef.current) return;
+    learningSessionStartedRef.current = true;
+    void startMeasuredLearningSession('dialogue', dialogue.id).then((id) => {
+      if (!activeRef.current) {
+        void endMeasuredLearningSession(id).catch((error: unknown) => console.error('Could not close inactive dialogue session:', error));
+        return;
+      }
+      learningSessionIdRef.current = id;
+      setLearningSessionId(id);
+      learningHeartbeatTimerRef.current = window.setInterval(() => {
+        if (document.visibilityState !== 'visible') return;
+        void heartbeatMeasuredLearningSession(id).catch((error: unknown) => console.error('Dialogue session heartbeat will retry:', error));
+      }, 30000);
+    }).catch((error: unknown) => {
+      learningSessionStartedRef.current = false;
+      console.error('Server-measured dialogue time is unavailable:', error);
+    });
+  };
+  const claimDialogueReward = async () => {
+    if (!user?.id) return;
+    const id = learningSessionIdRef.current;
+    if (!id) {
+      setRewardError('جارٍ تجهيز جلسة الحوار الآمنة. انتظر لحظة ثم أعد المحاولة.');
+      return;
+    }
+    if (rewardBusy || rewardClaimed) return;
+    setRewardBusy(true);
+    setRewardError('');
+    try {
+      await completeV51Content('dialogue', dialogue.id, id);
+      setRewardClaimed(true);
+    } catch (error) {
+      console.error('Dialogue completion reward could not be verified:', error);
+      setRewardError('لم يكتمل وقت الحوار المسجّل بعد. اترك جلسة الحوار مفتوحة ثم أعد التحقق.');
+    } finally {
+      setRewardBusy(false);
+    }
+  };
+  useEffect(() => () => {
+    activeRef.current = false;
+    if (learningHeartbeatTimerRef.current !== null) window.clearInterval(learningHeartbeatTimerRef.current);
+    if (learningSessionIdRef.current) {
+      void endMeasuredLearningSession(learningSessionIdRef.current).catch((error: unknown) => console.error('Could not close dialogue session:', error));
+    }
+  }, []);
   const speak = (text: string, autoListen = true) => {
     let completed = false;
     let fallbackTimer: number | null = null;
@@ -525,7 +578,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     translation: source.T[0][1],
     delay: resumed ? 0 : 900,
   });
-  const finish = (completed: RoleplaySession) => {
+  const finish = async (completed: RoleplaySession) => {
     const state = readHe1();
     const stars = 1 + Number(completed.tr >= 40) + Number(completed.tr >= 75);
     const oldStars = state.cs && typeof state.cs === 'object' && !Array.isArray(state.cs) ? state.cs as Record<string, unknown> : {};
@@ -541,11 +594,12 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     const dailyCoinBonus = lessonId && state.imd !== today ? 10 : 0;
     const todayBase = state.td === today ? (typeof state.today === 'number' ? state.today : 0)
       : !state.td && state.last === today ? (typeof state.today === 'number' ? state.today : 0) : 0;
+    if (user?.id) void claimDialogueReward();
     const result = { ...state,
-      xp: (typeof state.xp === 'number' ? state.xp : 0) + completed.xp + 20 + progressBonus,
-      today: todayBase + completed.xp + progressBonus,
+      xp: (typeof state.xp === 'number' ? state.xp : 0) + (user?.id ? 0 : completed.xp + 20 + progressBonus),
+      today: todayBase + (user?.id ? 0 : completed.xp + progressBonus),
       td: today,
-      coins: (typeof state.coins === 'number' ? state.coins : 0) + stars * 3 + 5 + dailyCoinBonus,
+      coins: (typeof state.coins === 'number' ? state.coins : 0) + (user?.id ? 0 : stars * 3 + 5 + dailyCoinBonus),
       sw: (typeof state.sw === 'number' ? state.sw : 0) + completed.w,
       cn: (typeof state.cn === 'number' ? state.cn : 0) + 1,
       cs: { ...oldStars, [dialogue.id]: Math.max(typeof oldStars[dialogue.id] === 'number' ? oldStars[dialogue.id] as number : 0, stars) },
@@ -578,6 +632,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     const current = sessionRef.current;
     const text = rawText.trim();
     if (!text || current.done) return;
+    if (user?.id) startDialogueLearningSession();
     setDraft('');
     const messages: RoleplayMessage[] = [...current.m, { u: 1, t: text }];
     if (/[\u0600-\u06FF]/.test(text)) {
@@ -729,7 +784,13 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
         <b>أحسنت! اكتملت المهمة</b>
         <div className="ch-stars">{'⭐'.repeat(stars)}{'☆'.repeat(3 - stars)}</div>
         <div>ثقة {source.n} بك: {session.tr}%</div>
-        <div>+{session.xp} XP · {session.mine.length} ردود · {session.w} كلمة قلتها</div>
+        <div>{user?.id ? 'مكافأة الحساب السحابي: 20 XP و5 عملات بعد التحقق' : '+' + session.xp + ' XP'} · {session.mine.length} ردود · {session.w} كلمة قلتها</div>
+        {user?.id && <div className="mt-3 space-y-2 rounded-xl bg-white/80 p-3 text-sm">
+          <button type="button" disabled={rewardBusy || rewardClaimed} onClick={() => void claimDialogueReward()} className="rounded-lg bg-indigo-600 px-4 py-2 font-bold text-white disabled:bg-emerald-600">
+            {rewardBusy ? 'جارٍ التحقق…' : rewardClaimed ? '✓ تم اعتماد المكافأة' : 'اعتماد المكافأة السحابية'}
+          </button>
+          {rewardError && <p role="alert" className="text-rose-700">{rewardError}</p>}
+        </div>}
         <b>مراجعة جملك:</b>
         {session.mine.map((item, index) => <div key={index} className="chq"><span dir="ltr">{item[0]}</span><br /><small>{item[1]}</small></div>)}
         <button type="button" onClick={() => {
