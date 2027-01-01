@@ -215,6 +215,21 @@ Deno.test('learner Edge Functions enforce authentication, owner isolation, measu
       || roleplayReward.payload?.reward?.trust !== 100) {
       throw new Error('Roleplay completion did not apply the server-verified v51 variable reward formula: ' + JSON.stringify(roleplayReward));
     }
+    const replayRoleplaySession = await invoke('lingivo-learning-session', userA.token, {
+      action: 'start', context_type: 'dialogue', context_id: 'immersion-air',
+    });
+    const replayRoleplaySessionId = replayRoleplaySession.payload?.session?.session_id;
+    if (replayRoleplaySession.status !== 200 || typeof replayRoleplaySessionId !== 'string') {
+      throw new Error('Could not start a roleplay practice replay after reward claim.');
+    }
+    const replayedRoleplayTurn = await invoke('lingivo-learning-session', userA.token, {
+      action: 'roleplay_turn', session_id: replayRoleplaySessionId,
+      dialogue_id: 'immersion-air', turn_index: 0,
+      response_text: 'My luggage is lost near the airport',
+    });
+    if (replayedRoleplayTurn.status !== 200 || replayedRoleplayTurn.payload?.evidence?.already_recorded !== true) {
+      throw new Error('A roleplay replay after a claimed reward should not be blocked by old scoring evidence.');
+    }
 
     const fixtureClaims = [1, 2, 3, 4].map((number) => ({
       user_id: userA.userId,
