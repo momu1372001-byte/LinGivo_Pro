@@ -43,6 +43,9 @@ begin
     'ipa',p_ipa
   );
   perform pg_catalog.pg_advisory_xact_lock(
+    pg_catalog.hashtextextended(p_user_id::text || ':custom-vocabulary',0)
+  );
+  perform pg_catalog.pg_advisory_xact_lock(
     pg_catalog.hashtextextended(p_user_id::text || ':custom-word:' || p_operation_id::text,0)
   );
 
