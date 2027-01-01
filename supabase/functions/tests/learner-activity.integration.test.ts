@@ -149,17 +149,55 @@ Deno.test('learner Edge Functions enforce authentication, owner isolation, measu
     }
 
     const roleplayStarted = await invoke('lingivo-learning-session', userA.token, {
-      action: 'start', context_type: 'dialogue', context_id: 'edge-roleplay',
+      action: 'start', context_type: 'dialogue', context_id: 'immersion-air',
     });
     const roleplaySessionId = roleplayStarted.payload?.session?.session_id;
     if (roleplayStarted.status !== 200 || typeof roleplaySessionId !== 'string') {
       throw new Error('Authenticated learner could not start a roleplay session.');
     }
-    const roleplayTurn = await invoke('lingivo-learning-session', userA.token, {
-      action: 'event', session_id: roleplaySessionId, event_type: 'dialogue_turn',
-      event_key: 'turn-1', event_index: 0,
+    const roleplayAnswers = [
+      'My suitcase is lost',
+      'It is a large black suitcase',
+      'There are clothes and gifts',
+      'Send it to my hotel',
+      'I need compensation',
+    ];
+    const roleplayHint = await invoke('lingivo-learning-session', userA.token, {
+      action: 'roleplay_hint', session_id: roleplaySessionId,
+      dialogue_id: 'immersion-air', turn_index: 1,
     });
-    if (roleplayTurn.status !== 200) throw new Error('Roleplay dialogue turn evidence was not recorded.');
+    if (roleplayHint.status !== 200) throw new Error('Server did not record roleplay hint usage.');
+    for (let index = 0; index < roleplayAnswers.length; index++) {
+      const turn = await invoke('lingivo-learning-session', userA.token, {
+        action: 'roleplay_turn',
+        session_id: roleplaySessionId,
+        dialogue_id: 'immersion-air',
+        turn_index: index,
+        response_text: roleplayAnswers[index],
+      });
+      if (turn.status !== 200 || turn.payload?.matched !== true) {
+        throw new Error('Server did not validate roleplay turn ' + index + ': ' + JSON.stringify(turn));
+      }
+    }
+    const changedRoleplayReplay = await invoke('lingivo-learning-session', userA.token, {
+      action: 'roleplay_turn',
+      session_id: roleplaySessionId,
+      dialogue_id: 'immersion-air',
+      turn_index: 0,
+      response_text: 'My suitcase is lost at the airport today',
+    });
+    if (changedRoleplayReplay.status !== 409) {
+      throw new Error('A roleplay turn replay with changed evidence was not rejected.');
+    }
+    const roleplayEvidence = await admin.from('roleplay_turn_evidence')
+      .select('turn_index, word_count, matched, used_hint')
+      .eq('session_id', roleplaySessionId).eq('user_id', userA.userId)
+      .order('turn_index', { ascending: true });
+    if (roleplayEvidence.error || roleplayEvidence.data?.length !== 5
+      || roleplayEvidence.data.filter((row) => row.matched).length !== 5
+      || roleplayEvidence.data.filter((row) => row.used_hint).length !== 1) {
+      throw new Error('Roleplay scoring evidence was not stored as server-derived metrics.');
+    }
     const { error: roleplayElapsedError } = await admin.from('learning_sessions')
       .update({ last_heartbeat_at: new Date(Date.now() - 30000).toISOString() })
       .eq('id', roleplaySessionId).eq('user_id', userA.userId);
@@ -169,11 +207,13 @@ Deno.test('learner Edge Functions enforce authentication, owner isolation, measu
     });
     if (roleplayHeartbeat.status !== 200) throw new Error('Roleplay session time was not measured.');
     const roleplayReward = await invoke('lingivo-content-completion', userA.token, {
-      context_type: 'dialogue', content_id: 'edge-roleplay', session_id: roleplaySessionId,
+      context_type: 'dialogue', content_id: 'immersion-air', session_id: roleplaySessionId,
       operation_id: crypto.randomUUID(),
     });
-    if (roleplayReward.status !== 200 || roleplayReward.payload?.reward?.xp !== 20) {
-      throw new Error('Roleplay completion did not require and grant its trusted base reward.');
+    if (roleplayReward.status !== 200 || roleplayReward.payload?.reward?.xp !== 56
+      || roleplayReward.payload?.reward?.coins !== 14 || roleplayReward.payload?.reward?.stars !== 3
+      || roleplayReward.payload?.reward?.trust !== 100) {
+      throw new Error('Roleplay completion did not apply the server-verified v51 variable reward formula: ' + JSON.stringify(roleplayReward));
     }
 
     const fixtureClaims = [1, 2, 3, 4].map((number) => ({
