@@ -11,6 +11,39 @@ export interface LearnerAccountSettings {
 
 const supportedLocales = new Set<LingivoUiLocale>(['ar', 'en', 'fr', 'es', 'tr']);
 
+const pendingSettingsKey = (userId: string) =>
+  `lingivo.account-settings.pending.v1.user.${encodeURIComponent(userId)}`;
+
+function normalizeSettings(settings: LearnerAccountSettings): LearnerAccountSettings {
+  return {
+    displayName: settings.displayName.trim().slice(0, 80),
+    uiLocale: normalizeLocale(settings.uiLocale),
+    timeZone: settings.timeZone.trim() || 'UTC',
+    preferences: normalizePreferences(settings.preferences),
+  };
+}
+
+function savePendingSettings(userId: string, settings: LearnerAccountSettings): void {
+  if (typeof window === 'undefined') return;
+  window.localStorage.setItem(pendingSettingsKey(userId), JSON.stringify(settings));
+}
+
+async function writeSettings(userId: string, settings: LearnerAccountSettings): Promise<void> {
+  const client = getSupabaseClient();
+  if (!client) return;
+  const [profileResult, preferencesResult] = await Promise.all([
+    client.from('profiles').upsert({ id: userId, display_name: settings.displayName }, { onConflict: 'id' }),
+    client.from('user_preferences').upsert({
+      user_id: userId,
+      preferences: settings.preferences,
+      time_zone: settings.timeZone,
+      ui_locale: settings.uiLocale,
+    }, { onConflict: 'user_id' }),
+  ]);
+  if (profileResult.error) throw profileResult.error;
+  if (preferencesResult.error) throw preferencesResult.error;
+}
+
 function normalizeLocale(value: unknown): LingivoUiLocale {
   return typeof value === 'string' && supportedLocales.has(value as LingivoUiLocale)
     ? value as LingivoUiLocale
@@ -63,21 +96,35 @@ export async function saveLearnerAccountSettings(
   const client = getSupabaseClient();
   if (!client) return;
 
-  const displayName = settings.displayName.trim().slice(0, 80);
-  const timeZone = settings.timeZone.trim() || 'UTC';
-  const uiLocale = normalizeLocale(settings.uiLocale);
-  const preferences = normalizePreferences(settings.preferences);
+  const normalized = normalizeSettings(settings);
+  savePendingSettings(userId, normalized);
+  await writeSettings(userId, normalized);
+  if (typeof window !== 'undefined') {
+    const raw = window.localStorage.getItem(pendingSettingsKey(userId));
+    if (raw === JSON.stringify(normalized)) window.localStorage.removeItem(pendingSettingsKey(userId));
+  }
+}
 
-  const [profileResult, preferencesResult] = await Promise.all([
-    client.from('profiles').upsert({ id: userId, display_name: displayName }, { onConflict: 'id' }),
-    client.from('user_preferences').upsert({
-      user_id: userId,
-      preferences,
-      time_zone: timeZone,
-      ui_locale: uiLocale,
-    }, { onConflict: 'user_id' }),
-  ]);
 
-  if (profileResult.error) throw profileResult.error;
-  if (preferencesResult.error) throw preferencesResult.error;
+/** Retries the last complete settings snapshot after authentication/network recovery. */
+export async function retryLearnerAccountSettings(userId: string): Promise<void> {
+  if (!userId || typeof window === 'undefined') return;
+  const raw = window.localStorage.getItem(pendingSettingsKey(userId));
+  if (!raw) return;
+  let pending: LearnerAccountSettings;
+  try {
+    const value: unknown = JSON.parse(raw);
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return;
+    const record = value as Record<string, unknown>;
+    pending = normalizeSettings({
+      displayName: typeof record.displayName === 'string' ? record.displayName : '',
+      uiLocale: normalizeLocale(record.uiLocale),
+      timeZone: typeof record.timeZone === 'string' ? record.timeZone : 'UTC',
+      preferences: normalizePreferences(record.preferences),
+    });
+  } catch { return; }
+  await writeSettings(userId, pending);
+  if (window.localStorage.getItem(pendingSettingsKey(userId)) === raw) {
+    window.localStorage.removeItem(pendingSettingsKey(userId));
+  }
 }
