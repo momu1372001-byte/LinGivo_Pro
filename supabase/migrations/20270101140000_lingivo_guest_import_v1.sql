@@ -5,6 +5,22 @@ alter table public.account_import_items
   add column if not exists payload jsonb not null default '{}'::jsonb
     check (jsonb_typeof(payload) = 'object');
 
+-- Preserve story/dialogue favourites without overloading vocabulary favourites.
+create table if not exists public.user_content_favorites (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  content_type text not null check (content_type in ('story','dialogue')),
+  content_id text not null,
+  content_revision text not null,
+  created_at timestamptz not null default now(),
+  primary key (user_id, content_type, content_id, content_revision)
+);
+alter table public.user_content_favorites enable row level security;
+revoke all on table public.user_content_favorites from anon, authenticated;
+grant select on table public.user_content_favorites to authenticated;
+grant all on table public.user_content_favorites to service_role;
+create policy user_content_favorites_select_own on public.user_content_favorites
+  for select to authenticated using ((select auth.uid()) = user_id);
+
 create or replace function public.import_guest_snapshot(
   p_source_fingerprint text,
   p_schema_version integer,
@@ -78,7 +94,7 @@ begin
     v_source_key := btrim(v_item->>'source_key');
     v_payload := v_item->'payload';
     if v_source_key is null or v_source_key = '' or length(v_source_key) > 200
-      or v_domain not in ('profile','preferences','lesson_progress','favorite','story_progress','dialogue_progress') then
+      or v_domain not in ('profile','preferences','lesson_progress','favorite','story_progress','dialogue_progress','content_favorite','vocabulary_learning','legacy_srs_snapshot') then
       raise exception 'Unsupported guest import item' using errcode = '22023';
     end if;
 
@@ -174,6 +190,55 @@ begin
       values (v_user_id, v_source_key)
       on conflict (user_id, word_id) do nothing;
 
+    elsif v_domain = 'content_favorite' then
+      if v_payload->>'content_type' not in ('story','dialogue')
+        or v_payload->>'content_revision' is distinct from 'v51' then
+        raise exception 'Invalid content favorite payload' using errcode = '22023';
+      end if;
+      if exists (
+        select 1 from public.user_content_favorites
+        where user_id = v_user_id and content_type = v_payload->>'content_type'
+          and content_id = v_source_key and content_revision = 'v51'
+      ) then
+        v_outcome := 'merged';
+      end if;
+      insert into public.user_content_favorites(user_id,content_type,content_id,content_revision)
+      values (v_user_id,v_payload->>'content_type',v_source_key,'v51')
+      on conflict do nothing;
+
+    elsif v_domain = 'vocabulary_learning' then
+      if v_payload->>'content_revision' is distinct from 'v51'
+        or v_payload->>'status' not in ('known','mastered') then
+        raise exception 'Invalid vocabulary learning payload' using errcode = '22023';
+      end if;
+      if exists (
+        select 1 from public.vocabulary_learning_state
+        where user_id = v_user_id and word_id = v_source_key and content_revision = 'v51'
+      ) then
+        v_outcome := 'merged';
+      end if;
+      insert into public.vocabulary_learning_state(
+        user_id,word_id,content_revision,status,first_seen_at,last_seen_at,correct_count,incorrect_count
+      ) values (v_user_id,v_source_key,'v51',v_payload->>'status',null,null,0,0)
+      on conflict (user_id,word_id,content_revision) do update set
+        status = case
+          when public.vocabulary_learning_state.status = 'mastered' or excluded.status = 'mastered' then 'mastered'
+          when public.vocabulary_learning_state.status = 'known' or excluded.status = 'known' then 'known'
+          else public.vocabulary_learning_state.status end;
+
+    elsif v_domain = 'legacy_srs_snapshot' then
+      if v_payload->>'legacy_algorithm' is distinct from 'he-plus-box-v1'
+        or jsonb_typeof(v_payload->'box') is distinct from 'number'
+        or (v_payload->>'box')::integer < 0 or (v_payload->>'box')::integer > 5
+        or jsonb_typeof(v_payload->'due_at') is distinct from 'string' then
+        raise exception 'Invalid legacy SRS snapshot' using errcode = '22023';
+      end if;
+      -- Keep the old schedule as an audit/recovery item only. It is NOT converted
+      -- into the v51 1/10-minute SRS schedule because the algorithms differ.
+      v_outcome := 'skipped';
+      update public.account_import_items set reason_code = 'legacy_srs_algorithm_not_compatible'
+      where id = v_item_id;
+
     elsif v_domain = 'story_progress' then
       if jsonb_typeof(v_payload->'content_revision') is distinct from 'string'
         or jsonb_typeof(v_payload->'status') is distinct from 'string'
@@ -255,4 +320,4 @@ $lingivo_import$;
 revoke all on function public.import_guest_snapshot(text, integer, jsonb, boolean) from public, anon;
 grant execute on function public.import_guest_snapshot(text, integer, jsonb, boolean) to authenticated;
 comment on function public.import_guest_snapshot(text, integer, jsonb, boolean)
-  is 'Resumable, idempotent guest import for safe profile, preferences, lesson, favorite, story and dialogue data. Identity is auth.uid(); unverified economy balances, streaks, inventory, entitlements and legacy SRS are deliberately not imported.';
+  is 'Resumable, idempotent guest import for safe profile, preferences, lesson, vocabulary learning, favorites, story and dialogue data. Legacy SRS snapshots are retained for recovery but not activated under the different v51 schedule. Identity is auth.uid(); unverified economy balances, streaks, inventory and entitlements are not imported.';
