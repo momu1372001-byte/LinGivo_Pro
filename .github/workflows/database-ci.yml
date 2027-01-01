@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: lingivo-database-ci-${{ github.ref }}-${{ github.event_name }}
@@ -45,6 +45,25 @@ jobs:
 
       - name: Recreate local database from committed migrations
         run: supabase db reset
+
+      - name: Generate TypeScript database contract from the migrated schema
+        run: supabase gen types typescript --local > src/services/supabase/database.types.ts
+
+      - name: Commit reproducible database types on branch pushes
+        if: github.event_name == 'push'
+        run: |
+          git add src/services/supabase/database.types.ts
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore(database): regenerate Supabase TypeScript types"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: Verify committed database types on pull requests
+        if: github.event_name == 'pull_request'
+        run: git diff --exit-code -- src/services/supabase/database.types.ts
+
 
       - name: Run pgTAP database tests
         run: supabase test db
