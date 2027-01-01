@@ -14,6 +14,7 @@ on:
       - phase-9/ai-integration
       - phase-10/performance-security-compatibility
       - phase-11/quality-assurance-comparison
+      - docs/database-integration-gap-audit
   push:
     branches:
       - main
@@ -29,6 +30,7 @@ on:
       - "phase-11/**"
       - "phase-12/**"
       - "feature/**"
+      - "database/**"
 
 permissions:
   contents: write
