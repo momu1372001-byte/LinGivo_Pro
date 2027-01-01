@@ -1,0 +1,18 @@
+import { getSupabaseClient } from './client';
+
+export async function completeV51Content(
+  contextType: 'story' | 'dialogue',
+  contentId: string,
+  sessionId: string,
+): Promise<{ reward: { xp: number; coins: number; already_claimed: boolean } }> {
+  const client = getSupabaseClient();
+  if (!client) throw new Error('Supabase is not configured for verified content completion.');
+  const { data, error } = await client.functions.invoke<{
+    reward: { xp: number; coins: number; already_claimed: boolean };
+  }>('lingivo-content-completion', {
+    body: { context_type: contextType, content_id: contentId, session_id: sessionId },
+  });
+  if (error) throw error;
+  if (!data?.reward) throw new Error('The server returned an invalid content reward response.');
+  return data;
+}
