@@ -191,7 +191,7 @@ begin
       on conflict (user_id, word_id) do nothing;
 
     elsif v_domain = 'content_favorite' then
-      if v_payload->>'content_type' not in ('story','dialogue')
+      if v_payload->>'content_type' is distinct from 'story' and v_payload->>'content_type' is distinct from 'dialogue'
         or v_payload->>'content_revision' is distinct from 'v51' then
         raise exception 'Invalid content favorite payload' using errcode = '22023';
       end if;
@@ -208,7 +208,7 @@ begin
 
     elsif v_domain = 'vocabulary_learning' then
       if v_payload->>'content_revision' is distinct from 'v51'
-        or v_payload->>'status' not in ('known','mastered') then
+        or (v_payload->>'status' is distinct from 'known' and v_payload->>'status' is distinct from 'mastered') then
         raise exception 'Invalid vocabulary learning payload' using errcode = '22023';
       end if;
       if exists (
@@ -230,7 +230,8 @@ begin
       if v_payload->>'legacy_algorithm' is distinct from 'he-plus-box-v1'
         or jsonb_typeof(v_payload->'box') is distinct from 'number'
         or (v_payload->>'box')::integer < 0 or (v_payload->>'box')::integer > 5
-        or jsonb_typeof(v_payload->'due_at') is distinct from 'string' then
+        or jsonb_typeof(v_payload->'due_at') is distinct from 'string'
+        or (v_payload->>'due_at')::timestamptz is null then
         raise exception 'Invalid legacy SRS snapshot' using errcode = '22023';
       end if;
       -- Keep the old schedule as an audit/recovery item only. It is NOT converted
