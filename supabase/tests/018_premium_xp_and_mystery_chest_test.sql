@@ -34,7 +34,7 @@ select is(
 select is(
   public.claim_v51_mystery_chest(
     'f7777777-7777-4777-8777-777777777777',
-    'f7777777-7777-4777-8777-777777777705')->>'already_claimed',
+    'f7777777-7777-4777-8777-777777777704')->>'already_claimed',
   'true',
   'the same mystery chest cannot be claimed twice'
 );
