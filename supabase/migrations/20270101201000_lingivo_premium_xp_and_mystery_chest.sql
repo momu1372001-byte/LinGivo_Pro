@@ -112,6 +112,19 @@ begin
     pg_catalog.hashtextextended(p_user_id::text || ':v51-mystery-chest',0)
   );
 
+  select * into v_existing
+  from public.reward_claims
+  where user_id=p_user_id and idempotency_key=p_operation_id;
+  if found then
+    if v_existing.reward_type <> 'mystery_chest' then
+      raise exception 'Mystery chest operation id was already used for another reward' using errcode = '22023';
+    end if;
+    return pg_catalog.jsonb_build_object(
+      'status','claimed','already_claimed',true,
+      'reward',v_existing.metadata->'request'
+    );
+  end if;
+
   select count(*)::integer into v_completed
   from public.reward_claims
   where user_id=p_user_id and reward_type='lesson_completion' and claim_period is null;
