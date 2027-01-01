@@ -1,11 +1,16 @@
 # Lingivo — Database Requirements Audit (Phase 1)
 
 **Status:** Initial evidence-based inventory; not a database schema and not approval to apply migrations.  
-**Reference:** approved `public/Lingivo-v51.html` plus the newly supplied `Lingivo-v51(1).html` (same product-reference role).  
+**Reference baseline:** `public/Lingivo-v51.html` and supplied v51-derived HTML snapshots are working references, not a frozen specification or product ceiling. The product owner may provide newer, evolved versions; those must be reviewed and incorporated, with conflicts resolved in favor of the explicitly designated latest product reference.  
 **Repository baseline:** `main` at `302410e683b1d847cae4afa17cc737fa89b1a466`.  
 **Working branch:** `docs/database-requirements-audit`.
 
 ## 1. Purpose and rules
+
+### Reference-version policy
+
+The HTML files are **evolving product references**, not immutable specifications. `Lingivo-v51.html` is the currently inspected baseline only. The owner has newer developed versions and may supply further revisions; when supplied, each version must be inventoried, compared against the current repository and earlier references, and treated as a potential source of additional or changed requirements. Do not assume a feature is out of scope merely because it is absent from v51, and do not treat a v51 behavior as mandatory if a newer approved version intentionally changes it. Record the exact file/version and evidence behind each decision. Where references conflict, use the owner's explicitly designated current version; if designation is unclear, flag the conflict rather than guessing.
+
 
 This audit identifies the product data domains that the eventual Supabase design must support. It distinguishes:
 
@@ -213,3 +218,8 @@ Only after that matrix is reviewed should the team write the complete relational
 - [ ] Complete screen/action-level v51-to-React traceability.
 - [ ] Review domain decisions with product owner.
 - [ ] Produce reviewed ERD and migration plan.
+
+
+## 9. Evolving reference coverage and next evidence source
+
+This audit is not bounded by v51. The currently inspected v51 HTML is a baseline snapshot used to discover existing product behavior and legacy data. Newer developed HTML versions supplied by the product owner must be added as separate evidence sources, compared for changed/new/removed workflows, and used to revise the requirements before the ERD is approved. The current React repository remains the implementation under audit; neither an older HTML snapshot nor a newer prototype is automatically proof of shipped behavior.
