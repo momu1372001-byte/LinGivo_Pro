@@ -149,3 +149,28 @@ It also stores an AI conversation/session snapshot locally under `hxai_s_<owner>
 4. Reconcile the v51 SRS algorithm with the React SRS implementation; define an algorithm version and conversion rule for existing records.
 5. Specify reward claim identities for story completion, dialogue completion, daily tasks, daily challenge, streak milestones, mystery chest and premium trial, so a replay/retry cannot grant duplicate XP/coins.
 6. Separate global learner progress from device preferences and temporary session state.
+
+
+### 9.5 Main v51 state field inventory requiring classification
+
+A static property-reference scan of the full HTML found these fields accessed on the main learner object `S` (the object initialized from `he1`):  
+`av, bd, bst, cc, chest, chp, cn, coins, cs, days, dl, dlg, dm, fav, favD, fw, goal, imd, iml, intro, inv, last, learned, lp, lr, mbd, mute, mw, mx, name, own, p, pc, pl, pr, ps, pru, pz, rd2, read, rec, rv, rvlog, rvs, sec, sl, stars, streak, sw, td, th, today, tu, ut, wd, x2cl, xp`.
+
+This is a **field-reference inventory**, not a declaration that every field is persisted or has a settled meaning. Some are dynamically initialized by feature modules, and some may be transient. Before final schema design, trace every writer and reader and classify each as:
+- durable user-owned state,
+- derived/cached summary,
+- content/catalog reference,
+- device preference,
+- temporary UI/session state,
+- legacy compatibility field.
+
+The extended object initialized under `he_plus` explicitly starts with:  
+`cw, srs, log, fs, rate, voice, th, rt, wg, best, claimed, ach`.  
+Its feature modules also derive values such as due cards, skills, weak units/words and mistake summaries; derived values should not automatically become columns.
+
+### 9.6 Additional implementation caveats from the v51 scan
+
+- The source has account-local data snapshots, but it also stores legacy credential hashes and refresh tokens in browser storage. These must not be copied to the new schema.
+- v51 references AI REST tables and a gateway. Their existence/configuration is external to this repository's two migrations; confirm the actual project before reuse.
+- The daily challenge `hx_dq`, daily tasks in `he_plus.claimed`, and achievement unlocks in `he_plus.ach` are separate state machines.
+- Some feature modules use locally persisted state while other v51 modules make authenticated REST calls. A migration plan must identify the actual data owner and source of truth per workflow, not assume that every v51 feature is purely local.
