@@ -145,7 +145,7 @@ function buildGuestItems(): ImportItem[] {
     const row = raw as Record<string, unknown>;
     const wordId = legacyWordId(legacyWord);
     if (!wordId || typeof row.b !== 'number' || !Number.isInteger(row.b) || row.b < 0 || row.b > 5
-      || typeof row.d !== 'number' || !Number.isFinite(row.d) || row.d <= 0) continue;
+      || typeof row.d !== 'number' || !Number.isFinite(row.d) || row.d <= 0 || Math.abs(row.d) > 8.64e15) continue;
     items.push({
       domain: 'legacy_srs_snapshot', source_key: wordId,
       payload: { legacy_algorithm: 'he-plus-box-v1', box: row.b, due_at: new Date(row.d).toISOString() },
