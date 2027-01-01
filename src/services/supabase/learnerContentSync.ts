@@ -76,7 +76,7 @@ export async function setLearnerContentFavorite(
   queueFavorite(userId, mutation);
   await applyFavorite(userId, mutation);
   writeQueue(userId, readQueue(userId).filter((item) =>
-    item.contentType !== contentType || item.contentId !== contentId));
+    item.contentType !== contentType || item.contentId !== contentId || item.isFavorite !== isFavorite));
 }
 
 /** Replays pending favorite mutations in order; a failed item remains queued. */
@@ -86,7 +86,7 @@ export async function retryLearnerContentFavorites(userId: string): Promise<void
   for (const mutation of pending) {
     await applyFavorite(userId, mutation);
     writeQueue(userId, readQueue(userId).filter((item) =>
-      item.contentType !== mutation.contentType || item.contentId !== mutation.contentId));
+      item.contentType !== mutation.contentType || item.contentId !== mutation.contentId || item.isFavorite !== mutation.isFavorite));
   }
 }
 
