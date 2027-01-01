@@ -86,7 +86,8 @@ select is(
   1,
   'the same fingerprint is isolated to a different account'
 );
-select is((select count(*)::integer from public.vocabulary_favorites where user_id=auth.uid()),1,'second user receives only its own import');
+reset role;
+select is((select count(*)::integer from public.vocabulary_favorites where user_id='b2222222-2222-4222-8222-222222222222'),1,'second user receives only its own import');
 select is((select count(*)::integer from public.vocabulary_favorites where user_id='a1111111-1111-4111-8111-111111111111'),2,'first user data remains isolated');
 
 select * from finish();
