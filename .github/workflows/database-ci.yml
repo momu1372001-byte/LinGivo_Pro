@@ -62,9 +62,12 @@ jobs:
 
       - name: Verify committed database types on pull requests
         if: github.event_name == 'pull_request'
+        env:
+          PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
         run: |
-          test -f src/services/supabase/database.types.ts
-          git diff --exit-code -- src/services/supabase/database.types.ts
+          git fetch --no-tags origin "$PR_HEAD_REF"
+          git show "FETCH_HEAD:src/services/supabase/database.types.ts" > /tmp/committed-database.types.ts
+          cmp src/services/supabase/database.types.ts /tmp/committed-database.types.ts
 
 
       - name: Run pgTAP database tests
