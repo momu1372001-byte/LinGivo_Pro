@@ -97,3 +97,55 @@
 ## 8. Scope and limitations
 
 This matrix is grounded in the inspected repository source and v51-derived state already identified in the first audit. It is not a claim that every v51 HTML interaction has been exhaustively executed or that the full HTML source has been statically mapped line-by-line. Some v51 dynamic state writers may be outside the currently inspected source ranges; those remain an explicit audit item. No live Supabase project was accessed, and no migration was applied.
+
+
+## 9. Additional direct inspection of the complete v51 HTML
+
+The repository's `public/Lingivo-v51.html` was fetched and inspected directly (about 994 KB, 5,024 source lines; blob SHA `ba988599b094d9c22c65daeed22fd15316a1e312`). This adds important findings beyond the initial state summary.
+
+### 9.1 v51 persistence and account keys
+
+| Key / mechanism | Evidence in v51 | Treatment in target architecture |
+|---|---|---|
+| `he1` | Main learner state; XP, coins, streak, course position, favorites, learned words, story/dialogue state, inventory, avatar/theme, daily goal and premium demo fields | Import/migration source only. Split into normalized user domains and local guest state; don't preserve as a single authoritative cloud JSON blob. |
+| `he_plus` | Custom words, SRS, daily activity log, font/speech/reading settings, weekly goal, best score, claimed rewards and achievement state | Split by domain into review, activity, preferences and achievement/reward state. Preserve algorithm/version metadata if needed. |
+| `hx_a` | v51's custom account registry. Account objects include email, salt/hash material, recovery-code hash material and timestamps | **Do not migrate this credential model.** Supabase Auth must own identities, passwords, sessions, confirmation and recovery. Do not copy hashes, salts or recovery secrets into application tables. |
+| `hx_d_<accountId>` | Per-account snapshot of `he1` and `he_plus`; `hx_d_guest` stores guest snapshot | Evidence that account isolation and guest transfer are product requirements. Replace with explicit guest→Supabase account merge and per-user cloud ownership. |
+| `hx_own`, `hx_s` | Active account ID and local/session auth snapshot | Supabase Auth session is the target authority; local account identifiers must not become trusted user IDs. |
+| `hx_mig` | One-time migration marker for legacy local learner state | Migration marker can inform client migration versioning, but should not be used as a substitute for a server-side idempotency record. |
+| `hx_trial_used` | Local one-time trial marker | Client marker is not proof of entitlement or trial eligibility. Enforce trial eligibility server-side against verified account/provider state. |
+| `hx_dq` | Daily challenge baseline and per-task claim flags | Candidate daily challenge progress and reward-claim records; claim operation must be idempotent and server-validated. |
+| `hxai_s_<owner>` | AI session access/refresh token and expiry cached locally per owner | Supabase Auth should own application sessions. Never copy legacy access/refresh tokens into user profile tables. |
+| `hxlv_cfg_<owner>` | AI persona, level, speaking speed, correction mode, Arabic help and user rules/preferences | Candidate AI preferences; decide account-wide vs per-device scope. User-entered rules need length limits and privacy handling. |
+| `hxsp_d_<owner>` | Daily local counter for AI speaking session cap | Local UI throttling only; enforce actual quota server-side. |
+| `hx_lang` | Selected application language | User preference, possibly device-specific. |
+| `fxq` | One-shot sessionStorage navigation/transition flag | Ephemeral UI state; no database row. |
+
+### 9.2 Additional learning state and product rules found in v51
+
+- The `he_plus` state explicitly initializes `cw` (custom vocabulary), `srs`, `log` (daily XP/minutes/cards), `fs`, `rate`, `voice`, `th`, `rt`, `wg`, `best`, `claimed` and `ach`.
+- SRS records use word-keyed review state with a box/level and due-time behavior in v51; the React implementation currently uses repetitions, interval days and next-review timestamp. These algorithms are not identical and must be versioned/decided before migration.
+- Daily goals include explicit claim keys and rewards (e.g. daily XP/cards/minutes tasks); separate daily challenges track course/XP baselines and claim flags. Do not collapse all of these into a single generic “rewards” boolean.
+- Course progression and immersion progression are different: `S.p` / course path, dialogue progress, dialogue stars/mastery, roleplay resume state, and story read/finished flags have distinct semantics.
+- The main v51 code mutates XP/coins locally for story completion, dialogue completion, daily tasks, streak milestones, shop purchases, trial activation and other claims. These are product rules, not acceptable authorization rules: cloud rewards must be granted through trusted, idempotent server operations.
+
+### 9.3 AI and correction data referenced by v51
+
+The v51 AI gateway client calls Supabase REST resources named:
+- `ai_conversations` — conversation metadata/history list.
+- `ai_messages` — message history.
+- `ai_corrections` — saved correction records.
+- `ai_mistake_stats` — aggregated repeated mistake categories.
+
+It also stores an AI conversation/session snapshot locally under `hxai_s_<owner>` and persona/configuration under `hxlv_cfg_<owner>`.
+
+**Critical distinction:** these table names are references in the v51 HTML's configured remote AI service. They are not present in the two current repository migrations inspected for this audit, and no live Supabase project/schema was inspected. Do not assume these tables exist in the Supabase project currently configured for the React app. Verify service URL, deployed gateway and actual database schema before deciding whether to reuse, migrate or replace them. Also decide retention and deletion policy for AI prompts, corrections and messages.
+
+### 9.4 Updated design blockers
+
+1. Replace v51's local custom authentication and recovery flow with Supabase Auth; only migrate learner data, never password hashes, salts, recovery codes or old tokens.
+2. Define guest snapshot ownership and a safe, idempotent guest-to-account merge. v51's `hx_d_<id>` proves account-specific snapshots were part of the reference behavior.
+3. Confirm whether AI history/correction tables belong to the same Supabase project as the current React app. Inspect schema and RLS before reuse.
+4. Reconcile the v51 SRS algorithm with the React SRS implementation; define an algorithm version and conversion rule for existing records.
+5. Specify reward claim identities for story completion, dialogue completion, daily tasks, daily challenge, streak milestones, mystery chest and premium trial, so a replay/retry cannot grant duplicate XP/coins.
+6. Separate global learner progress from device preferences and temporary session state.
