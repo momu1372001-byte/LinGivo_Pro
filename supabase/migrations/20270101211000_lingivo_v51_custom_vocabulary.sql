@@ -1,28 +1,14 @@
--- User-created v51 vocabulary is persisted by a trusted Edge Function.
--- The browser may read its own entries but cannot insert or mutate them directly.
-create table public.user_custom_vocabulary (
-  id uuid primary key default gen_random_uuid(),
-  user_id uuid not null references auth.users(id) on delete cascade,
-  word text not null check (length(btrim(word)) between 1 and 80),
-  translation text not null check (length(btrim(translation)) between 1 and 120),
-  normalized_word text generated always as (pg_catalog.lower(pg_catalog.btrim(word))) stored,
-  created_at timestamptz not null default clock_timestamp(),
-  unique(user_id, normalized_word)
-);
-create index user_custom_vocabulary_user_created_idx
-  on public.user_custom_vocabulary(user_id, created_at desc);
-alter table public.user_custom_vocabulary enable row level security;
-revoke all on table public.user_custom_vocabulary from anon, authenticated;
-grant select on table public.user_custom_vocabulary to authenticated;
-grant all on table public.user_custom_vocabulary to service_role;
-create policy user_custom_vocabulary_select_own on public.user_custom_vocabulary
-  for select to authenticated using ((select auth.uid()) = user_id);
+-- Reuse the existing user_custom_vocabulary table and its owner-only RLS.
+-- Every supported write path (including the legacy authenticated RPC) now
+-- records the v51 cw3 achievement and its one-time reward on the server.
 
 create or replace function public.create_v51_custom_vocabulary_word(
   p_user_id uuid,
   p_word text,
   p_translation text,
-  p_operation_id uuid
+  p_operation_id uuid,
+  p_emoji text default null,
+  p_ipa text default null
 )
 returns jsonb
 language plpgsql
@@ -32,23 +18,29 @@ as $lingivo_custom_word$
 declare
   v_request jsonb;
   v_receipt jsonb;
-  v_word_id uuid;
-  v_created boolean := false;
+  v_word_key text;
   v_word_count integer := 0;
+  v_existed boolean := false;
+  v_created_at timestamptz;
   v_achievement_unlocked boolean := false;
   v_reward jsonb;
   v_response jsonb;
   v_result jsonb;
 begin
   if p_user_id is null or p_operation_id is null
-    or p_word is null or pg_catalog.length(pg_catalog.btrim(p_word)) not between 1 and 80
-    or p_translation is null or pg_catalog.length(pg_catalog.btrim(p_translation)) not between 1 and 120 then
+    or p_word is null or pg_catalog.length(pg_catalog.btrim(p_word)) not between 1 and 100
+    or p_translation is null or pg_catalog.length(pg_catalog.btrim(p_translation)) not between 1 and 200
+    or pg_catalog.length(coalesce(p_emoji,'')) > 32
+    or pg_catalog.length(coalesce(p_ipa,'')) > 120 then
     raise exception 'Invalid custom vocabulary word' using errcode = '22023';
   end if;
 
+  v_word_key := 'custom:' || pg_catalog.lower(pg_catalog.btrim(p_word));
   v_request := pg_catalog.jsonb_build_object(
     'word',pg_catalog.btrim(p_word),
-    'translation',pg_catalog.btrim(p_translation)
+    'translation',pg_catalog.btrim(p_translation),
+    'emoji',p_emoji,
+    'ipa',p_ipa
   );
   perform pg_catalog.pg_advisory_xact_lock(
     pg_catalog.hashtextextended(p_user_id::text || ':custom-word:' || p_operation_id::text,0)
@@ -63,17 +55,25 @@ begin
     return v_receipt->'response' || pg_catalog.jsonb_build_object('already_applied',true);
   end if;
 
-  insert into public.user_custom_vocabulary(user_id,word,translation)
-  values(p_user_id,pg_catalog.btrim(p_word),pg_catalog.btrim(p_translation))
-  on conflict(user_id,normalized_word) do nothing
-  returning id into v_word_id;
-  v_created := found;
+  perform pg_catalog.pg_advisory_xact_lock(
+    pg_catalog.hashtextextended(p_user_id::text || ':custom-word-key:' || v_word_key,0)
+  );
+  select exists(
+    select 1 from public.user_custom_vocabulary
+    where user_id=p_user_id and word_key=v_word_key
+  ) into v_existed;
 
-  if not v_created then
-    select id into v_word_id from public.user_custom_vocabulary
-    where user_id=p_user_id
-      and normalized_word=pg_catalog.lower(pg_catalog.btrim(p_word));
-  end if;
+  insert into public.user_custom_vocabulary(user_id,word_key,english,translation,emoji,ipa)
+  values(
+    p_user_id,v_word_key,pg_catalog.btrim(p_word),pg_catalog.btrim(p_translation),
+    nullif(p_emoji,''),nullif(p_ipa,'')
+  )
+  on conflict(user_id,word_key) do update set
+    english=excluded.english,
+    translation=excluded.translation,
+    emoji=excluded.emoji,
+    ipa=excluded.ipa
+  returning created_at into v_created_at;
 
   select count(*)::integer into v_word_count
   from public.user_custom_vocabulary where user_id=p_user_id;
@@ -95,9 +95,11 @@ begin
 
   v_response := pg_catalog.jsonb_build_object(
     'word',pg_catalog.jsonb_build_object(
-      'id',v_word_id,'word',pg_catalog.btrim(p_word),'translation',pg_catalog.btrim(p_translation)
+      'word_key',v_word_key,'english',pg_catalog.btrim(p_word),
+      'translation',pg_catalog.btrim(p_translation),'emoji',nullif(p_emoji,''),
+      'ipa',nullif(p_ipa,''),'created_at',v_created_at
     ),
-    'created',v_created,
+    'created',not v_existed,
     'word_count',v_word_count,
     'achievement_unlocked',v_achievement_unlocked,
     'reward',v_reward,
@@ -111,7 +113,53 @@ begin
 end;
 $lingivo_custom_word$;
 
-revoke all on function public.create_v51_custom_vocabulary_word(uuid,text,text,uuid)
+revoke all on function public.create_v51_custom_vocabulary_word(uuid,text,text,uuid,text,text)
   from public,anon,authenticated;
-grant execute on function public.create_v51_custom_vocabulary_word(uuid,text,text,uuid)
+grant execute on function public.create_v51_custom_vocabulary_word(uuid,text,text,uuid,text,text)
   to service_role;
+
+-- Preserve the pre-existing authenticated RPC contract while routing all
+-- writes through the same server-side achievement and reward evaluator.
+create or replace function public.upsert_user_custom_vocabulary(
+  p_word_key text,
+  p_english text,
+  p_translation text,
+  p_emoji text default null,
+  p_ipa text default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $lingivo_legacy_custom_vocabulary$
+declare
+  v_user_id uuid := auth.uid();
+  v_expected_key text;
+  v_result jsonb;
+begin
+  if v_user_id is null then
+    raise exception 'Authentication required' using errcode = '28000';
+  end if;
+  v_expected_key := 'custom:' || pg_catalog.lower(pg_catalog.btrim(coalesce(p_english,'')));
+  if p_word_key is distinct from v_expected_key then
+    raise exception 'Invalid custom vocabulary key' using errcode = '22023';
+  end if;
+
+  v_result := public.create_v51_custom_vocabulary_word(
+    v_user_id,p_english,p_translation,gen_random_uuid(),p_emoji,p_ipa
+  );
+  return pg_catalog.jsonb_build_object(
+    'word_key',v_result->'word'->>'word_key',
+    'english',v_result->'word'->>'english',
+    'translation',v_result->'word'->>'translation',
+    'emoji',v_result->'word'->'emoji',
+    'ipa',v_result->'word'->'ipa',
+    'created_at',v_result->'word'->'created_at'
+  );
+end;
+$lingivo_legacy_custom_vocabulary$;
+
+revoke all on function public.upsert_user_custom_vocabulary(text,text,text,text,text)
+  from public,anon;
+grant execute on function public.upsert_user_custom_vocabulary(text,text,text,text,text)
+  to authenticated;
