@@ -10,15 +10,25 @@ export interface LearnerStorageKeys {
   profile: string;
   activityLog: string;
   preferences: string;
+  favorites: string;
+  review: string;
 }
 
-export function getLearnerStorageKeys(userId?: string | null): LearnerStorageKeys {
+let activeLearnerId: string | null = null;
+
+export function setActiveLearnerId(userId: string | null): void {
+  activeLearnerId = userId;
+}
+
+export function getLearnerStorageKeys(userId: string | null | undefined = activeLearnerId): LearnerStorageKeys {
   const scope = userId ? `user.${encodeURIComponent(userId)}` : 'guest';
   return {
     state: `lingivo.learner-state.v2.${scope}`,
     profile: `lingivo.profile.v2.${scope}`,
     activityLog: `lingivo.activity-log.v1.${scope}`,
     preferences: `lingivo.preferences.v1.${scope}`,
+    favorites: `lingivo.vocabulary-favorites.v2.${scope}`,
+    review: `lingivo.vocabulary-review.v2.${scope}`,
   };
 }
 
