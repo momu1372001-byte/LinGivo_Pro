@@ -2003,7 +2003,7 @@ function AchievementsView({ data, registry, lessonProgress }: { data?: unknown; 
         <div className="flex items-center gap-3"><span className="text-2xl">{typeof achievement.icon === 'string' ? achievement.icon : '🏅'}</span><div className="min-w-0 flex-1"><b className="block text-sm text-slate-900">{achievement.title}</b><span className="text-xs text-slate-500">{user?.id && !trustedAchievementsReady ? 'جارٍ تحميل إنجازات الحساب…' : unlocked ? 'تم فتح الإنجاز' : notTracked ? 'يتطلب تفعيل مقياسه' : 'لم يتحقق الشرط بعد'}</span></div><span>{user?.id && !trustedAchievementsReady ? '…' : unlocked ? '✓' : notTracked ? '—' : '🔒'}</span></div>
       </article>;
     })}
-    <p className="text-xs leading-6 text-slate-500 sm:col-span-2">شروط الإنجازات مأخوذة من قائمة v51. لا نعرض الإنجازات غير المدعومة على أنها مكتملة؛ بعض المقاييس مثل الكلمات المخصصة وتحدّي السرعة تحتاج إلى ربطها بإشارات موثوقة من الخادم.</p>
+    <p className="text-xs leading-6 text-slate-500 sm:col-span-2">شروط الإنجازات مأخوذة من قائمة v51. لا نعرض الإنجازات غير المدعومة على أنها مكتملة؛ تُفتح إنجازات الكلمات المخصصة وتحدّي السرعة بعد تسجيل العمليات والتحقق منها على الخادم.</p>
   </section>;
 }
 
