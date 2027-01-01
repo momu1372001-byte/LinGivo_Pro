@@ -21,6 +21,24 @@ grant all on table public.user_content_favorites to service_role;
 create policy user_content_favorites_select_own on public.user_content_favorites
   for select to authenticated using ((select auth.uid()) = user_id);
 
+-- Keep user-created PLUS vocabulary separate from the fixed v51 dictionary.
+create table if not exists public.user_custom_vocabulary (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  word_key text not null,
+  english text not null check (length(btrim(english)) between 1 and 100),
+  translation text not null check (length(btrim(translation)) between 1 and 200),
+  emoji text,
+  ipa text,
+  created_at timestamptz not null default now(),
+  primary key (user_id, word_key)
+);
+alter table public.user_custom_vocabulary enable row level security;
+revoke all on table public.user_custom_vocabulary from anon, authenticated;
+grant select on table public.user_custom_vocabulary to authenticated;
+grant all on table public.user_custom_vocabulary to service_role;
+create policy user_custom_vocabulary_select_own on public.user_custom_vocabulary
+  for select to authenticated using ((select auth.uid()));
+
 create or replace function public.import_guest_snapshot(
   p_source_fingerprint text,
   p_schema_version integer,
@@ -94,7 +112,7 @@ begin
     v_source_key := btrim(v_item->>'source_key');
     v_payload := v_item->'payload';
     if v_source_key is null or v_source_key = '' or length(v_source_key) > 200
-      or v_domain not in ('profile','preferences','lesson_progress','favorite','story_progress','dialogue_progress','content_favorite','vocabulary_learning','legacy_srs_snapshot') then
+      or v_domain not in ('profile','preferences','lesson_progress','favorite','story_progress','dialogue_progress','content_favorite','vocabulary_learning','legacy_srs_snapshot','custom_vocabulary') then
       raise exception 'Unsupported guest import item' using errcode = '22023';
     end if;
 
@@ -226,6 +244,26 @@ begin
           when public.vocabulary_learning_state.status = 'known' or excluded.status = 'known' then 'known'
           else public.vocabulary_learning_state.status end;
 
+    elsif v_domain = 'custom_vocabulary' then
+      if jsonb_typeof(v_payload->'english') is distinct from 'string'
+        or jsonb_typeof(v_payload->'translation') is distinct from 'string'
+        or length(btrim(v_payload->>'english')) not between 1 and 100
+        or length(btrim(v_payload->>'translation')) not between 1 and 200
+        or v_source_key is distinct from 'custom:' || lower(btrim(v_payload->>'english'))
+        or (v_payload ? 'emoji' and jsonb_typeof(v_payload->'emoji') not in ('string','null'))
+        or (v_payload ? 'ipa' and jsonb_typeof(v_payload->'ipa') not in ('string','null'))
+        or length(coalesce(v_payload->>'emoji','')) > 32
+        or length(coalesce(v_payload->>'ipa','')) > 120 then
+        raise exception 'Invalid custom vocabulary payload' using errcode = '22023';
+      end if;
+      if exists (select 1 from public.user_custom_vocabulary where user_id=v_user_id and word_key=v_source_key) then
+        v_outcome := 'merged';
+      end if;
+      insert into public.user_custom_vocabulary(user_id,word_key,english,translation,emoji,ipa)
+      values (v_user_id,v_source_key,btrim(v_payload->>'english'),btrim(v_payload->>'translation'),
+        nullif(v_payload->>'emoji',''),nullif(v_payload->>'ipa',''))
+      on conflict (user_id,word_key) do nothing;
+
     elsif v_domain = 'legacy_srs_snapshot' then
       if v_payload->>'legacy_algorithm' is distinct from 'he-plus-box-v1'
         or jsonb_typeof(v_payload->'box') is distinct from 'number'
@@ -321,4 +359,4 @@ $lingivo_import$;
 revoke all on function public.import_guest_snapshot(text, integer, jsonb, boolean) from public, anon;
 grant execute on function public.import_guest_snapshot(text, integer, jsonb, boolean) to authenticated;
 comment on function public.import_guest_snapshot(text, integer, jsonb, boolean)
-  is 'Resumable, idempotent guest import for safe profile, preferences, lesson, vocabulary learning, favorites, story and dialogue data. Legacy SRS snapshots are retained for recovery but not activated under the different v51 schedule. Identity is auth.uid(); unverified economy balances, streaks, inventory and entitlements are not imported.';
+  is 'Resumable, idempotent guest import for safe profile, preferences, lesson, vocabulary learning, favorites, story, dialogue and custom vocabulary data. Legacy SRS snapshots are retained for recovery but not activated under the different v51 schedule. Identity is auth.uid(); unverified economy balances, streaks, inventory and entitlements are not imported.';
