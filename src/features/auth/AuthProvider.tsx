@@ -5,7 +5,7 @@ import { getSupabaseClient } from '@/services/supabase/client';
 import { setActiveLearnerId } from '@/services/storage/learnerStorage';
 import { importGuestSnapshot } from '@/services/supabase/guestAccountImport';
 import { retryLearnerAccountSettings } from '@/services/supabase/learnerAccountData';
-import { retryLearnerContentFavorites, retryLearnerContentProgress, syncLegacyCustomVocabulary } from '@/services/supabase/learnerContentSync';
+import { refreshLearnerCustomVocabulary, retryLearnerContentFavorites, retryLearnerContentProgress } from '@/services/supabase/learnerContentSync';
 
 interface AuthContextValue {
   configured: boolean;
@@ -70,6 +70,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (active && result) console.info('Guest data import verified:', result.importedItems + result.replayedItems);
     }).catch((error: unknown) => {
       if (active) console.error('Guest data import paused; local guest data was retained:', error);
+    }).finally(() => {
+      if (!active) return;
+      void refreshLearnerCustomVocabulary(userId).catch((error: unknown) => {
+        if (active) console.error('Custom vocabulary sync remains queued for retry:', error);
+      });
     });
     void retryLearnerAccountSettings(userId).catch((error: unknown) => {
       if (active) console.error('Account settings sync remains queued for retry:', error);
@@ -80,7 +85,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     void retryLearnerContentProgress(userId).catch((error: unknown) => {
       if (active) console.error('Content progress sync remains queued for retry:', error);
     });
-    void syncLegacyCustomVocabulary(userId).catch((error: unknown) => {
+    void refreshLearnerCustomVocabulary(userId).catch((error: unknown) => {
       if (active) console.error('Custom vocabulary sync remains queued for retry:', error);
     });
     const retryPending = () => {
