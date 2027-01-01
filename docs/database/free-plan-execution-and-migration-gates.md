@@ -7,10 +7,11 @@ Continue using the existing Supabase Free project. Do not create Supabase develo
 ## Isolation and safety
 
 - Treat the existing hosted Supabase project as production.
-- Keep all schema iteration and migration validation local until a dedicated no-cost environment is available.
+- Run schema iteration and migration validation only in isolated local Supabase started by GitHub Actions.
 - Do not run DDL, data writes, migration application, function deployment, or settings changes against the hosted project without explicit production-rollout approval.
-- Do not copy production data into a local environment. Use synthetic fixtures and test Auth users only.
+- Do not copy production data into local environments. Use synthetic fixtures and test Auth users only.
 - Keep secrets out of Git and browser bundles. Use local environment files excluded by Git.
+- Preserve existing migrations and app flows. Prefer additive migrations and owner-safe sync; never delete old local data as part of a cloud rollout.
 
 ## Verified hosted-project baseline (2027-01-01)
 
@@ -21,37 +22,45 @@ Continue using the existing Supabase Free project. Do not create Supabase develo
 - Applied migrations: none
 - Deployed Edge Functions: none
 
-These are read-only observations; no hosted database changes were made.
+These are read-only observations; no hosted database changes have been made.
 
-## Current repository findings
+## Existing repository work
 
-- The repository contains two SQL migrations dated 2026-12-28.
-- The first migration creates profiles, lesson_progress, user_preferences, and vocabulary_favorites, plus triggers and owner RLS policies.
-- The second migration creates ai_usage_events and a service-role-only quota RPC.
-- The app currently reads/writes lesson_progress through `src/services/supabase/learningData.ts`.
-- The existing quota function uses the database session's `date_trunc('day', now())`; this does not yet implement a learner-local timezone policy.
-- The existing lesson progress key is `(user_id, lesson_id)`, while the proposed target contract includes content revision and richer attempt history. A compatibility/migration decision is required before changing this contract.
+- Two original migrations are preserved:
+  - `202612280001_initial_user_data.sql`: profiles, lesson progress, preferences, vocabulary favorites, triggers and RLS.
+  - `202612280002_ai_usage_limits.sql`: AI usage events and service-role-only quota RPC.
+- `docs/database/lingivo-erd-and-data-contracts.md` contains the proposed full data contract.
+- `docs/database/legacy-v51-storage-audit.md` maps observed v51 storage domains to the React implementation and proposed relational boundaries.
+- Existing app integration currently persists authenticated lesson progress to Supabase; most other domains remain local-storage backed.
 
-## Work sequence under Free
+## Local validation now available
 
-1. Finish source-backed data semantics and resolve product gates in the ERD contract.
-2. Prepare local Supabase CLI workflow and generate migration files using `supabase migration new <name>` (do not hand-invent migration filenames).
-3. Start a local Supabase stack and apply/test migrations locally using synthetic data.
-4. Run RLS isolation tests with at least two users, including negative cross-user access tests.
-5. Run schema advisors and validate Edge Function contracts locally.
-6. Update app repositories and generated TypeScript database types only after schema contracts pass.
-7. Keep hosted project unchanged until a separately approved production rollout.
+The repository now has a GitHub Actions workflow that installs Supabase CLI and starts an isolated local Supabase stack. It applies all committed migrations from an empty local database and runs pgTAP tests. The CLI version is pinned to the verified version used by the successful local run.
 
-## Current execution constraint
+Verified outcomes so far:
+- The two original migrations apply cleanly to an empty local PostgreSQL 17 database.
+- The initial schema security suite passed (10 pgTAP assertions).
+- The two-user RLS isolation suite passed (6 assertions), proving that one authenticated user cannot read or write another user's lesson progress.
+- The additive learner-domain migration is being generated through `supabase migration new`, then applied and tested locally before it is committed to this branch.
 
-The connected hosted project is inspectable, but this execution environment does not currently have the Supabase CLI installed and cannot reach GitHub from the shell to clone the repository. Therefore no local database has been started and no migration file has been generated yet. Do not claim local migration tests have passed. The next implementation step is to establish a CLI-capable repository workspace, then generate and validate migrations locally.
+## Implementation sequence
+
+1. Finish source-backed semantics for all persisted v51 and React state.
+2. Add the remaining learner-domain tables as additive migrations generated by the Supabase CLI.
+3. Test constraints, grants, RLS isolation, idempotency and transaction rules locally with synthetic users.
+4. Add repositories for every cloud-backed domain while retaining local fallback and guest isolation.
+5. Implement resumable guest-to-account import with provenance rules; never import raw economy balances or local entitlement flags as authoritative.
+6. Validate Edge Function behavior and timezone-aware AI quota enforcement locally.
+7. Generate database types and run app/build/integration tests.
+8. Request explicit approval before any hosted schema application, function deployment, or production data migration.
 
 ## Completion criteria
 
 The database phase is not complete until:
+- all required source-backed domains have tables and contracts;
 - migrations apply cleanly from an empty local database;
-- schema and generated types match the repository;
-- RLS tests prove user isolation;
-- idempotency and transaction tests pass;
-- app integration tests pass against the local stack;
-- production rollout is separately approved and verified.
+- RLS tests prove cross-user isolation on every user-owned domain;
+- idempotency and transaction tests pass for attempts, reviews, rewards and imports;
+- app repositories and generated types match the schema;
+- local app integration and build tests pass;
+- production rollout has separate approval and a verified backup/restore plan.
