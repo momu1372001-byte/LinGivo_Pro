@@ -1,5 +1,5 @@
 begin;
-select plan(29);
+select plan(30);
 
 insert into auth.users(id,email) values
  ('a1111111-1111-4111-8111-111111111111','guest-import-a@example.test'),
@@ -34,6 +34,7 @@ select is(
       {"domain":"profile","source_key":"profile","payload":{"display_name":"Guest Learner"}},
       {"domain":"preferences","source_key":"preferences","payload":{"preferences":{"theme":"dark","goal":50},"ui_locale":"ar","time_zone":"Africa/Cairo"}},
       {"domain":"lesson_progress","source_key":"lesson-1","payload":{"percentage":70,"completed_at":"2027-01-01T10:00:00Z"}},
+      {"domain":"lesson_node_progress","source_key":"v51-lesson-01","payload":{"content_revision":"v51","status":"completed","stars":2}},
       {"domain":"favorite","source_key":"word-1","payload":{}},
       {"domain":"story_progress","source_key":"s1","payload":{"content_revision":"v51","status":"in_progress","last_position":4}},
       {"domain":"dialogue_progress","source_key":"d1","payload":{"content_revision":"v51","status":"completed","completion_count":1}},
@@ -53,6 +54,7 @@ select is((select time_zone from public.user_preferences where user_id=auth.uid(
 select is((select ui_locale from public.user_preferences where user_id=auth.uid()),'en','existing account locale is preserved over guest settings');
 select is((select preferences->>'theme' from public.user_preferences where user_id=auth.uid()),'light','existing account preference values win conflicts');
 select is((select percentage from public.lesson_progress where user_id=auth.uid() and lesson_id='lesson-1'),85,'lesson progress merge never reduces existing account progress');
+select is((select stars from public.lesson_node_progress where user_id=auth.uid() and node_id='v51-lesson-01' and content_revision='v51'),2::smallint,'legacy path completion maps to the exact v51 lesson node and stars');
 select is((select count(*)::integer from public.vocabulary_favorites where user_id=auth.uid()),1,'favorite is imported');
 select is((select last_position from public.user_story_progress where user_id=auth.uid() and story_id='s1'),4,'story progress is imported');
 select is((select status from public.user_dialogue_progress where user_id=auth.uid() and dialogue_id='d1'),'completed','legacy dialogue completion maps to the exact v51 dialogue id');
