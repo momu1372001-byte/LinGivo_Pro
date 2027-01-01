@@ -306,7 +306,7 @@ begin
 
   foreach t in array array[
     'lesson_attempts','lesson_node_progress','vocabulary_learning_state',
-    'vocabulary_review_state','vocabulary_review_events','user_story_progress',
+    'user_story_progress',
     'user_dialogue_progress'
   ] loop
     execute format('grant insert on table public.%I to authenticated', t);
@@ -317,7 +317,7 @@ begin
   end loop;
 
   foreach t in array array[
-    'lesson_node_progress','vocabulary_learning_state','vocabulary_review_state',
+    'lesson_node_progress','vocabulary_learning_state',
     'user_story_progress','user_dialogue_progress'
   ] loop
     execute format('grant update on table public.%I to authenticated', t);
