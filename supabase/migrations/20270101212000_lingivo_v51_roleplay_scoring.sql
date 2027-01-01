@@ -141,6 +141,13 @@ begin
   select * into v_existing from public.roleplay_turn_evidence
   where user_id=p_user_id and dialogue_id=p_dialogue_id and turn_index=p_turn_index;
   if found then
+    if exists(select 1 from public.reward_claims
+      where user_id=p_user_id and reward_type='dialogue_completion'
+        and reward_id=p_dialogue_id and claim_period is null) then
+      return pg_catalog.jsonb_build_object(
+        'evidence_id',v_existing.id,'turn_index',p_turn_index,'already_recorded',true
+      );
+    end if;
     if v_existing.user_id<>p_user_id or v_existing.dialogue_id<>p_dialogue_id
       or v_existing.word_count<>p_word_count or v_existing.matched<>p_matched
       or v_existing.used_hint<>v_used_hint then
