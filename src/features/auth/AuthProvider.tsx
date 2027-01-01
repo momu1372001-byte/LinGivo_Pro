@@ -67,51 +67,41 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const userId = session?.user.id;
     if (!userId) return;
     let active = true;
-    void importGuestSnapshot(userId).then((result) => {
-      if (active && result) console.info('Guest data import verified:', result.importedItems + result.replayedItems);
-    }).catch((error: unknown) => {
-      if (active) console.error('Guest data import paused; local guest data was retained:', error);
-    }).finally(() => {
+
+    const retryPending = async () => {
       if (!active) return;
-      void refreshLearnerCustomVocabulary(userId).catch((error: unknown) => {
-        if (active) console.error('Custom vocabulary sync remains queued for retry:', error);
-      });
-    });
-    void retryLessonProgress(userId).catch((error: unknown) => {
-      if (active) console.error('Lesson progress sync remains queued for retry:', error);
-    });
-    void retryLearnerAccountSettings(userId).catch((error: unknown) => {
-      if (active) console.error('Account settings sync remains queued for retry:', error);
-    });
-    void retryLearnerContentFavorites(userId).catch((error: unknown) => {
-      if (active) console.error('Content favorites sync remains queued for retry:', error);
-    });
-    void retryLearnerContentProgress(userId).catch((error: unknown) => {
-      if (active) console.error('Content progress sync remains queued for retry:', error);
-    });
-    void refreshLearnerCustomVocabulary(userId).catch((error: unknown) => {
-      if (active) console.error('Custom vocabulary sync remains queued for retry:', error);
-    });
-    const retryPending = () => {
+      const tasks = [
+        retryLessonProgress(userId),
+        retryLearnerAccountSettings(userId),
+        retryLearnerContentFavorites(userId),
+        retryLearnerContentProgress(userId),
+        refreshLearnerCustomVocabulary(userId),
+      ];
+      const results = await Promise.allSettled(tasks);
       if (!active) return;
-      void retryLessonProgress(userId).catch((error: unknown) => {
-        if (active) console.error('Lesson progress retry failed:', error);
-      });
-      void retryLearnerAccountSettings(userId).catch((error: unknown) => {
-        if (active) console.error('Account settings retry failed:', error);
-      });
-      void retryLearnerContentFavorites(userId).catch((error: unknown) => {
-        if (active) console.error('Content favorites retry failed:', error);
-      });
-      void retryLearnerContentProgress(userId).catch((error: unknown) => {
-        if (active) console.error('Content progress retry failed:', error);
-      });
-      void refreshLearnerCustomVocabulary(userId).catch((error: unknown) => {
-        if (active) console.error('Custom vocabulary retry failed:', error);
+      results.forEach((result, index) => {
+        if (result.status === 'rejected') {
+          const domains = ['lesson progress', 'account settings', 'content favorites', 'content progress', 'custom vocabulary'];
+          console.error(`Learner ${domains[index]} sync remains queued for retry:`, result.reason);
+        }
       });
     };
+
+    const initializeAccountSync = async () => {
+      try {
+        const result = await importGuestSnapshot(userId);
+        if (active && result) {
+          console.info('Guest data import verified:', result.importedItems + result.replayedItems);
+        }
+      } catch (error: unknown) {
+        if (active) console.error('Guest data import paused; local guest data was retained:', error);
+      }
+      if (active) await retryPending();
+    };
+
+    void initializeAccountSync();
     const retryWhenVisible = () => {
-      if (document.visibilityState === 'visible') retryPending();
+      if (document.visibilityState === 'visible') void retryPending();
     };
     window.addEventListener('online', retryPending);
     document.addEventListener('visibilitychange', retryWhenVisible);
