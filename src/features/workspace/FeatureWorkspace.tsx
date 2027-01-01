@@ -1078,7 +1078,6 @@ function DialogueView({ dialogues, vocabulary, selectedId, onSelect }: { dialogu
     void retryLearnerContentFavorites(user.id).then(() => loadLearnerContentSnapshot(user.id)).then((remote) => {
       if (!active) return;
       const current = readHe1();
-      const localFavorites = Array.isArray(current.favD) ? current.favD.filter((item): item is string => typeof item === 'string') : [];
       const localProgress = current.lp && typeof current.lp === 'object' && !Array.isArray(current.lp)
         ? current.lp as Record<string, unknown> : {};
       const localMastery = current.dm && typeof current.dm === 'object' && !Array.isArray(current.dm)
