@@ -1,7 +1,7 @@
 import { getLearnerStorageKeys } from '@/services/storage/learnerStorage';
 import { getSupabaseClient } from './client';
 
-type ImportDomain = 'profile' | 'preferences' | 'lesson_progress' | 'favorite';
+type ImportDomain = 'profile' | 'preferences' | 'lesson_progress' | 'favorite' | 'story_progress' | 'dialogue_progress' | 'content_favorite' | 'vocabulary_learning' | 'legacy_srs_snapshot';
 interface ImportItem { domain: ImportDomain; source_key: string; payload: Record<string, unknown>; }
 interface ImportResult { batchId: string; importedItems: number; replayedItems: number; }
 
@@ -12,6 +12,30 @@ function readObject(key: string): Record<string, unknown> {
     return value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : {};
   } catch { return {}; }
 }
+const V51_STORY_IDS = new Set(["s1","s2","s3","s4","s5","s6","s7","s8","s9","s10","s11","s12","s13","s14","s15","s16","s17","s18","s19","s20","s21","s22","s23","s24","s25","s26","s27","s28","s29","s30"]);
+const V51_DIALOGUE_IDS = new Set(["d1","d2","d3","d4","d5","d6","d7","d8","d9","d10","d11","d12","d13","d14","d15","d16","d17","d18","d19","d20","d21","d22","d23","d24","d25","d26","d27","d28","d29","d30","d31","d32","d33","d34","d35","d36","d37","d38","d39","d40","d41","d42","d43","d44","d45","d46","d47","d48","d49","d50","immersion-air","immersion-aitalk","immersion-art","immersion-bank","immersion-bday","immersion-brown","immersion-bus","immersion-c1_board","immersion-c1_critic","immersion-c1_debate","immersion-c1_heal","immersion-c1_idiom","immersion-c1_mediate","immersion-c1_startup","immersion-c1_summit","immersion-c1_time","immersion-c1_viva","immersion-camp","immersion-cook","immersion-court","immersion-crisis","immersion-doc","immersion-doctor2","immersion-eco","immersion-emma","immersion-event","immersion-farm","immersion-flat","immersion-gym","immersion-holmes","immersion-home","immersion-hotel","immersion-island","immersion-jack","immersion-lib","immersion-market","immersion-mars","immersion-news","immersion-nova","immersion-park","immersion-pet","immersion-phone","immersion-pitch","immersion-police","immersion-post","immersion-radio","immersion-red","immersion-salary","immersion-school","immersion-shop","immersion-taxi","immersion-team","immersion-toy","immersion-trip","immersion-vet","immersion-zoo","p01","p02","p03","p04","p05","p06","p07","p08","p09","p10","p11","p12","p13","p14","p15","p16","p17","p18","p19","p20","p21","p22","p23","p24","p25","p26","p27","p28","p29","p30","p31","p32","p33","p34","p35","p36","p37","p38","p39","p40","p41","p42","p43","p44","p45","p46","p47","p48","p49","p50"]);
+const V51_WORD_IDS: Record<string, string> = {"hello":"v51-word-hello","i":"v51-word-i","name":"v51-word-name","teacher":"v51-word-teacher","egypt":"v51-word-egypt","you":"v51-word-you","from":"v51-word-from","where":"v51-word-where","student":"v51-word-student","friend":"v51-word-friend","water":"v51-word-water","coffee":"v51-word-coffee","apple":"v51-word-apple","bread":"v51-word-bread","want":"v51-word-want","like":"v51-word-like","mother":"v51-word-mother","father":"v51-word-father","brother":"v51-word-brother","sister":"v51-word-sister","family":"v51-word-family","red":"v51-word-red","blue":"v51-word-blue","green":"v51-word-green","yellow":"v51-word-yellow","one":"v51-word-one","two":"v51-word-two","three":"v51-word-three","four":"v51-word-four","five":"v51-word-five","home":"v51-word-home","school":"v51-word-school","market":"v51-word-market","city":"v51-word-city","go":"v51-word-go","eat":"v51-word-eat","read":"v51-word-read","sleep":"v51-word-sleep","work":"v51-word-work","play":"v51-word-play","sun":"v51-word-sun","rain":"v51-word-rain","hot":"v51-word-hot","cold":"v51-word-cold","today":"v51-word-today","head":"v51-word-head","hand":"v51-word-hand","eye":"v51-word-eye","doctor":"v51-word-doctor","help":"v51-word-help","buy":"v51-word-buy","price":"v51-word-price","shirt":"v51-word-shirt","shoes":"v51-word-shoes","money":"v51-word-money","train":"v51-word-train","ticket":"v51-word-ticket","airport":"v51-word-airport","hotel":"v51-word-hotel","trip":"v51-word-trip","happy":"v51-word-happy","sad":"v51-word-sad","tired":"v51-word-tired","music":"v51-word-music","movie":"v51-word-movie"};
+const LEGACY_WORD_KEY_BY_ENGLISH: Record<string, string> = {"hello":"hello","i":"i","name":"name","teacher":"teacher","egypt":"egypt","you":"you","from":"from","where":"where","student":"student","friend":"friend","water":"water","coffee":"coffee","apple":"apple","bread":"bread","want":"want","like":"like","mother":"mother","father":"father","brother":"brother","sister":"sister","family":"family","red":"red","blue":"blue","green":"green","yellow":"yellow","one":"one","two":"two","three":"three","four":"four","five":"five","home":"home","school":"school","market":"market","city":"city","go":"go","eat":"eat","read":"read","sleep":"sleep","work":"work","play":"play","sun":"sun","rain":"rain","hot":"hot","cold":"cold","today":"today","head":"head","hand":"hand","eye":"eye","doctor":"doctor","help":"help","buy":"buy","price":"price","shirt":"shirt","shoes":"shoes","money":"money","train":"train","ticket":"ticket","airport":"airport","hotel":"hotel","trip":"trip","happy":"happy","sad":"sad","tired":"tired","music":"music","movie":"movie"};
+
+function embeddedObject(value: unknown): Record<string, unknown> {
+  if (value && typeof value === 'object' && !Array.isArray(value)) return value as Record<string, unknown>;
+  if (typeof value === 'string') {
+    try {
+      const parsed: unknown = JSON.parse(value);
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed as Record<string, unknown> : {};
+    } catch { return {}; }
+  }
+  return {};
+}
+function uniqueIds(value: unknown): string[] {
+  return readArrayOfStrings(value).sort();
+}
+function legacyWordId(value: string): string | null {
+  const key = value.trim().toLowerCase();
+  const sourceKey = LEGACY_WORD_KEY_BY_ENGLISH[key] ?? key;
+  return V51_WORD_IDS[sourceKey] ?? null;
+}
+
 function readArrayOfStrings(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
   return [...new Set(value.filter((item): item is string => typeof item === 'string' && item.trim().length > 0 && item.length <= 200))];
@@ -29,8 +53,9 @@ function buildGuestItems(): ImportItem[] {
   if (typeof window === 'undefined') return [];
   const keys = getLearnerStorageKeys(null);
   const state = readObject(keys.state);
-  const legacyState = readObject('he1');
-  const plus = readObject('he_plus');
+  const archive = readObject('hx_d_guest');
+  const legacyState = Object.keys(readObject('he1')).length ? readObject('he1') : embeddedObject(archive.he1);
+  const plus = Object.keys(readObject('he_plus')).length ? readObject('he_plus') : embeddedObject(archive.he_plus);
   const profile = readObject(keys.profile);
   const preferences = readObject(keys.preferences);
   const progress = readObject('lingivo.lesson-progress.v1');
@@ -68,6 +93,69 @@ function buildGuestItems(): ImportItem[] {
       domain: 'lesson_progress', source_key: lessonId,
       payload: { percentage: Math.round(record.percentage), completed_at: new Date(record.completedAt).toISOString() },
     });
+  }
+
+  // v51 stories: IDs are preserved verbatim in the extracted content manifest.
+  const completedStories = new Set(uniqueIds(legacyState.rd2).filter((id) => V51_STORY_IDS.has(id)));
+  const openedStories = new Set(uniqueIds(legacyState.read).filter((id) => V51_STORY_IDS.has(id)));
+  for (const storyId of [...new Set([...openedStories, ...completedStories])].sort()) {
+    const completed = completedStories.has(storyId);
+    items.push({
+      domain: 'story_progress', source_key: storyId,
+      payload: { content_revision: 'v51', status: completed ? 'completed' : 'in_progress', last_position: 0 },
+    });
+  }
+
+  // Completed dialogue IDs and favorites are accepted only when present in the v51 manifest.
+  for (const dialogueId of uniqueIds(legacyState.dlg).filter((id) => V51_DIALOGUE_IDS.has(id))) {
+    items.push({
+      domain: 'dialogue_progress', source_key: dialogueId,
+      payload: { content_revision: 'v51', status: 'completed', completion_count: 1 },
+    });
+  }
+  for (const storyId of uniqueIds(legacyState.fav)
+    .filter((value) => value.startsWith('st'))
+    .map((value) => value.slice(2))
+    .filter((id) => V51_STORY_IDS.has(id))) {
+    items.push({ domain: 'content_favorite', source_key: storyId, payload: { content_type: 'story', content_revision: 'v51' } });
+  }
+  for (const dialogueId of uniqueIds(legacyState.favD).filter((id) => V51_DIALOGUE_IDS.has(id))) {
+    items.push({ domain: 'content_favorite', source_key: dialogueId, payload: { content_type: 'dialogue', content_revision: 'v51' } });
+  }
+
+  // Learned words are mapped by the exact sourceKey recorded in the v51 dictionary.
+  const mastery = legacyState.mx && typeof legacyState.mx === 'object' && !Array.isArray(legacyState.mx)
+    ? legacyState.mx as Record<string, unknown> : {};
+  const learnedKeys = uniqueIds(legacyState.learned);
+  for (const key of learnedKeys) {
+    const wordId = legacyWordId(key);
+    if (!wordId) continue;
+    items.push({
+      domain: 'vocabulary_learning', source_key: wordId,
+      payload: { content_revision: 'v51', status: typeof mastery[key] === 'number' && mastery[key] >= 4 ? 'mastered' : 'known' },
+    });
+  }
+
+  // The older PLUS scheduler used a 0..5 box and day offsets. Preserve only a
+  // validated recovery snapshot; never translate it into the v51 SRS algorithm.
+  const oldSrs = plus.srs && typeof plus.srs === 'object' && !Array.isArray(plus.srs)
+    ? plus.srs as Record<string, unknown> : {};
+  for (const [legacyWord, raw] of Object.entries(oldSrs).sort(([a], [b]) => a.localeCompare(b))) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) continue;
+    const row = raw as Record<string, unknown>;
+    const wordId = legacyWordId(legacyWord);
+    if (!wordId || typeof row.b !== 'number' || !Number.isInteger(row.b) || row.b < 0 || row.b > 5
+      || typeof row.d !== 'number' || !Number.isFinite(row.d) || row.d <= 0) continue;
+    items.push({
+      domain: 'legacy_srs_snapshot', source_key: wordId,
+      payload: { legacy_algorithm: 'he-plus-box-v1', box: row.b, due_at: new Date(row.d).toISOString() },
+    });
+  }
+
+  // Legacy favorite words use W keys; only exact v51 dictionary source keys are mapped.
+  for (const key of uniqueIds(legacyState.fw)) {
+    const wordId = legacyWordId(key);
+    if (wordId) items.push({ domain: 'favorite', source_key: wordId, payload: {} });
   }
 
   // Current namespaced favorites are safe to import; legacy fav identifiers are not assumed to be word IDs.
