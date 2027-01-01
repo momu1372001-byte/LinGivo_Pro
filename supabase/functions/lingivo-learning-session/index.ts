@@ -99,7 +99,7 @@ Deno.serve(async (request: Request) => {
     }
 
     const responseText = body.response_text.trim();
-    const wordCount = responseText.split(/\\s+/).filter(Boolean).length;
+    const wordCount = responseText.split(/\s+/).filter(Boolean).length;
     const matched = patterns.some((pattern) => {
       try { return new RegExp(pattern, 'i').test(responseText); } catch { return false; }
     });
