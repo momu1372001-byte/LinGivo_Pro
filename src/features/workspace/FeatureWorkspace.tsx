@@ -200,7 +200,7 @@ function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: Stor
       setCloudReadyOwner(user.id);
     }).catch((error: unknown) => {
       console.error('Cloud story state could not be loaded; local progress was preserved:', error);
-      if (active) setCloudReady(true);
+      if (active) setCloudReadyOwner(user.id);
     });
     return () => { active = false; };
   }, [user?.id]);
