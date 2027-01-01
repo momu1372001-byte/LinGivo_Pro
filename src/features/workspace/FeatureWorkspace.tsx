@@ -168,16 +168,16 @@ function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: Stor
     } catch { return fallback; }
   };
   const [sourceState, setSourceState] = useState<V51StoryState>(readState);
-  const [cloudReady, setCloudReady] = useState(!user?.id);
+  const [cloudReadyOwner, setCloudReadyOwner] = useState<string | null>(user?.id ?? null);
   const [section, setSection] = useState<'home' | 'mine'>('home');
   const [level, setLevel] = useState('all');
   const [reading, setReading] = useState(false);
   const [showTranslation, setShowTranslation] = useState(false);
   const [fontSize, setFontSize] = useState(24);
   useEffect(() => {
-    if (!user?.id) { setCloudReady(true); return; }
+    if (!user?.id) { setCloudReadyOwner(null); return; }
     let active = true;
-    setCloudReady(false);
+    setCloudReadyOwner(null);
     void loadLearnerContentSnapshot(user.id).then((remote) => {
       if (!active) return;
       const local = readState();
@@ -200,7 +200,7 @@ function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: Stor
         const current = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw as Record<string, unknown> : {};
         localStorage.setItem(key, JSON.stringify({ ...current, fav: merged.fav, read: merged.read, rd2: merged.rd2 }));
       } catch { /* Keep merged cloud data in memory when local storage is unavailable. */ }
-      setCloudReady(true);
+      setCloudReadyOwner(user.id);
     }).catch((error: unknown) => {
       console.error('Cloud story state could not be loaded; local progress was preserved:', error);
       if (active) setCloudReady(true);
@@ -211,7 +211,7 @@ function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: Stor
     return () => { active = false; };
   }, [user?.id]);
   useEffect(() => {
-    if (!user?.id || !cloudReady) return;
+    if (!user?.id || cloudReadyOwner !== user.id) return;
     const completed = new Set(sourceState.rd2);
     const opened = new Set(sourceState.read);
     const snapshot = [...new Set([...opened, ...completed])].map((storyId) => ({
@@ -222,7 +222,7 @@ function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: Stor
     void syncLearnerContentProgress(user.id, snapshot, []).catch((error: unknown) => {
       console.error('Story progress sync remains pending:', error);
     });
-  }, [user?.id, cloudReady, sourceState.read, sourceState.rd2]);
+  }, [user?.id, cloudReadyOwner, sourceState.read, sourceState.rd2]);
   const selected = stories.find((story) => story.id === selectedId);
   const storyEmoji = (story: StoryContent) => typeof story.metadata?.emoji === 'string' ? story.metadata.emoji : '📖';
   const storyColor = (story: StoryContent) => typeof story.metadata?.color === 'string' ? story.metadata.color : '#d6e8ff';
