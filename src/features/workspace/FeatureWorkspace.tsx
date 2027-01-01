@@ -18,7 +18,7 @@ import { calculateLessonScore, isExerciseCorrect } from '@/features/learning/les
 import { getLearnerStorageKeys, readScopedValue } from '@/services/storage/learnerStorage';
 import { applyVocabularyReview, loadVocabularyReviewStates, recordVocabularyReviewActivity, type V51ReviewGrade, type VocabularyReviewState } from '@/services/supabase/vocabularyReviewData';
 import { loadLearnerContentSnapshot, retryLearnerContentFavorites, setLearnerContentFavorite, syncLearnerContentProgress } from '@/services/supabase/learnerContentSync';
-import { claimV51DailyTask, loadTrustedEconomyBalance, type V51DailyTaskId, type V51DailyTaskResult } from '@/services/supabase/dailyTasks';
+import { claimV51DailyTask, claimV51MysteryChest, loadTrustedEconomyBalance, type V51DailyTaskId, type V51DailyTaskResult, type V51MysteryChestResult } from '@/services/supabase/dailyTasks';
 import { completeV51Content } from '@/services/supabase/contentCompletion';
 import { endMeasuredLearningSession, heartbeatMeasuredLearningSession, startMeasuredLearningSession } from '@/services/supabase/learningSessions';
 
@@ -1766,6 +1766,10 @@ function RewardsView() {
   const [taskResults, setTaskResults] = useState<Partial<Record<V51DailyTaskId, V51DailyTaskResult['task']>>>({});
   const [taskBusy, setTaskBusy] = useState<V51DailyTaskId | null>(null);
   const [taskError, setTaskError] = useState('');
+  const [chestResult, setChestResult] = useState<V51MysteryChestResult['chest'] | null>(null);
+  const [chestBusy, setChestBusy] = useState(false);
+  const [chestError, setChestError] = useState('');
+  const chestOperationId = useRef<string | null>(null);
   const operationIds = useRef<Partial<Record<V51DailyTaskId, string>>>({});
 
   useEffect(() => {
@@ -1799,6 +1803,27 @@ function RewardsView() {
       setTaskError('تعذر التحقق من المهمة أو استلام مكافأتها. أعد المحاولة؛ سيُستخدم معرّف العملية نفسه لمنع تكرار المكافأة.');
     } finally {
       setTaskBusy(null);
+    }
+  };
+
+  const claimMysteryChest = async () => {
+    if (!user?.id || chestBusy) return;
+    chestOperationId.current ??= crypto.randomUUID();
+    setChestBusy(true);
+    setChestError('');
+    try {
+      const result = await claimV51MysteryChest(chestOperationId.current);
+      setChestResult(result.chest);
+      if (result.chest.status === 'claimed') {
+        chestOperationId.current = null;
+        const balance = await loadTrustedEconomyBalance(user.id);
+        setTrustedBalance(balance);
+      }
+    } catch (error) {
+      console.error('Mystery chest claim could not be verified:', error);
+      setChestError('تعذر فتح الصندوق الآن. أعد المحاولة؛ سيظل معرّف العملية نفسه لمنع تكرار المكافأة.');
+    } finally {
+      setChestBusy(false);
     }
   };
 
@@ -1836,7 +1861,20 @@ function RewardsView() {
       })}
       {taskError && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{taskError}</p>}
     </section>
-    <p className="text-xs leading-6 text-slate-500">أرصدة الحساب المسجل تُقرأ من سجلات XP والعملات السحابية. أما بيانات الضيف فتبقى محلية. مهام اليوم لا تقبل أرقام تقدم يرسلها المتصفح.</p>
+    <section className="space-y-3 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+      <div className="flex items-center justify-between gap-3">
+        <div><h3 className="font-black text-amber-950">🎁 صندوق الغموض</h3><p className="mt-1 text-xs leading-5 text-amber-900">افتح صندوقًا بعد كل 4 دروس مكتملة ومتحقق منها. المكافأة تُختار عشوائيًا على الخادم.</p></div>
+        <span className="text-3xl">🎁</span>
+      </div>
+      {chestResult?.status === 'in_progress' && <p className="text-sm text-amber-950">تقدمك: {chestResult.completed_lessons ?? 0} / {chestResult.required_lessons ?? 4} دروس للصندوق التالي.</p>}
+      {chestResult?.status === 'claimed' && <p className="text-sm font-semibold text-emerald-800">{chestResult.already_claimed ? 'تم استلام هذا الصندوق سابقًا.' : 'تم فتح الصندوق وإضافة المكافأة إلى سجلاتك السحابية.'}</p>}
+      <button type="button" disabled={!user?.id || chestBusy} onClick={() => void claimMysteryChest()} className="w-full rounded-xl bg-amber-500 px-4 py-3 font-bold text-amber-950 disabled:bg-slate-300">
+        {chestBusy ? 'جارٍ فتح الصندوق…' : 'تحقق وافتح الصندوق'}
+      </button>
+      {chestError && <p role="alert" className="rounded-xl bg-rose-100 p-3 text-sm text-rose-800">{chestError}</p>}
+      {!user?.id && <p className="text-xs text-amber-900">سجّل الدخول لفتح الصناديق بمكافآت موثوقة ومتزامنة.</p>}
+    </section>
+    <p className="text-xs leading-6 text-slate-500">أرصدة الحساب المسجل تُقرأ من سجلات XP والعملات السحابية. أما بيانات الضيف فتبقى محلية. مهام اليوم والصناديق لا تقبل أرقام تقدم يرسلها المتصفح.</p>
   </section>;
 }
 
