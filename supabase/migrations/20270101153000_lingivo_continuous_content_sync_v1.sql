@@ -18,10 +18,10 @@ begin
   if v_user_id is null then
     raise exception 'Authentication required' using errcode = '28000';
   end if;
-  if p_content_type not in ('story', 'dialogue')
+  if p_content_type is null or p_content_type not in ('story', 'dialogue')
     or nullif(pg_catalog.btrim(p_content_id), '') is null
     or pg_catalog.length(p_content_id) > 200
-    or p_content_revision <> 'v51'
+    or p_content_revision is distinct from 'v51'
     or p_is_favorite is null then
     raise exception 'Invalid content favorite payload' using errcode = '22023';
   end if;
