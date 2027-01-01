@@ -46,7 +46,7 @@ begin
   end if;
 
   perform pg_catalog.pg_advisory_xact_lock(
-    pg_catalog.hashtextextended(p_user_id::text || ':v51-speed-challenge:' || p_challenge_id::text, 0)
+    pg_catalog.hashtextextended(p_user_id::text || ':v51-speed-challenge', 0)
   );
 
   select * into v_attempt
