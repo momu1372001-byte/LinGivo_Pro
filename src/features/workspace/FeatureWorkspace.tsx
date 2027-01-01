@@ -490,7 +490,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
       return { i: typeof value.i === 'number' ? Math.max(0, Math.min(source.T.length - 1, value.i)) : 0,
         m: messages, tr: typeof value.tr === 'number' ? value.tr : 0, xp: typeof value.xp === 'number' ? value.xp : 0,
         w: typeof value.w === 'number' ? value.w : 0, mine, mood: typeof value.mood === 'string' ? value.mood : '',
-        call: value.call === true, done: false, hint: false };
+        call: value.call === true, done: value.done === true, hint: false };
     }
     return { i: 0, m: [], tr: 0, xp: 0, w: 0, mine: [], mood: '', call: false, done: false, hint: false };
   };
@@ -559,7 +559,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
       ? root.chp as Record<string, unknown> : {};
     persist({ chp: { ...old, [dialogue.id]: {
       i: session.i, m: session.m, tr: session.tr, xp: session.xp, w: session.w,
-      mine: session.mine, mood: session.mood, call: session.call,
+      mine: session.mine, mood: session.mood, call: session.call, done: session.done,
     } } });
   }, [session, dialogue.id, persist]);
   const startDialogueLearningSession = (): Promise<string | null> => {
@@ -618,6 +618,11 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
       const completed = await completeV51Content('dialogue', dialogue.id, id);
       setCloudReward(completed.reward);
       setRewardClaimed(true);
+      const root = readHe1();
+      const saved = root.chp && typeof root.chp === 'object' && !Array.isArray(root.chp)
+        ? { ...(root.chp as Record<string, unknown>) } : {};
+      delete saved[dialogue.id];
+      persist({ chp: saved });
     } catch (error) {
       console.error('Dialogue completion reward could not be verified:', error);
       setRewardError('لم يكتمل وقت الحوار المسجّل بعد. اترك جلسة الحوار مفتوحة ثم أعد التحقق.');
@@ -668,7 +673,15 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     const oldStars = state.cs && typeof state.cs === 'object' && !Array.isArray(state.cs) ? state.cs as Record<string, unknown> : {};
     const oldCounts = state.cc && typeof state.cc === 'object' && !Array.isArray(state.cc) ? state.cc as Record<string, unknown> : {};
     const saved = state.chp && typeof state.chp === 'object' && !Array.isArray(state.chp) ? { ...(state.chp as Record<string, unknown>) } : {};
-    delete saved[dialogue.id];
+    if (user?.id && !rewardClaimed) {
+      saved[dialogue.id] = {
+        i: completed.i, m: completed.m, tr: completed.tr, xp: completed.xp,
+        w: completed.w, mine: completed.mine, mood: completed.mood,
+        call: completed.call, done: true,
+      };
+    } else {
+      delete saved[dialogue.id];
+    }
     const lessonId = dialogue.id.startsWith('L_') ? dialogue.id.slice(2) : null;
     const oldProgress = state.lp && typeof state.lp === 'object' && !Array.isArray(state.lp) ? state.lp as Record<string, unknown> : {};
     const oldMastery = state.dm && typeof state.dm === 'object' && !Array.isArray(state.dm) ? state.dm as Record<string, unknown> : {};
@@ -830,6 +843,11 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     persist({ sl: next });
     setSlowSpeech(next);
   };
+  useEffect(() => {
+    if (session.done && user?.id && rewardClaimReady && !rewardClaimed && !rewardBusy && !rewardError) {
+      void claimDialogueReward();
+    }
+  }, [session.done, user?.id, rewardClaimReady, rewardClaimed, rewardBusy, rewardError]);
   const close = async () => {
     const current = sessionRef.current;
     if (!current.done) {
