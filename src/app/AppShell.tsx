@@ -9,6 +9,7 @@ import { AuthProvider } from '@/features/auth/AuthProvider';
 import { getLearnerStorageKeys, readScopedValue } from '@/services/storage/learnerStorage';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { saveLessonProgress, syncLessonProgress } from '@/services/supabase/learningData';
+import { submitTrustedLessonAttempt } from '@/services/supabase/lessonAttempts';
 import { persistV51Profile, readV51Profile, V51BootScreen, type V51Profile } from './V51Chrome';
 import { V51Intro, type V51IntroResult } from './V51Intro';
 import { V51LearnHome } from '@/features/learning/V51LearnHome';
@@ -118,8 +119,11 @@ function ContentBrowser() {
         lesson={lesson}
         dictionary={dictionary}
         onBack={() => navigate('lessons', { unitId: lesson.unitId })}
-        onComplete={(id, percentage) => {
-          updateProgress((previous) => ({ ...previous, [id]: { percentage, completedAt: new Date().toISOString() } }));
+        onComplete={async (id, percentage, answers, durationSeconds, operationId) => {
+          const verifiedPercentage = userId
+            ? (await submitTrustedLessonAttempt(id, answers, durationSeconds, operationId)).attempt.score
+            : percentage;
+          updateProgress((previous) => ({ ...previous, [id]: { percentage: verifiedPercentage, completedAt: new Date().toISOString() } }));
           const sourceNodeIndex = Number(location.params.sourceNodeIndex);
           if (Number.isInteger(sourceNodeIndex) && sourceNodeIndex >= 0) {
             try {
@@ -127,7 +131,7 @@ function ContentBrowser() {
               const state = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw as Record<string, unknown> : {};
               const current = typeof state.p === 'number' ? state.p : 0;
               const stars = state.stars && typeof state.stars === 'object' && !Array.isArray(state.stars) ? state.stars as Record<string, unknown> : {};
-              const nextStars = Math.max(typeof stars[String(sourceNodeIndex)] === 'number' ? stars[String(sourceNodeIndex)] as number : 0, percentage >= 100 ? 3 : percentage >= 80 ? 2 : 1);
+              const nextStars = Math.max(typeof stars[String(sourceNodeIndex)] === 'number' ? stars[String(sourceNodeIndex)] as number : 0, verifiedPercentage >= 100 ? 3 : verifiedPercentage >= 80 ? 2 : 1);
               localStorage.setItem(getLearnerStorageKeys().state, JSON.stringify({ ...state, p: sourceNodeIndex === current ? current + 1 : current, stars: { ...stars, [String(sourceNodeIndex)]: nextStars } }));
             } catch { /* The lesson completion remains saved in the React progress store. */ }
           }
