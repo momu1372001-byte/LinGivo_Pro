@@ -2085,12 +2085,12 @@ function AchievementsView({ data, registry, lessonProgress }: { data?: unknown; 
       if (typeof achievement.id !== 'string' || typeof achievement.title !== 'string') return null;
       const available = Object.prototype.hasOwnProperty.call(supported, achievement.id);
       const unlocked = user?.id ? trustedAchievementIds.includes(achievement.id) : available && supported[achievement.id];
-      const notTracked = unsupported.has(achievement.id) && !unlocked;
+      const notTracked = !user?.id && unsupported.has(achievement.id) && !unlocked;
       return <article key={achievement.id} className="rounded-2xl border border-slate-200 bg-white p-4">
         <div className="flex items-center gap-3"><span className="text-2xl">{typeof achievement.icon === 'string' ? achievement.icon : '🏅'}</span><div className="min-w-0 flex-1"><b className="block text-sm text-slate-900">{achievement.title}</b><span className="text-xs text-slate-500">{user?.id && !trustedAchievementsReady ? 'جارٍ تحميل إنجازات الحساب…' : unlocked ? 'تم فتح الإنجاز' : notTracked ? 'يتطلب تفعيل مقياسه' : 'لم يتحقق الشرط بعد'}</span></div><span>{user?.id && !trustedAchievementsReady ? '…' : unlocked ? '✓' : notTracked ? '—' : '🔒'}</span></div>
       </article>;
     })}
-    <p className="text-xs leading-6 text-slate-500 sm:col-span-2">شروط الإنجازات مأخوذة من قائمة v51. لا نعرض الإنجازات غير المدعومة على أنها مكتملة؛ تُفتح إنجازات الكلمات المخصصة وتحدّي السرعة بعد تسجيل العمليات والتحقق منها على الخادم.</p>
+    <p className="text-xs leading-6 text-slate-500 sm:col-span-2">شروط الإنجازات مأخوذة من قائمة v51. لا نعرض الإنجازات غير المدعومة على أنها مكتملة؛ للحسابات المسجلة، تُفتح إنجازات الكلمات المخصصة وتحدّي السرعة بعد تسجيل العمليات والتحقق منها على الخادم.</p>
   </section>;
 }
 
