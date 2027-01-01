@@ -161,3 +161,25 @@ export async function syncLearnerCustomVocabulary(
     if (error) throw error;
   }
 }
+
+
+/** Uploads the existing v51 PLUS custom-word snapshot without deleting local data. */
+export async function syncLegacyCustomVocabulary(userId: string): Promise<void> {
+  if (!userId || typeof window === 'undefined') return;
+  let legacy: Record<string, unknown> = {};
+  try {
+    const raw: unknown = JSON.parse(window.localStorage.getItem('he_plus') ?? 'null');
+    if (raw && typeof raw === 'object' && !Array.isArray(raw)) legacy = raw as Record<string, unknown>;
+  } catch { return; }
+  const rows = Array.isArray(legacy.cw) ? legacy.cw : [];
+  const entries: CustomVocabularyEntry[] = rows.flatMap((row) => {
+    if (!Array.isArray(row) || typeof row[0] !== 'string' || typeof row[1] !== 'string') return [];
+    return [{
+      english: row[0],
+      translation: row[1],
+      emoji: typeof row[2] === 'string' ? row[2] : null,
+      ipa: typeof row[3] === 'string' ? row[3] : null,
+    }];
+  });
+  await syncLearnerCustomVocabulary(userId, entries);
+}
