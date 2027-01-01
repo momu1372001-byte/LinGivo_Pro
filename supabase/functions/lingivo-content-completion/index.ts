@@ -1,4 +1,22 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { V51_ROLEPLAY_ANSWER_KEY_PART_1 } from '../_shared/v51RoleplayAnswerKey1.ts';
+import { V51_ROLEPLAY_ANSWER_KEY_PART_2 } from '../_shared/v51RoleplayAnswerKey2.ts';
+import { V51_ROLEPLAY_ANSWER_KEY_PART_3 } from '../_shared/v51RoleplayAnswerKey3.ts';
+import { V51_ROLEPLAY_ANSWER_KEY_PART_4 } from '../_shared/v51RoleplayAnswerKey4.ts';
+import { V51_ROLEPLAY_ANSWER_KEY_PART_5 } from '../_shared/v51RoleplayAnswerKey5.ts';
+import { V51_ROLEPLAY_ANSWER_KEY_PART_6 } from '../_shared/v51RoleplayAnswerKey6.ts';
+import { V51_ROLEPLAY_ANSWER_KEY_PART_7 } from '../_shared/v51RoleplayAnswerKey7.ts';
+
+type RoleplayAnswerKey = Record<string, { turns: readonly (readonly string[])[] }>;
+const V51_ROLEPLAY_ANSWER_KEY: RoleplayAnswerKey = {
+  ...V51_ROLEPLAY_ANSWER_KEY_PART_1,
+  ...V51_ROLEPLAY_ANSWER_KEY_PART_2,
+  ...V51_ROLEPLAY_ANSWER_KEY_PART_3,
+  ...V51_ROLEPLAY_ANSWER_KEY_PART_4,
+  ...V51_ROLEPLAY_ANSWER_KEY_PART_5,
+  ...V51_ROLEPLAY_ANSWER_KEY_PART_6,
+  ...V51_ROLEPLAY_ANSWER_KEY_PART_7,
+};
 
 const allowedOrigins = new Set([
   'capacitor://localhost',
@@ -62,6 +80,12 @@ Deno.serve(async (request: Request) => {
     return reply({ error: 'Invalid content completion payload.' }, 400, origin);
   }
 
+  const isRegularDialogue = body.context_type === 'dialogue' && body.content_id.startsWith('lesson:');
+  const expectedTurnCount = body.context_type === 'dialogue' && !isRegularDialogue
+    ? V51_ROLEPLAY_ANSWER_KEY[body.content_id]?.turns.length ?? -1
+    : 0;
+  if (expectedTurnCount < 0) return reply({ error: 'Roleplay content is not supported by the v51 verifier.' }, 404, origin);
+
   const admin = createClient(url, serviceRoleKey);
   const { data: session, error: sessionError } = await admin
     .from('learning_sessions')
@@ -98,6 +122,7 @@ Deno.serve(async (request: Request) => {
     p_content_id: body.content_id,
     p_session_id: body.session_id,
     p_operation_id: body.operation_id,
+    p_expected_turn_count: expectedTurnCount,
   });
   if (error) {
     console.error('Could not grant content completion reward:', error.message);
