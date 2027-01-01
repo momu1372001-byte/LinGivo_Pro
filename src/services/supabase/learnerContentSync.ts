@@ -1,4 +1,5 @@
 import { getSupabaseClient } from './client';
+import { getLearnerStorageKeys } from '@/services/storage/learnerStorage';
 
 export type ContentFavoriteKind = 'story' | 'dialogue';
 
@@ -343,4 +344,18 @@ export async function deleteLearnerCustomVocabulary(userId: string, english: str
     p_word_key: 'custom:' + english.trim().toLowerCase(),
   });
   if (error) throw error;
+}
+
+
+/** Uploads eligible legacy guest words, then refreshes the authenticated owner's local copy. */
+export async function refreshLearnerCustomVocabulary(userId: string): Promise<CustomVocabularyEntry[]> {
+  if (!userId) throw new Error('Authenticated learner id is required.');
+  await syncLegacyCustomVocabulary(userId);
+  const entries = await loadLearnerCustomVocabulary(userId);
+  if (typeof window !== 'undefined') {
+    try {
+      window.localStorage.setItem(getLearnerStorageKeys(userId).customVocabulary, JSON.stringify(entries));
+    } catch { /* The cloud remains the durable source if local caching is unavailable. */ }
+  }
+  return entries;
 }
