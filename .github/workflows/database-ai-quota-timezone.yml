@@ -36,7 +36,7 @@ jobs:
           supabase --version
           supabase migration new --help
 
-      - name: Generate timezone-aware quota migration
+      - name: Generate timezone-aware quota and v51 SRS migration
         shell: bash
         run: |
           supabase migration new lingivo_ai_quota_timezone_v1
