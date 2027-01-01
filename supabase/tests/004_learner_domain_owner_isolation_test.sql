@@ -1,5 +1,5 @@
 begin;
-select plan(28);
+select plan(30);
 
 insert into auth.users (id, email)
 values
@@ -46,6 +46,11 @@ insert into public.user_activity_days (user_id,local_date,time_zone,active_secon
 values
   ('31111111-1111-4111-8111-111111111111',current_date,'UTC',60,1),
   ('32222222-2222-4222-8222-222222222222',current_date,'UTC',120,2);
+
+insert into public.user_streak_state (user_id,current_streak,longest_streak,last_active_date)
+values
+  ('31111111-1111-4111-8111-111111111111',2,2,current_date),
+  ('32222222-2222-4222-8222-222222222222',4,4,current_date);
 
 insert into public.xp_ledger (user_id,amount,reason,source_type,source_id,idempotency_key)
 values
@@ -111,6 +116,7 @@ select is((select count(*)::integer from public.vocabulary_learning_state),1,'us
 select is((select count(*)::integer from public.vocabulary_review_state),1,'user A sees only own review state');
 select is((select count(*)::integer from public.vocabulary_review_events),1,'user A sees only own review events');
 select is((select count(*)::integer from public.user_activity_days),1,'user A sees only own activity days');
+select is((select count(*)::integer from public.user_streak_state),1,'user A sees only own streak state');
 select is((select count(*)::integer from public.xp_ledger),1,'user A sees only own XP ledger');
 select is((select count(*)::integer from public.coin_ledger),1,'user A sees only own coin ledger');
 select is((select count(*)::integer from public.user_inventory),1,'user A sees only own inventory');
@@ -169,6 +175,9 @@ select throws_ok(
     where user_id='31111111-1111-4111-8111-111111111111' and node_id='node-a'$$,
   '42501',null,'user A cannot transfer own row to user B'
 );
+
+select set_config('request.jwt.claims','{"sub":"32222222-2222-4222-8222-222222222222","role":"authenticated"}',true);
+select is((select count(*)::integer from public.user_streak_state),1,'user B sees only own streak state');
 
 select * from finish();
 rollback;
