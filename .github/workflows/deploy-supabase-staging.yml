@@ -52,7 +52,7 @@ jobs:
       - name: Deploy trusted learner Edge Functions to staging
         shell: bash
         run: |
-          for function in lingivo-learning-activity lingivo-lesson-completion lingivo-learning-session lingivo-daily-task-claim lingivo-content-completion lingivo-mystery-chest-claim lingivo-speed-challenge; do
+          for function in lingivo-learning-activity lingivo-lesson-completion lingivo-learning-session lingivo-daily-task-claim lingivo-content-completion lingivo-mystery-chest-claim lingivo-speed-challenge lingivo-custom-vocabulary; do
             supabase functions deploy "$function" --project-ref "$SUPABASE_PROJECT_REF"
           done
 
