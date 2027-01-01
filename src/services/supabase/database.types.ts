@@ -203,6 +203,46 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"roleplay_turn_evidence": {
+                  Row: {
+                    "created_at": string,"dialogue_id": string,"id": string,"matched": boolean,"session_id": string,"turn_index": number,"used_hint": boolean,"user_id": string,"word_count": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"dialogue_id": string,"id"?: string,"matched": boolean,"session_id": string,"turn_index": number,"used_hint": boolean,"user_id": string,"word_count": number
+                  }
+                  Update: {
+                    "created_at"?: string,"dialogue_id"?: string,"id"?: string,"matched"?: boolean,"session_id"?: string,"turn_index"?: number,"used_hint"?: boolean,"user_id"?: string,"word_count"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "roleplay_turn_evidence_session_id_fkey"
+      columns: ["session_id"]
+isOneToOne: false
+      referencedRelation: "learning_sessions"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"roleplay_turn_hints": {
+                  Row: {
+                    "dialogue_id": string,"requested_at": string,"session_id": string,"turn_index": number,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "dialogue_id": string,"requested_at"?: string,"session_id": string,"turn_index": number,"user_id": string
+                  }
+                  Update: {
+                    "dialogue_id"?: string,"requested_at"?: string,"session_id"?: string,"turn_index"?: number,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "roleplay_turn_hints_session_id_fkey"
+      columns: ["session_id"]
+isOneToOne: false
+      referencedRelation: "learning_sessions"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"user_achievements": {
                   Row: {
                     "achievement_id": string,"achievement_revision": string,"metadata": NonNullable<Json>,"unlocked_at": string,"user_id": string
@@ -255,6 +295,20 @@ isOneToOne: false
                   }
                   Update: {
                     "created_at"?: string,"emoji"?: string | null,"english"?: string,"ipa"?: string | null,"translation"?: string,"user_id"?: string,"word_key"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"user_daily_roleplay_bonus_claims": {
+                  Row: {
+                    "claimed_at": string,"local_date": string,"time_zone": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "claimed_at"?: string,"local_date": string,"time_zone": string,"user_id": string
+                  }
+                  Update: {
+                    "claimed_at"?: string,"local_date"?: string,"time_zone"?: string,"user_id"?: string
                   }
                   Relationships: [
                     
@@ -492,7 +546,7 @@ isOneToOne: false
 { Args: { "p_session_id": string,"p_user_id": string }; Returns: Json
                            },
 "grant_v51_content_completion_reward":
-{ Args: { "p_content_id": string,"p_context_type": string,"p_operation_id": string,"p_session_id": string,"p_user_id": string }; Returns: Json
+{ Args: { "p_content_id": string,"p_context_type": string,"p_expected_turn_count"?: number,"p_operation_id": string,"p_session_id": string,"p_user_id": string }; Returns: Json
                            },
 "grant_v51_lesson_completion_reward":
 { Args: { "p_best_combo": number,"p_combo_bonus": number,"p_correct_count": number,"p_lesson_id": string,"p_operation_id": string,"p_question_count": number,"p_user_id": string }; Returns: Json
@@ -508,6 +562,12 @@ isOneToOne: false
                            },
 "record_learning_session_event":
 { Args: { "p_event_index": number,"p_event_key": string,"p_event_type": string,"p_session_id": string,"p_user_id": string }; Returns: Json
+                           },
+"record_v51_roleplay_hint":
+{ Args: { "p_dialogue_id": string,"p_session_id": string,"p_turn_index": number,"p_user_id": string }; Returns: Json
+                           },
+"record_v51_roleplay_turn_evidence":
+{ Args: { "p_dialogue_id": string,"p_matched": boolean,"p_session_id": string,"p_turn_index": number,"p_user_id": string,"p_word_count": number }; Returns: Json
                            },
 "record_v51_speed_challenge_result":
 { Args: { "p_challenge_id": string,"p_score": number,"p_user_id": string }; Returns: Json
