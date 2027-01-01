@@ -241,3 +241,103 @@ The HTML includes dynamic owner-scoped keys and helper-based storage access; sta
 Use this inventory to produce the canonical domain model and ERD, then map every legacy field/key to exactly one destination or explicitly mark it as device-only, transient, derived, obsolete or prohibited from migration. Do not write production migrations until that mapping, merge policy, RLS matrix, indexes, and test fixtures are reviewed.
 
 **Safety statement:** This inventory and documentation update do not modify Supabase schema/data, deploy functions, change secrets, or alter production configuration.
+
+
+## 2027-01-01: proposed canonical logical data model (design only, v0.1)
+
+This model is a **logical proposal**, not approved physical SQL. It deliberately separates user-owned state, immutable events, content references, and device-only state. Exact columns, enums, indexes, partitioning and SQL types are to be finalized after the unresolved product rules above are confirmed.
+
+### 1. Entity groups and relationships
+
+| Proposed table / entity | Key and ownership | Purpose / important constraints |
+|---|---|---|
+| `profiles` | `id = auth.users.id` | One-to-one account profile; display name and account-level public profile fields only. No passwords or auth secrets. |
+| `user_preferences` | `user_id` PK/FK | Validated account preferences. Device-only preferences remain client-side unless cross-device behavior is explicitly required. |
+| `lesson_progress` | PK `(user_id, lesson_id, content_version)` or a reviewed stable equivalent | Current progress summary; percentage, mastery/status and last meaningful activity. Preserve compatibility with the current client contract during a staged API transition. |
+| `lesson_attempts` | UUID PK; FK `user_id`; lesson/content version reference | One row per completed/graded attempt; score, duration, outcome and timestamps. Idempotency key prevents duplicate completion/reward processing. Avoid storing raw free-text answers unless required. |
+| `lesson_node_progress` | Unique `(user_id, lesson_id, node_id, content_version)` | Path node completion/mastery and best stars/score; node IDs must be stable and content-versioned. |
+| `vocabulary_favorites` | Unique `(user_id, word_id)` | User-word favorite relation; retain only IDs and timestamps. |
+| `vocabulary_learning_state` | Unique `(user_id, word_id)` | Learned/known state and first/last learned timestamps, if the product requires a separate learned state from SRS. |
+| `vocabulary_review_state` | Unique `(user_id, word_id)` | Current SRS repetitions, interval, due time, last reviewed time, ease/algorithm metadata where applicable. |
+| `vocabulary_review_events` | UUID PK; FK `user_id` | Append-only review event with assessment, prior/new scheduling values and algorithm version; supports audit and safe recalculation. |
+| `user_activity_days` | Unique `(user_id, activity_date, timezone_id)` or a product-approved canonical day key | Daily XP/minutes/cards and activity summary. Explicit timezone/day-boundary policy required. |
+| `xp_ledger`, `coin_ledger` | UUID PK; unique `(user_id, idempotency_key)` | Append-only signed balance events with source/reason and related entity. Client cannot set balance directly. |
+| `user_inventory` | Unique `(user_id, item_id)` | Current derived quantity/ownership snapshot; changes must be backed by a ledger/transaction. |
+| `reward_claims` | UUID PK; unique business claim key (user + reward + period/source) | Daily chest, quests and other claims; transactionally prevents duplicate rewards. |
+| `user_unlocks` | Unique `(user_id, unlock_id)` | Cosmetic/theme/avatar or content unlock ownership; separate from consumable inventory. |
+| `user_story_progress` | Unique `(user_id, story_id, content_version)` | Read/completed markers and last-read time. Story favorites can use a common content-favorite relation if multiple content types are supported. |
+| `user_dialogue_progress` | Unique `(user_id, dialogue_id, content_version)` | Dialogue completion, mastery and best result. |
+| `roleplay_sessions` / `roleplay_messages` | User-owned session UUID and ordered message IDs | Optional only after explicit product/privacy decision; default should be ephemeral client state rather than automatically uploading conversation text. |
+| `user_achievements` | Unique `(user_id, achievement_id)` | Earned achievement claim and timestamp; achievement definitions remain versioned content unless a separate admin CMS is approved. |
+| `daily_task_progress` | Unique `(user_id, task_id, period_key)` | Daily quest progress snapshot; reward claim is a separate idempotent transaction. |
+| `ai_usage_events` | UUID/bigint PK; FK `user_id` | Server-side usage and quota audit. Retention and UTC/user-local quota boundary must be explicit. |
+| `ai_conversations` / `ai_messages` | User-owned IDs | Optional persistent history only with explicit user-facing behavior, consent, retention and deletion rules. Current React page does not prove persistent cloud history is required. |
+| `user_entitlements` | Unique provider/customer entitlement identity | Trusted server/provider-derived premium entitlement; never accept client-provided premium flags as authority. |
+| `account_data_exports` / `account_deletion_jobs` | User-owned job IDs | Optional operational records if asynchronous export/deletion is implemented; keep minimal and time-limited. |
+
+### 2. High-level relationship map
+
+- `auth.users 1—1 profiles`; `auth.users 1—1 user_preferences`.
+- `auth.users 1—many` progress, attempts, vocabulary state/events, activity days, ledgers, claims, inventory, unlocks, story/dialogue progress, achievements and AI usage.
+- Lesson attempts and node progress reference stable lesson/node identities from the versioned content registry.
+- Vocabulary records reference stable word IDs from the versioned content registry.
+- Ledger entries are the financial/economy source of truth; balances and inventory quantities are derived or transactionally maintained projections, never arbitrary client writes.
+- Content definitions (lessons, words, stories, dialogues, tasks, achievements) remain in the existing versioned content registry for this phase. Do not duplicate all static content into database tables without a separate CMS/content-delivery requirement.
+- Supabase Storage buckets are not proposed yet: no current React source evidence establishes a durable user-uploaded file requirement. Audio assets bundled with content should continue using the content delivery path unless a separate requirement is established.
+
+### 3. Field mapping from observed legacy state
+
+| Legacy field / key | Proposed destination | Notes / unresolved behavior |
+|---|---|---|
+| `he1.name` | `profiles.display_name` | Reconcile with Supabase Auth metadata; define authoritative update path. |
+| `he1.xp`, `he1.coins` | `xp_ledger`, `coin_ledger` + balance projection | Import initial balances only through a one-time audited opening-balance event; never trust future client balance writes. |
+| `he1.streak`, `last`, `days`, `today`, `td`, `sec` | `user_activity_days` + derived streak summary | Define timezone, day rollover and whether seconds represent active learning time or elapsed session time. |
+| `he1.p`, `stars` | `lesson_node_progress` | Need stable node identity mapping from source indices to content IDs. |
+| `he1.lp`, `dm`, `cs`, `cc` | `user_dialogue_progress` and/or `lesson_node_progress` | Confirm whether `lp` stores dialogue stage, lesson stage, or both across call sites; current code uses it for dialogue progress. `cs` best stars; `cc` attempt count. |
+| `he1.learned` | `vocabulary_learning_state` | Confirm whether keys are sourceKey, word ID, or mixed legacy IDs. |
+| `he1.fav`, `he1.favD`, `lingivo.vocabulary-favorites.v1` | Content favorites relation(s) | `fav` includes story-prefixed IDs (e.g. `st<storyId>`); do not assume every entry is a vocabulary word. Normalize by content type. |
+| `lingivo.vocabulary-review.v1`, `he_plus.srs` | `vocabulary_review_state` + `vocabulary_review_events` | The React SRS and v51 SRS may differ; record algorithm version and design a deterministic conversion. |
+| `he1.read`, `he1.rd2` | `user_story_progress` | Verify distinction between opened/read and completed/read; current UI uses both. |
+| `he1.dlg` | `user_dialogue_progress` | Confirm if it is a set of completed dialogue IDs or another state. |
+| `he1.inv` | `user_inventory` | Quantities for hints/shields; ledger/claim transaction must support consumable use and grant. |
+| `he1.own`, `he1.th`, `he1.av` | `user_unlocks` + profile equipped theme/avatar fields | Owned cosmetics must be separate from currently equipped cosmetic. |
+| `he1.goal`, `lingivo.user-profile.v1.dailyGoal` | `user_preferences` or profile goal field | Resolve duplicate representations and string/number normalization. |
+| `he1.sl`, `he1.mute`, `he1.ps`, `he1.appearance`, `user-settings` | Preferences, with device-only split where appropriate | `ps` meaning and overlap with playback rate/volume must be traced before mapping. |
+| `he1.pru`, `he1.tu`, `hx_trial_used` | `user_entitlements` / trial audit | Legacy flags are not authoritative. Do not grant premium from imported local flags without policy. |
+| `he1.chp` | No default cloud table | Roleplay/chat state is potentially sensitive and can be large; retain locally/ephemerally unless user-facing sync/history is explicitly required. |
+| `he_plus.log` | `user_activity_days` or an activity event stream | Verify full shape and whether it duplicates `he1` daily values. |
+| `he_plus.cw`, `best`, `claimed`, `ach` | To be traced; likely learning/achievement/reward subdomains | No final mapping until all writers/readers and exact payload structures are traced. |
+| `hx_d_*`, `hx_own`, `hx_s` | Migration staging only; not permanent domain tables | Local owner IDs are not Supabase auth IDs. Keep source snapshots until migration is verified and user data is reconciled. |
+| `hxai_s_*` | No default cloud mapping | Decide whether conversation persistence is a product requirement; apply privacy policy first. |
+| Onboarding and locale keys | Transient onboarding/device preferences | Persist only the final durable preferences that product rules designate account-wide. |
+
+### 4. Security and transaction rules
+
+- Enable RLS on every user-owned table. For ordinary user rows, policy ownership must be based on `(select auth.uid()) = user_id`; profile rows use `id = auth.uid()`.
+- Do not expose direct client INSERT/UPDATE/DELETE on economy ledgers, reward claims, entitlement records, or AI usage events. Use narrowly scoped database functions or Edge Functions with authenticated identity derived from the verified session.
+- Every reward/economy mutation must be atomic: validate source/eligibility, insert a unique idempotency claim/event, update projection/inventory, and return the committed result in one transaction.
+- Never accept arbitrary `user_id` from a browser request as the authorization basis. Derive it from verified auth context inside trusted server code.
+- Keep service-role and external AI provider keys in Supabase Edge Function secrets only. Never ship them in Vite variables or browser bundles.
+- Add FK constraints, CHECK constraints, unique constraints and supporting indexes only after stable content ID and retention decisions are fixed.
+- Use explicit UTC timestamps for event instants and a separate validated IANA timezone for local-day calculations. Do not silently rely on database/server timezone for daily streak or quota boundaries.
+- Design account deletion and export across every user-owned table, storage object (if any), and external provider reference; test cascade behavior with a non-production fixture.
+
+### 5. Existing migration assessment (source review only)
+
+- `202612280001_initial_user_data.sql` currently creates `profiles`, `lesson_progress`, `user_preferences`, and `vocabulary_favorites`, plus updated-at triggers, an auth-user profile trigger, basic owner RLS and grants.
+- `202612280002_ai_usage_limits.sql` creates `ai_usage_events` and a service-role-only `consume_ai_request` RPC. Its quota query currently uses `date_trunc('day', now())`, which follows the database session timezone rather than an explicit user timezone. This needs a documented quota-boundary decision and likely revision before production use.
+- The current lesson-progress primary key `(user_id, lesson_id)` does not encode content version. The final content-version policy must be decided before locking this contract.
+- The existing broad `FOR ALL` user-owned policies are acceptable as an initial ownership boundary for simple personal data, but must not be copied to protected ledger, reward, entitlement or AI quota tables.
+- The existing migrations are source files only and remain unapplied in the connected production project as observed during the audit. They have not been changed or executed by this design pass.
+
+### 6. Acceptance gates before physical SQL
+
+The ERD and migrations are not ready for approval until:
+1. Every observed legacy field/key has exactly one destination or a documented device-only/transient/derived/prohibited classification.
+2. Guest-to-account merge is deterministic, idempotent and tested for conflicting progress, SRS, preferences and economy.
+3. Stable IDs and content-version rules are defined for every referenced content type.
+4. Timezone, daily reset, SRS conversion and premium entitlement rules are explicit.
+5. RLS/grant matrix and transactional RPC contracts are reviewed.
+6. Test fixtures cover duplicate requests, concurrent reward claims, offline edits, stale revisions, deletion, export and malformed legacy payloads.
+
+**Safety:** This logical model is documentation-only. No SQL migration was applied, no production schema/data was changed, and no Edge Function was deployed.
