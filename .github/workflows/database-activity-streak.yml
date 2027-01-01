@@ -36,7 +36,7 @@ jobs:
           supabase --version
           supabase migration new --help
 
-      - name: Generate activity and streak migration with Supabase CLI
+      - name: Generate activity and streak migration with expanded owner-isolation checks
         shell: bash
         run: |
           supabase migration new lingivo_activity_streak_v51_v1
