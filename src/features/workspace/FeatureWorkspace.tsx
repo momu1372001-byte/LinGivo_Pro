@@ -960,10 +960,12 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
   const [quizDone, setQuizDone] = useState(false);
   const [completionBusy, setCompletionBusy] = useState(false);
   const [completionError, setCompletionError] = useState('');
+  const [dialogueSessionId, setDialogueSessionId] = useState<string | null>(null);
   const dialogueSessionIdRef = useRef<string | null>(null);
-  const dialogueSessionStartRef = useRef<Promise<string> | null>(null);
+  const dialogueSessionStartRef = useRef<Promise<string | null> | null>(null);
   const dialogueHeartbeatRef = useRef<number | null>(null);
   const dialogueCompletionOperationRef = useRef<string | null>(null);
+  const dialogueQuizEventPromisesRef = useRef<Record<number, Promise<void>>>({});
   const [, refresh] = useState(0);
   const meta = dialogue.metadata ?? {};
   const state = readHe1();
@@ -1011,6 +1013,7 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
     if (dialogueSessionStartRef.current) return dialogueSessionStartRef.current;
     const pending = startMeasuredLearningSession('dialogue', 'lesson:' + dialogue.id).then((id) => {
       dialogueSessionIdRef.current = id;
+      setDialogueSessionId(id);
       dialogueHeartbeatRef.current = window.setInterval(() => {
         if (document.visibilityState !== 'visible') return;
         void heartbeatMeasuredLearningSession(id).catch((error: unknown) => console.error('Dialogue lesson heartbeat will retry:', error));
@@ -1119,11 +1122,26 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
       audioService.stop();
     };
   }, [view, isPlaying, playbackDone, lineIndex, dialogue.id, dialogue.lines]);
+  useEffect(() => {
+    if (!user?.id || !dialogueSessionId || (view !== 'video' && view !== 'audio')) return;
+    const line = dialogue.lines[lineIndex];
+    if (!line) return;
+    void recordMeasuredLearningEvent(dialogueSessionId, 'dialogue_line', line.id, lineIndex)
+      .catch((error: unknown) => console.error('Dialogue line evidence could not be recorded:', error));
+  }, [user?.id, dialogueSessionId, view, lineIndex, dialogue.lines]);
+
   const answerQuiz = (answer: string) => {
     if (quizAnswered || quizDone) return;
     const correct = dialogue.lines[quizIndex * 2 + 1]?.english;
     setQuizSelected(answer);
     if (answer === correct) {
+      if (user?.id) {
+        dialogueQuizEventPromisesRef.current[quizIndex] = (async () => {
+          const id = await ensureDialogueLearningSession();
+          if (!id) throw new Error('Dialogue session is unavailable.');
+          await recordMeasuredLearningEvent(id, 'dialogue_quiz_answer', 'quiz-' + quizIndex, quizIndex);
+        })();
+      }
       setQuizAnswered(true);
       if (!quizWrong) setQuizFirstTry((value) => value + 1);
     } else {
@@ -1137,6 +1155,8 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
         setCompletionBusy(true);
         setCompletionError('');
         try {
+          const eventPromise = dialogueQuizEventPromisesRef.current[quizIndex];
+          if (eventPromise) await eventPromise;
           const sessionId = await ensureDialogueLearningSession();
           if (!sessionId) throw new Error('A verified dialogue session is unavailable.');
           dialogueCompletionOperationRef.current ??= crypto.randomUUID();
@@ -1145,6 +1165,7 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
           if (dialogueHeartbeatRef.current !== null) window.clearInterval(dialogueHeartbeatRef.current);
           dialogueHeartbeatRef.current = null;
           dialogueSessionIdRef.current = null;
+          setDialogueSessionId(null);
         } catch (error) {
           console.error('Regular dialogue completion could not be verified:', error);
           setCompletionError('تعذر اعتماد الحوار الآن. واصل الجلسة ثم أعد المحاولة؛ لن تُمنح المكافأة قبل تحقق الخادم.');
