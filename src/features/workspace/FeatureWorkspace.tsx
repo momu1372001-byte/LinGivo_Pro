@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { syncVocabularyFavorites, setVocabularyFavorite } from '@/services/supabase/vocabularyFavorites';
 import type {
@@ -548,9 +548,9 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   const pendingRoleplayTurnsRef = useRef<Array<{ turnIndex: number; responseText: string; usedHint: boolean }>>([]);
   const learningHeartbeatTimerRef = useRef<number | null>(null);
   const update = (next: RoleplaySession) => { sessionRef.current = next; setSession(next); };
-  const persist = (patch: Record<string, unknown>) => {
+  const persist = useCallback((patch: Record<string, unknown>) => {
     try { localStorage.setItem(getLearnerStorageKeys().state, JSON.stringify({ ...readHe1(), ...patch })); } catch { /* Local session remains available. */ }
-  };
+  }, []);
   useEffect(() => {
     if (session.done) return;
     const root = readHe1();
@@ -560,7 +560,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
       i: session.i, m: session.m, tr: session.tr, xp: session.xp, w: session.w,
       mine: session.mine, mood: session.mood, call: session.call,
     } } });
-  }, [session, dialogue.id]);
+  }, [session, dialogue.id, persist]);
   const startDialogueLearningSession = (): Promise<string | null> => {
     if (!user?.id) return Promise.resolve(null);
     if (learningSessionIdRef.current) return Promise.resolve(learningSessionIdRef.current);
