@@ -371,7 +371,7 @@ jobs:
           cat >> supabase/tests/005_ai_quota_timezone_test.sql <<'SQL'
 
           begin;
-          select plan(11);
+          select plan(10);
           insert into auth.users (id, email)
           values ('55555555-5555-4555-8555-555555555555', 'lingivo-srs@example.test')
           on conflict (id) do nothing;
