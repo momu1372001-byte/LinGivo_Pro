@@ -194,6 +194,68 @@ Deno.test('learner Edge Functions enforce authentication, owner isolation, measu
     if (chestReplay.status !== 200 || chestReplay.payload?.chest?.already_claimed !== true) {
       throw new Error('Mystery chest replay was not idempotent: ' + JSON.stringify(chestReplay));
     }
+
+    const unauthenticatedSpeed = await invoke('lingivo-speed-challenge', null, {
+      action: 'start', operation_id: crypto.randomUUID(),
+    });
+    if (unauthenticatedSpeed.status !== 401) throw new Error('Unauthenticated speed challenge start was not rejected.');
+
+    const speedOperationId = crypto.randomUUID();
+    const speedStartBody = { action: 'start', operation_id: speedOperationId };
+    const speedStarted = await invoke('lingivo-speed-challenge', userA.token, speedStartBody);
+    const speedChallenge = speedStarted.payload?.challenge;
+    if (speedStarted.status !== 200 || typeof speedChallenge?.id !== 'string'
+      || !Array.isArray(speedChallenge.questions) || speedChallenge.questions.length !== 10
+      || speedChallenge.questions.some((question: Record<string, unknown>) => 'answer' in question)) {
+      throw new Error('Speed challenge did not return ten public questions without exposing answers: ' + JSON.stringify(speedStarted));
+    }
+    const speedStartReplay = await invoke('lingivo-speed-challenge', userA.token, speedStartBody);
+    if (speedStartReplay.status !== 200 || speedStartReplay.payload?.challenge?.id !== speedChallenge.id) {
+      throw new Error('Speed challenge start replay did not return the same attempt.');
+    }
+    const crossAccountSpeed = await invoke('lingivo-speed-challenge', userB.token, {
+      action: 'complete', challenge_id: speedChallenge.id, answers: [],
+    });
+    if (crossAccountSpeed.status !== 404) throw new Error('A second account accessed another learner speed challenge.');
+
+    const { data: speedFixture, error: speedFixtureError } = await admin
+      .from('v51_training_challenge_attempts')
+      .select('question_set')
+      .eq('id', speedChallenge.id)
+      .eq('user_id', userA.userId)
+      .single();
+    if (speedFixtureError || !Array.isArray(speedFixture?.question_set)) {
+      throw new Error('Could not load the server-only speed challenge answer fixture.');
+    }
+    const correctSpeedAnswers = (speedFixture.question_set as Array<{ id: string; answer: string }>).map((question) => ({
+      question_id: question.id, answer: question.answer,
+    }));
+    const speedCompleteBody = {
+      action: 'complete', challenge_id: speedChallenge.id, answers: correctSpeedAnswers,
+    };
+    const speedCompleted = await invoke('lingivo-speed-challenge', userA.token, speedCompleteBody);
+    if (speedCompleted.status !== 200 || speedCompleted.payload?.result?.correct_count !== 10
+      || speedCompleted.payload?.result?.score !== 145
+      || speedCompleted.payload?.result?.achievement_unlocked !== true) {
+      throw new Error('Server did not verify and reward a perfect speed challenge: ' + JSON.stringify(speedCompleted));
+    }
+    const speedReplay = await invoke('lingivo-speed-challenge', userA.token, {
+      action: 'complete', challenge_id: speedChallenge.id, answers: [],
+    });
+    if (speedReplay.status !== 200 || speedReplay.payload?.result?.already_completed !== true
+      || speedReplay.payload?.result?.score !== 145) {
+      throw new Error('Speed challenge completion replay was not idempotent.');
+    }
+    const speedXp = await admin.from('xp_ledger').select('amount')
+      .eq('user_id', userA.userId).eq('source_type', 'training_challenge');
+    if (speedXp.error || speedXp.data?.reduce((sum, row) => sum + row.amount, 0) !== 145) {
+      throw new Error('Speed challenge replay minted duplicate XP.');
+    }
+    const speedAchievement = await admin.from('user_achievements').select('achievement_id')
+      .eq('user_id', userA.userId).eq('achievement_revision', 'v51').eq('achievement_id', 'sp10');
+    if (speedAchievement.error || speedAchievement.data?.length !== 1) {
+      throw new Error('A verified speed score of ten or more did not unlock sp10 exactly once.');
+    }
   } finally {
     await admin.auth.admin.deleteUser(userA.userId);
     await admin.auth.admin.deleteUser(userB.userId);
