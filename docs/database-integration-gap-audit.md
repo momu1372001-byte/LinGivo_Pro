@@ -153,3 +153,91 @@ The source pass above is a targeted call-site verification, not yet a complete s
 4. Define canonical domain contracts and acceptance rules before physical tables are finalized.
 
 **Safety:** This follow-up is documentation only. No production Supabase data, schema, migration history, Edge Function or deployment setting was changed.
+
+
+## 2027-01-01: learner persistence source inventory (read-only)
+
+### Scope and method
+
+- Enumerated the complete current `main` TypeScript/TSX source tree under `src/`: 44 files; the Git tree response was not truncated.
+- Read the files and extracted all direct `localStorage`, `sessionStorage`, Supabase client and `.from(...)` call sites. Then inspected the relevant write/read sections rather than inferring semantics from key names alone.
+- Re-read the authoritative `public/Lingivo-v51.html` from `main`. Its Git blob SHA is `ba988599b094d9c22c65daeed22fd15316a1e312`, matching the previously verified v51 baseline.
+- This is a source-code inventory, not a runtime/browser test. Dynamically generated keys, data stored by external SDKs, browser caches, and code outside the inspected source trees may require separate tracing.
+
+### A. Current React application's storage inventory
+
+| Storage key | Read/write locations observed | Data meaning evidenced by code | Preliminary target / handling |
+|---|---|---|---|
+| `he1` | `V51Chrome.tsx`, `V51LearnHome.tsx`, `AppShell.tsx`, `FeatureWorkspace.tsx`, `ProfilePage.tsx` | Legacy learner snapshot. Confirmed fields include identity/display name, XP, coins, streak, last activity date, seconds, path position, learned words, read stories, dialogue completion, stars, goal, avatar/theme/owned themes, daily XP/date, inventory, speech/mute settings, appearance and premium-until timestamp. Workspace additionally reads/writes `fav`, `favD`, `lp`, `dm`, `imd`, `cs`, `cc`, `chp`, `sl`, `sw`, `cn`, `lr`, and `p`. | Must be decomposed into domain-owned records. Do not map the entire JSON blob to one opaque row as the final model. Preserve a versioned import path and legacy compatibility until verified migration. |
+| `he_plus` | `ProfilePage.tsx` reads `log`; reset clears `log`. | React code currently consumes only daily activity log entries with optional XP/cards values. | Activity summary/history domain after verifying exact shape and retention. Do not assume other v51 subfields are active in React. |
+| `lingivo.lesson-progress.v1` | `AppShell.tsx`; `ProfilePage.tsx` reset/delete | Per lesson: percentage and completedAt. Account-specific key suffix is also constructed as `.user.<userId>`. | Candidate lesson progress summary with owner + content lesson FK; add attempt/event history separately rather than overloading this summary. |
+| `lingivo.vocabulary-favorites.v1` | `FeatureWorkspace.tsx` | Array of vocabulary content IDs. | User-vocabulary relation with unique user/content key; content IDs must be validated against registry/version. |
+| `lingivo.vocabulary-review.v1` | `FeatureWorkspace.tsx` | Per vocabulary ID: repetitions, intervalDays, nextReviewAt. | SRS state per user and vocabulary item; record algorithm/version and timestamps. Review events/history remain a separate design decision. |
+| `lingivo.user-profile.v1` | `FeatureWorkspace.tsx`, `ProfilePage.tsx` | Display name and daily goal (the workspace stores goal as a string). | Canonical profile fields; define normalization and conflict policy with Supabase Auth metadata and `he1`. |
+| `lingivo.user-settings.v1` | `FeatureWorkspace.tsx` | Font scale, playback rate, volume, show translations, reduce motion. | User preferences with typed columns or validated JSON document; define device-only vs account-synced preferences. |
+| `hx_lang` | `V51Intro.tsx`, `ProfilePage.tsx`, `i18n/runtime.ts` | UI locale selection (ar/en/fr/es/tr). | Account preference only if product rules require cross-device language sync; otherwise retain as device preference. |
+| `hx_intro_d` | `V51Intro.tsx` | In-progress onboarding answers/step state. | Treat as transient onboarding draft; decide whether resumable across devices. Do not conflate with durable learner profile. |
+| `hx_imute`, `hx_lang_ok`, `hx_intro` | `V51Intro.tsx` / i18n | Intro sound and onboarding/locale completion flags. | Mostly device/UI state; classify individually before any cloud persistence. |
+
+**Important current-main finding:** the main-branch screens `V51Chrome.tsx` and `V51LearnHome.tsx` still directly access the global `he1` key. PR #24 proposes learner-scoped storage isolation, but it is open and unmerged. Therefore this inventory does not certify that all main-branch learner writes are currently account-isolated.
+
+### B. Legacy v51 storage inventory (reference only; not all are implemented in React)
+
+The HTML reference contains a wider persistence surface than the current React implementation. The following keys/patterns were found by static inspection:
+
+| Key / pattern | Evidence and likely responsibility | Migration safety note |
+|---|---|---|
+| `he1` | Primary v51 learner state: XP/economy, path and lesson mastery, learned/read/dialogue progress, inventory, themes/avatar, streak/daily activity and premium trial metadata. | Must be split into independently validated domains; no blind JSON overwrite. |
+| `he_plus` | Extended state: observed subfields include `cw`, `srs`, `log`, `fs`, `rate`, `voice`, `th`, `rt`, `wg`, `best`, `claimed`, `ach`. | Verify each subfield's exact semantics, units, lifecycle and overlap with React keys before schema design. |
+| `hx_a` | Legacy local account/auth registry is referenced by the boot/account isolation code. | Never migrate local password material, salts, password hashes, recovery hashes or authentication secrets. Supabase Auth is the identity authority. |
+| `hx_d_<accountId>`, `hx_d_guest` | Per-local-account and guest data snapshots. | Requires explicit deterministic guest/account merge policy and idempotent import; never assume accountId is a Supabase UUID. |
+| `hx_own`, `hx_s` | Current local owner/session selection context. | Treat as legacy routing/session metadata, not as proof of authenticated ownership. |
+| `hxai_s_<owner>` | Per-owner AI tutor session/history cache in local storage. | Determine whether it contains conversation content or only ephemeral state; apply privacy/retention rules before deciding cloud persistence. |
+| `hx_dq` | Daily quest baseline/progress snapshot. | Model daily task claims and rewards as idempotent server-validated events if rewards affect balances. |
+| `hx_trial_used` | Local premium trial-used marker. | Not authoritative for subscription or entitlement. Replace with trusted server/provider entitlement state; do not trust client flags for premium access. |
+| `hx_intro_data`, `hx_intro_d`, `hx_intro`, `hx_lang`, `hx_lang_ok`, `hx_imute` | Onboarding answers, completion and UI locale/audio preferences. | Split transient onboarding from durable profile preferences. |
+| `fxq` | Session-storage boot/reload transition flag. | Ephemeral browser/session state; not a database record. |
+| `__t`, `x` | Storage availability / locale probing keys. | Technical probes only; do not migrate. |
+
+The HTML includes dynamic owner-scoped keys and helper-based storage access; static string extraction alone is insufficient to establish every read/write path. The list above is a minimum inventory of observed keys, not a final data contract.
+
+### C. Confirmed Supabase integration boundary
+
+1. `src/services/supabase/client.ts` creates a Supabase client only when `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are configured.
+2. `src/features/auth/AuthProvider.tsx` restores and observes Supabase Auth sessions and exposes authentication operations.
+3. `src/services/supabase/learningData.ts` is the only direct table data-access module found in the inspected `src/` tree. It selects/upserts/deletes `public.lesson_progress`.
+4. `src/app/AppShell.tsx` invokes that module for authenticated learner progress. It merges by comparing `completedAt` timestamps, then upserts the merged summary.
+5. No other direct `.from(...)` table access was found in the inspected 44 TS/TSX files. This does not rule out Edge Function calls, REST calls, or dynamically loaded external integrations outside those matches.
+6. The connected production project was separately observed to have zero `public` application tables and zero applied migrations at the time of the read-only audit. Consequently, the current lesson-progress integration has no deployed target table in that project at that observation time.
+
+### D. Data-domain decomposition to use for the next design pass
+
+| Domain | Required durable records (candidate) | Critical invariants to specify before SQL |
+|---|---|---|
+| Identity & profile | Auth-linked profile; public display name; account lifecycle | Auth user is owner authority; no duplicate credentials; deletion/export semantics. |
+| Preferences | Locale, daily goal, accessibility, audio/UI preferences | Separate account-synced preferences from device-only settings; typed validation and defaults. |
+| Learning progress | Lesson progress summary, node mastery, attempts, answers, scores, completion events | Stable content IDs/version; immutable attempt history; monotonic or explicitly resettable mastery; idempotent completion. |
+| Vocabulary & SRS | Favorites, learned vocabulary, per-user review state, review events | Stable word IDs; SRS algorithm/version; timezone and due-date semantics; merge rules. |
+| Economy | XP ledger, coin ledger, reward claims, inventory, purchases/unlocks | Server-authoritative balances; append-only/idempotent events; no client-supplied balance writes; transaction boundaries. |
+| Engagement | Daily activity, streaks, daily goals, quests, achievements | Timezone/day-boundary policy; duplicate claim prevention; replay protection. |
+| Stories & dialogue | Read/favorite markers, dialogue completion, roleplay progress/messages if retained | Content version; privacy and retention for free text/audio; separate completion from transient session. |
+| AI | Usage events/quotas; optional conversation metadata/messages | Server-side quota enforcement; no service-role key in client; explicit retention/consent and abuse controls. |
+| Entitlements | Trial history, subscription/provider entitlement state | Provider/server authority; client flags never grant premium access. |
+| Operations & compliance | Export jobs, deletion requests, audit events where justified | Least privilege, retention limits, data minimization and verified deletion cascade. |
+
+### E. Explicit unresolved questions (must not be guessed)
+
+- Which exact v51 and React fields are account-wide versus device-only?
+- What timezone determines streaks, daily XP, daily quest reset and SRS due dates?
+- Are roleplay messages, microphone transcripts and AI tutor conversations persisted, and for how long?
+- Which achievements are derived views versus immutable earned claims?
+- Are shop purchases purely virtual and which items are consumable, unlocks or cosmetics?
+- How should guest data merge with an existing account when both have progress, SRS state, balances or conflicting preferences?
+- What is the stable content identity/versioning strategy for lessons, nodes, dialogues, stories and vocabulary across future content releases?
+- Which data must be retained, exported or deleted when a user deletes an account?
+
+### F. Next engineering action
+
+Use this inventory to produce the canonical domain model and ERD, then map every legacy field/key to exactly one destination or explicitly mark it as device-only, transient, derived, obsolete or prohibited from migration. Do not write production migrations until that mapping, merge policy, RLS matrix, indexes, and test fixtures are reviewed.
+
+**Safety statement:** This inventory and documentation update do not modify Supabase schema/data, deploy functions, change secrets, or alter production configuration.
