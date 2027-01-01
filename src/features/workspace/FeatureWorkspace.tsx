@@ -18,6 +18,7 @@ import { calculateLessonScore, isExerciseCorrect } from '@/features/learning/les
 import { getLearnerStorageKeys, readScopedValue } from '@/services/storage/learnerStorage';
 import { applyVocabularyReview, loadVocabularyReviewStates, recordVocabularyReviewActivity, type V51ReviewGrade, type VocabularyReviewState } from '@/services/supabase/vocabularyReviewData';
 import { loadLearnerContentSnapshot, retryLearnerContentFavorites, setLearnerContentFavorite, syncLearnerContentProgress } from '@/services/supabase/learnerContentSync';
+import { claimV51DailyTask, loadTrustedEconomyBalance, type V51DailyTaskId, type V51DailyTaskResult } from '@/services/supabase/dailyTasks';
 
 type FeatureRoute =
   | 'vocabulary' | 'stories' | 'dialogues' | 'speaking' | 'listening'
@@ -1558,24 +1559,90 @@ function ProgressView({ registry, lessonProgress }: { registry: ContentRegistry;
 
 function RewardsView() {
   const state = readHe1();
+  const { user } = useAuth();
   const today = new Date().toDateString();
   const todayXp = state.td === today || (!state.td && state.last === today)
     ? (typeof state.today === 'number' && Number.isFinite(state.today) ? state.today : 0) : 0;
   const goal = typeof state.goal === 'number' && state.goal > 0 ? state.goal : 50;
-  const xp = typeof state.xp === 'number' && Number.isFinite(state.xp) ? state.xp : 0;
-  const coins = typeof state.coins === 'number' && Number.isFinite(state.coins) ? state.coins : 0;
+  const localXp = typeof state.xp === 'number' && Number.isFinite(state.xp) ? state.xp : 0;
+  const localCoins = typeof state.coins === 'number' && Number.isFinite(state.coins) ? state.coins : 0;
   const streak = typeof state.streak === 'number' && Number.isFinite(state.streak) ? state.streak : 0;
   const chestClaimed = state.chest === today;
+  const [trustedBalance, setTrustedBalance] = useState<{ xp: number; coins: number } | null>(null);
+  const [taskResults, setTaskResults] = useState<Partial<Record<V51DailyTaskId, V51DailyTaskResult['task']>>>({});
+  const [taskBusy, setTaskBusy] = useState<V51DailyTaskId | null>(null);
+  const [taskError, setTaskError] = useState('');
+  const operationIds = useRef<Partial<Record<V51DailyTaskId, string>>>({});
+
+  useEffect(() => {
+    if (!user?.id) { setTrustedBalance(null); return; }
+    let active = true;
+    void loadTrustedEconomyBalance(user.id).then((balance) => {
+      if (active) setTrustedBalance(balance);
+    }).catch((error: unknown) => {
+      console.error('Could not load trusted economy balance:', error);
+      if (active) setTaskError('تعذر تحميل أرصدة الحساب من سجل المكافآت السحابي.');
+    });
+    return () => { active = false; };
+  }, [user?.id]);
+
+  const claimTask = async (taskId: V51DailyTaskId) => {
+    if (!user?.id || taskBusy) return;
+    const operationId = operationIds.current[taskId] ?? crypto.randomUUID();
+    operationIds.current[taskId] = operationId;
+    setTaskBusy(taskId);
+    setTaskError('');
+    try {
+      const result = await claimV51DailyTask(taskId, operationId);
+      setTaskResults((previous) => ({ ...previous, [taskId]: result.task }));
+      if (result.task.status === 'claimed') {
+        delete operationIds.current[taskId];
+        const balance = await loadTrustedEconomyBalance(user.id);
+        setTrustedBalance(balance);
+      }
+    } catch (error) {
+      console.error('Daily task claim could not be verified:', error);
+      setTaskError('تعذر التحقق من المهمة أو استلام مكافأتها. أعد المحاولة؛ سيُستخدم معرّف العملية نفسه لمنع تكرار المكافأة.');
+    } finally {
+      setTaskBusy(null);
+    }
+  };
+
+  const dailyTasks: Array<{ id: V51DailyTaskId; title: string; goal: number }> = [
+    { id: 'xp', title: 'اكسب 30 XP', goal: 30 },
+    { id: 'cd', title: 'راجع 5 بطاقات', goal: 5 },
+    { id: 'mn', title: 'ادرس 5 دقائق', goal: 5 },
+  ];
+
   return <section className="space-y-4" dir="rtl">
     <div className="grid gap-3 sm:grid-cols-2">
-      {[['رصيد الخبرة XP', xp, '⭐'], ['رصيد العملات', coins, '🪙'], ['خبرة اليوم', todayXp, '📅'], ['سلسلة الأيام', streak, '🔥']].map(([label, value, icon]) => <article key={String(label)} className="rounded-2xl border border-slate-200 bg-white p-5"><p className="text-sm text-slate-500">{String(icon)} {String(label)}</p><p className="mt-2 text-3xl font-black text-indigo-700">{String(value)}</p></article>)}
+      {[['رصيد الخبرة XP', trustedBalance?.xp ?? localXp, '⭐'], ['رصيد العملات', trustedBalance?.coins ?? localCoins, '🪙'], ['خبرة اليوم', todayXp, '📅'], ['سلسلة الأيام', streak, '🔥']].map(([label, value, icon]) => <article key={String(label)} className="rounded-2xl border border-slate-200 bg-white p-5"><p className="text-sm text-slate-500">{String(icon)} {String(label)}</p><p className="mt-2 text-3xl font-black text-indigo-700">{String(value)}</p></article>)}
     </div>
     <section className="rounded-2xl border border-slate-200 bg-white p-5">
       <div className="flex items-center justify-between gap-3"><div><h3 className="font-black">🎁 الصندوق اليومي</h3><p className="mt-1 text-xs text-slate-500">{chestClaimed ? 'تم تسجيل استلامه اليوم.' : 'حالة الصندوق محفوظة في سجل v51.'}</p></div><span className="text-3xl">{chestClaimed ? '✅' : '🎁'}</span></div>
       <div className="mt-3 flex items-center justify-between text-sm"><span>التقدم نحو هدف اليوم</span><b>{todayXp} / {goal} XP</b></div>
       <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-emerald-500" style={{ width: Math.min(100, todayXp / goal * 100) + '%' }} /></div>
     </section>
-    <p className="text-xs leading-6 text-slate-500">هذه أرصدة محفوظة محليًا كما سجلها التطبيق. عرض الرصيد لا ينشئ عملات جديدة، ولا يخصمها، ولا يفترض وجود متجر أو عملية دفع غير مهيأة.</p>
+    <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5">
+      <div><h3 className="font-black">🎯 تحديات اليوم</h3><p className="mt-1 text-xs leading-5 text-slate-500">تُحسب من سجل XP ومراجعات المفردات ووقت الدراسة المسجل من الخادم. مكافأة كل مهمة 10 عملات.</p></div>
+      {!user?.id && <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-800">سجّل الدخول لاستخدام المهام اليومية المتزامنة والمكافآت السحابية.</p>}
+      {dailyTasks.map((task) => {
+        const result = taskResults[task.id];
+        const rawProgress = result?.progress ?? 0;
+        const progress = task.id === 'mn' ? Math.floor(rawProgress / 60) : rawProgress;
+        const target = task.id === 'mn' ? 5 : task.goal;
+        const claimed = result?.status === 'claimed';
+        return <article key={task.id} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div className="flex items-center justify-between gap-3"><b>{task.title}</b><span className="text-xs text-slate-500">{Math.min(progress, target)} / {target}</span></div>
+          <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full rounded-full bg-indigo-600" style={{ width: Math.min(100, progress / target * 100) + '%' }} /></div>
+          <button type="button" disabled={!user?.id || taskBusy !== null || claimed} onClick={() => void claimTask(task.id)} className="mt-3 w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white disabled:cursor-not-allowed disabled:bg-slate-300">
+            {taskBusy === task.id ? 'جارٍ التحقق…' : claimed ? '✓ تم استلام 10 عملات' : 'تحقق واستلم 10 🪙'}
+          </button>
+        </article>;
+      })}
+      {taskError && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{taskError}</p>}
+    </section>
+    <p className="text-xs leading-6 text-slate-500">أرصدة الحساب المسجل تُقرأ من سجلات XP والعملات السحابية. أما بيانات الضيف فتبقى محلية. مهام اليوم لا تقبل أرقام تقدم يرسلها المتصفح.</p>
   </section>;
 }
 
