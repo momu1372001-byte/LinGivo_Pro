@@ -178,7 +178,7 @@ begin
       if jsonb_typeof(v_payload->'content_revision') is distinct from 'string'
         or jsonb_typeof(v_payload->'status') is distinct from 'string'
         or v_payload->>'status' not in ('not_started','in_progress','completed')
-        or jsonb_typeof(v_payload->'last_position') <> 'number'
+        or jsonb_typeof(v_payload->'last_position') is distinct from 'number'
         or (v_payload->>'last_position')::integer < 0 then
         raise exception 'Invalid story progress import payload' using errcode = '22023';
       end if;
@@ -196,8 +196,8 @@ begin
         completed_at = coalesce(public.user_story_progress.completed_at, excluded.completed_at);
 
     elsif v_domain = 'dialogue_progress' then
-      if jsonb_typeof(v_payload->'content_revision') <> 'string'
-        or jsonb_typeof(v_payload->'status') <> 'string'
+      if jsonb_typeof(v_payload->'content_revision') is distinct from 'string'
+        or jsonb_typeof(v_payload->'status') is distinct from 'string'
         or v_payload->>'status' not in ('not_started','in_progress','completed')
         or (v_payload ? 'best_score' and jsonb_typeof(v_payload->'best_score') <> 'null'
           and ((v_payload->>'best_score')::numeric < 0 or (v_payload->>'best_score')::numeric > 100))
