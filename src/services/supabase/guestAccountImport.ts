@@ -204,6 +204,21 @@ function buildGuestItems(): ImportItem[] {
   for (const wordId of favoriteIds.sort()) items.push({ domain: 'favorite', source_key: wordId, payload: {} });
   return items;
 }
+function deduplicateItems(items: ImportItem[]): ImportItem[] {
+  const unique = new Map<string, ImportItem>();
+  for (const item of items) {
+    const key = `${item.domain}:${item.source_key}`;
+    const previous = unique.get(key);
+    if (previous && JSON.stringify(previous.payload) !== JSON.stringify(item.payload)) {
+      throw new Error(`Conflicting guest records were found for ${item.domain}; local data was retained.`);
+    }
+    if (!previous) unique.set(key, item);
+  }
+  return [...unique.values()].sort((a, b) =>
+    a.domain.localeCompare(b.domain) || a.source_key.localeCompare(b.source_key)
+  );
+}
+
 async function fingerprint(items: ImportItem[]): Promise<string> {
   if (!globalThis.crypto?.subtle) throw new Error('Secure browser hashing is unavailable; guest data was left untouched.');
   const bytes = new TextEncoder().encode(JSON.stringify(items));
@@ -216,7 +231,7 @@ export async function importGuestSnapshot(userId: string): Promise<ImportResult 
   if (!userId) throw new Error('Authenticated user id is required for guest import.');
   const client = getSupabaseClient();
   if (!client) return null;
-  const items = buildGuestItems();
+  const items = deduplicateItems(buildGuestItems());
   if (!items.length) return null;
   const sourceFingerprint = await fingerprint(items);
   const ownerMarkerKey = 'lingivo.guest-import-owner.v1';
