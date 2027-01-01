@@ -99,16 +99,30 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
-                },"lesson_attempts": {
+                },"learning_sessions": {
                   Row: {
-                    "attempt_no": number,"client_operation_id": string,"content_revision": string,"correct_count": number,"created_at": string,"duration_seconds": number | null,"finished_at": string,"id": string,"lesson_id": string,"question_count": number,"score": number,"started_at": string,"user_id": string
+                    "active_seconds": number,"context_id": string,"context_type": string,"created_at": string,"ended_at": string | null,"id": string,"last_heartbeat_at": string,"started_at": string,"status": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "attempt_no": number,"client_operation_id": string,"content_revision": string,"correct_count"?: number,"created_at"?: string,"duration_seconds"?: number | null,"finished_at": string,"id"?: string,"lesson_id": string,"question_count"?: number,"score": number,"started_at": string,"user_id": string
+                    "active_seconds"?: number,"context_id": string,"context_type": string,"created_at"?: string,"ended_at"?: string | null,"id": string,"last_heartbeat_at"?: string,"started_at"?: string,"status"?: string,"user_id": string
                   }
                   Update: {
-                    "attempt_no"?: number,"client_operation_id"?: string,"content_revision"?: string,"correct_count"?: number,"created_at"?: string,"duration_seconds"?: number | null,"finished_at"?: string,"id"?: string,"lesson_id"?: string,"question_count"?: number,"score"?: number,"started_at"?: string,"user_id"?: string
+                    "active_seconds"?: number,"context_id"?: string,"context_type"?: string,"created_at"?: string,"ended_at"?: string | null,"id"?: string,"last_heartbeat_at"?: string,"started_at"?: string,"status"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"lesson_attempts": {
+                  Row: {
+                    "attempt_no": number,"client_operation_id": string,"content_revision": string,"correct_count": number,"created_at": string,"duration_seconds": number | null,"finished_at": string,"id": string,"lesson_id": string,"question_count": number,"request_fingerprint": string,"score": number,"started_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "attempt_no": number,"client_operation_id": string,"content_revision": string,"correct_count"?: number,"created_at"?: string,"duration_seconds"?: number | null,"finished_at": string,"id"?: string,"lesson_id": string,"question_count"?: number,"request_fingerprint"?: string,"score": number,"started_at": string,"user_id": string
+                  }
+                  Update: {
+                    "attempt_no"?: number,"client_operation_id"?: string,"content_revision"?: string,"correct_count"?: number,"created_at"?: string,"duration_seconds"?: number | null,"finished_at"?: string,"id"?: string,"lesson_id"?: string,"question_count"?: number,"request_fingerprint"?: string,"score"?: number,"started_at"?: string,"user_id"?: string
                   }
                   Relationships: [
                     
@@ -425,11 +439,26 @@ isOneToOne: false
 "apply_vocabulary_review":
 { Args: { "p_client_operation_id": string,"p_content_revision": string,"p_grade": number,"p_word_id": string }; Returns: Json
                            },
+"claim_v51_daily_task":
+{ Args: { "p_operation_id": string,"p_task_id": string,"p_user_id": string }; Returns: Json
+                           },
 "consume_ai_request":
 { Args: { "p_daily_limit"?: number,"p_user_id": string }; Returns: boolean
                            },
 "delete_user_custom_vocabulary":
 { Args: { "p_word_key": string }; Returns: boolean
+                           },
+"end_learning_session":
+{ Args: { "p_session_id": string,"p_user_id": string }; Returns: Json
+                           },
+"grant_v51_content_completion_reward":
+{ Args: { "p_content_id": string,"p_context_type": string,"p_operation_id": string,"p_session_id": string,"p_user_id": string }; Returns: Json
+                           },
+"grant_v51_lesson_completion_reward":
+{ Args: { "p_best_combo": number,"p_combo_bonus": number,"p_correct_count": number,"p_lesson_id": string,"p_operation_id": string,"p_question_count": number,"p_user_id": string }; Returns: Json
+                           },
+"heartbeat_learning_session":
+{ Args: { "p_session_id": string,"p_user_id": string }; Returns: Json
                            },
 "import_guest_snapshot":
 { Args: { "p_finalize"?: boolean,"p_items": Json,"p_schema_version": number,"p_source_fingerprint": string }; Returns: Json
@@ -439,6 +468,9 @@ isOneToOne: false
                            },
 "set_user_content_favorite":
 { Args: { "p_content_id": string,"p_content_revision": string,"p_content_type": string,"p_is_favorite": boolean }; Returns: boolean
+                           },
+"start_learning_session":
+{ Args: { "p_context_id": string,"p_context_type": string,"p_session_id": string,"p_user_id": string }; Returns: Json
                            },
 "upsert_user_custom_vocabulary":
 { Args: { "p_emoji"?: string,"p_english": string,"p_ipa"?: string,"p_translation": string,"p_word_key": string }; Returns: Json
