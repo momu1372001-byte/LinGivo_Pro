@@ -119,3 +119,37 @@ This is a domain inventory, not a final physical schema. Table boundaries and fi
 ## Safety record
 
 This document records observations only. It does not authorize or perform production changes. The live project's `public` schema and data were not modified.
+
+
+## 2027-01-01 follow-up: current repository call-site verification
+
+A second read-only pass inspected the current `main` versions of the runtime entry points and the principal learner feature files. This pass confirms the following concrete call sites:
+
+| File | Verified persistence / Supabase responsibility | Current limitation |
+|---|---|---|
+| `src/app/configuration/appConfig.ts` | Reads `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. | Configuration is conditional; repository inspection cannot prove that Vercel production environment variables are correctly populated. |
+| `src/services/supabase/client.ts` | Creates the browser Supabase client. | A client instance is not evidence that learner domains are cloud-synced. |
+| `src/features/auth/AuthProvider.tsx` | Restores the Supabase session and subscribes to auth state; exposes sign-in, sign-up, sign-out and recovery flows. | Auth identity/session is present, but it does not provision or synchronize all learner-domain records by itself. |
+| `src/services/supabase/learningData.ts` | Selects, upserts and deletes rows in `public.lesson_progress`. | The target table is absent from the currently connected production project, so this path cannot complete successfully against that project until a reviewed migration is deployed. |
+| `src/app/AppShell.tsx` | Loads/saves local lesson progress and invokes cloud progress synchronization for authenticated users. | Progress is a summary keyed by lesson; attempt-level history, robust concurrency and domain-specific conflict resolution are not implemented here. |
+| `src/features/profile/ProfilePage.tsx` | Reads/writes `he1`, `he_plus`, `lingivo.user-profile.v1`, `lingivo.user-settings.v1`, `hx_lang`, and lesson-progress keys; handles reset, export/import and selected-key deletion. | Backup currently serializes the `he1` payload rather than a complete versioned export of every learner domain; cleanup is not yet a centralized data-domain registry. |
+| `src/app/V51Chrome.tsx` and `src/features/learning/V51LearnHome.tsx` | Read and write the legacy `he1` learner snapshot. | These main-branch files still show unscoped legacy state access. PR #24 proposes the account/guest namespace boundary, but it remains unmerged and must be validated as a complete application-wide change. |
+| `src/features/ai/AiTutorPage.tsx` | Gates the tutor UI on Supabase configuration and calls the AI service layer. | React conversation messages are not shown as persisted history in this page; do not infer that v51's separate AI REST tables exist in this project. |
+
+### Confirmed implementation boundary
+
+- The current main branch has a real Supabase Auth client integration and a lesson-progress data-access module.
+- The current main branch does not have a deployed Lingivo application schema in the connected production project.
+- Local learner state is still spread across legacy and feature-specific browser-storage keys. PR #24/#25 are foundations for isolation and repository contracts, not proof of completed cloud sync.
+- No source-level finding in this pass authorizes production DDL or data migration.
+
+### Next source-inventory work still required
+
+The source pass above is a targeted call-site verification, not yet a complete static trace of every read/write across every feature and every dynamic field. Before finalizing the ERD, continue with:
+
+1. Enumerate every `localStorage` / `sessionStorage` access in the full current feature tree and classify the key, owner, writer, reader and lifecycle.
+2. Trace all `he1` and `he_plus` property mutations, including rewards, stories, dialogues, immersion, achievements, daily tasks and shop actions.
+3. Compare those findings with the complete v51 state-field inventory and any newer HTML reference explicitly designated by the product owner.
+4. Define canonical domain contracts and acceptance rules before physical tables are finalized.
+
+**Safety:** This follow-up is documentation only. No production Supabase data, schema, migration history, Edge Function or deployment setting was changed.
