@@ -12,6 +12,7 @@
     "verify-content": "node --experimental-strip-types scripts/verify-content.ts",
     "extract-content": "node scripts/extract-content.mjs",
     "verify-lesson-engine": "node --experimental-strip-types scripts/verify-lesson-engine.ts",
+    "verify-trusted-lesson-key": "node --experimental-strip-types scripts/verify-trusted-lesson-key.ts",
     "verify-audio-services": "node --experimental-strip-types scripts/verify-audio-services.ts",
     "verify-auth": "node scripts/verify-auth.mjs",
     "verify-learner-storage": "node --experimental-strip-types scripts/verify-learner-storage.ts",
