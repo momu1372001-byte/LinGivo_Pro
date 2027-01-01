@@ -1,10 +1,17 @@
 begin;
-select plan(17);
+select plan(19);
 
 insert into auth.users(id,email) values
  ('a1111111-1111-4111-8111-111111111111','guest-import-a@example.test'),
  ('b2222222-2222-4222-8222-222222222222','guest-import-b@example.test')
 on conflict (id) do nothing;
+
+insert into public.user_preferences(user_id,preferences,time_zone,ui_locale)
+values ('a1111111-1111-4111-8111-111111111111','{"theme":"light","existingOnly":true}'::jsonb,'Europe/Paris','en')
+on conflict (user_id) do update set preferences=excluded.preferences,time_zone=excluded.time_zone,ui_locale=excluded.ui_locale;
+insert into public.lesson_progress(user_id,lesson_id,percentage,completed_at)
+values ('a1111111-1111-4111-8111-111111111111','lesson-1',85,'2027-01-01T11:00:00Z')
+on conflict (user_id,lesson_id) do update set percentage=excluded.percentage,completed_at=excluded.completed_at;
 
 select ok(
   has_function_privilege('authenticated','public.import_guest_snapshot(text,integer,jsonb,boolean)','execute'),
@@ -35,8 +42,10 @@ select is(
   'a first chunk creates a resumable started batch'
 );
 select is((select display_name from public.profiles where id=auth.uid()),'Guest Learner','profile data is imported');
-select is((select time_zone from public.user_preferences where user_id=auth.uid()),'Africa/Cairo','timezone preference is imported');
-select is((select percentage from public.lesson_progress where user_id=auth.uid() and lesson_id='lesson-1'),70,'lesson progress is imported');
+select is((select time_zone from public.user_preferences where user_id=auth.uid()),'Europe/Paris','existing account timezone is preserved over guest settings');
+select is((select ui_locale from public.user_preferences where user_id=auth.uid()),'en','existing account locale is preserved over guest settings');
+select is((select preferences->>'theme' from public.user_preferences where user_id=auth.uid()),'light','existing account preference values win conflicts');
+select is((select percentage from public.lesson_progress where user_id=auth.uid() and lesson_id='lesson-1'),85,'lesson progress merge never reduces existing account progress');
 select is((select count(*)::integer from public.vocabulary_favorites where user_id=auth.uid()),1,'favorite is imported');
 select is((select last_position from public.user_story_progress where user_id=auth.uid() and story_id='story-1'),4,'story progress is imported');
 select is((select best_score from public.user_dialogue_progress where user_id=auth.uid() and dialogue_id='dialogue-1'),90::numeric,'dialogue progress is imported');
