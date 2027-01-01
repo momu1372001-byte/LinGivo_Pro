@@ -1279,26 +1279,28 @@ function PracticeView({ packs, words: scopedWords, title = 'مراجعة متب�
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [pendingGrade, setPendingGrade] = useState<V51ReviewGrade | null>(null);
+  const wordIdsKey = words.map((word) => word.id).join('\\u0000');
+  const wordIds = wordIdsKey ? wordIdsKey.split('\\u0000') : [];
   const now = Date.now();
 
   useEffect(() => {
     let active = true;
     setReady(false); setError('');
     if (!userId) { setReviews(readVocabularyReviews()); setReady(true); return () => { active = false; }; }
-    void loadVocabularyReviewStates(words.map((word) => word.id), 'v51').then((rows) => {
+    void loadVocabularyReviewStates(wordIds, 'v51').then((rows) => {
       if (active) { setReviews(Object.fromEntries(rows.map((row) => [row.word_id, fromRemoteReview(row)]))); setReady(true); }
     }).catch((cause: unknown) => {
       if (active) { setError(cause instanceof Error ? cause.message : 'تعذر تحميل سجل المراجعة.'); setReady(true); }
     });
     return () => { active = false; };
-  }, [userId, words]);
+  }, [userId, wordIdsKey]);
 
   const dueWords = useMemo(() => words.filter((word) => !reviews[word.id] || reviews[word.id].nextReviewAt <= now), [words, reviews, now]);
   const orderedWords = useMemo(() => [...dueWords, ...words.filter((word) => reviews[word.id] && reviews[word.id].nextReviewAt > now).sort((a, b) => reviews[a.id].nextReviewAt - reviews[b.id].nextReviewAt)], [words, dueWords, reviews, now]);
 
   if (!words.length) return <EmptyState title="لا توجد كلمات للتدريب" description="أضف محتوى مفردات صالحًا إلى سجل المحتوى." />;
   if (!ready) return <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center" dir="rtl">جارٍ تحميل سجل المراجعة…</div>;
-  if (userId && error && !orderedWords.length) return <div className="rounded-2xl border border-rose-200 bg-rose-50 p-5 text-rose-800" dir="rtl">{error}</div>;
+  if (userId && error) return <section className="rounded-2xl border border-rose-200 bg-rose-50 p-5 text-rose-800" dir="rtl"><b>تعذر تحميل سجل المراجعة السحابي.</b><p className="mt-2">{error}</p><button type="button" onClick={() => { setReady(false); setError(''); void loadVocabularyReviewStates(wordIds, 'v51').then((rows) => { setReviews(Object.fromEntries(rows.map((row) => [row.word_id, fromRemoteReview(row)]))); setReady(true); }).catch((cause: unknown) => { setError(cause instanceof Error ? cause.message : 'تعذر تحميل سجل المراجعة.'); setReady(true); }); }} className="mt-3 rounded-xl bg-rose-700 px-4 py-2 font-bold text-white">إعادة المحاولة</button></section>;
   if (!orderedWords.length) return <EmptyState title="لا توجد كلمات للتدريب" description="لم يتم العثور على كلمات في هذا النطاق." />;
   const activeIndex = index % orderedWords.length;
   const word = orderedWords[activeIndex];
