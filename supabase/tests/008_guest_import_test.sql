@@ -1,5 +1,5 @@
 begin;
-select plan(25);
+select plan(29);
 
 insert into auth.users(id,email) values
  ('a1111111-1111-4111-8111-111111111111','guest-import-a@example.test'),
@@ -21,6 +21,8 @@ select ok(
   not has_function_privilege('anon','public.import_guest_snapshot(text,integer,jsonb,boolean)','execute'),
   'anonymous users cannot import snapshots'
 );
+select ok(not has_table_privilege('authenticated','public.user_content_favorites','insert'), 'content favorites are not directly writable by browser clients');
+select ok(not has_table_privilege('authenticated','public.user_custom_vocabulary','insert'), 'custom vocabulary imports cannot bypass the validated import RPC');
 
 set local role authenticated;
 select set_config('request.jwt.claim.sub','a1111111-1111-4111-8111-111111111111',true);
@@ -109,6 +111,10 @@ select is(
 reset role;
 select is((select count(*)::integer from public.vocabulary_favorites where user_id='b2222222-2222-4222-8222-222222222222'),1,'second user receives only its own import');
 select is((select count(*)::integer from public.vocabulary_favorites where user_id='a1111111-1111-4111-8111-111111111111'),2,'first user data remains isolated');
+set local role authenticated;
+select set_config('request.jwt.claim.sub','b2222222-2222-4222-8222-222222222222',true);
+select is((select count(*)::integer from public.user_content_favorites),0,'second user cannot read the first user content favorites');
+select is((select count(*)::integer from public.user_custom_vocabulary),0,'second user cannot read the first user custom vocabulary');
 
 select * from finish();
 rollback;
