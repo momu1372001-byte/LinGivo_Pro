@@ -19,6 +19,8 @@ import { getLearnerStorageKeys, readScopedValue } from '@/services/storage/learn
 import { applyVocabularyReview, loadVocabularyReviewStates, recordVocabularyReviewActivity, type V51ReviewGrade, type VocabularyReviewState } from '@/services/supabase/vocabularyReviewData';
 import { loadLearnerContentSnapshot, retryLearnerContentFavorites, setLearnerContentFavorite, syncLearnerContentProgress } from '@/services/supabase/learnerContentSync';
 import { claimV51DailyTask, loadTrustedEconomyBalance, type V51DailyTaskId, type V51DailyTaskResult } from '@/services/supabase/dailyTasks';
+import { completeV51Content } from '@/services/supabase/contentCompletion';
+import { endMeasuredLearningSession, heartbeatMeasuredLearningSession, startMeasuredLearningSession } from '@/services/supabase/learningSessions';
 
 type FeatureRoute =
   | 'vocabulary' | 'stories' | 'dialogues' | 'speaking' | 'listening'
@@ -175,6 +177,36 @@ function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: Stor
   const [reading, setReading] = useState(false);
   const [showTranslation, setShowTranslation] = useState(false);
   const [fontSize, setFontSize] = useState(24);
+  const [storySessionId, setStorySessionId] = useState<string | null>(null);
+  const [storyCompleting, setStoryCompleting] = useState(false);
+  const [storyCompletionError, setStoryCompletionError] = useState('');
+  useEffect(() => {
+    if (!user?.id || !selectedId || !reading) { setStorySessionId(null); return; }
+    let active = true;
+    let sessionId: string | undefined;
+    let heartbeatTimer: number | undefined;
+    void startMeasuredLearningSession('story', selectedId).then((id) => {
+      if (!active) {
+        void endMeasuredLearningSession(id).catch((error: unknown) => console.error('Could not close inactive story session:', error));
+        return;
+      }
+      sessionId = id;
+      setStorySessionId(id);
+      heartbeatTimer = window.setInterval(() => {
+        if (document.visibilityState !== 'visible') return;
+        void heartbeatMeasuredLearningSession(id).catch((error: unknown) => console.error('Story session heartbeat will retry:', error));
+      }, 30000);
+    }).catch((error: unknown) => {
+      console.error('Server-measured story time is unavailable:', error);
+      if (active) setStoryCompletionError('تعذر بدء جلسة القراءة السحابية. تحقق من الاتصال ثم أعد فتح القصة.');
+    });
+    return () => {
+      active = false;
+      if (heartbeatTimer !== undefined) window.clearInterval(heartbeatTimer);
+      if (sessionId) void endMeasuredLearningSession(sessionId).catch((error: unknown) => console.error('Could not close story session:', error));
+      setStorySessionId(null);
+    };
+  }, [user?.id, selectedId, reading]);
   useEffect(() => {
     if (!user?.id) { setCloudReadyOwner(null); return; }
     let active = true;
@@ -249,9 +281,28 @@ function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: Stor
     setFontSize(24);
     onSelect(story.id);
   };
-  const finishReading = () => {
-    if (!selected) return;
+  const finishReading = async () => {
+    if (!selected || storyCompleting) return;
     if (!sourceState.rd2.includes(selected.id)) {
+      if (user?.id) {
+        if (!storySessionId) {
+          setStoryCompletionError('جارٍ تجهيز جلسة القراءة الآمنة. انتظر لحظة ثم أعد المحاولة.');
+          return;
+        }
+        setStoryCompleting(true);
+        setStoryCompletionError('');
+        try {
+          await completeV51Content('story', selected.id, storySessionId);
+          persist({ ...sourceState, rd2: [...sourceState.rd2, selected.id] });
+          setReading(false);
+        } catch (error) {
+          console.error('Story completion could not be verified:', error);
+          setStoryCompletionError('يلزم وقت قراءة مسجّل من الخادم قبل اعتماد القصة ومكافأتها. واصل القراءة ثم أعد المحاولة.');
+        } finally {
+          setStoryCompleting(false);
+        }
+        return;
+      }
       const today = new Date().toDateString();
       const todayXp = sourceState.td === today ? sourceState.today : !sourceState.td && sourceState.last === today ? sourceState.today : 0;
       persist({
@@ -340,10 +391,11 @@ function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: Stor
         {showTranslation && page.translation && <p className="border-t border-slate-100 pt-3 text-right leading-8 text-slate-600">{page.translation}</p>}
         <div className="flex justify-start"><AudioActionButton text={page.text} audio={page.audio} options={{ language: 'en', dialect: 'US' }} /></div>
       </section>)}
-      <button type="button" onClick={finishReading} disabled={isRead} className="w-full rounded-2xl bg-blue-600 px-5 py-4 font-bold text-white disabled:bg-emerald-600">
-        {isRead ? '✓ تمت القراءة سابقًا' : 'أنهيت القراءة · +15 XP'}
+      {storyCompletionError && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{storyCompletionError}</p>}
+      <button type="button" onClick={() => void finishReading()} disabled={isRead || storyCompleting || (!!user?.id && !storySessionId)} className="w-full rounded-2xl bg-blue-600 px-5 py-4 font-bold text-white disabled:bg-slate-400">
+        {isRead ? '✓ تمت القراءة سابقًا' : storyCompleting ? 'جارٍ التحقق والحفظ…' : user?.id ? 'أنهيت القراءة · تحقق واستلم المكافأة' : 'أنهيت القراءة · +15 XP'}
       </button>
-      <p className="text-center text-xs text-slate-500">{isRead ? 'تم تسجيل إكمال هذه القصة من قبل.' : 'تُمنح مكافأة القراءة مرة واحدة لكل قصة: 15 XP و5 عملات.'}</p>
+      <p className="text-center text-xs text-slate-500">{isRead ? 'تم تسجيل إكمال هذه القصة من قبل.' : 'للحساب المسجل، تُعتمد القراءة وتُمنح 15 XP و5 عملات بعد تحقق جلسة القراءة من الخادم.'}</p>
     </article>;
   }
 
