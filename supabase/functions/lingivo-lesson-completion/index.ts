@@ -95,9 +95,21 @@ Deno.serve(async (request: Request) => {
   }
   if (expectedIds.some((id) => !submitted.has(id))) return reply({ error: 'A lesson answer is missing.' }, 400, origin);
 
-  const correctCount = expectedIds.reduce((count, id) => (
-    count + (normalizeAnswer(submitted.get(id) ?? '') === normalizeAnswer(answerKey[id]) ? 1 : 0)
-  ), 0);
+  let correctCount = 0;
+  let currentCombo = 0;
+  let bestCombo = 0;
+  let comboBonus = 0;
+  for (const id of expectedIds) {
+    const isCorrect = normalizeAnswer(submitted.get(id) ?? '') === normalizeAnswer(answerKey[id]);
+    if (isCorrect) {
+      correctCount += 1;
+      currentCombo += 1;
+      bestCombo = Math.max(bestCombo, currentCombo);
+      comboBonus += Math.min(5, Math.max(0, currentCombo - 2));
+    } else {
+      currentCombo = 0;
+    }
+  }
   const questionCount = expectedIds.length;
   const score = Math.round((correctCount / questionCount) * 100);
   const canonicalAnswers = expectedIds.map((id) => ({ question_id: id, answer: submitted.get(id) ?? '' }));
@@ -176,6 +188,20 @@ Deno.serve(async (request: Request) => {
     return reply({ error: 'The attempt was saved but activity synchronization is pending. Retry safely.' }, 503, origin);
   }
 
+  const { data: reward, error: rewardError } = await admin.rpc('grant_v51_lesson_completion_reward', {
+    p_user_id: user.id,
+    p_lesson_id: lessonId,
+    p_correct_count: correctCount,
+    p_question_count: questionCount,
+    p_best_combo: bestCombo,
+    p_combo_bonus: comboBonus,
+    p_operation_id: crypto.randomUUID(),
+  });
+  if (rewardError) {
+    console.error('Could not grant trusted lesson completion reward:', rewardError.message);
+    return reply({ error: 'The attempt was saved but its reward is pending. Retry safely.' }, 503, origin);
+  }
+
   return reply({
     ok: true,
     attempt: {
@@ -188,5 +214,6 @@ Deno.serve(async (request: Request) => {
       already_saved: Boolean(existing),
     },
     activity,
+    reward,
   }, 200, origin);
 });
