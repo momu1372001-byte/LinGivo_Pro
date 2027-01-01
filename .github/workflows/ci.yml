@@ -83,6 +83,9 @@ jobs:
       - name: Verify trusted lesson answer key
         run: npm run verify-trusted-lesson-key
 
+      - name: Verify server-side roleplay answer key
+        run: npm run verify-v51-roleplay-answer-key
+
       - name: Verify audio services
         run: npm run verify-audio-services
 
