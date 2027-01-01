@@ -2,7 +2,7 @@
 
 **Audit date:** 2027-01-01  
 **Compared baseline:** `main` at the time of inspection (the PR base SHA is recorded in PR #22).  
-**Reference:** approved Lingivo v51 product HTML; the source implementation in this repository is also checked where it preserves v51 local state conventions.  
+**Reference baseline:** currently inspected Lingivo v51 product HTML plus any supplied v51-derived snapshots. These are evolving references, not a frozen specification; newer owner-approved versions must be incorporated and compared before requirements or schema are finalized.  
 **Status key:** Implemented = working feature path exists; Partial = some behavior exists but persistence/integration/coverage is incomplete; Placeholder = route/screen exists but not the promised end-to-end capability; Not observed = no implementation found in inspected source.  
 **Important:** “Implemented” does not mean production-ready, cloud-synchronized, or security-reviewed.
 
@@ -174,3 +174,8 @@ Its feature modules also derive values such as due cards, skills, weak units/wor
 - v51 references AI REST tables and a gateway. Their existence/configuration is external to this repository's two migrations; confirm the actual project before reuse.
 - The daily challenge `hx_dq`, daily tasks in `he_plus.claimed`, and achievement unlocks in `he_plus.ach` are separate state machines.
 - Some feature modules use locally persisted state while other v51 modules make authenticated REST calls. A migration plan must identify the actual data owner and source of truth per workflow, not assume that every v51 feature is purely local.
+
+
+## 10. Evolving reference versions — interpretation rule
+
+The v51 material above is a baseline snapshot, not the final or exclusive product specification. The owner has newer developed HTML versions that may contain expanded, corrected, or redesigned workflows. When those versions are supplied, audit them as additional first-class evidence: inventory their screens/actions and persistence behavior, compare them with v51 and the current React implementation, and update statuses and data requirements accordingly. Do not mark features as out of scope solely because they are absent from v51. If two reference versions conflict, defer to the version explicitly designated current by the owner; otherwise record the conflict as unresolved. The database design must support the approved evolving product, not mechanically reproduce v51's storage model.
