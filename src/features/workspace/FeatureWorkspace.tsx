@@ -1230,7 +1230,7 @@ export function FeatureWorkspace({ route, params, registry, lessonProgress, onNa
 
 type VocabularyReviewRecord = { repetitions: number; intervalDays: number; nextReviewAt: number; easeFactor: number; learningActive: boolean; learningStep: 0 | 1; previousIntervalDays: number; lapseCount: number };
 const VOCABULARY_REVIEW_KEY = () => getLearnerStorageKeys().review;
-const VOCABULARY_REVIEW_V51_KEY = (userId?: string) => getLearnerStorageKeys(userId).review + '.v51';
+const VOCABULARY_REVIEW_V51_KEY = (userId?: string) => (userId ? getLearnerStorageKeys(userId).review : VOCABULARY_REVIEW_KEY()) + '.v51';
 
 function readVocabularyReviews(): Record<string, VocabularyReviewRecord> {
   try {
@@ -1248,7 +1248,7 @@ function fromRemoteReview(row: VocabularyReviewState): VocabularyReviewRecord {
   return { repetitions: row.repetitions, intervalDays: Number(row.interval_days), nextReviewAt: Date.parse(row.next_review_at), easeFactor: row.ease_factor ?? 2.5, learningActive: row.learning_active, learningStep: row.learning_step, previousIntervalDays: Number(row.previous_interval_days), lapseCount: row.lapse_count };
 }
 function guestReview(previous: VocabularyReviewRecord | undefined, grade: V51ReviewGrade, now: number): VocabularyReviewRecord {
-  let r = previous ?? { repetitions: 0, intervalDays: 0, nextReviewAt: now, easeFactor: 2.5, learningActive: true, learningStep: 0 as const, previousIntervalDays: 0, lapseCount: 0 };
+  const r = previous ?? { repetitions: 0, intervalDays: 0, nextReviewAt: now, easeFactor: 2.5, learningActive: true, learningStep: 0 as const, previousIntervalDays: 0, lapseCount: 0 };
   let { repetitions, intervalDays, easeFactor, learningActive, learningStep, previousIntervalDays, lapseCount } = r;
   let due = now;
   if (!previous) {
@@ -1281,7 +1281,7 @@ function PracticeView({ packs, words: scopedWords, title = 'مراجعة متب�
   const [error, setError] = useState('');
   const [pendingGrade, setPendingGrade] = useState<V51ReviewGrade | null>(null);
   const wordIdsKey = words.map((word) => word.id).join('\\u0000');
-  const wordIds = wordIdsKey ? wordIdsKey.split('\\u0000') : [];
+  const wordIds = useMemo(() => wordIdsKey ? wordIdsKey.split('\\u0000') : [], [wordIdsKey]);
   const now = Date.now();
 
   useEffect(() => {
@@ -1294,7 +1294,7 @@ function PracticeView({ packs, words: scopedWords, title = 'مراجعة متب�
       if (active) { setError(cause instanceof Error ? cause.message : 'تعذر تحميل سجل المراجعة.'); setReady(true); }
     });
     return () => { active = false; };
-  }, [userId, wordIdsKey]);
+  }, [userId, wordIds]);
 
   const dueWords = useMemo(() => words.filter((word) => !reviews[word.id] || reviews[word.id].nextReviewAt <= now), [words, reviews, now]);
   const orderedWords = useMemo(() => [...dueWords, ...words.filter((word) => reviews[word.id] && reviews[word.id].nextReviewAt > now).sort((a, b) => reviews[a.id].nextReviewAt - reviews[b.id].nextReviewAt)], [words, dueWords, reviews, now]);
