@@ -206,7 +206,7 @@ jobs:
         run: |
           cat > supabase/tests/006_economy_reward_rpc_test.sql <<'SQL'
           begin;
-          select plan(10);
+          select plan(11);
 
           insert into auth.users (id, email)
           values ('76666666-6666-4666-8666-666666666666', 'lingivo-economy@example.test')
