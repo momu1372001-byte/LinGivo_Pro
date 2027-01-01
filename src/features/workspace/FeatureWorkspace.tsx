@@ -1074,9 +1074,45 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
 }
 
 function DialogueView({ dialogues, vocabulary, selectedId, onSelect }: { dialogues: DialogueContent[]; vocabulary: VocabularyPackContent[]; selectedId?: string; onSelect: (id: string) => void }) {
+  const { user } = useAuth();
   const [section, setSection] = useState<'lessons' | 'paused' | 'favorites' | 'review' | 'topics'>('lessons');
   const [, forceRefresh] = useState(0);
   const [topicIndex, setTopicIndex] = useState<number | null>(null);
+  useEffect(() => {
+    if (!user?.id) return;
+    let active = true;
+    void loadLearnerContentSnapshot(user.id).then((remote) => {
+      if (!active) return;
+      const current = readHe1();
+      const localFavorites = Array.isArray(current.favD) ? current.favD.filter((item): item is string => typeof item === 'string') : [];
+      const localProgress = current.lp && typeof current.lp === 'object' && !Array.isArray(current.lp)
+        ? current.lp as Record<string, unknown> : {};
+      const localMastery = current.dm && typeof current.dm === 'object' && !Array.isArray(current.dm)
+        ? current.dm as Record<string, unknown> : {};
+      const nextProgress = { ...localProgress };
+      const nextMastery = { ...localMastery };
+      for (const item of remote.dialogues) {
+        if (item.status === 'completed') nextProgress[item.dialogueId] = 5;
+        const remoteStars = Math.max(0, Math.min(3, Math.round((item.bestScore ?? 0) / 100 * 3)));
+        if (remoteStars > 0) {
+          const localStars = typeof nextMastery[item.dialogueId] === 'number' ? nextMastery[item.dialogueId] as number : 0;
+          nextMastery[item.dialogueId] = Math.max(localStars, remoteStars);
+        }
+      }
+      const next = {
+        ...current,
+        favD: [...new Set([...localFavorites, ...remote.dialogueFavorites])],
+        lp: nextProgress,
+        dm: nextMastery,
+      };
+      try { localStorage.setItem(getLearnerStorageKeys(user.id).state, JSON.stringify(next)); }
+      catch { /* Cloud state remains available on the next authenticated refresh. */ }
+      forceRefresh((value) => value + 1);
+    }).catch((error: unknown) => {
+      console.error('Cloud dialogue state could not be loaded; local progress was preserved:', error);
+    });
+    return () => { active = false; };
+  }, [user?.id]);
   const selected = dialogues.find((dialogue) => dialogue.id === selectedId);
   if (selected) {
     const roleplay = roleplaySource(selected);
