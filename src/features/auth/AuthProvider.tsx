@@ -3,6 +3,7 @@ import type { Session, User } from '@supabase/supabase-js';
 import { appConfig } from '@/app/configuration/appConfig';
 import { getSupabaseClient } from '@/services/supabase/client';
 import { setActiveLearnerId } from '@/services/storage/learnerStorage';
+import { retryLessonProgress } from '@/services/supabase/learningData';
 import { importGuestSnapshot } from '@/services/supabase/guestAccountImport';
 import { retryLearnerAccountSettings } from '@/services/supabase/learnerAccountData';
 import { refreshLearnerCustomVocabulary, retryLearnerContentFavorites, retryLearnerContentProgress } from '@/services/supabase/learnerContentSync';
@@ -76,6 +77,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (active) console.error('Custom vocabulary sync remains queued for retry:', error);
       });
     });
+    void retryLessonProgress(userId).catch((error: unknown) => {
+      if (active) console.error('Lesson progress sync remains queued for retry:', error);
+    });
     void retryLearnerAccountSettings(userId).catch((error: unknown) => {
       if (active) console.error('Account settings sync remains queued for retry:', error);
     });
@@ -90,6 +94,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
     const retryPending = () => {
       if (!active) return;
+      void retryLessonProgress(userId).catch((error: unknown) => {
+        if (active) console.error('Lesson progress retry failed:', error);
+      });
       void retryLearnerAccountSettings(userId).catch((error: unknown) => {
         if (active) console.error('Account settings retry failed:', error);
       });
