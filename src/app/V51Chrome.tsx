@@ -1,4 +1,5 @@
 import { useState, type CSSProperties, type FormEvent } from 'react';
+import { getLearnerStorageKeys, readScopedValue } from '@/services/storage/learnerStorage';
 
 export interface V51Profile {
   name: string;
@@ -17,7 +18,7 @@ export interface V51OnboardingResult {
 export function readV51Profile(): V51Profile {
   const fallback: V51Profile = { name: '', goal: 50, level: 0, theme: 'g' };
   try {
-    const raw: unknown = JSON.parse(localStorage.getItem('he1') ?? 'null');
+    const raw: unknown = JSON.parse(readScopedValue(localStorage, getLearnerStorageKeys().state, getLearnerStorageKeys().state.endsWith('.guest') ? 'he1' : undefined) ?? 'null');
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return fallback;
     const value = raw as Record<string, unknown>;
     return {
@@ -58,7 +59,7 @@ export function persistV51Profile(profile: V51OnboardingResult, initialLearnedWo
         ...(previous.inv && typeof previous.inv === 'object' ? previous.inv as Record<string, unknown> : {}),
       },
     };
-    localStorage.setItem('he1', JSON.stringify(next));
+    localStorage.setItem(getLearnerStorageKeys().state, JSON.stringify(next));
   } catch {
     // The onboarding remains usable for this session even when browser storage is unavailable.
   }
