@@ -16,7 +16,7 @@ import { speechService } from '@/services/speech/speechService';
 import { SpeechPracticePanel } from '@/features/speaking/SpeechPracticePanel';
 import { calculateLessonScore, isExerciseCorrect } from '@/features/learning/lessonEngine';
 import { getLearnerStorageKeys, readScopedValue } from '@/services/storage/learnerStorage';
-import { applyVocabularyReview, loadVocabularyReviewStates, type V51ReviewGrade, type VocabularyReviewState } from '@/services/supabase/vocabularyReviewData';
+import { applyVocabularyReview, loadVocabularyReviewStates, recordVocabularyReviewActivity, type V51ReviewGrade, type VocabularyReviewState } from '@/services/supabase/vocabularyReviewData';
 import { loadLearnerContentSnapshot, retryLearnerContentFavorites, setLearnerContentFavorite, syncLearnerContentProgress } from '@/services/supabase/learnerContentSync';
 
 type FeatureRoute =
@@ -1439,6 +1439,9 @@ function PracticeView({ packs, words: scopedWords, title = 'مراجعة متب�
         const result = await applyVocabularyReview(word.id, 'v51', grade, pending.operationId);
         if (!result) throw new Error('خدمة قاعدة البيانات غير مهيأة؛ لم يتم حفظ التقييم.');
         next = fromRemoteReview(result);
+        // The same operation ID makes activity recording safe to retry if the
+        // review was committed but the Edge Function response was interrupted.
+        await recordVocabularyReviewActivity(word.id, pending.operationId);
         localStorage.removeItem(pendingKey);
       } else {
         next = guestReview(reviews[word.id], grade, Date.now());
