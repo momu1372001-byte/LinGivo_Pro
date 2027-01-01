@@ -86,6 +86,9 @@ jobs:
       - name: Verify learner storage isolation
         run: npm run verify-learner-storage
 
+      - name: Verify learner repository and sync policy
+        run: npm run verify-learner-repository
+
       - name: Verify AI integration
         run: npm run verify-ai
 
