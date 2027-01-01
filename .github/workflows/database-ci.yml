@@ -1,0 +1,48 @@
+name: Lingivo database verification
+
+on:
+  push:
+    branches:
+      - "database/**"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "supabase/**"
+      - ".github/workflows/database-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  local-database:
+    name: Apply migrations and verify database contracts locally
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Show Supabase CLI version and supported commands
+        run: |
+          supabase --version
+          supabase migration --help
+          supabase test --help
+
+      - name: Start isolated local Supabase
+        run: supabase start
+
+      - name: Recreate local database from committed migrations
+        run: supabase db reset
+
+      - name: Run pgTAP database tests
+        run: supabase test db
+
+      - name: Stop local Supabase
+        if: always()
+        run: supabase stop --no-backup
