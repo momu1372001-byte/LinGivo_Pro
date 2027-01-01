@@ -21,6 +21,7 @@ declare
   v_base_xp integer;
   v_coins integer;
   v_premium boolean := false;
+  v_already_claimed boolean := false;
   v_existing public.reward_claims%rowtype;
   v_reward jsonb;
 begin
@@ -41,6 +42,7 @@ begin
   from public.reward_claims
   where user_id=p_user_id and reward_type='lesson_completion'
     and reward_id=p_lesson_id and claim_period is null;
+  v_already_claimed := found;
 
   v_score := pg_catalog.round((p_correct_count::numeric * 100) / p_question_count)::integer;
   v_stars := case when v_score >= 100 then 3 when v_score >= 80 then 2 else 1 end;
@@ -55,7 +57,7 @@ begin
   v_xp := case when v_premium then pg_catalog.round(v_base_xp * 1.5)::integer else v_base_xp end;
   v_coins := 5 + (v_stars * 2) + case when p_best_combo >= 5 then 3 else 0 end;
 
-  if found then
+  if v_already_claimed then
     return pg_catalog.jsonb_build_object(
       'reward_type','lesson_completion','lesson_id',p_lesson_id,
       'score',v_score,'stars',v_stars,'xp',0,'coins',0,
@@ -150,7 +152,7 @@ begin
   elsif v_roll < 52 then
     v_inventory := pg_catalog.jsonb_build_object('hints',2 + pg_catalog.floor(pg_catalog.random() * 2)::integer);
   else
-    v_coins := 20 + pg_catalog.floor(pg_catalog.random() * 26)::integer + pg_catalog.least(v_chest_no,10) * 2;
+    v_coins := 20 + pg_catalog.floor(pg_catalog.random() * 26)::integer + case when v_chest_no < 10 then v_chest_no else 10 end * 2;
   end if;
 
   select exists (
