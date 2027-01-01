@@ -1,5 +1,5 @@
 begin;
-select plan(3);
+select plan(4);
 insert into auth.users(id,email) values
  ('b9777777-7777-4777-8777-777777777777','lesson-bonus-test@example.test')
 on conflict(id) do nothing;
@@ -20,7 +20,7 @@ select is(
 select ok(
  (select coalesce(sum(amount),0)::integer from public.coin_ledger
   where user_id='b9777777-7777-4777-8777-777777777777' and source_id='bonus-lesson')
-  between 53 and 65,
+  between 73 and 85,
  'level-up, first-day streak, milestone and per-answer luck bonuses are issued by the server'
 );
 select is(
@@ -28,6 +28,12 @@ select is(
   where user_id='b9777777-7777-4777-8777-777777777777'),
  233,
  'level-up bonus does not alter the trusted XP amount'
+);
+select is(
+ (select count(*)::integer from public.user_achievements
+  where user_id='b9777777-7777-4777-8777-777777777777' and achievement_revision='v51'),
+ 2,
+ 'XP and streak achievements unlock once and are stored server-side'
 );
 select * from finish();
 rollback;
