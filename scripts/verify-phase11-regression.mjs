@@ -57,8 +57,10 @@ assert.match(workspace, /nextReviewAt: due/,
   'Guest review assessments must persist the v51-calculated next-review date');
 assert.match(workspace, /const VOCABULARY_REVIEW_V51_KEY/,
   'Guest v51 review state must be stored separately from the incompatible legacy scheduler');
-assert.match(workspace, /if \(progress < 5\) addLessonCoins\(5\)/,
-  'Completing the same source lesson quiz repeatedly must not farm completion coins');
+assert.match(workspace, /else if \(progress < 5\) \{\s*\/\/ Guest mode retains the source v51 local five-coin completion reward\.\s*addLessonCoins\(5\);/,
+  'Guest source dialogue completion keeps its five-coin reward without granting it locally to authenticated accounts');
+assert.match(workspace, /completeV51Content\('dialogue', 'lesson:' \+ dialogue\.id/,
+  'Authenticated regular dialogue completion must use the trusted server reward endpoint');
 assert.match(workspace, /function ProgressView\(\{ registry, lessonProgress \}/,
   'Progress must be rendered from the active content registry and v51 state');
 assert.match(workspace, /function RewardsView\(\)/,
