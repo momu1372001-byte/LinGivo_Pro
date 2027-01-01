@@ -67,6 +67,6 @@ The database primitives are now present and locally verified, but that does not 
 
 ## Review status
 
-The combined local acceptance baseline for the prior six-migration set is the clean reset and 141-assertion pass in run #53145048022. The expanded guest-import suite now contains 25 pgTAP assertions. The first complete run for the expanded seven-migration set is still pending; the new migration is not considered verified until that run passes. No hosted deployment has occurred.
+The combined local acceptance baseline for the prior six-migration set is the clean reset and 141-assertion pass in run #53145048022. The expanded guest-import suite now contains 29 pgTAP assertions. The first complete run for the expanded seven-migration set is still pending; the new migration is not considered verified until that run passes. No hosted deployment has occurred.
 
 PR #27 remains a draft, stacked against `docs/database-integration-gap-audit`. This work is not merged to `main`. Local verification is complete for the earlier six-migration set. The expanded guest import is implemented in the working branch, but its final clean-reset database run is still pending; application integration and production rollout remain open gates.
