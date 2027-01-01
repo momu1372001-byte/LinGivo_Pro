@@ -1509,6 +1509,30 @@ function PracticeView({ packs, words: scopedWords, title = 'مراجعة متب�
   const wordIdsKey = words.map((word) => word.id).join('\\u0000');
   const wordIds = useMemo(() => wordIdsKey ? wordIdsKey.split('\\u0000') : [], [wordIdsKey]);
   const now = Date.now();
+  useEffect(() => {
+    if (!userId || !words.length || finished) return;
+    let active = true;
+    let sessionId: string | undefined;
+    let heartbeatTimer: number | undefined;
+    void startMeasuredLearningSession('review', 'v51-vocabulary-review').then((id) => {
+      if (!active) {
+        void endMeasuredLearningSession(id).catch((cause: unknown) => console.error('Could not close inactive review session:', cause));
+        return;
+      }
+      sessionId = id;
+      heartbeatTimer = window.setInterval(() => {
+        if (document.visibilityState !== 'visible') return;
+        void heartbeatMeasuredLearningSession(id).catch((cause: unknown) => console.error('Review session heartbeat will retry:', cause));
+      }, 30000);
+    }).catch((cause: unknown) => {
+      console.error('Server-measured review time is unavailable:', cause);
+    });
+    return () => {
+      active = false;
+      if (heartbeatTimer !== undefined) window.clearInterval(heartbeatTimer);
+      if (sessionId) void endMeasuredLearningSession(sessionId).catch((cause: unknown) => console.error('Could not close review session:', cause));
+    };
+  }, [userId, wordIdsKey, finished]);
 
   useEffect(() => {
     let active = true;
