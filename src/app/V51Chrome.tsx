@@ -39,7 +39,7 @@ export function persistV51Profile(profile: V51OnboardingResult, initialLearnedWo
     av: '🙂', th: 'g', own: ['th_g'], days: [], chest: '',
   };
   try {
-    const existing: unknown = JSON.parse(localStorage.getItem('he1') ?? 'null');
+    const existing: unknown = JSON.parse(readScopedValue(localStorage, getLearnerStorageKeys().state, getLearnerStorageKeys().state.endsWith('.guest') ? 'he1' : undefined) ?? 'null');
     const previous: Record<string, unknown> = existing && typeof existing === 'object' && !Array.isArray(existing)
       ? existing as Record<string, unknown>
       : fallback;
