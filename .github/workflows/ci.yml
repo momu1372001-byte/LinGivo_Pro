@@ -28,6 +28,7 @@ on:
       - "phase-10/**"
       - "phase-11/**"
       - "phase-12/**"
+      - "feature/**"
 
 permissions:
   contents: write
