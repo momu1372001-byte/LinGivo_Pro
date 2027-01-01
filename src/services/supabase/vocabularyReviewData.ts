@@ -76,6 +76,26 @@ export async function applyVocabularyReview(
   return data;
 }
 
+/**
+ * Records activity only after the review RPC has committed its event.
+ * The review operation ID is reused so a retry cannot advance the streak twice.
+ */
+export async function recordVocabularyReviewActivity(
+  wordId: string,
+  operationId: string,
+): Promise<void> {
+  const client = getSupabaseClient();
+  if (!client) throw new Error('Supabase is not configured.');
+  const { error } = await client.functions.invoke('lingivo-learning-activity', {
+    body: {
+      word_id: wordId,
+      content_revision: 'v51',
+      review_operation_id: operationId,
+    },
+  });
+  if (error) throw error;
+}
+
 /** Loads only the authenticated learner's v51 review state (RLS enforces ownership). */
 export async function loadVocabularyReviewStates(
   wordIds: string[],
