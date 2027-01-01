@@ -130,6 +130,25 @@ Deno.test('learner Edge Functions enforce authentication, owner isolation, measu
     if (dialogueReward.status !== 200 || dialogueReward.payload?.reward?.xp !== 0 || dialogueReward.payload?.reward?.coins !== 5) {
       throw new Error('Regular dialogue did not preserve its v51 five-coin reward policy.');
     }
+
+    const fixtureClaims = [1, 2, 3, 4].map((number) => ({
+      user_id: userA.userId,
+      reward_type: 'lesson_completion',
+      reward_id: 'edge-fixture-lesson-' + number,
+      idempotency_key: crypto.randomUUID(),
+    }));
+    const { error: fixtureError } = await admin.from('reward_claims').insert(fixtureClaims);
+    if (fixtureError) throw new Error('Could not prepare verified lesson fixtures for mystery chest: ' + fixtureError.message);
+    const chestOperationId = crypto.randomUUID();
+    const chestBody = { operation_id: chestOperationId };
+    const chest = await invoke('lingivo-mystery-chest-claim', userA.token, chestBody);
+    if (chest.status !== 200 || chest.payload?.chest?.status !== 'claimed') {
+      throw new Error('Four trusted lesson completions did not unlock the mystery chest: ' + JSON.stringify(chest));
+    }
+    const chestReplay = await invoke('lingivo-mystery-chest-claim', userA.token, chestBody);
+    if (chestReplay.status !== 200 || chestReplay.payload?.chest?.already_claimed !== true) {
+      throw new Error('Mystery chest replay was not idempotent: ' + JSON.stringify(chestReplay));
+    }
   } finally {
     await admin.auth.admin.deleteUser(userA.userId);
     await admin.auth.admin.deleteUser(userB.userId);
