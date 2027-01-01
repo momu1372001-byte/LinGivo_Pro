@@ -22,6 +22,7 @@ import { claimV51DailyTask, claimV51MysteryChest, loadTrustedEconomyBalance, typ
 import { loadTrustedAchievements } from '@/services/supabase/achievements';
 import { completeV51Content } from '@/services/supabase/contentCompletion';
 import { endMeasuredLearningSession, heartbeatMeasuredLearningSession, recordMeasuredLearningEvent, startMeasuredLearningSession } from '@/services/supabase/learningSessions';
+import { recordRoleplayHint, recordRoleplayTurnEvidence } from '@/services/supabase/roleplayEvidence';
 
 type FeatureRoute =
   | 'vocabulary' | 'stories' | 'dialogues' | 'speaking' | 'listening'
@@ -525,6 +526,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   const learningSessionStartedRef = useRef(false);
   const learningSessionPromiseRef = useRef<Promise<string | null> | null>(null);
   const learningEventPromiseRef = useRef<Promise<void> | null>(null);
+  const pendingRoleplayTurnsRef = useRef<Array<{ turnIndex: number; responseText: string; usedHint: boolean }>>([]);
   const learningHeartbeatTimerRef = useRef<number | null>(null);
   const update = (next: RoleplaySession) => { sessionRef.current = next; setSession(next); };
   const persist = (patch: Record<string, unknown>) => {
@@ -554,18 +556,30 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     learningSessionPromiseRef.current = pending;
     return pending;
   };
+  const flushRoleplayTurnEvidence = async () => {
+    if (!user?.id) return;
+    const id = await startDialogueLearningSession();
+    if (!id) throw new Error('The server-measured roleplay session is unavailable.');
+    while (pendingRoleplayTurnsRef.current.length) {
+      const item = pendingRoleplayTurnsRef.current[0];
+      if (item.usedHint) await recordRoleplayHint(id, dialogue.id, item.turnIndex);
+      await recordRoleplayTurnEvidence(id, dialogue.id, item.turnIndex, item.responseText);
+      pendingRoleplayTurnsRef.current.shift();
+    }
+  };
   const claimDialogueReward = async () => {
     if (!user?.id) return;
-    const id = learningSessionIdRef.current;
+    const id = await startDialogueLearningSession();
     if (!id) {
-      setRewardError('جارٍ تجهيز جلسة الحوار الآمنة. انتظر لحظة ثم أعد المحاولة.');
+      setRewardError('تعذر تجهيز جلسة الحوار الآمنة. أعد المحاولة.');
       return;
     }
     if (rewardBusy || rewardClaimed) return;
     setRewardBusy(true);
     setRewardError('');
     try {
-      if (learningEventPromiseRef.current) await learningEventPromiseRef.current;
+      if (learningEventPromiseRef.current) await learningEventPromiseRef.current.catch(() => undefined);
+      await flushRoleplayTurnEvidence();
       await completeV51Content('dialogue', dialogue.id, id);
       setRewardClaimed(true);
     } catch (error) {
@@ -666,15 +680,6 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     const current = sessionRef.current;
     const text = rawText.trim();
     if (!text || current.done) return;
-    if (user?.id) {
-      const eventIndex = current.m.filter((message) => message.u === 1).length;
-      learningEventPromiseRef.current = startDialogueLearningSession().then((id) => {
-        if (!id) return;
-        return recordMeasuredLearningEvent(id, 'dialogue_turn', 'turn-' + eventIndex, eventIndex);
-      }).catch((error: unknown) => {
-        console.error('Dialogue turn evidence could not be recorded:', error);
-      });
-    }
     setDraft('');
     const messages: RoleplayMessage[] = [...current.m, { u: 1, t: text }];
     if (/[\u0600-\u06FF]/.test(text)) {
@@ -690,6 +695,17 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     if (count <= 4 && /don.?t know|help|idea/i.test(text)) {
       const response = 'No problem! Look at the ideas below.';
       deliverBotReply({ ...current, hint: true, m: messages }, response); return;
+    }
+    if (user?.id) {
+      pendingRoleplayTurnsRef.current.push({ turnIndex: current.i, responseText: text, usedHint: fromHint });
+      learningEventPromiseRef.current = (learningEventPromiseRef.current ?? Promise.resolve())
+        .catch(() => undefined)
+        .then(flushRoleplayTurnEvidence)
+        .catch((error: unknown) => {
+          console.error('Verified roleplay turn evidence could not be recorded:', error);
+          setRewardError('تعذر تسجيل إجابتك على الخادم. ستتم إعادة المحاولة قبل اعتماد المكافأة.');
+          throw error;
+        });
     }
     if (count < 3 && !fromHint) messages.push({ tip: '💡 جرّب جملة كاملة، مثل: ' + (turn[2][0]?.[0] ?? ''), t: '' });
     let matched = turn[3].find((item) => { try { return new RegExp(item[0], 'i').test(text); } catch { return false; } });
