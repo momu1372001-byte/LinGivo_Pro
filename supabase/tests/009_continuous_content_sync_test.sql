@@ -1,5 +1,5 @@
 begin;
-select plan(12);
+select plan(14);
 
 insert into auth.users(id,email) values
  ('c3333333-3333-4333-8333-333333333333','continuous-sync-a@example.test'),
@@ -39,6 +39,16 @@ select throws_ok(
   $$select public.upsert_user_custom_vocabulary('custom:forged','Actual','ترجمة',null,null)$$,
   '22023', null, 'custom vocabulary key must match normalized English text'
 );
+
+insert into public.user_story_progress(user_id,story_id,content_revision,status,last_position)
+values (auth.uid(),'s2','v51','completed',7)
+on conflict (user_id,story_id,content_revision) do update set status=excluded.status,last_position=excluded.last_position;
+update public.user_story_progress set status='in_progress',last_position=2
+where user_id='c3333333-3333-4333-8333-333333333333' and story_id='s2' and content_revision='v51';
+select is((select status from public.user_story_progress where user_id='c3333333-3333-4333-8333-333333333333' and story_id='s2'),'completed',
+  'story completion cannot be downgraded by a stale device');
+select is((select last_position from public.user_story_progress where user_id='c3333333-3333-4333-8333-333333333333' and story_id='s2'),7,
+  'story position never moves backwards during synchronization');
 
 reset role;
 select is((select count(*)::integer from public.user_custom_vocabulary
