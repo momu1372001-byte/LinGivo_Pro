@@ -1019,3 +1019,37 @@ button.v51-c3.l { left: 2px; }
 .v51-lesson-player .v51-lesson-stage .grid.gap-2 > button.border-emerald-500 { border-color:#34e2aa; background:#12644f; color:#d6fff2; }
 .v51-lesson-player .v51-lesson-stage .grid.gap-2 > button.border-rose-300 { border-color:#ff83a7; background:#662448; }
 .v51-lesson-player .v51-lesson-stage .grid.gap-2 > button span:first-child { color:#ffda55; }
+
+.v51-exercise-choice-row { position:relative; display:block; min-height:64px; }
+.v51-exercise-choice {
+  display:flex;
+  width:100%;
+  min-height:64px;
+  align-items:center;
+  justify-content:center;
+  padding:10px 48px;
+  border:2px solid #5d45a7;
+  border-radius:18px;
+  background:linear-gradient(180deg,#3e2a8b,#30216d);
+  color:#f8f3ff;
+  font-size:18px;
+  text-align:center;
+  box-shadow:0 3px 0 #1e124d;
+}
+.v51-exercise-choice.selected { border-color:#ffcf37; box-shadow:0 0 0 2px #ffcf3740,0 3px 0 #1e124d; }
+.v51-exercise-choice.correct { border-color:#36e0ac; background:linear-gradient(180deg,#166d5c,#0b5145); color:#d8fff2; }
+.v51-exercise-choice.wrong { border-color:#ff7ca4; background:linear-gradient(180deg,#74305b,#4c1f4a); }
+.v51-exercise-choice-audio { position:absolute; top:12px; left:12px; }
+.v51-exercise-choice-audio button {
+  display:grid;
+  width:28px;
+  height:28px;
+  place-items:center;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  color:#ffda50;
+  font-size:18px;
+}
+.v51-exercise-choice-audio button:hover { background:#ffffff18; }
