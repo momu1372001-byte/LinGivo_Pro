@@ -7,7 +7,6 @@ import type { UnitNode } from '@/content/manifest/registry';
 import {
   calculateLessonScore,
   collectLessonExercises,
-  getLessonProgress,
   getLessonStepLabel,
   isExerciseCorrect,
 } from './lessonEngine';
@@ -471,7 +470,8 @@ export function LessonPlayer({ lesson, sourceLessons, dictionary, onBack, onComp
     ? [...generatedExercises, ...(step.items as ExerciseItem[])]
     : [];
   const currentExercise = stepExercises[exerciseIndex];
-  const currentWord = step?.type === 'vocabulary' ? resolveWord((step.items as WordItem[])[exerciseIndex], dictionary) : undefined;
+  const rawCurrentWord = step?.type === 'vocabulary' ? (step.items as WordItem[])[exerciseIndex] : undefined;
+  const currentWord = rawCurrentWord ? resolveWord(rawCurrentWord, dictionary) : undefined;
   const currentSentence = step?.type === 'sentences' ? (step.items as SentenceItem[])[exerciseIndex] : undefined;
   const activityCounts = lesson.steps.map((item) => {
     if (item.type === 'exercises' || item.type === 'review') return (item.items as ExerciseItem[]).length + generatedExercises.length;
@@ -605,7 +605,7 @@ export function LessonPlayer({ lesson, sourceLessons, dictionary, onBack, onComp
             <p className="v51-lesson-word-translation">{currentWord.translation}</p>
             {currentWord.pronunciation?.ipa && <p className="v51-lesson-word-ipa" dir="ltr">{currentWord.pronunciation.ipa}</p>}
             <div className="v51-lesson-word-controls">
-              <button type="button" className="v51-lesson-people" aria-label="المساعدة">●</button>
+              <button type="button" className="v51-lesson-people" aria-label="المساعدة">👥</button>
               <AudioActionButton text={currentWord.english} audio={currentWord.pronunciation?.audio} options={{ language: 'en-US', dialect: 'US' }} className="v51-lesson-speaker" />
               <SpeechCheckButton target={currentWord.english} />
             </div>
