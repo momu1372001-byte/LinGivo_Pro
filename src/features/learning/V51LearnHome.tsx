@@ -1,4 +1,6 @@
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
+import { useAuth } from '@/features/auth/AuthProvider';
+import { loadTrustedEconomyBalance } from '@/services/supabase/dailyTasks';
 import type { ContentRegistry } from '@/content/manifest/registry';
 import type { LessonContent, WordItem } from '@/content/schemas/types';
 import { audioService } from '@/services/audio/audioService';
@@ -101,6 +103,29 @@ const UNIT_MASCOTS: Array<[string, string, string, string]> = [
 export function V51LearnHome({ registry, onNavigate }: Props) {
   const [game, setGame] = useState<GameState>(() => readGameState());
   const [audioError, setAudioError] = useState('');
+  const { user } = useAuth();
+  const [economyReady, setEconomyReady] = useState(!user?.id);
+
+  useEffect(() => {
+    if (!user?.id) {
+      setEconomyReady(true);
+      return;
+    }
+    let active = true;
+    setEconomyReady(false);
+    setGame((previous) => ({ ...previous, coins: 0 }));
+    void loadTrustedEconomyBalance(user.id).then((balance) => {
+      if (!active) return;
+      setGame((previous) => ({ ...previous, coins: balance.coins }));
+      setEconomyReady(true);
+    }).catch((error: unknown) => {
+      if (!active) return;
+      console.error('Could not load the trusted learner economy balance:', error);
+      setAudioError('تعذّر تحميل رصيد العملات من الخادم. أعد المحاولة لاحقًا.');
+      setEconomyReady(true);
+    });
+    return () => { active = false; };
+  }, [user?.id]);
   const today = new Date().toDateString();
   const todayXp = game.last === today ? game.today : 0;
   const goal = game.goal || 50;
@@ -131,26 +156,30 @@ export function V51LearnHome({ registry, onNavigate }: Props) {
   async function playDailyWord() {
     if (!dailyWord) return;
     setAudioError('');
-    if (game.wd !== today) {
-      const next = { ...game, wd: today, coins: game.coins + 2 };
-      setGame(next);
-      saveGameState(next);
-    }
     try {
       await audioService.play({ text: dailyWord.english, options: { language: 'en-US', dialect: 'US', rate: game.sl ? 0.65 : [0.65, 0.8, 0.9][game.ps] } });
+      // Guest rewards remain local. Authenticated balances are ledger-backed and
+      // must never be minted by a browser-only state update.
+      if (!user?.id && game.wd !== today) {
+        const next = { ...game, wd: today, coins: game.coins + 2 };
+        setGame(next);
+        saveGameState(next);
+      }
     } catch {
       setAudioError('تعذّر تشغيل النطق على هذا الجهاز.');
     }
   }
 
   const firstUnitId = registry.units[0]?.unit.id;
+  const totalPathNodes = sourceLessons.length * 3;
+  const completedPathNodes = Math.min(totalPathNodes, Math.max(0, Math.floor(game.p)));
 
   return (
     <div className="v51-learn-home" dir="rtl">
       <div className="v51-learn-top">
-        <button type="button" className="v51-pill" onClick={() => onNavigate('rewards')} aria-label="المتجر والعملات">🪙 {game.coins}</button>
+        <button type="button" className="v51-pill" onClick={() => onNavigate('rewards')} aria-label="المتجر والعملات">🪙 {economyReady ? game.coins : '…'}</button>
         <span className="v51-pill" aria-label="سلسلة المواظبة">🔥 {game.streak}</span>
-        <button type="button" className="v51-pill" onClick={() => firstUnitId && onNavigate('lessons', { unitId: firstUnitId })} aria-label="المقرر">📘 2</button>
+        <button type="button" className="v51-pill" onClick={() => firstUnitId && onNavigate('lessons', { unitId: firstUnitId })} aria-label="المقرر">📘 {registry.units.length}</button>
       </div>
 
       <section className="v51-greeting-card" aria-label="ملخص هدف اليوم">
@@ -164,11 +193,19 @@ export function V51LearnHome({ registry, onNavigate }: Props) {
         <button type="button" className={`v51-chest-button ${game.chest !== today ? 'ready' : ''}`} onClick={() => onNavigate('rewards')} aria-label="صندوق اليوم">🎁</button>
       </section>
 
+      <div className="v51-course-progress" aria-label="تقدم مسار التعلم">
+        <span>تقدمك في المسار</span>
+        <b>{completedPathNodes}/{totalPathNodes} خطوة</b>
+      </div>
+      <div className="v51-course-progress-bar" role="progressbar" aria-valuemin={0} aria-valuemax={totalPathNodes} aria-valuenow={completedPathNodes} aria-label="تقدم مسار التعلم">
+        <i style={{ width: `${totalPathNodes ? completedPathNodes / totalPathNodes * 100 : 0}%` }} />
+      </div>
+
       {dailyWord && (
         <button type="button" className="v51-daily-word" onClick={() => void playDailyWord()} aria-label={`استمع إلى كلمة اليوم ${dailyWord.english}`}>
           <span className="v51-daily-emoji">{dailyWord.emoji ?? '⭐'}</span>
           <span className="v51-daily-copy">
-            <small>⭐ كلمة اليوم {game.wd === today ? '✅' : '· اضغط لتكسب 2 🪙'}</small>
+            <small>⭐ كلمة اليوم {game.wd === today ? '✅' : user?.id ? '· اضغط للاستماع' : '· اضغط لتكسب 2 🪙'}</small>
             <b dir="ltr">{dailyWord.english}</b>
             {dailyWord.pronunciation?.ipa && <em dir="ltr">{dailyWord.pronunciation.ipa}</em>}
           </span>
@@ -180,7 +217,7 @@ export function V51LearnHome({ registry, onNavigate }: Props) {
 
       {sourceLessons.map(({ lesson, source }, index) => {
         const firstNode = index * 3;
-        const lockedSection = firstNode > game.p;
+        const lockedSection = firstNode > completedPathNodes;
         const mascot = UNIT_MASCOTS[index % UNIT_MASCOTS.length];
         return (
           <section key={lesson.id} className="v51-unit-section">
@@ -203,8 +240,8 @@ export function V51LearnHome({ registry, onNavigate }: Props) {
                 { emoji: '🔀', mode: 'review' as const, route: 'review' as const },
               ]).map((node, nodeIndex) => {
                 const nodeIndexGlobal = firstNode + nodeIndex;
-                const done = nodeIndexGlobal < game.p;
-                const current = nodeIndexGlobal === game.p;
+                const done = nodeIndexGlobal < completedPathNodes;
+                const current = nodeIndexGlobal === completedPathNodes;
                 const stars = game.stars[String(nodeIndexGlobal)] ?? 0;
                 const canOpen = done || current;
                 return (
