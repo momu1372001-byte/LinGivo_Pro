@@ -273,6 +273,7 @@ export function LessonPlayer({ lesson, dictionary, onBack, onComplete, draftKey 
 
   return (
     <section className="mx-auto max-w-2xl space-y-5" dir="rtl">
+      {draft && <p role="status" className="rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 text-sm text-indigo-800">تم استعادة تقدمك السابق؛ يمكنك المتابعة من حيث توقفت.</p>}
       <div className="flex items-center justify-between gap-3">
         <button type="button" onClick={onBack} className="text-sm font-semibold text-indigo-700">← خروج من الدرس</button>
         <span className="text-xs text-slate-500">{lesson.level} · {lesson.title}</span>
