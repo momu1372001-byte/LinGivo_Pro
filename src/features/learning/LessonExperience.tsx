@@ -113,6 +113,8 @@ function ExercisePanel({
   };
   const answerNeedsText = !usesChoices || exercise.type === 'typing' || exercise.type === 'translation' || exercise.type === 'speaking';
   const audioReference = exercise.audio ?? (typeof metadata?.audio === 'string' ? metadata.audio : undefined);
+  const isWordOrder = exercise.type === 'arrange' || exercise.type === 'ordering';
+  const wordTokens = usesChoices && isWordOrder ? exercise.options ?? [] : [];
 
   return (
     <div className="space-y-5" dir="rtl">
@@ -152,7 +154,19 @@ function ExercisePanel({
           })}
         </div>
       )}
-      {answerNeedsText && (
+      {isWordOrder && wordTokens.length > 0 && (
+        <div className="space-y-3 rounded-xl bg-white/95 p-3 text-slate-900">
+          <p className="text-sm font-semibold">اضغط الكلمات بالترتيب الصحيح:</p>
+          <div className="min-h-12 rounded-lg border border-dashed border-violet-300 bg-violet-50 p-2 text-left" dir="ltr">{response || 'Your sentence…'}</div>
+          <div className="flex flex-wrap gap-2" dir="ltr">
+            {wordTokens.map((token, tokenIndex) => (
+              <button key={tokenIndex} type="button" disabled={checked} onClick={() => onResponse(response ? response + ' ' + token : token)} className="rounded-lg border border-violet-200 bg-white px-3 py-2 text-sm font-semibold text-violet-900 disabled:opacity-50">{token}</button>
+            ))}
+          </div>
+          <button type="button" disabled={checked || !response} onClick={() => onResponse('')} className="text-sm font-semibold text-rose-700">مسح الترتيب</button>
+        </div>
+      )}
+      {answerNeedsText && !isWordOrder && (
         <label className="block space-y-2 text-sm font-medium text-slate-600">
           {exercise.type === 'speaking' ? 'اكتب ما نطقت به للتحقق من الإجابة' : exercise.type === 'translation' ? 'اكتب الترجمة' : 'اكتب إجابتك'}
           <input
