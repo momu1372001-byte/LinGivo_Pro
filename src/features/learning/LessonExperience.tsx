@@ -125,12 +125,11 @@ function ExercisePanel({
     arrange: 'رتّب الكلمات', speaking: 'تدرّب على النطق', 'fill-blank': 'أكمل الفراغ',
     'true-false': 'صح أم خطأ', translation: 'الترجمة', ordering: 'ترتيب الكلمات', reading: 'فهم المقروء', custom: 'نشاط',
   };
-  const answerNeedsText = !usesChoices || exercise.type === 'typing' || exercise.type === 'translation' || exercise.type === 'speaking';
+  const answerNeedsText = !isMatching && (!usesChoices || exercise.type === 'typing' || exercise.type === 'translation' || exercise.type === 'speaking');
   const audioReference = exercise.audio ?? (typeof metadata?.audio === 'string' ? metadata.audio : undefined);
   const isWordOrder = exercise.type === 'arrange' || exercise.type === 'ordering';
   const wordTokens = usesChoices && isWordOrder ? exercise.options ?? [] : [];
   const allPairsMatched = isMatching && matchingPairs.every((pair) => Boolean(matchedPairs[pair.left]));
-  const matchingResponse = matchingPairs.map((pair) => `${pair.left}=${matchedPairs[pair.left] ?? ''}`).join(';');
   useEffect(() => () => speechService.stopRecognition(), []);
 
   async function recognizeSpeech() {
