@@ -599,8 +599,9 @@ export function LessonPlayer({ lesson, sourceLessons, dictionary, sourceMode, so
     ? Math.min(totalActivities, exerciseIndex + 1)
     : Math.min(totalActivities, completedBefore + Math.min(exerciseIndex + 1, activityCounts[stepIndex] ?? 1));
   const progress = totalActivities ? Math.round(completedActivities / totalActivities * 100) : 0;
-  const activityTitle = step?.type === 'vocabulary' ? 'كلمة جديدة'
-    : step?.type === 'sentences' ? 'جملة جديدة'
+  const activityTitle = currentExercise?.metadata?.newWord === true ? 'كلمة جديدة'
+    : step?.type === 'vocabulary' ? 'كلمة جديدة'
+      : step?.type === 'sentences' ? 'جملة جديدة'
       : currentExercise?.type === 'listening' ? 'اختر ما تسمعه'
         : currentExercise?.type === 'matching' ? 'اختر الزوجين المناسبين'
           : currentExercise?.type === 'arrange' || currentExercise?.type === 'ordering' ? 'رتّب الجملة'
