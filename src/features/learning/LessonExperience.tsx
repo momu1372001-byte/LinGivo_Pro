@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { ExerciseItem, LessonContent, WordItem } from '@/content/schemas/types';
+import type { ExerciseItem, LessonContent, SentenceItem, WordItem } from '@/content/schemas/types';
 import { AudioActionButton } from '@/components/audio/AudioActionButton';
 import { speechService } from '@/services/speech/speechService';
 import { V51Owl } from '@/app/V51Chrome';
@@ -440,7 +440,7 @@ export function LessonPlayer({ lesson, dictionary, onBack, onComplete, draftKey 
         {step.type === 'sentences' && (
           <div className="space-y-4">
             <h2 className="text-xl font-bold">تدرب على الجمل</h2>
-            {(step.items as Array<{ id: string; english: string; translation: string }>).map((sentence, index) => (
+            {(step.items as SentenceItem[]).map((sentence, index) => (
               <article key={sentence.id} className="v51-lesson-sentence rounded-2xl bg-slate-50 p-4">
                 <p className="mb-2 text-xs text-slate-400">الجملة {index + 1}</p>
                 <p dir="ltr" className="text-left text-lg font-semibold text-slate-900">{sentence.english}</p>
