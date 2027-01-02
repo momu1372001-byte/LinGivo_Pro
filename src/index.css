@@ -1053,3 +1053,20 @@ button.v51-c3.l { left: 2px; }
   font-size:18px;
 }
 .v51-exercise-choice-audio button:hover { background:#ffffff18; }
+
+.v51-lesson-player .v51-exercise-choice-row:has(.v51-image-choice-emoji) {
+  display:grid;
+  min-height:116px;
+  place-items:stretch;
+}
+.v51-lesson-player .v51-exercise-choice-row:has(.v51-image-choice-emoji) .v51-exercise-choice {
+  min-height:116px;
+  padding:8px 42px;
+  border:3px solid #6447ac;
+  border-radius:20px;
+  background:linear-gradient(145deg,#e9f5ff,#d9e6fa 48%,#fbe7f5);
+  color:#28184f;
+  box-shadow:0 4px 0 #30206e;
+}
+.v51-image-choice-emoji { font-size:56px; line-height:1; filter:drop-shadow(0 4px 4px #5a4c7a33); }
+.v51-lesson-player .v51-exercise-choice-row:has(.v51-image-choice-emoji) .v51-exercise-choice-audio { top:8px; left:8px; z-index:2; }
