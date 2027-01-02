@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ExerciseItem, LessonContent, WordItem } from '@/content/schemas/types';
 import { AudioActionButton } from '@/components/audio/AudioActionButton';
+import { speechService } from '@/services/speech/speechService';
 import type { UnitNode } from '@/content/manifest/registry';
 import {
   calculateLessonScore,
@@ -105,7 +106,20 @@ function ExercisePanel({
   const metadata = exercise.metadata as Record<string, unknown> | undefined;
   const passage = typeof metadata?.passage === 'string' ? metadata.passage : '';
   const passageTranslation = typeof metadata?.passageTranslation === 'string' ? metadata.passageTranslation : '';
-  const usesChoices = Array.isArray(exercise.options) && exercise.options.length > 0;
+  const rawPairs = Array.isArray(metadata?.pairs) ? metadata.pairs : [];
+  const matchingPairs = rawPairs.flatMap((item) => {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) return [];
+    const pair = item as Record<string, unknown>;
+    return typeof pair.left === 'string' && typeof pair.right === 'string'
+      ? [{ left: pair.left, right: pair.right }] : [];
+  });
+  const isMatching = exercise.type === 'matching' && matchingPairs.length > 0;
+  const [selectedMatchLeft, setSelectedMatchLeft] = useState('');
+  const [matchedPairs, setMatchedPairs] = useState<Record<string, string>>({});
+  const [listening, setListening] = useState(false);
+  const [speechError, setSpeechError] = useState('');
+  const speechCapabilities = speechService.getCapabilities();
+  const usesChoices = Array.isArray(exercise.options) && exercise.options.length > 0 && !isMatching;
   const exerciseLabels: Record<string, string> = {
     'multiple-choice': 'اختر الإجابة', matching: 'التوصيل', typing: 'اكتب الإجابة', listening: 'استمع واختر',
     arrange: 'رتّب الكلمات', speaking: 'تدرّب على النطق', 'fill-blank': 'أكمل الفراغ',
@@ -115,6 +129,32 @@ function ExercisePanel({
   const audioReference = exercise.audio ?? (typeof metadata?.audio === 'string' ? metadata.audio : undefined);
   const isWordOrder = exercise.type === 'arrange' || exercise.type === 'ordering';
   const wordTokens = usesChoices && isWordOrder ? exercise.options ?? [] : [];
+  const allPairsMatched = isMatching && matchingPairs.every((pair) => Boolean(matchedPairs[pair.left]));
+  const matchingResponse = matchingPairs.map((pair) => `${pair.left}=${matchedPairs[pair.left] ?? ''}`).join(';');
+  useEffect(() => () => speechService.stopRecognition(), []);
+
+  async function recognizeSpeech() {
+    setSpeechError('');
+    try {
+      const permitted = await speechService.requestPermission();
+      if (!permitted) throw new Error('إذن الميكروفون غير متاح. تحقق من إعدادات الجهاز.');
+      setListening(true);
+      const transcript = await speechService.startRecognition({ language: 'en-US', continuous: false, interimResults: false });
+      if (transcript.trim()) onResponse(transcript.trim());
+    } catch (cause) {
+      setSpeechError(cause instanceof Error ? cause.message : 'تعذّر التعرف على الكلام.');
+    } finally {
+      setListening(false);
+    }
+  }
+
+  function chooseMatchRight(right: string) {
+    if (!selectedMatchLeft || Object.values(matchedPairs).includes(right)) return;
+    const next = { ...matchedPairs, [selectedMatchLeft]: right };
+    setMatchedPairs(next);
+    onResponse(matchingPairs.map((pair) => `${pair.left}=${next[pair.left] ?? ''}`).join(';'));
+    setSelectedMatchLeft('');
+  }
 
   return (
     <div className="space-y-5" dir="rtl">
@@ -132,6 +172,31 @@ function ExercisePanel({
       {(exercise.type === 'listening' || audioReference) && audioReference && (
         <div className="rounded-xl bg-white/95 p-3 text-slate-900">
           <AudioActionButton text={exercise.prompt} audio={audioReference} options={{ language: 'en', dialect: 'US' }} />
+        </div>
+      )}
+      {isMatching && (
+        <div className="v51-match-board grid grid-cols-2 gap-3" aria-label="وصّل كل عبارة بترجمتها">
+          <div className="space-y-2">
+            <p className="text-center text-sm font-bold">العبارة</p>
+            {matchingPairs.map((pair) => (
+              <button key={pair.left} type="button" disabled={checked || Boolean(matchedPairs[pair.left])}
+                aria-pressed={selectedMatchLeft === pair.left}
+                onClick={() => setSelectedMatchLeft(pair.left)}
+                className={`v51-match-tile ${selectedMatchLeft === pair.left ? 'selected' : ''} ${matchedPairs[pair.left] ? 'matched' : ''}`}>
+                {pair.left}{matchedPairs[pair.left] ? ' ✓' : ''}
+              </button>
+            ))}
+          </div>
+          <div className="space-y-2">
+            <p className="text-center text-sm font-bold">المعنى</p>
+            {[...matchingPairs].reverse().map((pair) => {
+              const used = Object.values(matchedPairs).includes(pair.right);
+              return <button key={pair.right} type="button" disabled={checked || used || !selectedMatchLeft}
+                onClick={() => chooseMatchRight(pair.right)} className={`v51-match-tile ${used ? 'matched' : ''}`}>{pair.right}{used ? ' ✓' : ''}</button>;
+            })}
+          </div>
+          <button type="button" className="col-span-2 text-sm font-bold text-rose-200" disabled={checked || !Object.keys(matchedPairs).length}
+            onClick={() => { setMatchedPairs({}); setSelectedMatchLeft(''); onResponse(''); }}>إعادة التوصيل</button>
         </div>
       )}
       {usesChoices && (
@@ -178,6 +243,16 @@ function ExercisePanel({
           <button type="button" disabled={checked || !response} onClick={() => onResponse('')} className="text-sm font-semibold text-rose-700">مسح الترتيب</button>
         </div>
       )}
+      {exercise.type === 'speaking' && (
+        <div className="v51-speech-control space-y-2">
+          <button type="button" disabled={checked || listening || speechCapabilities.recognition === 'unavailable'}
+            onClick={() => void recognizeSpeech()} className="v51-speech-button">
+            {listening ? '🎙️ جارٍ الاستماع…' : '🎙️ اضغط وتحدث بالإنجليزية'}
+          </button>
+          {speechCapabilities.recognition === 'unavailable' && <p className="text-xs text-amber-100">التعرف على الكلام غير مدعوم هنا؛ يمكنك كتابة ما نطقت به في الحقل أدناه.</p>}
+          {speechError && <p role="alert" className="text-xs text-rose-100">{speechError}</p>}
+        </div>
+      )}
       {answerNeedsText && !isWordOrder && (
         <label className="block space-y-2 text-sm font-medium text-slate-600">
           {exercise.type === 'speaking' ? 'اكتب ما نطقت به للتحقق من الإجابة' : exercise.type === 'translation' ? 'اكتب الترجمة' : 'اكتب إجابتك'}
@@ -200,7 +275,7 @@ function ExercisePanel({
       )}
       {exercise.explanation && checked && <p className="rounded-xl bg-white/90 p-3 text-sm text-slate-700">{exercise.explanation}</p>}
       {!checked ? (
-        <button type="button" disabled={!response.trim()} onClick={onCheck} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white disabled:cursor-not-allowed disabled:bg-slate-300">
+        <button type="button" disabled={!response.trim() || (isMatching && !allPairsMatched)} onClick={onCheck} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white disabled:cursor-not-allowed disabled:bg-slate-300">
           تحقق من الإجابة
         </button>
       ) : (
