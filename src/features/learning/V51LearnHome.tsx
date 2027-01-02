@@ -170,8 +170,8 @@ export function V51LearnHome({ registry, onNavigate }: Props) {
         <button type="button" className="v51-learn-stat v51-learn-coins" onClick={() => onNavigate('rewards')} aria-label={`رصيد العملات: ${game.coins}`}>
           <span className="v51-learn-coin-icon" aria-hidden="true">◈</span><b>{economyReady ? game.coins : '…'}</b>
         </button>
-        <span className="v51-learn-stat v51-learn-streak" aria-label={`سلسلة المواظبة: ${game.streak}`}><span aria-hidden="true">♨</span><b>{game.streak}</b></span>
-        <button type="button" className="v51-learn-crown" onClick={() => onNavigate('progress')} aria-label="الإنجازات">♛</button>
+        <span className="v51-learn-stat v51-learn-streak" aria-label={`سلسلة المواظبة: ${game.streak}`}><span aria-hidden="true">🔥</span><b>{game.streak}</b></span>
+        <button type="button" className="v51-learn-crown" onClick={() => onNavigate('progress')} aria-label="الإنجازات">👑</button>
         <button type="button" className="v51-learn-level" onClick={() => firstUnitId && onNavigate('lessons', { unitId: firstUnitId })} aria-label={`المقرر، ${registry.units.length} وحدات`}>{Math.max(1, Math.floor(completedPathNodes / 3) + 1)}</button>
       </header>
       <section className="v51-learn-hero" aria-label="ملخص التعلم اليومي">
@@ -185,11 +185,7 @@ export function V51LearnHome({ registry, onNavigate }: Props) {
         </button>
       </section>
       {audioError && <p className="v51-learn-audio-error" role="status">{audioError}</p>}
-      <div className="v51-learn-map-summary"><span>رحلتك التعليمية</span><b>{completedPathNodes}/{totalPathNodes} خطوة</b></div>
-      <div className="v51-learn-map-progress" role="progressbar" aria-valuemin={0} aria-valuemax={totalPathNodes} aria-valuenow={completedPathNodes} aria-label="تقدم مسار التعلم">
-        <i style={{ width: `${totalPathNodes ? completedPathNodes / totalPathNodes * 100 : 0}%` }} />
-      </div>
-      <main className="v51-learn-map" aria-label="مسار الوحدات والدروس">
+            <main className="v51-learn-map" aria-label="مسار الوحدات والدروس">
         {sourceLessons.map(({ lesson, source }, index) => {
           const firstNode = index * 3;
           const lockedSection = firstNode > completedPathNodes;
@@ -199,7 +195,7 @@ export function V51LearnHome({ registry, onNavigate }: Props) {
                 <span className="v51-learn-unit-badge">★</span><b>أساسي {index + 1}: {source.a}</b><span className="v51-learn-unit-number">{index + 1}</span>
               </div>
               <div className="v51-learn-path">
-                <svg className="v51-learn-path-line" viewBox="0 0 360 440" preserveAspectRatio="none" aria-hidden="true"><path d="M180 4 C180 72 286 74 286 146 S74 218 74 292 S180 364 180 436" /></svg>
+                <svg className="v51-learn-path-line" viewBox="0 0 360 440" preserveAspectRatio="none" aria-hidden="true"><path d="M90 4 C90 72 180 74 180 146 S90 218 90 292 S180 340 180 390" /></svg>
                 {([
                   { emoji: '👋', mode: 'learn' as const, route: 'learning' as const, title: source.w[0] ?? lesson.title },
                   { emoji: '🏙️', mode: 'practice' as const, route: 'practice' as const, title: source.w[1] ?? 'Practice' },
