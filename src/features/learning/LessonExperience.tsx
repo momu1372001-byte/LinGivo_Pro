@@ -142,7 +142,7 @@ function buildReferencePracticeExercises(
         : [];
       if (mode === 'arrange' || mode === 'ordering') {
         tasks.push({
-          id, type: mode, prompt: sentence.translation, answer: sentence.english,
+          id, type: mode, prompt: sentence.translation, answer: tokens.join(' '),
           options: stableShuffle([...tokens, ...distractors], id),
           metadata: { sourceKind: 'v51-sentence-order' },
         });
