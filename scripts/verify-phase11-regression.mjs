@@ -230,6 +230,14 @@ assert.match(lessonExperience, /value\.exerciseIndex.*exerciseCount/,
   'Restored exercise indexes must be bounded by the current step exercise count');
 assert.match(lessonExperience, /function createLessonOperationId\(\)/,
   'Lesson attempts must retain a supported idempotency ID fallback');
+assert.match(lessonExperience, /answerNeedsText/,
+  'Non-choice exercise types must expose a writable answer control');
+assert.match(lessonExperience, /AudioActionButton/,
+  'Listening activities must use the shared cross-platform audio control');
+assert.match(lessonExperience, /isWordOrder && wordTokens.length > 0/,
+  'Arrange and ordering activities must expose interactive word tiles');
+assert.match(lessonExperience, /exerciseLabels/,
+  'Exercise types must expose their correct activity labels');
 assert.match(lessonExperience, /v51-lesson-stage/,
   'The lesson player must use its reference-aligned visual stage');
 
