@@ -171,7 +171,7 @@ export function V51LearnHome({ registry, onNavigate }: Props) {
           <span className="v51-learn-coin-icon" aria-hidden="true">◈</span><b>{economyReady ? game.coins : '…'}</b>
         </button>
         <span className="v51-learn-stat v51-learn-streak" aria-label={`سلسلة المواظبة: ${game.streak}`}><span aria-hidden="true">🔥</span><b>{game.streak}</b></span>
-        <button type="button" className="v51-learn-crown" onClick={() => onNavigate('progress')} aria-label="الإنجازات">👑</button>
+        <button type="button" className="v51-learn-crown" onClick={() => onNavigate('achievements')} aria-label="الإنجازات">👑</button>
         <button type="button" className="v51-learn-level" onClick={() => firstUnitId && onNavigate('lessons', { unitId: firstUnitId })} aria-label={`المقرر، ${registry.units.length} وحدات`}>{Math.max(1, Math.floor(completedPathNodes / 3) + 1)}</button>
       </header>
       <section className="v51-learn-hero" aria-label="ملخص التعلم اليومي">
@@ -229,7 +229,7 @@ export function V51LearnHome({ registry, onNavigate }: Props) {
           );
         })}
       </main>
-      <button type="button" className="v51-learn-floating-star" onClick={() => onNavigate('progress')} aria-label="عرض الإنجازات">✦</button>
+      <button type="button" className="v51-learn-floating-star" onClick={() => onNavigate('achievements')} aria-label="عرض الإنجازات">✦</button>
     </div>
   );
 }
