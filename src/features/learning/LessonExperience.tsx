@@ -66,6 +66,8 @@ interface LessonPlayerProps {
   lesson: LessonContent;
   sourceLessons: LessonContent[];
   dictionary: ReadonlyMap<string, WordItem>;
+  sourceMode?: 'learn' | 'practice' | 'review';
+  sourceIndex?: number;
   onBack: () => void;
   onComplete: (lessonId: string, percentage: number, answers: Record<string, string>, durationSeconds: number, operationId: string) => Promise<void> | void;
   draftKey: string;
@@ -97,115 +99,189 @@ function buildReferencePracticeExercises(
   lesson: LessonContent,
   sourceLessons: LessonContent[],
   dictionary: ReadonlyMap<string, WordItem>,
+  mode: 'learn' | 'practice' | 'review',
+  sourceIndex: number,
 ): ExerciseItem[] {
   const wordStep = lesson.steps.find((step) => step.type === 'vocabulary');
   const sentenceStep = lesson.steps.find((step) => step.type === 'sentences');
-  const words = wordStep && Array.isArray(wordStep.items)
-    ? (wordStep.items as WordItem[]).map((word) => resolveWord(word, dictionary)).filter((word) => word.english && word.translation)
+  const lessonWords = wordStep && Array.isArray(wordStep.items)
+    ? (wordStep.items as WordItem[]).map((word) => resolveWord(word, dictionary))
     : [];
+  const sourceData = lesson.metadata?.sourceData && typeof lesson.metadata.sourceData === 'object'
+    ? lesson.metadata.sourceData as Record<string, unknown>
+    : {};
+  const sourceWordKeys = Array.isArray(sourceData.w)
+    ? sourceData.w.filter((key): key is string => typeof key === 'string')
+    : [];
+  const words = sourceWordKeys.map((key) => (
+    lessonWords.find((word) => word.metadata?.sourceKey === key) ?? dictionary.get(key)
+  )).filter((word): word is WordItem => Boolean(word?.english && word.translation));
   const sentences = sentenceStep && Array.isArray(sentenceStep.items)
     ? sentenceStep.items as SentenceItem[]
     : [];
-  const allSentences = sourceLessons.flatMap((item) => {
+  const orderedSourceLessons = sourceLessons
+    .filter((item) => item.metadata?.sourceSection === 'L')
+    .slice()
+    .sort((left, right) => {
+      const li = typeof left.metadata?.sourceIndex === 'number' ? left.metadata.sourceIndex : left.order;
+      const ri = typeof right.metadata?.sourceIndex === 'number' ? right.metadata.sourceIndex : right.order;
+      return li - ri;
+    });
+  const allSentences = orderedSourceLessons.flatMap((item) => {
     const step = item.steps.find((candidate) => candidate.type === 'sentences');
     return step && Array.isArray(step.items) ? step.items as SentenceItem[] : [];
   });
   const englishPool = allSentences.map((item) => item.english).filter(Boolean);
   const translationPool = allSentences.map((item) => item.translation).filter(Boolean);
   const tasks: ExerciseItem[] = [];
-  const optionsFor = (answer: string, pool: string[], seed: string) => stableShuffle(
-    [answer, ...pool.filter((value) => value && value !== answer)], seed,
-  ).filter((value, index, all) => all.indexOf(value) === index).slice(0, 4);
-
-  words.slice(0, 2).forEach((word, index) => {
+  const shuffle = <T,>(items: T[], seed: string) => stableShuffle(items, `${lesson.id}:${mode}:${sourceIndex}:${seed}`);
+  const optionsFor = (answer: string, pool: string[], seed: string) => {
+    const options = shuffle([answer, ...pool.filter((value) => value && value !== answer)], seed)
+      .filter((value, index, all) => all.indexOf(value) === index)
+      .slice(0, 4);
+    return options.includes(answer) ? options : [answer, ...options.slice(0, 3)];
+  };
+  const addPicture = (word: WordItem, index: number) => {
+    const candidates = shuffle(words.filter((item) => item.emoji), `picture-${index}`).slice(0, 4);
+    const options = candidates.some((item) => item.english === word.english)
+      ? candidates : [word, ...candidates].slice(0, 4);
     tasks.push({
-      id: `${lesson.id}-reference-translation-${index + 1}`,
-      type: 'multiple-choice',
-      prompt: word.translation,
-      answer: word.english,
-      options: optionsFor(word.english, words.map((item) => item.english), `${lesson.id}-word-${index}`),
-      metadata: { sourceKind: 'v51-word-translation' },
-    });
-  });
-  const visualWords = words.filter((word) => word.emoji).slice(0, 4);
-  if (visualWords.length >= 3) {
-    const visualAnswer = visualWords[0];
-    const visualOptions = stableShuffle(visualWords, `${lesson.id}-visual-choice`);
-    tasks.push({
-      id: `${lesson.id}-reference-image-choice`,
+      id: `${lesson.id}-${mode}-picture-${index + 1}`,
       type: 'multiple-choice',
       prompt: 'اختر الصورة الصحيحة',
-      answer: visualAnswer.english,
-      options: visualOptions.map((word) => word.english),
+      answer: word.english,
+      options: options.map((item) => item.english),
       metadata: {
-        sourceKind: 'v51-image-choice',
-        visualOptions: visualOptions.map((word) => ({ value: word.english, emoji: word.emoji })),
+        sourceKind: 'v51-mk2-pic',
+        audioText: word.english,
+        visualOptions: options.map((item) => ({ value: item.english, emoji: item.emoji ?? '⭐' })),
+        newWord: true,
       },
     });
+  };
+  const addTranslation = (word: WordItem, index: number) => {
+    const candidates = shuffle(words.filter((item) => item.english !== word.english), `translation-${index}`);
+    const options = shuffle([word, ...candidates], `translation-options-${index}`).slice(0, 4);
+    tasks.push({
+      id: `${lesson.id}-${mode}-translation-${index + 1}`,
+      type: 'multiple-choice',
+      prompt: word.english,
+      answer: word.translation,
+      options: options.map((item) => item.translation),
+      metadata: { sourceKind: 'v51-mk2-tr', audioText: word.english },
+    });
+  };
+  const sentenceTokens = (sentence: SentenceItem) => {
+    const raw = sentence.metadata?.sourceWordTokens;
+    return Array.isArray(raw)
+      ? raw.filter((token): token is string => typeof token === 'string')
+      : sentence.english.replace(/[،.؟!?,]/g, '').split(/\s+/).filter(Boolean);
+  };
+  const addSentenceExercise = (sentence: SentenceItem, type: string, index: number) => {
+    const otherSentences = allSentences.filter((item) => item.english !== sentence.english);
+    const otherTokens = otherSentences.flatMap(sentenceTokens);
+    const tokens = sentenceTokens(sentence);
+    const distractors = Array.isArray(sentence.metadata?.sourceDistractors)
+      ? sentence.metadata.sourceDistractors.filter((token): token is string => typeof token === 'string')
+      : [];
+    const id = `${lesson.id}-${mode}-${type}-${index + 1}`;
+    if (type === 'sc') {
+      tasks.push({
+        id, type: 'multiple-choice', prompt: sentence.english, answer: sentence.translation,
+        options: optionsFor(sentence.translation, translationPool, id),
+        metadata: { sourceKind: 'v51-mk2-sc', audioText: sentence.english },
+      });
+    } else if (type === 'ec') {
+      tasks.push({
+        id, type: 'multiple-choice', prompt: sentence.translation, answer: sentence.english,
+        options: optionsFor(sentence.english, englishPool, id),
+        metadata: { sourceKind: 'v51-mk2-ec' },
+      });
+    } else if (type === 'tbuild' || type === 'build') {
+      const extra = shuffle([...new Set(otherTokens.filter((token) => !tokens.includes(token)))], `${id}-distractors`)
+        .slice(0, 2 + Math.min(sourceIndex, 2));
+      tasks.push({
+        id, type: 'arrange', prompt: sentence.translation, answer: tokens.join(' '),
+        options: shuffle([...tokens, ...distractors, ...extra], `${id}-bank`),
+        metadata: { sourceKind: `v51-mk2-${type}`, audioText: type === 'tbuild' ? sentence.english : undefined },
+      });
+    } else if (type === 'cloze') {
+      const missingIndex = shuffle(tokens.map((_, tokenIndex) => tokenIndex), `${id}-missing`)[0] ?? 0;
+      const answer = tokens[missingIndex] ?? '';
+      const prompt = tokens.map((token, tokenIndex) => tokenIndex === missingIndex ? '_____' : token).join(' ');
+      tasks.push({
+        id, type: 'fill-blank', prompt, answer,
+        options: optionsFor(answer, [...distractors, ...tokens], id),
+        metadata: { sourceKind: 'v51-mk2-cloze', passageTranslation: sentence.translation },
+      });
+    } else {
+      tasks.push({
+        id, type: 'arrange', prompt: 'استمع ثم رتّب الجملة', answer: tokens.join(' '),
+        options: shuffle([...tokens, ...distractors], `${id}-bank`),
+        metadata: { sourceKind: 'v51-mk2-listen', audioText: sentence.english },
+      });
+    }
+  };
+
+  if (mode === 'learn') {
+    const pictureCount = words.length > 6
+      ? Math.max(3 + Math.min(sourceIndex, 2), Math.ceil(words.length * 0.7))
+      : 3 + Math.min(sourceIndex, 2);
+    shuffle(words, 'learn-picture-order').slice(0, Math.min(words.length, pictureCount))
+      .forEach((word, index) => addPicture(word, index));
+    shuffle(words, 'learn-translation-order').slice(0, 2 + sourceIndex)
+      .forEach((word, index) => addTranslation(word, index));
+    if (sourceIndex > 0) {
+      const previous = orderedSourceLessons.find((item) => item.metadata?.sourceIndex === sourceIndex - 1);
+      const previousStep = previous?.steps.find((item) => item.type === 'vocabulary');
+      const previousWords = previousStep && Array.isArray(previousStep.items)
+        ? (previousStep.items as WordItem[]).map((word) => resolveWord(word, dictionary))
+        : [];
+      shuffle(previousWords, 'previous-unit-review').slice(0, 2)
+        .forEach((word, index) => addTranslation(word, index + words.length));
+    }
+  } else {
+    shuffle(words, `${mode}-word-order`).slice(0, mode === 'practice' ? 3 + sourceIndex : 3)
+      .forEach((word, index) => addTranslation(word, index));
   }
 
-  const sentenceModes = ['arrange', 'ec', 'sc', 'fill-blank', 'ordering', 'listening'] as const;
-  const passes = Math.max(1, Math.min(6, 2, Math.ceil(7 / Math.max(1, sentences.length))));
+  const sentenceTypes = ['tbuild', 'sc', 'ec', 'cloze', 'build', 'listen'];
+  const cap = Math.min(16, 7 + sourceIndex);
+  const passes = Math.max(1, Math.min((mode === 'practice' ? 3 : 2) + sourceIndex, Math.ceil(cap / Math.max(1, sentences.length))));
   for (let pass = 0; pass < passes; pass += 1) {
     sentences.forEach((sentence, sentenceIndex) => {
-      const mode = sentenceModes[(sentenceIndex * 2 + pass) % sentenceModes.length];
-      const id = `${lesson.id}-reference-${mode}-${pass + 1}-${sentenceIndex + 1}`;
-      const tokens = Array.isArray(sentence.metadata?.sourceWordTokens)
-        ? (sentence.metadata?.sourceWordTokens as unknown[]).filter((token): token is string => typeof token === 'string')
-        : sentence.english.replace(/[,.!?]/g, '').split(/\s+/);
-      const distractors = Array.isArray(sentence.metadata?.sourceDistractors)
-        ? (sentence.metadata?.sourceDistractors as unknown[]).filter((token): token is string => typeof token === 'string')
-        : [];
-      if (mode === 'arrange' || mode === 'ordering') {
-        tasks.push({
-          id, type: mode, prompt: sentence.translation, answer: tokens.join(' '),
-          options: stableShuffle([...tokens, ...distractors], id),
-          metadata: { sourceKind: 'v51-sentence-order' },
-        });
-      } else if (mode === 'ec') {
-        tasks.push({
-          id, type: 'multiple-choice', prompt: sentence.translation, answer: sentence.english,
-          options: optionsFor(sentence.english, englishPool, id),
-          metadata: { sourceKind: 'v51-arabic-to-english' },
-        });
-      } else if (mode === 'sc') {
-        tasks.push({
-          id, type: 'multiple-choice', prompt: sentence.english, answer: sentence.translation,
-          options: optionsFor(sentence.translation, translationPool, id),
-          metadata: { sourceKind: 'v51-english-to-arabic' },
-        });
-      } else if (mode === 'fill-blank') {
-        const missingIndex = Math.min(2, Math.max(0, tokens.length - 1));
-        const answer = tokens[missingIndex] ?? '';
-        const prompt = tokens.map((token, index) => index === missingIndex ? '_____' : token).join(' ');
-        tasks.push({
-          id, type: 'fill-blank', prompt, answer,
-          options: optionsFor(answer, [...distractors, ...tokens], id),
-          metadata: { sourceKind: 'v51-cloze', passageTranslation: sentence.translation },
-        });
-      } else {
-        tasks.push({
-          id, type: 'listening', prompt: 'اختر الجملة التي تسمعها', answer: sentence.translation,
-          options: optionsFor(sentence.translation, translationPool, id),
-          metadata: { sourceKind: 'v51-listening', audioText: sentence.english },
-        });
-      }
+      const type = sentenceTypes[(sentenceIndex * 2 + pass) % sentenceTypes.length];
+      addSentenceExercise(sentence, type, pass * Math.max(1, sentences.length) + sentenceIndex);
     });
   }
 
-  const pairs = words.slice(0, 3).map((word) => ({ left: word.english, right: word.translation }));
+  const pairCount = Math.min(words.length, 3 + (sourceIndex >= 2 ? 1 : 0));
+  const pairs = shuffle(words, 'matching').slice(0, pairCount)
+    .map((word) => ({ left: word.english, right: word.translation }));
   if (pairs.length > 1) {
     tasks.push({
-      id: `${lesson.id}-reference-matching`,
+      id: `${lesson.id}-${mode}-matching-1`,
       type: 'matching',
-      prompt: 'وصّل كل كلمة بمعناها الصحيح',
+      prompt: 'طابِق بين الأزواج المناسبة',
       answer: pairs.map((pair) => `${pair.left}=${pair.right}`).join(';'),
-      metadata: { sourceKind: 'v51-word-matching', pairs },
+      metadata: { sourceKind: 'v51-mk2-match', pairs },
     });
+  }
+  if (sourceIndex >= 3) {
+    const extraPairs = shuffle(words, 'matching-extra').slice(0, Math.min(words.length, 4))
+      .map((word) => ({ left: word.english, right: word.translation }));
+    if (extraPairs.length > 1) {
+      tasks.push({
+        id: `${lesson.id}-${mode}-matching-2`,
+        type: 'matching',
+        prompt: 'طابِق بين الأزواج المناسبة',
+        answer: extraPairs.map((pair) => `${pair.left}=${pair.right}`).join(';'),
+        metadata: { sourceKind: 'v51-mk2-match-extra', pairs: extraPairs },
+      });
+    }
   }
   return tasks;
 }
-
 function ExercisePanel({
   exercise,
   index,
@@ -252,7 +328,6 @@ function ExercisePanel({
   const [listening, setListening] = useState(false);
   const [speechError, setSpeechError] = useState('');
   const speechCapabilities = speechService.getCapabilities();
-  const usesChoices = Array.isArray(exercise.options) && exercise.options.length > 0 && !isMatching;
   const exerciseLabels: Record<string, string> = {
     'multiple-choice': 'اختر الإجابة', matching: 'التوصيل', typing: 'اكتب الإجابة', listening: 'استمع واختر',
     arrange: 'رتّب الكلمات', speaking: 'تدرّب على النطق', 'fill-blank': 'أكمل الفراغ',
@@ -456,17 +531,19 @@ function SpeechCheckButton({ target }: { target: string }) {
   );
 }
 
-export function LessonPlayer({ lesson, sourceLessons, dictionary, onBack, onComplete, draftKey }: LessonPlayerProps) {
+export function LessonPlayer({ lesson, sourceLessons, dictionary, sourceMode, sourceIndex, onBack, onComplete, draftKey }: LessonPlayerProps) {
   const generatedExercises = useMemo(
-    () => buildReferencePracticeExercises(lesson, sourceLessons, dictionary),
-    [lesson, sourceLessons, dictionary],
+    () => buildReferencePracticeExercises(lesson, sourceLessons, dictionary, sourceMode ?? 'learn', sourceIndex ?? Math.max(0, lesson.order - 1)),
+    [lesson, sourceLessons, dictionary, sourceMode, sourceIndex],
   );
+  const sourceExerciseStepIndex = lesson.steps.findIndex((item) => item.type === 'exercises' || item.type === 'review');
   const [draft] = useState(() => {
     try {
       const raw: unknown = JSON.parse(localStorage.getItem(draftKey) ?? 'null');
       if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
       const value = raw as Record<string, unknown>;
-      const stepIndex = Number.isInteger(value.stepIndex) && Number(value.stepIndex) >= 0 && Number(value.stepIndex) < lesson.steps.length ? Number(value.stepIndex) : 0;
+      const defaultStepIndex = sourceMode && sourceExerciseStepIndex >= 0 ? sourceExerciseStepIndex : 0;
+      const stepIndex = Number.isInteger(value.stepIndex) && Number(value.stepIndex) >= 0 && Number(value.stepIndex) < lesson.steps.length ? Number(value.stepIndex) : defaultStepIndex;
       const step = lesson.steps[stepIndex];
       const baseCount = step && Array.isArray(step.items) ? step.items.length : 0;
       const exerciseCount = step && (step.type === 'exercises' || step.type === 'review') ? baseCount + generatedExercises.length : baseCount;
@@ -503,14 +580,17 @@ export function LessonPlayer({ lesson, sourceLessons, dictionary, onBack, onComp
   const rawCurrentWord = step?.type === 'vocabulary' ? (step.items as WordItem[])[exerciseIndex] : undefined;
   const currentWord = rawCurrentWord ? resolveWord(rawCurrentWord, dictionary) : undefined;
   const currentSentence = step?.type === 'sentences' ? (step.items as SentenceItem[])[exerciseIndex] : undefined;
-  const activityCounts = lesson.steps.map((item) => {
+  const activityCounts = lesson.steps.map((item, index) => {
+    if (sourceMode) return index === sourceExerciseStepIndex && (item.type === 'exercises' || item.type === 'review') ? (item.items as ExerciseItem[]).length + generatedExercises.length : 0;
     if (item.type === 'exercises' || item.type === 'review') return (item.items as ExerciseItem[]).length + generatedExercises.length;
     if ((item.type === 'vocabulary' || item.type === 'sentences') && Array.isArray(item.items)) return item.items.length;
     return 1;
   });
   const totalActivities = activityCounts.reduce((sum, count) => sum + count, 0);
   const completedBefore = activityCounts.slice(0, stepIndex).reduce((sum, count) => sum + count, 0);
-  const completedActivities = Math.min(totalActivities, completedBefore + Math.min(exerciseIndex + 1, activityCounts[stepIndex] ?? 1));
+  const completedActivities = sourceMode
+    ? Math.min(totalActivities, exerciseIndex + 1)
+    : Math.min(totalActivities, completedBefore + Math.min(exerciseIndex + 1, activityCounts[stepIndex] ?? 1));
   const progress = totalActivities ? Math.round(completedActivities / totalActivities * 100) : 0;
   const activityTitle = step?.type === 'vocabulary' ? 'كلمة جديدة'
     : step?.type === 'sentences' ? 'جملة جديدة'
@@ -553,6 +633,10 @@ export function LessonPlayer({ lesson, sourceLessons, dictionary, onBack, onComp
   };
 
   const advance = () => {
+    if (sourceMode) {
+      void completeLesson();
+      return;
+    }
     if (stepIndex < lesson.steps.length - 1) {
       setStepIndex((value) => value + 1);
       setExerciseIndex(0);
