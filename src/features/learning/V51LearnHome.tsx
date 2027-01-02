@@ -213,8 +213,7 @@ export function V51LearnHome({ registry, onNavigate }: Props) {
                         aria-label={`${source.a}: ${node.mode === 'learn' ? 'تعلّم' : node.mode === 'practice' ? 'تدرّب' : 'مراجعة'}`}
                         onClick={() => {
                           if (!canOpen) return;
-                          if (node.mode === 'learn') onNavigate('learning', { lessonId: lesson.id, sourceNodeIndex: String(nodeIndexGlobal) });
-                          else onNavigate(node.route, { lessonId: lesson.id, sourceMode: node.mode });
+                          onNavigate('learning', { lessonId: lesson.id, sourceNodeIndex: String(nodeIndexGlobal), sourceMode: node.mode });
                         }}>
                         <span>{done ? '✓' : current ? node.emoji : '🔒'}</span>
                         {done && stars > 0 && <small>{'★'.repeat(stars)}</small>}

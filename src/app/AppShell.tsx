@@ -152,8 +152,10 @@ function ContentBrowser() {
         lesson={lesson}
         sourceLessons={registry.lessons}
         dictionary={dictionary}
-        draftKey={`lingivo.lesson-draft.v1.${userId ? encodeURIComponent(userId) : 'guest'}.${encodeURIComponent(lesson.id)}`}
-        onBack={() => navigate('lessons', { unitId: lesson.unitId })}
+        sourceMode={location.params.sourceMode === 'practice' || location.params.sourceMode === 'review' || location.params.sourceMode === 'learn' ? location.params.sourceMode : undefined}
+        sourceIndex={typeof lesson.metadata?.sourceIndex === 'number' ? lesson.metadata.sourceIndex : lesson.order - 1}
+        draftKey={`lingivo.lesson-draft.v1.${userId ? encodeURIComponent(userId) : 'guest'}.${encodeURIComponent(lesson.id)}.${location.params.sourceMode ?? 'standard'}`}
+        onBack={() => navigate(location.params.sourceMode ? 'home' : 'lessons', location.params.sourceMode ? undefined : { unitId: lesson.unitId })}
         onComplete={async (id, percentage, answers, durationSeconds, operationId) => {
           const verifiedPercentage = userId
             ? (await submitTrustedLessonAttempt(id, answers, durationSeconds, operationId)).attempt.score
@@ -183,7 +185,13 @@ function ContentBrowser() {
       <LessonBrowser
         unit={unit}
         completedLessonIds={completedLessonIds}
-        onSelectLesson={(id) => navigate('learning', { lessonId: id })}
+        onSelectLesson={(id) => {
+          const selectedLesson = registry.lessons.find((item) => item.id === id);
+          const sourceIndex = typeof selectedLesson?.metadata?.sourceIndex === 'number' ? selectedLesson.metadata.sourceIndex : 0;
+          navigate('learning', selectedLesson?.metadata?.sourceSection === 'L'
+            ? { lessonId: id, sourceMode: 'learn', sourceNodeIndex: String(sourceIndex * 3) }
+            : { lessonId: id });
+        }}
         onBack={() => navigate('home')}
       />
     );
