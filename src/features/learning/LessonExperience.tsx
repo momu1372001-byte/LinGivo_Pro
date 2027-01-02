@@ -315,6 +315,7 @@ function ExercisePanel({
       ? [{ left: pair.left, right: pair.right }] : [];
   });
   const isMatching = exercise.type === 'matching' && matchingPairs.length > 0;
+  const usesChoices = Array.isArray(exercise.options) && exercise.options.length > 0 && !isMatching;
   const visualOptions = Array.isArray(metadata?.visualOptions)
     ? metadata.visualOptions.flatMap((item) => {
       if (!item || typeof item !== 'object' || Array.isArray(item)) return [];
@@ -561,7 +562,7 @@ export function LessonPlayer({ lesson, sourceLessons, dictionary, sourceMode, so
       };
     } catch { return null; }
   });
-  const [stepIndex, setStepIndex] = useState(draft?.stepIndex ?? 0);
+  const [stepIndex, setStepIndex] = useState(draft?.stepIndex ?? (sourceMode && sourceExerciseStepIndex >= 0 ? sourceExerciseStepIndex : 0));
   const [exerciseIndex, setExerciseIndex] = useState(draft?.exerciseIndex ?? 0);
   const [response, setResponse] = useState(draft?.response ?? '');
   const [checked, setChecked] = useState(draft?.checked ?? false);
