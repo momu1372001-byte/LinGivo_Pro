@@ -586,7 +586,7 @@ export function LessonPlayer({ lesson, sourceLessons, dictionary, onBack, onComp
     <section className="v51-lesson-player" dir="rtl">
       {draft && <p role="status" className="v51-lesson-resume">تم استعادة تقدمك السابق؛ يمكنك المتابعة من حيث توقفت.</p>}
       <div className="v51-lesson-topbar">
-        <span className="v51-lesson-hints">3 💡</span>
+        <span className="v51-lesson-hints" aria-label="التلميحات المتاحة">💡</span>
         <div className="v51-lesson-top-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label="تقدم الدرس">
           <i style={{ width: `${progress}%` }} />
         </div>
