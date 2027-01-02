@@ -10,7 +10,7 @@ const storage = {
 };
 type LearnerState = { xp: number };
 const codec = { schemaVersion: 1, validate: (value: unknown): value is LearnerState =>
-  typeof value === 'object' && value !== null && Number.isInteger((value as LearnerState).xp) };
+  typeof value === 'object' && value !== null && Number.isInteger((value as LearnerState).xp) && (value as LearnerState).xp >= 0 };
 const fixedDate = () => new Date('2027-01-01T00:00:00.000Z');
 const repository = new LearnerRepository(storage, 'learner.test', codec, fixedDate);
 
