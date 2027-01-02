@@ -932,7 +932,6 @@ button.v51-c3.l { left: 2px; }
 .v51-learn-node-label span { font-size: 12px; }
 .v51-learn-node i { top: -9px; right: -4px; width: 27px; height: 27px; border-width: 3px; }
 .v51-learn-node small { bottom: -14px; font-size: 14px; }
-.v51-learn-path-line path { d: path("M90 4 C90 72 180 74 180 146 S90 218 90 292 S180 340 180 390"); }
 @media (max-width: 380px) {
   .v51-learn-node-slot { width: 108px; }
   .v51-learn-node { width: 78px; height: 78px; font-size: 35px; }
