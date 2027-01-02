@@ -125,7 +125,57 @@ export function V51LearnHome({ registry, onNavigate }: Props) {
       setAudioError('تعذّر تحميل رصيد العملات من الخادم. أعد المحاولة لاحقًا.');
       setEconomyReady(true);
     });
-    return (
+    return () => { active = false; };
+  }, [user?.id]);
+  const today = new Date().toDateString();
+  const todayXp = game.last === today ? game.today : 0;
+  const goal = game.goal || 50;
+  const goalPercent = Math.min(100, Math.max(0, todayXp * 100 / goal));
+
+  const sourceLessons = registry.lessons
+    .filter((lesson) => lesson.metadata?.sourceSection === 'L')
+    .sort((a, b) => {
+      const ai = typeof a.metadata?.sourceIndex === 'number' ? a.metadata.sourceIndex : a.order;
+      const bi = typeof b.metadata?.sourceIndex === 'number' ? b.metadata.sourceIndex : b.order;
+      return ai - bi;
+    })
+    .map((lesson) => ({ lesson, source: getLessonSource(lesson) }))
+    .filter((item): item is { lesson: LessonContent; source: LessonSource } => item.source !== null);
+
+  const dictionary = registry.vocabulary.find((pack) => pack.id === 'v51-course-dictionary');
+  const dailyWords = dictionary?.type === 'vocabulary-pack'
+    ? [...dictionary.words].sort((a, b) => {
+        const ao = typeof a.metadata?.sourceOrder === 'number' ? a.metadata.sourceOrder : Number.MAX_SAFE_INTEGER;
+        const bo = typeof b.metadata?.sourceOrder === 'number' ? b.metadata.sourceOrder : Number.MAX_SAFE_INTEGER;
+        return ao - bo;
+      })
+    : [];
+  const dailyWord: WordItem | undefined = dailyWords.length
+    ? dailyWords[Math.floor(Date.now() / 86400000) % dailyWords.length]
+    : undefined;
+
+  async function playDailyWord() {
+    if (!dailyWord) return;
+    setAudioError('');
+    try {
+      await audioService.play({ text: dailyWord.english, options: { language: 'en-US', dialect: 'US', rate: game.sl ? 0.65 : [0.65, 0.8, 0.9][game.ps] } });
+      // Guest rewards remain local. Authenticated balances are ledger-backed and
+      // must never be minted by a browser-only state update.
+      if (!user?.id && game.wd !== today) {
+        const next = { ...game, wd: today, coins: game.coins + 2 };
+        setGame(next);
+        saveGameState(next);
+      }
+    } catch {
+      setAudioError('تعذّر تشغيل النطق على هذا الجهاز.');
+    }
+  }
+
+  const firstUnitId = registry.units[0]?.unit.id;
+  const totalPathNodes = sourceLessons.length * 3;
+  const completedPathNodes = Math.min(totalPathNodes, Math.max(0, Math.floor(game.p)));
+
+  return (
     <div className="v51-learn-home" dir="rtl">
       <header className="v51-learn-status" aria-label="ملخص الرصيد والتقدم">
         <button type="button" className="v51-learn-stat v51-learn-coins" onClick={() => onNavigate('rewards')} aria-label={`رصيد العملات: ${game.coins}`}>
