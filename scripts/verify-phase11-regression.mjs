@@ -216,6 +216,8 @@ assert.match(learnHome, /completedPathNodes = Math\.min\(totalPathNodes, Math\.m
   'Learning-path progress must be bounded by the actual source lesson count');
 assert.match(learnHome, /role="progressbar"/,
   'Learning-path progress must expose accessible progress semantics');
+assert.match(learnHome, /onNavigate\('learning', \{ lessonId: lesson\.id, sourceNodeIndex: String\(nodeIndexGlobal\), sourceMode: node\.mode \}\)/,
+  'Every Learn path node must open its selected lesson in the Learn lesson player with its source mode');
 
 const lessonExperience = readFileSync(join(root, 'src/features/learning/LessonExperience.tsx'), 'utf8');
 assert.match(lessonExperience, /localStorage\.setItem\(draftKey/,
@@ -254,6 +256,12 @@ assert.match(lessonExperience, /chooseMatchRight/,
   'Matching exercises must support interactive pair selection');
 assert.match(lessonExperience, /buildReferencePracticeExercises/,
   'Reference practice activities must be generated from the existing lesson source data');
+assert.match(lessonExperience, /const sentenceTypes = \['tbuild', 'sc', 'ec', 'cloze', 'build', 'listen'\]/,
+  'The Learn lesson engine must preserve the v51 mk2 sentence exercise rotation');
+assert.match(lessonExperience, /const passes = Math\.max\(1, Math\.min\(\(mode === 'practice' \? 3 : 2\) \+ sourceIndex/,
+  'Learn, practice and review sessions must use the source mode and unit-level question count rules');
+assert.match(lessonExperience, /sourceMode \? Math\.min\(totalActivities, exerciseIndex \+ 1\)/,
+  'A Learn path session must progress through one continuous source exercise sequence');
 assert.match(lessonExperience, /sourceLessons: LessonContent\[\]/,
   'The activity generator must receive the shared lesson catalog for real distractors');
 assert.match(lessonExperience, /const trustedAnswers = Object\.fromEntries\(exercises\.map/,
@@ -267,6 +275,9 @@ assert.match(lessonExperience, /v51-image-choice-emoji/,
 assert.match(readFileSync(join(root, 'src/app/AppShell.tsx'), 'utf8'),
   /sourceLessons=\{registry\.lessons\}/,
   'The Learn lesson player must receive the current content registry rather than hardcoded distractors');
+assert.match(readFileSync(join(root, 'src/app/AppShell.tsx'), 'utf8'),
+  /sourceMode=\{location\.params\.sourceMode === 'practice' \|\| location\.params\.sourceMode === 'review' \|\| location\.params\.sourceMode === 'learn' \? location\.params\.sourceMode : undefined\}/,
+  'The selected Learn path node mode must reach the lesson session engine');
 const learningStyles = readFileSync(join(root, 'src/index.css'), 'utf8');
 assert.match(learningStyles, /\.v51-learn-status/,
   'The learning landing page must use the screenshot-aligned status strip');
