@@ -196,7 +196,7 @@ export function V51LearnHome({ registry, onNavigate }: Props) {
                 <span className="v51-learn-unit-badge">★</span><b>أساسي {index + 1}: {source.a}</b><span className="v51-learn-unit-number">{index + 1}</span>
               </div>
               <div className="v51-learn-path">
-                <svg className="v51-learn-path-line" viewBox="0 0 360 440" preserveAspectRatio="none" aria-hidden="true"><path d="M90 49 C90 120 180 120 180 186 S90 252 90 323 S180 365 180 410" /></svg>
+                <svg className="v51-learn-path-line" viewBox="0 0 360 390" preserveAspectRatio="none" aria-hidden="true"><path d="M90 49 C90 120 180 120 180 186 S90 252 90 323 S180 365 180 410" /></svg>
                 {([
                   { emoji: '👋', mode: 'learn' as const, route: 'learning' as const, title: source.w[0] ?? lesson.title },
                   { emoji: '🏙️', mode: 'practice' as const, route: 'practice' as const, title: source.w[1] ?? 'Practice' },
