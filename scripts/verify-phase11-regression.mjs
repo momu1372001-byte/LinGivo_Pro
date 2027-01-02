@@ -260,6 +260,10 @@ assert.match(lessonExperience, /const trustedAnswers = Object\.fromEntries\(exer
   'Only the trusted source exercise IDs may be submitted to the authenticated completion endpoint');
 assert.match(lessonExperience, /v51-lesson-word-screen/,
   'Vocabulary and sentence learning cards must use the single-activity reference layout');
+assert.match(lessonExperience, /visualOptions/,
+  'Image-choice activities must be populated from source vocabulary artwork');
+assert.match(lessonExperience, /v51-image-choice-emoji/,
+  'Image-choice activities must expose their visual answer cards');
 assert.match(readFileSync(join(root, 'src/app/AppShell.tsx'), 'utf8'),
   /sourceLessons=\{registry\.lessons\}/,
   'The Learn lesson player must receive the current content registry rather than hardcoded distractors');
