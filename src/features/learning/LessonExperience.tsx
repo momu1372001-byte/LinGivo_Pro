@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ExerciseItem, LessonContent, WordItem } from '@/content/schemas/types';
+import { AudioActionButton } from '@/components/audio/AudioActionButton';
 import type { UnitNode } from '@/content/manifest/registry';
 import {
   calculateLessonScore,
@@ -105,12 +106,19 @@ function ExercisePanel({
   const passage = typeof metadata?.passage === 'string' ? metadata.passage : '';
   const passageTranslation = typeof metadata?.passageTranslation === 'string' ? metadata.passageTranslation : '';
   const usesChoices = Array.isArray(exercise.options) && exercise.options.length > 0;
+  const exerciseLabels: Record<string, string> = {
+    'multiple-choice': 'اختر الإجابة', matching: 'التوصيل', typing: 'اكتب الإجابة', listening: 'استمع واختر',
+    arrange: 'رتّب الكلمات', speaking: 'تدرّب على النطق', 'fill-blank': 'أكمل الفراغ',
+    'true-false': 'صح أم خطأ', translation: 'الترجمة', ordering: 'ترتيب الكلمات', reading: 'فهم المقروء', custom: 'نشاط',
+  };
+  const answerNeedsText = !usesChoices || exercise.type === 'typing' || exercise.type === 'translation' || exercise.type === 'speaking';
+  const audioReference = exercise.audio ?? (typeof metadata?.audio === 'string' ? metadata.audio : undefined);
 
   return (
     <div className="space-y-5" dir="rtl">
       <div className="flex items-center justify-between text-sm text-slate-500">
         <span>السؤال {index + 1} من {total}</span>
-        <span>{exercise.type === 'reading' ? 'فهم المقروء' : exercise.type === 'fill-blank' ? 'أكمل الفراغ' : 'اختر الإجابة'}</span>
+        <span>{exerciseLabels[exercise.type] ?? 'نشاط الدرس'}</span>
       </div>
       {passage && (
         <article className="rounded-2xl bg-indigo-50 p-4">
@@ -119,6 +127,11 @@ function ExercisePanel({
         </article>
       )}
       <h3 className="text-xl font-bold leading-relaxed text-slate-900">{exercise.prompt}</h3>
+      {(exercise.type === 'listening' || audioReference) && audioReference && (
+        <div className="rounded-xl bg-white/95 p-3 text-slate-900">
+          <AudioActionButton text={exercise.prompt} audio={audioReference} options={{ language: 'en', dialect: 'US' }} />
+        </div>
+      )}
       {usesChoices && (
         <div className="grid gap-2">
           {exercise.options?.map((option, optionIndex) => {
@@ -139,16 +152,16 @@ function ExercisePanel({
           })}
         </div>
       )}
-      {exercise.type === 'fill-blank' && (
+      {answerNeedsText && (
         <label className="block space-y-2 text-sm font-medium text-slate-600">
-          أو اكتب إجابتك
+          {exercise.type === 'speaking' ? 'اكتب ما نطقت به للتحقق من الإجابة' : exercise.type === 'translation' ? 'اكتب الترجمة' : 'اكتب إجابتك'}
           <input
             value={response}
             disabled={checked}
             onChange={(event) => onResponse(event.target.value)}
             className="w-full rounded-xl border border-slate-300 bg-white p-3 text-left text-base text-slate-900 outline-none focus:border-indigo-500"
             dir="auto"
-            placeholder="Type your answer"
+            placeholder={exercise.type === "speaking" ? "اكتب الجملة التي نطقتها" : "Type your answer"}
           />
         </label>
       )}
@@ -159,6 +172,7 @@ function ExercisePanel({
           {!correct && exercise.hint && <p className="mt-2 text-sm">{exercise.hint}</p>}
         </div>
       )}
+      {exercise.explanation && checked && <p className="rounded-xl bg-white/90 p-3 text-sm text-slate-700">{exercise.explanation}</p>}
       {!checked ? (
         <button type="button" disabled={!response.trim()} onClick={onCheck} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white disabled:cursor-not-allowed disabled:bg-slate-300">
           تحقق من الإجابة
