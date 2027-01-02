@@ -185,6 +185,7 @@ export function V51LearnHome({ registry, onNavigate }: Props) {
         </button>
       </section>
       {audioError && <p className="v51-learn-audio-error" role="status">{audioError}</p>}
+      <div className="sr-only" role="progressbar" aria-valuemin={0} aria-valuemax={totalPathNodes} aria-valuenow={completedPathNodes} aria-label="تقدم مسار التعلم" />
             <main className="v51-learn-map" aria-label="مسار الوحدات والدروس">
         {sourceLessons.map(({ lesson, source }, index) => {
           const firstNode = index * 3;
