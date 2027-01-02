@@ -205,5 +205,17 @@ const generatedContentFiles = contentDirectories.reduce((sum, directory) => sum 
 const generatedJsonArtifacts = generatedContentFiles + 2; // source-catalog.json and extraction-report.json are generated alongside content JSON.
 assert.equal(generatedJsonArtifacts, report.generatedFiles, 'Generated JSON artifacts do not match the extraction report');
 
+const learnHome = readFileSync(join(root, 'src/features/learning/V51LearnHome.tsx'), 'utf8');
+assert.match(learnHome, /loadTrustedEconomyBalance\(user\.id\)/,
+  'Authenticated learning-home coin balance must come from the trusted server ledger');
+assert.match(learnHome, /if \(!user\?\.id && game\.wd !== today\)/,
+  'The browser may award the daily-word coin bonus only in guest mode');
+assert.match(learnHome, /registry\.units\.length/,
+  'The learning-home course shortcut must reflect the actual registered unit count');
+assert.match(learnHome, /completedPathNodes = Math\.min\(totalPathNodes, Math\.max\(0, Math\.floor\(game\.p\)\)\)/,
+  'Learning-path progress must be bounded by the actual source lesson count');
+assert.match(learnHome, /role="progressbar"/,
+  'Learning-path progress must expose accessible progress semantics');
+
 console.log('Phase 11 source-integrity and extraction-regression checks passed.');
 console.log(`Verified ${generatedContentFiles} content JSON files (+ 2 extraction metadata artifacts) against the approved v51 baseline.`);
