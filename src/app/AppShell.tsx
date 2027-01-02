@@ -185,7 +185,13 @@ function ContentBrowser() {
       <LessonBrowser
         unit={unit}
         completedLessonIds={completedLessonIds}
-        onSelectLesson={(id) => navigate('learning', { lessonId: id })}
+        onSelectLesson={(id) => {
+          const selectedLesson = registry.lessons.find((item) => item.id === id);
+          const sourceIndex = typeof selectedLesson?.metadata?.sourceIndex === 'number' ? selectedLesson.metadata.sourceIndex : 0;
+          navigate('learning', selectedLesson?.metadata?.sourceSection === 'L'
+            ? { lessonId: id, sourceMode: 'learn', sourceNodeIndex: String(sourceIndex * 3) }
+            : { lessonId: id });
+        }}
         onBack={() => navigate('home')}
       />
     );
