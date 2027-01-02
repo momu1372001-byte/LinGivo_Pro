@@ -1,10 +1,11 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useState } from 'react';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { loadTrustedEconomyBalance } from '@/services/supabase/dailyTasks';
 import type { ContentRegistry } from '@/content/manifest/registry';
 import type { LessonContent, WordItem } from '@/content/schemas/types';
 import { audioService } from '@/services/audio/audioService';
 import { getLearnerStorageKeys, readScopedValue } from '@/services/storage/learnerStorage';
+import { V51Owl } from '@/app/V51Chrome';
 
 interface GameState {
   coins: number;
@@ -31,7 +32,7 @@ interface LessonSource {
 
 interface Props {
   registry: ContentRegistry;
-  onNavigate: (route: 'lessons' | 'learning' | 'practice' | 'review' | 'rewards' | 'progress', params?: Record<string, string>) => void;
+  onNavigate: (route: 'lessons' | 'learning' | 'practice' | 'review' | 'rewards' | 'progress' | 'achievements', params?: Record<string, string>) => void;
 }
 
 const DEFAULT_GAME: GameState = {
@@ -90,16 +91,6 @@ function getLessonSource(lesson: LessonContent): LessonSource | null {
   };
 }
 
-const UNIT_MASCOTS: Array<[string, string, string, string]> = [
-  ['😄', '👋', 'wave', 'Hello!'], ['🧑‍✈️', '🗺️', 'look', 'Where are you from?'],
-  ['🍔', '😋', 'bounce', 'Yummy!'], ['👨‍👩‍👧', '❤️', 'sway', 'This is my family.'],
-  ['🎨', '🌈', 'hue', 'What color is it?'], ['🔢', '✨', 'jump', 'One, two, three!'],
-  ['🧭', '📍', 'spin', 'Let us go!'], ['⏰', '😴', 'shake', 'Good morning!'],
-  ['☀️', '☁️', 'float', 'It is sunny today.'], ['👩‍⚕️', '💊', 'nod', 'How do you feel?'],
-  ['🛍️', '💳', 'hop', 'How much is it?'], ['✈️', '🌍', 'fly', 'Have a nice trip!'],
-  ['🥰', '🎸', 'pulse', 'I love it!'],
-];
-
 export function V51LearnHome({ registry, onNavigate }: Props) {
   const [game, setGame] = useState<GameState>(() => readGameState());
   const [audioError, setAudioError] = useState('');
@@ -129,7 +120,6 @@ export function V51LearnHome({ registry, onNavigate }: Props) {
   const today = new Date().toDateString();
   const todayXp = game.last === today ? game.today : 0;
   const goal = game.goal || 50;
-  const goalPercent = Math.min(100, Math.max(0, todayXp * 100 / goal));
 
   const sourceLessons = registry.lessons
     .filter((lesson) => lesson.metadata?.sourceSection === 'L')
@@ -176,105 +166,71 @@ export function V51LearnHome({ registry, onNavigate }: Props) {
 
   return (
     <div className="v51-learn-home" dir="rtl">
-      <div className="v51-learn-top">
-        <button type="button" className="v51-pill" onClick={() => onNavigate('rewards')} aria-label="المتجر والعملات">🪙 {economyReady ? game.coins : '…'}</button>
-        <span className="v51-pill" aria-label="سلسلة المواظبة">🔥 {game.streak}</span>
-        <button type="button" className="v51-pill" onClick={() => firstUnitId && onNavigate('lessons', { unitId: firstUnitId })} aria-label="المقرر">📘 {registry.units.length}</button>
-      </div>
-
-      <section className="v51-greeting-card" aria-label="ملخص هدف اليوم">
-        <div className="v51-goal-ring" style={{ '--goal-percent': goalPercent } as CSSProperties}>
-          <span>{game.av}</span>
-        </div>
-        <div className="v51-greeting-copy">
-          <b>مرحبًا {readName()}! 👋</b>
-          <small>هدف اليوم: {todayXp}/{goal} XP</small>
-        </div>
-        <button type="button" className={`v51-chest-button ${game.chest !== today ? 'ready' : ''}`} onClick={() => onNavigate('rewards')} aria-label="صندوق اليوم">🎁</button>
-      </section>
-
-      <div className="v51-course-progress" aria-label="تقدم مسار التعلم">
-        <span>تقدمك في المسار</span>
-        <b>{completedPathNodes}/{totalPathNodes} خطوة</b>
-      </div>
-      <div className="v51-course-progress-bar" role="progressbar" aria-valuemin={0} aria-valuemax={totalPathNodes} aria-valuenow={completedPathNodes} aria-label="تقدم مسار التعلم">
-        <i style={{ width: `${totalPathNodes ? completedPathNodes / totalPathNodes * 100 : 0}%` }} />
-      </div>
-
-      {dailyWord && (
-        <button type="button" className="v51-daily-word" onClick={() => void playDailyWord()} aria-label={`استمع إلى كلمة اليوم ${dailyWord.english}`}>
-          <span className="v51-daily-emoji">{dailyWord.emoji ?? '⭐'}</span>
-          <span className="v51-daily-copy">
-            <small>⭐ كلمة اليوم {game.wd === today ? '✅' : user?.id ? '· اضغط للاستماع' : '· اضغط لتكسب 2 🪙'}</small>
-            <b dir="ltr">{dailyWord.english}</b>
-            {dailyWord.pronunciation?.ipa && <em dir="ltr">{dailyWord.pronunciation.ipa}</em>}
-          </span>
-          <span className="v51-daily-translation">{dailyWord.translation}</span>
-          <span className="v51-audio-mark" aria-hidden="true">🔊</span>
+      <header className="v51-learn-status" aria-label="ملخص الرصيد والتقدم">
+        <button type="button" className="v51-learn-stat v51-learn-coins" onClick={() => onNavigate('rewards')} aria-label={`رصيد العملات: ${game.coins}`}>
+          <span className="v51-learn-coin-icon" aria-hidden="true">◈</span><b>{economyReady ? game.coins : '…'}</b>
         </button>
-      )}
-      {audioError && <p className="v51-audio-error" role="status">{audioError}</p>}
-
-      {sourceLessons.map(({ lesson, source }, index) => {
-        const firstNode = index * 3;
-        const lockedSection = firstNode > completedPathNodes;
-        const mascot = UNIT_MASCOTS[index % UNIT_MASCOTS.length];
-        return (
-          <section key={lesson.id} className="v51-unit-section">
-            <div className="v51-unit-banner" style={{ opacity: lockedSection ? .6 : 1 }}>
-              {lockedSection ? '🔒' : '✅'} الوحدة {index + 1} · {source.a}
-            </div>
-            <div className="v51-unit-path">
-              <button type="button" className={`v51-c3 ${index % 2 ? 'l' : 'r'} ${mascot[2]}`}
-                aria-label={mascot[3]} onClick={() => { void audioService.play({ text: mascot[3], options: { language: 'en-US', dialect: 'US' } }).catch(() => setAudioError('تعذّر تشغيل النطق على هذا الجهاز.')); }}>
-                <span className="v51-c3b" style={{ '--v51-c3-animation': `v51-c3-${mascot[2]}` } as CSSProperties}>
-                  {[1, 2, 3, 4, 5].map((layer) => <i key={layer} style={{ transform: `translateZ(-${layer * 2}px)`, filter: `brightness(${1 - layer * .1})` }}>{mascot[0]}</i>)}
-                  <b>{mascot[0]}</b>
-                </span>
-                <span className="v51-c3sh" />
-                <span className="v51-c3a">{mascot[1]}</span>
-              </button>
-              {([
-                { emoji: '🎓', mode: 'learn' as const, route: 'learning' as const },
-                { emoji: '🏋️', mode: 'practice' as const, route: 'practice' as const },
-                { emoji: '🔀', mode: 'review' as const, route: 'review' as const },
-              ]).map((node, nodeIndex) => {
-                const nodeIndexGlobal = firstNode + nodeIndex;
-                const done = nodeIndexGlobal < completedPathNodes;
-                const current = nodeIndexGlobal === completedPathNodes;
-                const stars = game.stars[String(nodeIndexGlobal)] ?? 0;
-                const canOpen = done || current;
-                return (
-                  <button key={node.mode} type="button" disabled={!canOpen}
-                    className={`v51-path-node v51-node-n${(nodeIndex + index) % 4} ${done ? 'done' : current ? 'current' : 'locked'}`}
-                    aria-label={`${source.a}: ${node.mode === 'learn' ? 'تعلّم' : node.mode === 'practice' ? 'تدرّب' : 'مراجعة'}`}
-                    onClick={() => {
-                      if (!canOpen) return;
-                      if (node.mode === 'learn') onNavigate('learning', { lessonId: lesson.id, sourceNodeIndex: String(nodeIndexGlobal) });
-                      else onNavigate(node.route, { lessonId: lesson.id, sourceMode: node.mode });
-                    }}>
-                    {done ? <>✓{stars > 0 && <small>{'⭐'.repeat(stars)}</small>}</> : current ? nodeIndexGlobal % 3 === 0 ? '⏩' : node.emoji : '🔒'}
-                    {current && nodeIndexGlobal % 3 === 0 && <span className="v51-skip-tip">التخطّي إلى هنا؟</span>}
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-        );
-      })}
-      <button type="button" className="v51-floating-gift" onClick={() => onNavigate('rewards')} aria-label="الهدية اليومية">🎁</button>
+        <span className="v51-learn-stat v51-learn-streak" aria-label={`سلسلة المواظبة: ${game.streak}`}><span aria-hidden="true">🔥</span><b>{game.streak}</b></span>
+        <button type="button" className="v51-learn-crown" onClick={() => onNavigate('achievements')} aria-label="الإنجازات">👑</button>
+        <button type="button" className="v51-learn-level" onClick={() => firstUnitId && onNavigate('lessons', { unitId: firstUnitId })} aria-label={`المقرر، ${registry.units.length} وحدات`}>{Math.max(1, Math.floor(completedPathNodes / 3) + 1)}</button>
+      </header>
+      <section className="v51-learn-hero" aria-label="ملخص التعلم اليومي">
+        <div className="v51-learn-mascot-wrap"><V51Owl mood="wave" /><span className="v51-learn-mascot-status" aria-hidden="true" /></div>
+        <button type="button" className="v51-learn-daily-card" onClick={() => void playDailyWord()} aria-label={dailyWord ? `استمع إلى كلمة اليوم ${dailyWord.english}` : 'كلمة اليوم'}>
+          <small>⭐ كلمة اليوم · {user?.id ? 'استمع الآن' : game.wd === today ? 'تم الاستماع' : '+2 🪙'}</small>
+          <b dir="ltr">{dailyWord?.english ?? 'Hello'}</b><span>{dailyWord?.translation ?? 'مرحبًا'}</span><i aria-hidden="true">🔊</i>
+        </button>
+        <button type="button" className={`v51-learn-chest ${game.chest !== today ? 'ready' : ''}`} onClick={() => onNavigate('rewards')} aria-label="صندوق المكافأة اليومية">
+          <span aria-hidden="true">🎁</span><b>{todayXp}/{goal}</b><small>XP اليوم</small>
+        </button>
+      </section>
+      {audioError && <p className="v51-learn-audio-error" role="status">{audioError}</p>}
+      <div className="sr-only" role="progressbar" aria-valuemin={0} aria-valuemax={totalPathNodes} aria-valuenow={completedPathNodes} aria-label="تقدم مسار التعلم" />
+            <main className="v51-learn-map" aria-label="مسار الوحدات والدروس">
+        {sourceLessons.map(({ lesson, source }, index) => {
+          const firstNode = index * 3;
+          const lockedSection = firstNode > completedPathNodes;
+          return (
+            <section key={lesson.id} className="v51-learn-unit">
+              <div className={`v51-learn-unit-banner ${lockedSection ? 'locked' : ''}`}>
+                <span className="v51-learn-unit-badge">★</span><b>أساسي {index + 1}: {source.a}</b><span className="v51-learn-unit-number">{index + 1}</span>
+              </div>
+              <div className="v51-learn-path">
+                <svg className="v51-learn-path-line" viewBox="0 0 360 390" preserveAspectRatio="none" aria-hidden="true"><path d="M90 49 C90 120 180 120 180 186 S90 252 90 323 S180 365 180 410" /></svg>
+                {([
+                  { emoji: '👋', mode: 'learn' as const, route: 'learning' as const, title: source.w[0] ?? lesson.title },
+                  { emoji: '🏙️', mode: 'practice' as const, route: 'practice' as const, title: source.w[1] ?? 'Practice' },
+                  { emoji: '🔀', mode: 'review' as const, route: 'review' as const, title: source.w[2] ?? 'Review' },
+                ]).map((node, nodeIndex) => {
+                  const nodeIndexGlobal = firstNode + nodeIndex;
+                  const done = nodeIndexGlobal < completedPathNodes;
+                  const current = nodeIndexGlobal === completedPathNodes;
+                  const stars = game.stars[String(nodeIndexGlobal)] ?? 0;
+                  const canOpen = done || current;
+                  return (
+                    <div key={node.mode} className={`v51-learn-node-slot slot-${nodeIndex}`}>
+                      <button type="button" disabled={!canOpen} className={`v51-learn-node ${done ? 'done' : current ? 'current' : 'locked'}`}
+                        aria-label={`${source.a}: ${node.mode === 'learn' ? 'تعلّم' : node.mode === 'practice' ? 'تدرّب' : 'مراجعة'}`}
+                        onClick={() => {
+                          if (!canOpen) return;
+                          if (node.mode === 'learn') onNavigate('learning', { lessonId: lesson.id, sourceNodeIndex: String(nodeIndexGlobal) });
+                          else onNavigate(node.route, { lessonId: lesson.id, sourceMode: node.mode });
+                        }}>
+                        <span>{done ? '✓' : current ? node.emoji : '🔒'}</span>
+                        {done && stars > 0 && <small>{'★'.repeat(stars)}</small>}
+                        {current && <i aria-hidden="true" />}
+                      </button>
+                      <div className="v51-learn-node-label"><b>{node.title}</b><span>{node.mode === 'learn' ? 'تعلّم' : node.mode === 'practice' ? 'تدرّب' : 'مراجعة'}</span></div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
+      </main>
+      <button type="button" className="v51-learn-floating-star" onClick={() => onNavigate('achievements')} aria-label="عرض الإنجازات">✦</button>
     </div>
   );
 }
 
-function readName(): string {
-  try {
-    const raw: unknown = JSON.parse(readScopedValue(localStorage, getLearnerStorageKeys().state, getLearnerStorageKeys().state.endsWith('.guest') ? 'he1' : undefined) ?? 'null');
-    if (raw && typeof raw === 'object' && !Array.isArray(raw) && typeof (raw as Record<string, unknown>).name === 'string') {
-      return (raw as Record<string, unknown>).name as string;
-    }
-  } catch {
-    // Use the neutral greeting if profile storage is unavailable.
-  }
-  return '';
-}

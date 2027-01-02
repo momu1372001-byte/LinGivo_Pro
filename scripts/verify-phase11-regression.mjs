@@ -244,6 +244,38 @@ assert.match(lessonExperience, /exerciseLabels/,
   'Exercise types must expose their correct activity labels');
 assert.match(lessonExperience, /v51-lesson-stage/,
   'The lesson player must use its reference-aligned visual stage');
+assert.match(lessonExperience, /speechService\.startRecognition\(/,
+  'Speaking exercises must use the existing cross-platform speech recognition service');
+assert.match(lessonExperience, /exercise\.type === 'speaking'/,
+  'Speaking exercises must expose a dedicated microphone interaction');
+assert.match(lessonExperience, /metadata\?\.pairs/,
+  'Matching exercises must render validated source-defined left/right pairs');
+assert.match(lessonExperience, /chooseMatchRight/,
+  'Matching exercises must support interactive pair selection');
+assert.match(lessonExperience, /buildReferencePracticeExercises/,
+  'Reference practice activities must be generated from the existing lesson source data');
+assert.match(lessonExperience, /sourceLessons: LessonContent\[\]/,
+  'The activity generator must receive the shared lesson catalog for real distractors');
+assert.match(lessonExperience, /const trustedAnswers = Object\.fromEntries\(exercises\.map/,
+  'Only the trusted source exercise IDs may be submitted to the authenticated completion endpoint');
+assert.match(lessonExperience, /v51-lesson-word-screen/,
+  'Vocabulary and sentence learning cards must use the single-activity reference layout');
+assert.match(lessonExperience, /visualOptions/,
+  'Image-choice activities must be populated from source vocabulary artwork');
+assert.match(lessonExperience, /v51-image-choice-emoji/,
+  'Image-choice activities must expose their visual answer cards');
+assert.match(readFileSync(join(root, 'src/app/AppShell.tsx'), 'utf8'),
+  /sourceLessons=\{registry\.lessons\}/,
+  'The Learn lesson player must receive the current content registry rather than hardcoded distractors');
+const learningStyles = readFileSync(join(root, 'src/index.css'), 'utf8');
+assert.match(learningStyles, /\.v51-learn-status/,
+  'The learning landing page must use the screenshot-aligned status strip');
+assert.match(learningStyles, /\.v51-learn-path-line/,
+  'The learning map must render its curved route connector');
+assert.match(learningStyles, /\.v51-match-tile/,
+  'Matching exercise tiles must use the reference lesson visual system');
+assert.match(learningStyles, /\.v51-speech-button/,
+  'Speaking exercise microphone controls must use the lesson visual system');
 
 assert.match(lessonExperience, /draft\?\.responses/,
   'Lesson answers must be restored when the learner resumes an interrupted lesson');
