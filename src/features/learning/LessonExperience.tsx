@@ -312,16 +312,22 @@ function ExercisePanel({
             const selected = response === option;
             const isAnswer = checked && isExerciseCorrect(exercise, option);
             return (
-              <button
-                key={`${exercise.id}-option-${optionIndex}`}
-                type="button"
-                disabled={checked}
-                onClick={() => onResponse(option)}
-                className={`rounded-xl border p-3 text-right transition ${isAnswer ? 'border-emerald-500 bg-emerald-50 text-emerald-800' : selected ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200 bg-white hover:border-indigo-300'} ${checked && !isAnswer && selected ? 'border-rose-300 bg-rose-50' : ''}`}
-              >
-                <span className="ml-2 text-xs text-slate-400">{String.fromCharCode(65 + optionIndex)}</span>
-                {option}
-              </button>
+              <div key={`${exercise.id}-option-${optionIndex}`} className="v51-exercise-choice-row">
+                <button
+                  type="button"
+                  disabled={checked}
+                  onClick={() => onResponse(option)}
+                  className={`v51-exercise-choice ${isAnswer ? 'correct' : selected ? 'selected' : ''} ${checked && !isAnswer && selected ? 'wrong' : ''}`}
+                >
+                  {option}
+                </button>
+                <AudioActionButton
+                  text={option}
+                  options={{ language: /[\\u0600-\\u06FF]/.test(option) ? 'ar-EG' : 'en-US', dialect: /[\\u0600-\\u06FF]/.test(option) ? 'EG' : 'US' }}
+                  label=" "
+                  className="v51-exercise-choice-audio"
+                />
+              </div>
             );
           })}
         </div>
