@@ -1077,3 +1077,7 @@ button.v51-c3.l { left: 2px; }
     radial-gradient(ellipse 125% 34% at 50% 0%,rgba(91,57,190,.96) 0%,rgba(55,32,130,.88) 45%,transparent 100%),
     linear-gradient(180deg,#211052 0%,#140b3a 43%,#1e1254 72%,#190e46 100%);
 }
+
+.v51-learn-status { direction:ltr; }
+.v51-learn-unit-banner { direction:ltr; }
+.v51-learn-unit-banner b { direction:rtl; }
