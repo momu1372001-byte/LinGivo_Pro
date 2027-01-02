@@ -936,3 +936,17 @@ button.v51-c3.l { left: 2px; }
   .v51-learn-node-slot { width: 108px; }
   .v51-learn-node { width: 78px; height: 78px; font-size: 35px; }
 }
+
+.v51-lesson-player .v51-lesson-stage article p { color: #f2edff; }
+.v51-lesson-mascot { display: flex; justify-content: center; margin: -4px auto 8px; }
+.v51-lesson-mascot .v51-owl { width: 92px; height: 100px; filter: drop-shadow(0 8px 12px #0005); }
+.v51-lesson-audio { display: flex; justify-content: center; margin: 8px 0 14px; }
+.v51-lesson-audio button,
+.v51-lesson-stage article button:not(.v51-match-tile) {
+  border: 1px solid rgba(218,197,255,.45);
+  border-radius: 13px;
+  background: linear-gradient(135deg,#6540a9,#3b237b);
+  color: #fff;
+}
+.v51-lesson-stage article .v51-lesson-audio button { color: #fff; }
+.v51-lesson-sentence { display: flex; flex-direction: column; gap: 8px; }
