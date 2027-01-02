@@ -236,6 +236,10 @@ assert.match(lessonExperience, /AudioActionButton/,
   'Listening activities must use the shared cross-platform audio control');
 assert.match(lessonExperience, /isWordOrder && wordTokens.length > 0/,
   'Arrange and ordering activities must expose interactive word tiles');
+assert.match(lessonExperience, /const usedUp = selectedCount >= availableCount/,
+  'Word-order tiles must not allow selecting a token more times than it exists in the choices');
+assert.match(lessonExperience, /disabled=\{checked \|\| usedUp\}/,
+  'Already-used word-order tokens must be disabled until the learner clears the sequence');
 assert.match(lessonExperience, /exerciseLabels/,
   'Exercise types must expose their correct activity labels');
 assert.match(lessonExperience, /v51-lesson-stage/,
