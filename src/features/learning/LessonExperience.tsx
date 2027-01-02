@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { ExerciseItem, LessonContent, WordItem } from '@/content/schemas/types';
 import type { UnitNode } from '@/content/manifest/registry';
 import {
