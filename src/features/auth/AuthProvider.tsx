@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 import type { Session, User } from '@supabase/supabase-js';
 import { appConfig } from '@/app/configuration/appConfig';
 import { getSupabaseClient } from '@/services/supabase/client';
+import { setActiveLearnerId } from '@/services/storage/learnerStorage';
 
 interface AuthContextValue {
   configured: boolean;
@@ -39,6 +40,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     void client.auth.getSession().then(({ data, error }) => {
       if (!active) return;
       if (error) console.error('Supabase session restore failed:', error.message);
+      setActiveLearnerId(data.session?.user.id ?? null);
       setSession(data.session);
       setLoading(false);
     });
@@ -46,6 +48,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (active) {
         if (event === 'PASSWORD_RECOVERY') setPasswordRecovery(true);
         if (event === 'SIGNED_OUT') setPasswordRecovery(false);
+        setActiveLearnerId(nextSession?.user.id ?? null);
         setSession(nextSession);
         setLoading(false);
       }

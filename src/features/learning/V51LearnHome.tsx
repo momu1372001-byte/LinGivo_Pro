@@ -2,6 +2,7 @@ import { useState, type CSSProperties } from 'react';
 import type { ContentRegistry } from '@/content/manifest/registry';
 import type { LessonContent, WordItem } from '@/content/schemas/types';
 import { audioService } from '@/services/audio/audioService';
+import { getLearnerStorageKeys, readScopedValue } from '@/services/storage/learnerStorage';
 
 interface GameState {
   coins: number;
@@ -38,7 +39,7 @@ const DEFAULT_GAME: GameState = {
 
 function readGameState(): GameState {
   try {
-    const raw: unknown = JSON.parse(localStorage.getItem('he1') ?? 'null');
+    const raw: unknown = JSON.parse(readScopedValue(localStorage, getLearnerStorageKeys().state, getLearnerStorageKeys().state.endsWith('.guest') ? 'he1' : undefined) ?? 'null');
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return DEFAULT_GAME;
     const value = raw as Record<string, unknown>;
     const stars = value.stars && typeof value.stars === 'object' && !Array.isArray(value.stars)
@@ -65,10 +66,10 @@ function readGameState(): GameState {
 
 function saveGameState(next: GameState) {
   try {
-    const raw: unknown = JSON.parse(localStorage.getItem('he1') ?? 'null');
+    const raw: unknown = JSON.parse(readScopedValue(localStorage, getLearnerStorageKeys().state, getLearnerStorageKeys().state.endsWith('.guest') ? 'he1' : undefined) ?? 'null');
     const previous = raw && typeof raw === 'object' && !Array.isArray(raw)
       ? raw as Record<string, unknown> : {};
-    localStorage.setItem('he1', JSON.stringify({ ...previous, ...next }));
+    localStorage.setItem(getLearnerStorageKeys().state, JSON.stringify({ ...previous, ...next }));
   } catch {
     // Current-session state remains available when storage is unavailable.
   }
@@ -231,7 +232,7 @@ export function V51LearnHome({ registry, onNavigate }: Props) {
 
 function readName(): string {
   try {
-    const raw: unknown = JSON.parse(localStorage.getItem('he1') ?? 'null');
+    const raw: unknown = JSON.parse(readScopedValue(localStorage, getLearnerStorageKeys().state, getLearnerStorageKeys().state.endsWith('.guest') ? 'he1' : undefined) ?? 'null');
     if (raw && typeof raw === 'object' && !Array.isArray(raw) && typeof (raw as Record<string, unknown>).name === 'string') {
       return (raw as Record<string, unknown>).name as string;
     }
