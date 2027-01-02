@@ -148,11 +148,14 @@ function buildReferencePracticeExercises(
     tasks.push({
       id: `${lesson.id}-${mode}-picture-${index + 1}`,
       type: 'multiple-choice',
-      prompt: 'اختر الصورة الصحيحة',
+      prompt: word.english,
       answer: word.english,
       options: options.map((item) => item.english),
       metadata: {
         sourceKind: 'v51-mk2-pic',
+        questionLabel: 'اختر الصورة الصحيحة',
+        displayWord: word.english,
+        pronunciation: word.pronunciation?.ipa,
         audioText: word.english,
         visualOptions: options.map((item) => ({ value: item.english, emoji: item.emoji ?? '⭐' })),
         newWord: true,
@@ -168,7 +171,7 @@ function buildReferencePracticeExercises(
       prompt: word.english,
       answer: word.translation,
       options: options.map((item) => item.translation),
-      metadata: { sourceKind: 'v51-mk2-tr', audioText: word.english },
+      metadata: { sourceKind: 'v51-mk2-tr', questionLabel: 'اختر الترجمة الصحيحة', audioText: word.english },
     });
   };
   const sentenceTokens = (sentence: SentenceItem) => {
@@ -189,21 +192,21 @@ function buildReferencePracticeExercises(
       tasks.push({
         id, type: 'multiple-choice', prompt: sentence.english, answer: sentence.translation,
         options: optionsFor(sentence.translation, translationPool, id),
-        metadata: { sourceKind: 'v51-mk2-sc', audioText: sentence.english },
+        metadata: { sourceKind: 'v51-mk2-sc', questionLabel: 'اختر الترجمة الصحيحة', audioText: sentence.english },
       });
     } else if (type === 'ec') {
       tasks.push({
         id, type: 'multiple-choice', prompt: sentence.translation, answer: sentence.english,
         options: optionsFor(sentence.english, englishPool, id),
-        metadata: { sourceKind: 'v51-mk2-ec' },
+        metadata: { sourceKind: 'v51-mk2-ec', questionLabel: 'اختر الجملة الصحيحة' },
       });
     } else if (type === 'tbuild' || type === 'build') {
       const extra = shuffle([...new Set(otherTokens.filter((token) => !tokens.includes(token)))], `${id}-distractors`)
         .slice(0, 2 + Math.min(sourceIndex, 2));
       tasks.push({
-        id, type: 'arrange', prompt: sentence.translation, answer: tokens.join(' '),
+        id, type: 'arrange', prompt: type === 'tbuild' ? sentence.english : sentence.translation, answer: tokens.join(' '),
         options: shuffle([...tokens, ...distractors, ...extra], `${id}-bank`),
-        metadata: { sourceKind: `v51-mk2-${type}`, audioText: type === 'tbuild' ? sentence.english : undefined },
+        metadata: { sourceKind: `v51-mk2-${type}`, questionLabel: type === 'tbuild' ? 'أكمل الترجمة' : 'أكمل الجملة بناءً على الترجمة', audioText: type === 'tbuild' ? sentence.english : undefined },
       });
     } else if (type === 'cloze') {
       const missingIndex = shuffle(tokens.map((_, tokenIndex) => tokenIndex), `${id}-missing`)[0] ?? 0;
@@ -218,7 +221,7 @@ function buildReferencePracticeExercises(
       tasks.push({
         id, type: 'arrange', prompt: 'استمع ثم رتّب الجملة', answer: tokens.join(' '),
         options: shuffle([...tokens, ...distractors], `${id}-bank`),
-        metadata: { sourceKind: 'v51-mk2-listen', audioText: sentence.english },
+        metadata: { sourceKind: 'v51-mk2-listen', questionLabel: 'ماذا تسمع؟', audioText: sentence.english },
       });
     }
   };
@@ -370,6 +373,7 @@ function ExercisePanel({
         <span>السؤال {index + 1} من {total}</span>
         <span>{exerciseLabels[exercise.type] ?? 'نشاط الدرس'}</span>
       </div>
+      {passageTranslation && !passage && <p className="rounded-xl bg-white/90 p-3 text-center text-base font-semibold text-slate-700">{passageTranslation}</p>}
       {passage && (
         <article className="rounded-2xl bg-indigo-50 p-4">
           <p dir="ltr" className="text-left leading-7 text-slate-800">{passage}</p>
@@ -377,7 +381,9 @@ function ExercisePanel({
         </article>
       )}
       <div className="v51-lesson-mascot"><V51Owl mood={checked ? (correct ? 'happy' : 'sad') : 'wave'} /></div>
-      <h3 className="text-xl font-bold leading-relaxed text-slate-900">{exercise.prompt}</h3>
+      <h3 className="text-xl font-bold leading-relaxed text-slate-900">{typeof metadata?.questionLabel === 'string' ? metadata.questionLabel : exercise.prompt}</h3>
+      {typeof metadata?.displayWord === 'string' && <p className="text-center text-2xl font-black text-slate-900" dir="ltr">{metadata.displayWord}</p>}
+      {typeof metadata?.pronunciation === 'string' && <p className="text-center text-sm text-slate-500" dir="ltr">{metadata.pronunciation}</p>}
       <div className="v51-lesson-audio">
         <AudioActionButton text={typeof metadata?.audioText === 'string' ? metadata.audioText : exercise.prompt} audio={audioReference} options={{ language: 'en-US', dialect: 'US' }} />
       </div>
