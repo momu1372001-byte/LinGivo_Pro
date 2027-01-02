@@ -159,9 +159,21 @@ function ExercisePanel({
           <p className="text-sm font-semibold">اضغط الكلمات بالترتيب الصحيح:</p>
           <div className="min-h-12 rounded-lg border border-dashed border-violet-300 bg-violet-50 p-2 text-left" dir="ltr">{response || 'Your sentence…'}</div>
           <div className="flex flex-wrap gap-2" dir="ltr">
-            {wordTokens.map((token, tokenIndex) => (
-              <button key={tokenIndex} type="button" disabled={checked} onClick={() => onResponse(response ? response + ' ' + token : token)} className="rounded-lg border border-violet-200 bg-white px-3 py-2 text-sm font-semibold text-violet-900 disabled:opacity-50">{token}</button>
-            ))}
+            {wordTokens.map((token, tokenIndex) => {
+              const selectedCount = response.trim().split(/\\s+/).filter((part) => part === token).length;
+              const availableCount = wordTokens.filter((candidate) => candidate === token).length;
+              const usedUp = selectedCount >= availableCount;
+              return (
+                <button
+                  key={tokenIndex}
+                  type="button"
+                  disabled={checked || usedUp}
+                  aria-pressed={usedUp}
+                  onClick={() => onResponse(response ? response + ' ' + token : token)}
+                  className="rounded-lg border border-violet-200 bg-white px-3 py-2 text-sm font-semibold text-violet-900 disabled:cursor-not-allowed disabled:opacity-40"
+                >{token}</button>
+              );
+            })}
           </div>
           <button type="button" disabled={checked || !response} onClick={() => onResponse('')} className="text-sm font-semibold text-rose-700">مسح الترتيب</button>
         </div>
