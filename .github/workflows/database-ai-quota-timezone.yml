@@ -1,0 +1,467 @@
+name: Lingivo timezone-aware AI quota and v51 SRS migration
+
+on:
+  push:
+    branches:
+      - database/implementation-free-plan
+    paths:
+      - .github/workflows/database-ai-quota-timezone.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lingivo-ai-quota-migration
+  cancel-in-progress: false
+
+jobs:
+  generate-and-test:
+    name: Generate migration with Supabase CLI and verify locally
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out implementation branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Set up Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: 3.8.0
+
+      - name: Verify CLI migration command
+        run: |
+          supabase --version
+          supabase migration new --help
+
+      - name: Generate timezone-aware quota and v51 SRS migration
+        shell: bash
+        run: |
+          supabase migration new lingivo_ai_quota_timezone_v1
+          MIGRATION="$(find supabase/migrations -maxdepth 1 -type f -name '*_lingivo_ai_quota_timezone_v1.sql' -print | sort | tail -n 1)"
+          test -n "$MIGRATION"
+          cat > "$MIGRATION" <<'SQL'
+          -- Preserve the existing RPC contract while using each learner's local calendar day.
+          create or replace function public.consume_ai_request(
+            p_user_id uuid,
+            p_daily_limit integer default 30
+          )
+          returns boolean
+          language plpgsql
+          security definer
+          set search_path = ''
+          as $$
+          declare
+            v_time_zone text;
+            v_local_date date;
+            v_day_start timestamptz;
+            v_next_day_start timestamptz;
+            v_request_count integer;
+          begin
+            if p_user_id is null or p_daily_limit is null or p_daily_limit < 1 then
+              return false;
+            end if;
+
+            perform pg_advisory_xact_lock(hashtextextended(p_user_id::text, 0));
+
+            select coalesce(nullif(btrim(time_zone), ''), 'UTC')
+              into v_time_zone
+            from public.user_preferences
+            where user_id = p_user_id;
+
+            if not found then
+              v_time_zone := 'UTC';
+            end if;
+
+            -- Convert each local midnight independently; this handles 23/25-hour DST days.
+            begin
+              v_local_date := (now() at time zone v_time_zone)::date;
+              v_day_start := v_local_date::timestamp at time zone v_time_zone;
+              v_next_day_start := (v_local_date + 1)::timestamp at time zone v_time_zone;
+            exception
+              when invalid_parameter_value then
+                v_time_zone := 'UTC';
+                v_local_date := (now() at time zone 'UTC')::date;
+                v_day_start := v_local_date::timestamp at time zone 'UTC';
+                v_next_day_start := (v_local_date + 1)::timestamp at time zone 'UTC';
+            end;
+
+            select count(*)::integer
+              into v_request_count
+            from public.ai_usage_events
+            where user_id = p_user_id
+              and created_at >= v_day_start
+              and created_at < v_next_day_start;
+
+            if v_request_count >= p_daily_limit then
+              return false;
+            end if;
+
+            insert into public.ai_usage_events (user_id) values (p_user_id);
+            return true;
+          end;
+          $$;
+
+          revoke all on function public.consume_ai_request(uuid, integer) from public, anon, authenticated;
+          grant execute on function public.consume_ai_request(uuid, integer) to service_role;
+          comment on function public.consume_ai_request(uuid, integer)
+            is 'Atomically consumes one AI request within the learner local calendar day; falls back to UTC for missing or invalid IANA time zones.';
+
+          -- Persist the v51 short learning steps as well as its spaced intervals.
+          alter table public.vocabulary_review_state
+            add column if not exists learning_step smallint not null default 0 check (learning_step between 0 and 1),
+            add column if not exists learning_step_minutes smallint not null default 1 check (learning_step_minutes in (1, 10)),
+            add column if not exists previous_interval_days numeric(8,3) not null default 0 check (previous_interval_days >= 0),
+            add column if not exists lapse_count integer not null default 0 check (lapse_count >= 0),
+            add column if not exists learning_active boolean not null default false;
+
+          alter table public.vocabulary_review_state
+            alter column ease_factor type numeric(8,3);
+          alter table public.vocabulary_review_state
+            drop constraint if exists vocabulary_review_state_ease_factor_check;
+          alter table public.vocabulary_review_state
+            add constraint vocabulary_review_state_ease_factor_check
+            check (ease_factor is null or ease_factor >= 1.0);
+
+          -- All schedule writes go through the validated, idempotent RPC below.
+          revoke insert on table public.vocabulary_review_events from authenticated;
+          drop policy if exists vocabulary_review_events_insert_own on public.vocabulary_review_events;
+          revoke insert, update on table public.vocabulary_review_state from authenticated;
+          drop policy if exists vocabulary_review_state_insert_own on public.vocabulary_review_state;
+          drop policy if exists vocabulary_review_state_update_own on public.vocabulary_review_state;
+
+          create or replace function public.apply_vocabulary_review(
+            p_word_id text,
+            p_content_revision text,
+            p_grade smallint,
+            p_client_operation_id uuid
+          )
+          returns jsonb
+          language plpgsql
+          security definer
+          set search_path = ''
+          as $lingivo_srs$
+          declare
+            v_user_id uuid := auth.uid();
+            v_event_id uuid;
+            v_existing public.vocabulary_review_events%rowtype;
+            v_state public.vocabulary_review_state%rowtype;
+            v_has_state boolean := false;
+            v_now timestamptz;
+            v_interval numeric(8,3);
+            v_previous numeric(8,3);
+            v_ease numeric(8,3);
+            v_step smallint;
+            v_minutes smallint;
+            v_repetitions integer;
+            v_lapses integer;
+            v_learning_active boolean;
+            v_due timestamptz;
+            v_algorithm constant text := 'v51-sm2-steps-v1';
+          begin
+            if v_user_id is null then
+              raise exception 'Authentication required' using errcode = '28000';
+            end if;
+            if p_word_id is null or length(btrim(p_word_id)) = 0
+              or p_content_revision is null or length(btrim(p_content_revision)) = 0
+              or p_client_operation_id is null
+              or p_grade is null or p_grade < 0 or p_grade > 3 then
+              raise exception 'Invalid vocabulary review input' using errcode = '22023';
+            end if;
+
+            -- Serialize reviews for the same learner/word/revision, including first-review races.
+            perform pg_advisory_xact_lock(hashtextextended(
+              v_user_id::text || ':' || p_word_id || ':' || p_content_revision, 0
+            ));
+            v_now := clock_timestamp();
+
+            insert into public.vocabulary_review_events(
+              user_id, word_id, content_revision, grade, reviewed_at, algorithm_version, client_operation_id
+            ) values (
+              v_user_id, p_word_id, p_content_revision, p_grade, v_now, v_algorithm, p_client_operation_id
+            )
+            on conflict (user_id, client_operation_id) do nothing
+            returning id into v_event_id;
+
+            if v_event_id is null then
+              select * into v_existing
+              from public.vocabulary_review_events
+              where user_id = v_user_id and client_operation_id = p_client_operation_id;
+              if not found or v_existing.word_id <> p_word_id
+                or v_existing.content_revision <> p_content_revision or v_existing.grade <> p_grade then
+                raise exception 'Idempotency key was already used for a different review' using errcode = '22023';
+              end if;
+              select * into v_state
+              from public.vocabulary_review_state
+              where user_id = v_user_id and word_id = p_word_id and content_revision = p_content_revision;
+              if not found then
+                raise exception 'Review event exists without its review state' using errcode = '23514';
+              end if;
+              return to_jsonb(v_state) || jsonb_build_object('already_applied', true);
+            end if;
+
+            select * into v_state
+            from public.vocabulary_review_state
+            where user_id = v_user_id and word_id = p_word_id and content_revision = p_content_revision
+            for update;
+            v_has_state := found;
+
+            if not v_has_state then
+              v_interval := 0;
+              v_previous := 0;
+              v_ease := 2.5;
+              v_step := 0;
+              v_minutes := 1;
+              v_repetitions := 0;
+              v_lapses := 0;
+              v_learning_active := true;
+              v_due := v_now + interval '1 minute';
+              if p_grade = 0 then
+                v_step := 0;
+                v_minutes := 1;
+              elsif p_grade = 1 then
+                v_step := 0;
+                v_minutes := 1;
+              elsif p_grade = 2 then
+                v_step := 1;
+                v_minutes := 10;
+              else
+                v_interval := 4;
+                v_repetitions := 1;
+                v_learning_active := false;
+                v_step := 0;
+                v_minutes := 1;
+                v_due := v_now + interval '4 days';
+              end if;
+            else
+              v_interval := v_state.interval_days;
+              v_previous := v_state.previous_interval_days;
+              v_ease := coalesce(v_state.ease_factor, 2.5);
+              v_step := v_state.learning_step;
+              v_minutes := v_state.learning_step_minutes;
+              v_repetitions := v_state.repetitions;
+              v_lapses := v_state.lapse_count;
+              v_learning_active := v_state.learning_active;
+
+              if v_learning_active then
+                if p_grade = 0 then
+                  v_step := 0; v_minutes := 1; v_due := v_now + interval '1 minute';
+                elsif p_grade = 1 then
+                  v_minutes := case when v_step = 0 then 1 else 10 end;
+                  v_due := v_now + make_interval(mins => v_minutes);
+                elsif p_grade = 2 and v_step = 0 then
+                  v_step := 1; v_minutes := 10; v_due := v_now + interval '10 minutes';
+                else
+                  v_interval := greatest(case when v_previous > 0 then 2 else 4 end,
+                    round(v_previous * case when p_grade = 3 then 0.6 else 0.4 end));
+                  v_repetitions := v_repetitions + 1;
+                  v_learning_active := false;
+                  v_step := 0; v_minutes := 1;
+                  v_due := v_now + (v_interval * interval '1 day');
+                end if;
+              elsif p_grade = 0 then
+                v_lapses := v_lapses + 1;
+                v_ease := greatest(1.3, v_ease - 0.2);
+                v_previous := v_interval;
+                v_learning_active := true;
+                v_step := 0; v_minutes := 1; v_due := v_now + interval '1 minute';
+              elsif p_grade = 1 then
+                v_ease := greatest(1.3, v_ease - 0.15);
+                v_interval := greatest(v_interval + 1, round(v_interval * 1.2));
+                v_repetitions := v_repetitions + 1;
+                v_learning_active := false;
+                v_due := v_now + (v_interval * interval '1 day');
+              elsif p_grade = 2 then
+                v_interval := greatest(v_interval + 1, round(v_interval * v_ease));
+                v_repetitions := v_repetitions + 1;
+                v_learning_active := false;
+                v_due := v_now + (v_interval * interval '1 day');
+              else
+                v_ease := v_ease + 0.15;
+                v_interval := greatest(v_interval + 2, round(v_interval * v_ease * 1.3));
+                v_repetitions := v_repetitions + 1;
+                v_learning_active := false;
+                v_due := v_now + (v_interval * interval '1 day');
+              end if;
+            end if;
+
+            insert into public.vocabulary_review_state(
+              user_id, word_id, content_revision, algorithm_version, repetitions, interval_days,
+              ease_factor, next_review_at, last_reviewed_at, learning_step, learning_step_minutes,
+              previous_interval_days, lapse_count, learning_active, updated_at
+            ) values (
+              v_user_id, p_word_id, p_content_revision, v_algorithm, v_repetitions, v_interval,
+              v_ease, v_due, v_now, v_step, v_minutes, v_previous, v_lapses, v_learning_active, v_now
+            )
+            on conflict (user_id, word_id, content_revision) do update set
+              algorithm_version = excluded.algorithm_version,
+              repetitions = excluded.repetitions,
+              interval_days = excluded.interval_days,
+              ease_factor = excluded.ease_factor,
+              next_review_at = excluded.next_review_at,
+              last_reviewed_at = excluded.last_reviewed_at,
+              learning_step = excluded.learning_step,
+              learning_step_minutes = excluded.learning_step_minutes,
+              previous_interval_days = excluded.previous_interval_days,
+              lapse_count = excluded.lapse_count,
+              learning_active = excluded.learning_active,
+              updated_at = excluded.updated_at
+            returning * into v_state;
+
+            return to_jsonb(v_state) || jsonb_build_object('already_applied', false);
+          end;
+          $lingivo_srs$;
+
+          revoke all on function public.apply_vocabulary_review(text, text, smallint, uuid) from public, anon;
+          grant execute on function public.apply_vocabulary_review(text, text, smallint, uuid) to authenticated;
+          comment on function public.apply_vocabulary_review(text, text, smallint, uuid)
+            is 'Applies the exact Lingivo v51 1/10-minute learning steps and SM-2-like interval schedule atomically with an idempotent review event; caller identity is auth.uid().';
+          SQL
+
+      - name: Add timezone quota regression test
+        shell: bash
+        run: |
+          cat > supabase/tests/005_ai_quota_timezone_test.sql <<'SQL'
+          begin;
+          select plan(15);
+
+          insert into auth.users (id, email)
+          values
+            ('53333333-3333-4333-8333-333333333333', 'lingivo-quota-zone@example.test'),
+            ('54444444-4444-4444-8444-444444444444', 'lingivo-quota-invalid-zone@example.test')
+          on conflict (id) do nothing;
+
+          insert into public.user_preferences (user_id, time_zone)
+          values
+            ('53333333-3333-4333-8333-333333333333', 'America/New_York'),
+            ('54444444-4444-4444-8444-444444444444', 'Not/A_Real_Time_Zone');
+
+          insert into public.ai_usage_events (user_id, created_at)
+          values
+            (
+              '53333333-3333-4333-8333-333333333333',
+              (((now() at time zone 'America/New_York')::date - 1)::timestamp at time zone 'America/New_York') + interval '12 hours'
+            ),
+            (
+              '54444444-4444-4444-8444-444444444444',
+              (((now() at time zone 'UTC')::date - 1)::timestamp at time zone 'UTC') + interval '12 hours'
+            );
+
+          select ok(
+            public.consume_ai_request('53333333-3333-4333-8333-333333333333', 1),
+            'previous New York local day does not consume today quota'
+          );
+          select ok(
+            not public.consume_ai_request('53333333-3333-4333-8333-333333333333', 1),
+            'New York learner is denied after reaching the daily limit'
+          );
+          select ok(
+            public.consume_ai_request('54444444-4444-4444-8444-444444444444', 1),
+            'invalid time zone safely falls back to UTC'
+          );
+          select ok(
+            not public.consume_ai_request('54444444-4444-4444-8444-444444444444', 1),
+            'UTC fallback still enforces the daily limit'
+          );
+          select is(
+            (select count(*)::integer from public.ai_usage_events where user_id = '53333333-3333-4333-8333-333333333333'),
+            2,
+            'quota history retains previous-day event and records one current-day request'
+          );
+
+          SQL
+          cat >> supabase/tests/005_ai_quota_timezone_test.sql <<'SQL'
+
+          insert into auth.users (id, email)
+          values ('55555555-5555-4555-8555-555555555555', 'lingivo-srs@example.test')
+          on conflict (id) do nothing;
+          set local role authenticated;
+          select set_config('request.jwt.claims','{"sub":"55555555-5555-4555-8555-555555555555","role":"authenticated"}',true);
+
+          select is(
+            (public.apply_vocabulary_review('word-v51','v51',2::smallint,'66666666-6666-4666-8666-666666666601')->>'learning_step')::integer,
+            1,
+            'v51 good grade advances the first 1-minute step to the 10-minute step'
+          );
+          select is(
+            (public.apply_vocabulary_review('word-v51','v51',2::smallint,'66666666-6666-4666-8666-666666666602')->>'interval_days')::numeric,
+            4::numeric,
+            'v51 good grade after the 10-minute step graduates to a 4-day interval'
+          );
+          select ok(
+            (public.apply_vocabulary_review('word-v51','v51',2::smallint,'66666666-6666-4666-8666-666666666602')->>'already_applied')::boolean,
+            'repeating the same operation id is idempotent'
+          );
+          select throws_ok(
+            $sql$select public.apply_vocabulary_review('word-v51','v51',3::smallint,'66666666-6666-4666-8666-666666666602')$sql$,
+            '22023', null,
+            'reusing an idempotency key with a different grade is rejected'
+          );
+          select is(
+            (select count(*)::integer from public.vocabulary_review_events where user_id='55555555-5555-4555-8555-555555555555'),
+            2,
+            'duplicate operation does not create another review event'
+          );
+          select is(
+            (public.apply_vocabulary_review('lapse-v51','v51',3::smallint,'66666666-6666-4666-8666-666666666603')->>'interval_days')::numeric,
+            4::numeric,
+            'easy grade on a new card graduates directly to four days'
+          );
+          select ok(
+            (public.apply_vocabulary_review('lapse-v51','v51',0::smallint,'66666666-6666-4666-8666-666666666604')->>'learning_active')::boolean
+            and (public.apply_vocabulary_review('lapse-v51','v51',0::smallint,'66666666-6666-4666-8666-666666666604')->>'lapse_count')::integer = 1,
+            'forgotten graduated card returns to the one-minute learning steps'
+          );
+          select is(
+            (public.apply_vocabulary_review('lapse-v51','v51',2::smallint,'66666666-6666-4666-8666-666666666605')->>'learning_step')::integer,
+            1,
+            'good grade after lapse advances to the ten-minute step'
+          );
+          select is(
+            (public.apply_vocabulary_review('lapse-v51','v51',2::smallint,'66666666-6666-4666-8666-666666666606')->>'interval_days')::numeric,
+            2::numeric,
+            'good grade after both learning steps restores at 40 percent of the previous interval'
+          );
+          select ok(
+            not has_table_privilege('authenticated','public.vocabulary_review_state','delete')
+            and not has_table_privilege('authenticated','public.vocabulary_review_state','insert')
+            and not has_table_privilege('authenticated','public.vocabulary_review_state','update')
+            and not has_table_privilege('authenticated','public.vocabulary_review_events','insert'),
+            'clients cannot write review events or schedules outside the validated RPC'
+          );
+          select * from finish();
+          rollback;
+          SQL
+
+      - name: Start isolated local Supabase
+        run: supabase start
+
+      - name: Rebuild schema and run all database tests
+        run: |
+          supabase db reset
+          supabase test db
+
+      - name: Commit the CLI-generated migration and test
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add supabase/migrations supabase/tests/005_ai_quota_timezone_test.sql
+          git commit -m "feat(db): enforce learner-local AI quota days"
+          for attempt in 1 2 3; do
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1
+
+      - name: Stop local Supabase
+        if: always()
+        run: |
+          if command -v supabase >/dev/null 2>&1; then
+            supabase stop --no-backup
+          fi

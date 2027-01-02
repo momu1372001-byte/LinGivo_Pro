@@ -21,10 +21,12 @@ const finishStart = workspace.indexOf('const finish = (completed: RoleplaySessio
 const finishEnd = workspace.indexOf('const deliverBotReply', finishStart);
 assert.ok(finishStart >= 0 && finishEnd > finishStart, 'Immersion roleplay completion handler must remain inspectable');
 const finishHandler = workspace.slice(finishStart, finishEnd);
-assert.match(finishHandler, /xp:\s*\(typeof state\.xp === 'number' \? state\.xp : 0\) \+ completed\.xp \+ 20 \+ progressBonus/,
-  'Lifetime XP must include the source +20 completion bonus');
-assert.match(finishHandler, /today:\s*todayBase \+ completed\.xp \+ progressBonus/,
-  'Daily XP must exclude the source +20 lifetime-only completion bonus');
+assert.match(finishHandler, /if \(user\?\.id\) void claimDialogueReward\(\)/,
+  'Authenticated dialogue rewards must be granted by the trusted server path');
+assert.match(finishHandler, /xp:\s*\(typeof state\.xp === 'number' \? state\.xp : 0\) \+ \(user\?\.id \? 0 : completed\.xp \+ 20 \+ progressBonus\)/,
+  'Guest lifetime XP must retain the source +20 completion bonus without minting authenticated client XP');
+assert.match(finishHandler, /today:\s*todayBase \+ \(user\?\.id \? 0 : completed\.xp \+ progressBonus\)/,
+  'Daily XP must exclude the source +20 lifetime-only completion bonus and authenticated browser reward writes');
 assert.doesNotMatch(finishHandler, /today:\s*todayBase \+ completed\.xp \+ 20/,
   'The lifetime-only completion bonus must not inflate daily XP');
 
@@ -45,20 +47,30 @@ assert.doesNotMatch(immersionRuntime, /window\.speechSynthesis|SpeechRecognition
 // and must not create replacement learning content.
 assert.match(workspace, /const VOCABULARY_REVIEW_KEY = \(\) => getLearnerStorageKeys\(\)\.review/,
   'Spaced vocabulary review must use the active learner-scoped versioned persistence key');
-assert.match(workspace, /nextReviewAt: Date\.now\(\) \+ intervalDays \* 24 \* 60 \* 60 \* 1000/,
-  'Review assessments must persist a concrete next-review date');
-assert.match(workspace, /const intervals = \[1, 3, 7, 14, 30\]/,
-  'Review intervals must remain explicit and deterministic');
-assert.match(workspace, /if \(progress < 5\) addLessonCoins\(5\)/,
-  'Completing the same source lesson quiz repeatedly must not farm completion coins');
+assert.match(workspace, /loadVocabularyReviewStates\(wordIds, 'v51'\)/,
+  'Signed-in review sessions must load the learner-owned v51 schedule from Supabase');
+assert.match(workspace, /applyVocabularyReview\(word\.id, 'v51', grade, pending\.operationId\)/,
+  'Signed-in review grades must be applied through the idempotent v51 database RPC');
+assert.match(workspace, /\[\[0,'نسيت'/,
+  'The v51 review UI must expose the four source-compatible review grades');
+assert.match(workspace, /nextReviewAt: due/,
+  'Guest review assessments must persist the v51-calculated next-review date');
+assert.match(workspace, /const VOCABULARY_REVIEW_V51_KEY/,
+  'Guest v51 review state must be stored separately from the incompatible legacy scheduler');
+assert.match(workspace, /else if \(progress < 5\) \{\s*\/\/ Guest mode retains the source v51 local five-coin completion reward\.\s*addLessonCoins\(5\);/,
+  'Guest source dialogue completion keeps its five-coin reward without granting it locally to authenticated accounts');
+assert.match(workspace, /completeV51Content\('dialogue', 'lesson:' \+ dialogue\.id/,
+  'Authenticated regular dialogue completion must use the trusted server reward endpoint');
 assert.match(workspace, /function ProgressView\(\{ registry, lessonProgress \}/,
   'Progress must be rendered from the active content registry and v51 state');
 assert.match(workspace, /function RewardsView\(\)/,
   'Rewards must display persisted user balances rather than static placeholders');
 assert.match(workspace, /function AchievementsView\(\{ data, registry, lessonProgress \}/,
   'Achievements must be evaluated from the source-defined achievement list');
-assert.match(workspace, /const unsupported = new Set\(\['cw3', 'sp10', 'tm60'\]\)/,
-  'Achievements without runtime tracking must remain explicitly unverified');
+assert.match(workspace, /const unsupported = new Set\(\['cw3', 'sp10'\]\)/,
+  'Only achievements without trusted backend signals must remain explicitly unverified');
+assert.match(workspace, /loadTrustedAchievements\(user\.id\)/,
+  'Signed-in achievement status must be loaded from the trusted user achievement ledger');
 assert.match(workspace, /function readHe1\(\)/,
   'Progress and rewards must share the existing v51 local state record');
 assert.match(workspace, /function SourceLessonPracticeView\(\{ lesson, onBack, onComplete \}/,

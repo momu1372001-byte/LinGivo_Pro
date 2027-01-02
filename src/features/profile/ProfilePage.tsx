@@ -6,6 +6,7 @@ import { useRouter } from '@/app/router/useRouter';
 import { useContent } from '@/content/manifest/ContentProvider';
 import { audioService } from '@/services/audio/audioService';
 import { clearLessonProgress } from '@/services/supabase/learningData';
+import { loadLearnerAccountSettings, saveLearnerAccountSettings, type LingivoUiLocale } from '@/services/supabase/learnerAccountData';
 import { getLearnerStorageKeys, readScopedValue, writeScopedValue } from '@/services/storage/learnerStorage';
 
 type V51State = {
@@ -106,6 +107,7 @@ export function ProfilePage() {
     return { ...stored, name: stored.name || accountName };
   });
   const [hydratedOwner, setHydratedOwner] = useState<string | null>(() => authLoading ? null : ownerKey);
+  const [remoteSettingsOwner, setRemoteSettingsOwner] = useState<string | null>(null);
   const [sheet, setSheet] = useState<Sheet>(null);
   const [nameDraft, setNameDraft] = useState(data.name);
   const [confirmText, setConfirmText] = useState('');
@@ -162,6 +164,48 @@ export function ProfilePage() {
     setHydratedOwner(ownerKey);
   }, [authLoading, ownerKey, user?.email, user?.user_metadata.display_name]);
 
+  useEffect(() => {
+    if (authLoading) return;
+    if (!user?.id) { setRemoteSettingsOwner(null); return; }
+    let active = true;
+    setRemoteSettingsOwner(null);
+    void loadLearnerAccountSettings(user.id).then((remote) => {
+      if (!active) return;
+      if (remote) {
+        const prefs = remote.preferences;
+        setData((current) => ({
+          ...current,
+          name: remote.displayName || current.name,
+          goal: [30, 50, 100, 150].includes(Number(prefs.dailyGoal)) ? Number(prefs.dailyGoal) : current.goal,
+          ps: [0, 1, 2].includes(Number(prefs.lessonPace)) ? Number(prefs.lessonPace) : current.ps,
+          sl: typeof prefs.slowSpeech === 'boolean' ? prefs.slowSpeech : current.sl,
+          mute: typeof prefs.muted === 'boolean' ? prefs.muted : current.mute,
+          appearance: prefs.appearance === 'dark' || prefs.appearance === 'light' ? prefs.appearance : current.appearance,
+          th: typeof prefs.theme === 'string' ? prefs.theme : current.th,
+          av: typeof prefs.avatar === 'string' ? prefs.avatar : current.av,
+        }));
+        setLanguage(remote.uiLocale);
+        try { localStorage.setItem('hx_lang', remote.uiLocale); } catch { /* UI remains active for this session. */ }
+      }
+      setRemoteSettingsOwner(user.id);
+    }).catch((cause: unknown) => {
+      if (active) setError(cause instanceof Error ? cause.message : 'تعذر تحميل إعدادات الحساب من السحابة.');
+    });
+    return () => { active = false; };
+  }, [authLoading, user?.id]);
+
+  useEffect(() => {
+    if (!user?.id || remoteSettingsOwner !== user.id) return;
+    const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+    void saveLearnerAccountSettings(user.id, {
+      displayName: data.name,
+      uiLocale: language as LingivoUiLocale,
+      timeZone,
+      preferences: { dailyGoal: data.goal, lessonPace: data.ps, slowSpeech: data.sl, muted: data.mute, appearance: data.appearance, theme: data.th, avatar: data.av },
+    }).catch((cause: unknown) => {
+      setError(cause instanceof Error ? cause.message : 'تعذر حفظ إعدادات الحساب في السحابة.');
+    });
+  }, [data.name, data.goal, data.ps, data.sl, data.mute, data.appearance, data.th, data.av, language, user?.id, remoteSettingsOwner]);
   useEffect(() => {
     const today = new Date().toDateString();
     if (data.td !== today) setData((previous) => ({ ...previous, today: !previous.td && previous.last === today ? previous.today : 0, td: today }));

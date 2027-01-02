@@ -1,0 +1,381 @@
+name: Lingivo activity and streak verification
+
+on:
+  push:
+    branches:
+      - database/implementation-free-plan
+    paths:
+      - .github/workflows/database-activity-streak.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lingivo-activity-streak
+  cancel-in-progress: false
+
+jobs:
+  generate-and-test:
+    name: Generate and verify v51 activity and streak rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out implementation branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Set up Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: 3.8.0
+
+      - name: Verify CLI migration command
+        run: |
+          supabase --version
+          supabase migration new --help
+
+      - name: Generate activity and streak migration with expanded owner-isolation checks
+        shell: bash
+        run: |
+          supabase migration new lingivo_activity_streak_v51_v1
+          MIGRATION="$(find supabase/migrations -maxdepth 1 -type f -name '*_lingivo_activity_streak_v51_v1.sql' -print | sort | tail -n 1)"
+          test -n "$MIGRATION"
+          cat > "$MIGRATION" <<'SQL'
+          -- Activity and streak rules traced from Lingivo v51:
+          -- 1) streak advances at most once per learner-local day;
+          -- 2) consecutive local days extend the streak;
+          -- 3) after a gap, one owned shield preserves the streak (v51 behavior);
+          -- 4) lesson completions appear in the 30-day activity calendar;
+          -- 5) review completions can advance streaks but do not mark the v51 lesson-day calendar.
+          create table public.user_streak_state (
+            user_id uuid primary key references auth.users(id) on delete cascade,
+            current_streak integer not null default 0 check (current_streak >= 0),
+            longest_streak integer not null default 0 check (longest_streak >= current_streak),
+            last_active_date date,
+            updated_at timestamptz not null default now()
+          );
+
+          alter table public.user_streak_state enable row level security;
+          revoke all on table public.user_streak_state from anon, authenticated;
+          grant select on table public.user_streak_state to authenticated;
+          grant all on table public.user_streak_state to service_role;
+          create policy user_streak_state_select_own
+            on public.user_streak_state for select to authenticated
+            using ((select auth.uid()) = user_id);
+          create trigger user_streak_state_set_updated_at
+            before update on public.user_streak_state
+            for each row execute function public.set_updated_at();
+
+          create or replace function public.record_learning_activity(
+            p_user_id uuid,
+            p_activity_type text,
+            p_source_id text,
+            p_operation_id uuid,
+            p_active_seconds integer default 0,
+            p_xp_earned integer default 0
+          )
+          returns jsonb
+          language plpgsql
+          security definer
+          set search_path = ''
+          as $lingivo_activity$
+          declare
+            v_now timestamptz := pg_catalog.clock_timestamp();
+            v_time_zone text := 'UTC';
+            v_local_date date;
+            v_request jsonb;
+            v_existing jsonb;
+            v_state public.user_streak_state%rowtype;
+            v_streak integer;
+            v_longest integer;
+            v_shield_consumed boolean := false;
+            v_activity_increment integer;
+            v_result jsonb;
+          begin
+            if p_user_id is null or p_operation_id is null or p_activity_type is null
+              or p_activity_type not in ('lesson_completed', 'review_completed')
+              or nullif(pg_catalog.btrim(p_source_id), '') is null
+              or p_active_seconds is null or p_active_seconds < 0 or p_active_seconds > 86400
+              or p_xp_earned is null or p_xp_earned < 0 or p_xp_earned > 100000 then
+              raise exception 'Invalid learning activity payload' using errcode = '22023';
+            end if;
+
+            perform pg_catalog.pg_advisory_xact_lock(
+              pg_catalog.hashtextextended(p_user_id::text || ':' || p_operation_id::text, 0)
+            );
+
+            select coalesce(nullif(pg_catalog.btrim(time_zone), ''), 'UTC')
+              into v_time_zone
+            from public.user_preferences
+            where user_id = p_user_id;
+            if not found then v_time_zone := 'UTC'; end if;
+
+            begin
+              v_local_date := (v_now at time zone v_time_zone)::date;
+            exception when invalid_parameter_value then
+              v_time_zone := 'UTC';
+              v_local_date := (v_now at time zone 'UTC')::date;
+            end;
+
+            v_request := pg_catalog.jsonb_build_object(
+              'activity_type', p_activity_type,
+              'source_id', p_source_id,
+              'active_seconds', p_active_seconds,
+              'xp_earned', p_xp_earned
+            );
+
+            select result into v_existing
+            from public.user_operation_receipts
+            where user_id = p_user_id and operation_id = p_operation_id;
+
+            if found then
+              if v_existing -> 'request' is distinct from v_request then
+                raise exception 'Activity operation id was reused with different data' using errcode = '22023';
+              end if;
+              return v_existing || pg_catalog.jsonb_build_object('already_applied', true);
+            end if;
+
+            insert into public.user_streak_state(user_id)
+            values (p_user_id)
+            on conflict (user_id) do nothing;
+
+            select * into v_state
+            from public.user_streak_state
+            where user_id = p_user_id
+            for update;
+
+            v_streak := v_state.current_streak;
+            v_longest := v_state.longest_streak;
+
+            if v_state.last_active_date is distinct from v_local_date then
+              if v_state.last_active_date is null then
+                v_streak := 1;
+              elsif v_state.last_active_date = v_local_date - 1 then
+                v_streak := v_state.current_streak + 1;
+              else
+                update public.user_inventory
+                set quantity = quantity - 1,
+                    updated_at = v_now
+                where user_id = p_user_id and item_id = 'shield' and quantity > 0
+                returning true into v_shield_consumed;
+
+                if coalesce(v_shield_consumed, false) then
+                  v_streak := v_state.current_streak + 1;
+                else
+                  v_streak := 1;
+                end if;
+              end if;
+
+              v_longest := greatest(v_longest, v_streak);
+              update public.user_streak_state
+              set current_streak = v_streak,
+                  longest_streak = v_longest,
+                  last_active_date = v_local_date,
+                  updated_at = v_now
+              where user_id = p_user_id;
+            end if;
+
+            v_activity_increment := case when p_activity_type = 'lesson_completed' then 1 else 0 end;
+            insert into public.user_activity_days(
+              user_id, local_date, time_zone, active_seconds, xp_earned, activity_count, updated_at
+            ) values (
+              p_user_id, v_local_date, v_time_zone, p_active_seconds, p_xp_earned,
+              v_activity_increment, v_now
+            )
+            on conflict (user_id, local_date) do update set
+              time_zone = excluded.time_zone,
+              active_seconds = public.user_activity_days.active_seconds + excluded.active_seconds,
+              xp_earned = public.user_activity_days.xp_earned + excluded.xp_earned,
+              activity_count = public.user_activity_days.activity_count + excluded.activity_count,
+              updated_at = excluded.updated_at;
+
+            v_result := pg_catalog.jsonb_build_object(
+              'request', v_request,
+              'local_date', v_local_date,
+              'current_streak', v_streak,
+              'longest_streak', v_longest,
+              'shield_consumed', coalesce(v_shield_consumed, false),
+              'activity_count_delta', v_activity_increment,
+              'already_applied', false
+            );
+
+            insert into public.user_operation_receipts(user_id, operation_id, operation_type, result)
+            values (p_user_id, p_operation_id, 'learning_activity', v_result);
+
+            return v_result;
+          end;
+          $lingivo_activity$;
+
+          revoke all on function public.record_learning_activity(uuid, text, text, uuid, integer, integer)
+            from public, anon, authenticated;
+          grant execute on function public.record_learning_activity(uuid, text, text, uuid, integer, integer)
+            to service_role;
+          comment on function public.record_learning_activity(uuid, text, text, uuid, integer, integer)
+            is 'Records authenticated-server learning activity using learner-local dates and the exact v51 once-per-day streak/shield behavior. Browser clients cannot call it directly.';
+          SQL
+
+      - name: Add activity and streak regression tests
+        shell: bash
+        run: |
+          cat > supabase/tests/007_activity_streak_v51_test.sql <<'SQL'
+          begin;
+          select plan(13);
+
+          insert into auth.users (id, email)
+          values
+            ('97777777-7777-4777-8777-777777777777', 'lingivo-activity-a@example.test'),
+            ('98888888-8888-4888-8888-888888888888', 'lingivo-activity-b@example.test')
+          on conflict (id) do nothing;
+
+          insert into public.user_preferences(user_id, time_zone)
+          values
+            ('97777777-7777-4777-8777-777777777777', 'UTC'),
+            ('98888888-8888-4888-8888-888888888888', 'UTC')
+          on conflict (user_id) do update set time_zone = excluded.time_zone;
+
+          select ok(
+            not has_function_privilege(
+              'authenticated',
+              'public.record_learning_activity(uuid,text,text,uuid,integer,integer)',
+              'execute'
+            ),
+            'browser clients cannot call the trusted activity RPC'
+          );
+          select ok(
+            has_function_privilege(
+              'service_role',
+              'public.record_learning_activity(uuid,text,text,uuid,integer,integer)',
+              'execute'
+            ),
+            'server service role can record verified activity'
+          );
+
+          set local role service_role;
+
+          select is(
+            (public.record_learning_activity(
+              '97777777-7777-4777-8777-777777777777','lesson_completed','lesson-1',
+              'a7777777-7777-4777-8777-777777777701',120,25
+            )->>'current_streak')::integer,
+            1,
+            'first qualifying lesson starts a one-day streak'
+          );
+          select is(
+            (select activity_count from public.user_activity_days
+             where user_id='97777777-7777-4777-8777-777777777777' and local_date=current_date),
+            1,
+            'lesson completion appears in the activity calendar'
+          );
+          select ok(
+            (public.record_learning_activity(
+              '97777777-7777-4777-8777-777777777777','lesson_completed','lesson-1',
+              'a7777777-7777-4777-8777-777777777701',120,25
+            )->>'already_applied')::boolean,
+            'repeated operation is idempotent'
+          );
+          select is(
+            (select count(*)::integer from public.user_operation_receipts
+             where user_id='97777777-7777-4777-8777-777777777777'),
+            1,
+            'duplicate activity creates only one receipt'
+          );
+          select throws_ok(
+            $sql$select public.record_learning_activity(
+              '97777777-7777-4777-8777-777777777777','lesson_completed','lesson-1',
+              'a7777777-7777-4777-8777-777777777701',120,26
+            )$sql$,
+            '22023', null,
+            'reusing an activity operation id with changed data is rejected'
+          );
+
+          insert into public.user_streak_state(user_id,current_streak,longest_streak,last_active_date)
+          values ('97777777-7777-4777-8777-777777777777',5,8,current_date-2)
+          on conflict (user_id) do update set current_streak=5,longest_streak=8,last_active_date=current_date-2;
+          insert into public.user_inventory(user_id,item_id,quantity)
+          values ('97777777-7777-4777-8777-777777777777','shield',1)
+          on conflict (user_id,item_id) do update set quantity=1;
+
+          select is(
+            (public.record_learning_activity(
+              '97777777-7777-4777-8777-777777777777','review_completed','review-1',
+              'a7777777-7777-4777-8777-777777777702',30,4
+            )->>'current_streak')::integer,
+            6,
+            'one shield preserves the existing streak after a missed day'
+          );
+          select is(
+            (select quantity from public.user_inventory
+             where user_id='97777777-7777-4777-8777-777777777777' and item_id='shield'),
+            0,
+            'a shield is consumed exactly once when it protects a streak'
+          );
+          select is(
+            (select activity_count from public.user_activity_days
+             where user_id='97777777-7777-4777-8777-777777777777' and local_date=current_date),
+            1,
+            'review activity does not falsely mark a lesson day in the v51 calendar'
+          );
+
+          insert into public.user_streak_state(user_id,current_streak,longest_streak,last_active_date)
+          values ('98888888-8888-4888-8888-888888888888',4,4,current_date-2)
+          on conflict (user_id) do update set current_streak=4,longest_streak=4,last_active_date=current_date-2;
+
+          select is(
+            (public.record_learning_activity(
+              '98888888-8888-4888-8888-888888888888','review_completed','review-2',
+              'a8888888-8888-4888-8888-888888888801',45,7
+            )->>'current_streak')::integer,
+            1,
+            'a missed streak without a shield restarts at one'
+          );
+          select is(
+            (select activity_count from public.user_activity_days
+             where user_id='98888888-8888-4888-8888-888888888888' and local_date=current_date),
+            0,
+            'review-only day is stored without being counted as a lesson day'
+          );
+          select is(
+            (public.record_learning_activity(
+              '98888888-8888-4888-8888-888888888888','review_completed','review-3',
+              'a8888888-8888-4888-8888-888888888802',15,2
+            )->>'current_streak')::integer,
+            1,
+            'additional activity on the same local day does not increment streak twice'
+          );
+
+          select * from finish();
+          rollback;
+          SQL
+
+      - name: Start isolated local Supabase
+        run: supabase start
+
+      - name: Rebuild schema and run all database tests
+        run: |
+          supabase db reset
+          supabase test db
+
+      - name: Commit the CLI-generated activity migration and tests
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add supabase/migrations supabase/tests/007_activity_streak_v51_test.sql
+          git commit -m "feat(db): add v51 activity and streak tracking"
+          for attempt in 1 2 3; do
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1
+
+      - name: Stop local Supabase
+        if: always()
+        run: |
+          if command -v supabase >/dev/null 2>&1; then
+            supabase stop --no-backup
+          fi

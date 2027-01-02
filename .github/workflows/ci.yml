@@ -14,6 +14,7 @@ on:
       - phase-9/ai-integration
       - phase-10/performance-security-compatibility
       - phase-11/quality-assurance-comparison
+      - docs/database-integration-gap-audit
   push:
     branches:
       - main
@@ -29,6 +30,7 @@ on:
       - "phase-11/**"
       - "phase-12/**"
       - "feature/**"
+      - "database/**"
 
 permissions:
   contents: write
@@ -77,6 +79,12 @@ jobs:
 
       - name: Verify lesson engine
         run: npm run verify-lesson-engine
+
+      - name: Verify trusted lesson answer key
+        run: npm run verify-trusted-lesson-key
+
+      - name: Verify server-side roleplay answer key
+        run: npm run verify-v51-roleplay-answer-key
 
       - name: Verify audio services
         run: npm run verify-audio-services

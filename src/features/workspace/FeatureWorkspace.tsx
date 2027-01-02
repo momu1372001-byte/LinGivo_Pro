@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useAuth } from '@/features/auth/AuthProvider';
+import { syncVocabularyFavorites, setVocabularyFavorite } from '@/services/supabase/vocabularyFavorites';
 import type {
   DialogueContent,
   ExerciseItem,
@@ -14,6 +16,13 @@ import { speechService } from '@/services/speech/speechService';
 import { SpeechPracticePanel } from '@/features/speaking/SpeechPracticePanel';
 import { calculateLessonScore, isExerciseCorrect } from '@/features/learning/lessonEngine';
 import { getLearnerStorageKeys, readScopedValue } from '@/services/storage/learnerStorage';
+import { applyVocabularyReview, loadVocabularyReviewStates, recordVocabularyReviewActivity, type V51ReviewGrade, type VocabularyReviewState } from '@/services/supabase/vocabularyReviewData';
+import { loadLearnerContentSnapshot, retryLearnerContentFavorites, setLearnerContentFavorite, syncLearnerContentProgress } from '@/services/supabase/learnerContentSync';
+import { claimV51DailyTask, claimV51MysteryChest, loadTrustedEconomyBalance, type V51DailyTaskId, type V51DailyTaskResult, type V51MysteryChestResult } from '@/services/supabase/dailyTasks';
+import { loadTrustedAchievements } from '@/services/supabase/achievements';
+import { completeV51Content, hasV51DialogueRewardClaim } from '@/services/supabase/contentCompletion';
+import { endMeasuredLearningSession, heartbeatMeasuredLearningSession, recordMeasuredLearningEvent, startMeasuredLearningSession } from '@/services/supabase/learningSessions';
+import { recordRoleplayHint, recordRoleplayTurnEvidence } from '@/services/supabase/roleplayEvidence';
 
 type FeatureRoute =
   | 'vocabulary' | 'stories' | 'dialogues' | 'speaking' | 'listening'
@@ -68,21 +77,54 @@ function EmptyState({ title, description }: { title: string; description: string
 
 function VocabularyView({ packs, favoritesOnly = false }: { packs: VocabularyPackContent[]; favoritesOnly?: boolean }) {
   const [query, setQuery] = useState('');
+  const { user } = useAuth();
+  const userId = user?.id;
   const [favorites, setFavorites] = useState<string[]>(() => {
     try { return JSON.parse(readScopedValue(localStorage, FAVORITES_KEY(), getLearnerStorageKeys().state.endsWith('.guest') ? 'lingivo.vocabulary-favorites.v1' : undefined) ?? '[]') as string[]; }
     catch { return []; }
   });
+  const [favoritesReady, setFavoritesReady] = useState(!userId);
+
+  useEffect(() => {
+    const storageKey = getLearnerStorageKeys(userId).favorites;
+    let localIds: string[] = [];
+    try {
+      const legacyKey = userId ? undefined : 'lingivo.vocabulary-favorites.v1';
+      const raw: unknown = JSON.parse(readScopedValue(localStorage, storageKey, legacyKey) ?? '[]');
+      if (Array.isArray(raw)) localIds = raw.filter((item): item is string => typeof item === 'string');
+    } catch { /* A malformed local favorite list must not block remote recovery. */ }
+    setFavorites(localIds);
+    if (!userId) { setFavoritesReady(true); return; }
+    let active = true;
+    setFavoritesReady(false);
+    void syncVocabularyFavorites(userId, localIds).then((merged) => {
+      if (!active) return;
+      setFavorites(merged);
+      try { localStorage.setItem(FAVORITES_KEY(), JSON.stringify(merged)); } catch { /* Keep the in-memory favorites. */ }
+      setFavoritesReady(true);
+    }).catch((error: unknown) => {
+      if (!active) return;
+      console.error('Could not synchronize vocabulary favorites:', error);
+      setFavoritesReady(true);
+    });
+    return () => { active = false; };
+  }, [userId]);
+
   const words = useMemo(() => packs.flatMap((pack) => pack.words.map((word) => ({ ...word, packTitle: pack.title, packLevel: pack.level }))), [packs]);
   const visible = words.filter((word) => {
     const matches = !query || word.english.toLocaleLowerCase().includes(query.toLocaleLowerCase()) || word.translation.includes(query);
     return matches && (!favoritesOnly || favorites.includes(word.id));
   });
   function toggleFavorite(id: string) {
-    setFavorites((previous) => {
-      const next = previous.includes(id) ? previous.filter((item) => item !== id) : [...previous, id];
-      try { localStorage.setItem(FAVORITES_KEY(), JSON.stringify(next)); } catch { /* session state remains usable */ }
-      return next;
-    });
+    const isFavorite = !favorites.includes(id);
+    const next = isFavorite ? [...favorites, id] : favorites.filter((item) => item !== id);
+    setFavorites(next);
+    try { localStorage.setItem(FAVORITES_KEY(), JSON.stringify(next)); } catch { /* session state remains usable */ }
+    if (userId) {
+      void setVocabularyFavorite(userId, id, isFavorite).catch((error: unknown) => {
+        console.error('Vocabulary favorite change queued for retry:', error);
+      });
+    }
   }
   return (
     <section className="space-y-4" dir="rtl">
@@ -100,7 +142,7 @@ function VocabularyView({ packs, favoritesOnly = false }: { packs: VocabularyPac
                 <div className="mt-3"><AudioActionButton text={word.english} audio={word.pronunciation?.audio} options={{ language: 'en', dialect: 'US' }} /></div>
                 <p className="mt-2 text-xs text-slate-400">{word.packTitle} · {word.packLevel}</p>
               </div>
-              <button type="button" onClick={() => toggleFavorite(word.id)} aria-label={favorites.includes(word.id) ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة'} className="rounded-lg p-2 text-xl hover:bg-amber-50">{favorites.includes(word.id) ? '★' : '☆'}</button>
+              <button type="button" disabled={!favoritesReady} onClick={() => toggleFavorite(word.id)} aria-label={favorites.includes(word.id) ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة'} className="rounded-lg p-2 text-xl hover:bg-amber-50 disabled:cursor-wait disabled:opacity-50">{favorites.includes(word.id) ? '★' : '☆'}</button>
             </div>
           </article>)}
         </div>}
@@ -109,6 +151,7 @@ function VocabularyView({ packs, favoritesOnly = false }: { packs: VocabularyPac
 }
 
 function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: StoryContent[]; selectedId?: string; onSelect: (id: string) => void; onPremium: () => void }) {
+  const { user } = useAuth();
   type V51StoryState = { fav: string[]; read: string[]; rd2: string[]; xp: number; today: number; coins: number; last: string; td: string };
   const readState = (): V51StoryState => {
     const fallback: V51StoryState = { fav: [], read: [], rd2: [], xp: 0, today: 0, coins: 0, last: '', td: '' };
@@ -130,11 +173,109 @@ function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: Stor
     } catch { return fallback; }
   };
   const [sourceState, setSourceState] = useState<V51StoryState>(readState);
+  const [cloudReadyOwner, setCloudReadyOwner] = useState<string | null>(user?.id ?? null);
   const [section, setSection] = useState<'home' | 'mine'>('home');
   const [level, setLevel] = useState('all');
   const [reading, setReading] = useState(false);
   const [showTranslation, setShowTranslation] = useState(false);
   const [fontSize, setFontSize] = useState(24);
+  const [storySessionId, setStorySessionId] = useState<string | null>(null);
+  const [storyCompleting, setStoryCompleting] = useState(false);
+  const [storyCompletionError, setStoryCompletionError] = useState('');
+  const storyCompletionOperationIdRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!user?.id || !storySessionId || !reading || !selected) return;
+    const pages = Array.from(document.querySelectorAll<HTMLElement>('[data-lingivo-story-page]'));
+    if (!pages.length) return;
+    const recorded = new Set<string>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting || entry.intersectionRatio < 0.5) continue;
+        const pageId = (entry.target as HTMLElement).dataset.lingivoStoryPage;
+        const pageIndex = Number((entry.target as HTMLElement).dataset.lingivoStoryPageIndex);
+        if (!pageId || recorded.has(pageId)) continue;
+        recorded.add(pageId);
+        void recordMeasuredLearningEvent(storySessionId, 'story_page', pageId, pageIndex)
+          .catch((error: unknown) => {
+            recorded.delete(pageId);
+            console.error('Story page evidence will retry on revisit:', error);
+          });
+      }
+    }, { threshold: [0.5] });
+    pages.forEach((page) => observer.observe(page));
+    return () => observer.disconnect();
+  }, [user?.id, storySessionId, reading, selectedId]);
+
+  useEffect(() => {
+    if (!user?.id || !selectedId || !reading) { setStorySessionId(null); return; }
+    let active = true;
+    let sessionId: string | undefined;
+    let heartbeatTimer: number | undefined;
+    void startMeasuredLearningSession('story', selectedId).then((id) => {
+      if (!active) {
+        void endMeasuredLearningSession(id).catch((error: unknown) => console.error('Could not close inactive story session:', error));
+        return;
+      }
+      sessionId = id;
+      setStorySessionId(id);
+      heartbeatTimer = window.setInterval(() => {
+        if (document.visibilityState !== 'visible') return;
+        void heartbeatMeasuredLearningSession(id).catch((error: unknown) => console.error('Story session heartbeat will retry:', error));
+      }, 30000);
+    }).catch((error: unknown) => {
+      console.error('Server-measured story time is unavailable:', error);
+      if (active) setStoryCompletionError('تعذر بدء جلسة القراءة السحابية. تحقق من الاتصال ثم أعد فتح القصة.');
+    });
+    return () => {
+      active = false;
+      if (heartbeatTimer !== undefined) window.clearInterval(heartbeatTimer);
+      if (sessionId) void endMeasuredLearningSession(sessionId).catch((error: unknown) => console.error('Could not close story session:', error));
+      setStorySessionId(null);
+    };
+  }, [user?.id, selectedId, reading]);
+  useEffect(() => {
+    if (!user?.id) { setCloudReadyOwner(null); return; }
+    let active = true;
+    setCloudReadyOwner(null);
+    void retryLearnerContentFavorites(user.id).then(() => loadLearnerContentSnapshot(user.id)).then((remote) => {
+      if (!active) return;
+      const local = readState();
+      const remoteCompleted = new Set(remote.stories.filter((item) => item.status === 'completed').map((item) => item.storyId));
+      const remoteOpened = new Set(remote.stories.map((item) => item.storyId));
+      const favorites = new Set(remote.storyFavorites.map((id) => 'st' + id));
+      const merged: V51StoryState = {
+        ...local,
+        fav: [...favorites],
+        read: [...new Set([...local.read, ...remoteOpened])],
+        rd2: [...new Set([...local.rd2, ...remoteCompleted])],
+      };
+      setSourceState(merged);
+      try {
+        const key = getLearnerStorageKeys(user.id).state;
+        const raw: unknown = JSON.parse(readScopedValue(localStorage, key) ?? '{}');
+        const current = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw as Record<string, unknown> : {};
+        localStorage.setItem(key, JSON.stringify({ ...current, fav: merged.fav, read: merged.read, rd2: merged.rd2 }));
+      } catch { /* Keep merged cloud data in memory when local storage is unavailable. */ }
+      setCloudReadyOwner(user.id);
+    }).catch((error: unknown) => {
+      console.error('Cloud story state could not be loaded; local progress was preserved:', error);
+      if (active) setCloudReadyOwner(user.id);
+    });
+    return () => { active = false; };
+  }, [user?.id]);
+  useEffect(() => {
+    if (!user?.id || cloudReadyOwner !== user.id) return;
+    const completed = new Set(sourceState.rd2);
+    const opened = new Set(sourceState.read);
+    const snapshot = [...new Set([...opened, ...completed])].map((storyId) => ({
+      storyId,
+      status: completed.has(storyId) ? 'completed' as const : 'in_progress' as const,
+      lastPosition: 0,
+    }));
+    void syncLearnerContentProgress(user.id, snapshot, []).catch((error: unknown) => {
+      console.error('Story progress sync remains pending:', error);
+    });
+  }, [user?.id, cloudReadyOwner, sourceState.read, sourceState.rd2]);
   const selected = stories.find((story) => story.id === selectedId);
   const storyEmoji = (story: StoryContent) => typeof story.metadata?.emoji === 'string' ? story.metadata.emoji : '📖';
   const storyColor = (story: StoryContent) => typeof story.metadata?.color === 'string' ? story.metadata.color : '#d6e8ff';
@@ -151,6 +292,11 @@ function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: Stor
     const key = 'st' + story.id;
     const fav = sourceState.fav.includes(key) ? sourceState.fav.filter((item) => item !== key) : [...sourceState.fav, key];
     persist({ ...sourceState, fav });
+    if (user?.id) {
+      void setLearnerContentFavorite(user.id, 'story', story.id, !sourceState.fav.includes(key)).catch((error: unknown) => {
+        console.error('Story favorite queued for retry:', error);
+      });
+    }
   };
   const openStory = (story: StoryContent) => {
     if (story.premium) { onPremium(); return; }
@@ -161,9 +307,30 @@ function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: Stor
     setFontSize(24);
     onSelect(story.id);
   };
-  const finishReading = () => {
-    if (!selected) return;
+  const finishReading = async () => {
+    if (!selected || storyCompleting) return;
     if (!sourceState.rd2.includes(selected.id)) {
+      if (user?.id) {
+        if (!storySessionId) {
+          setStoryCompletionError('جارٍ تجهيز جلسة القراءة الآمنة. انتظر لحظة ثم أعد المحاولة.');
+          return;
+        }
+        setStoryCompleting(true);
+        setStoryCompletionError('');
+        try {
+          storyCompletionOperationIdRef.current ??= crypto.randomUUID();
+          await completeV51Content('story', selected.id, storySessionId, storyCompletionOperationIdRef.current);
+          storyCompletionOperationIdRef.current = null;
+          persist({ ...sourceState, rd2: [...sourceState.rd2, selected.id] });
+          setReading(false);
+        } catch (error) {
+          console.error('Story completion could not be verified:', error);
+          setStoryCompletionError('يلزم وقت قراءة مسجّل من الخادم قبل اعتماد القصة ومكافأتها. واصل القراءة ثم أعد المحاولة.');
+        } finally {
+          setStoryCompleting(false);
+        }
+        return;
+      }
       const today = new Date().toDateString();
       const todayXp = sourceState.td === today ? sourceState.today : !sourceState.td && sourceState.last === today ? sourceState.today : 0;
       persist({
@@ -246,16 +413,17 @@ function StoryView({ stories, selectedId, onSelect, onPremium }: { stories: Stor
         </div>
       </div>
       <h2 className="text-center text-xl font-black" dir="ltr">{selected.title}</h2>
-      {selected.pages.map((page, index) => <section key={page.id} className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5">
+      {selected.pages.map((page, index) => <section key={page.id} data-lingivo-story-page={page.id} data-lingivo-story-page-index={index} className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5">
         <p className="text-xs text-slate-400">الفقرة {index + 1} / {selected.pages.length}</p>
         <p dir="ltr" className="text-left font-medium leading-[1.9] text-slate-900" style={{ fontSize }}>{page.text}</p>
         {showTranslation && page.translation && <p className="border-t border-slate-100 pt-3 text-right leading-8 text-slate-600">{page.translation}</p>}
         <div className="flex justify-start"><AudioActionButton text={page.text} audio={page.audio} options={{ language: 'en', dialect: 'US' }} /></div>
       </section>)}
-      <button type="button" onClick={finishReading} disabled={isRead} className="w-full rounded-2xl bg-blue-600 px-5 py-4 font-bold text-white disabled:bg-emerald-600">
-        {isRead ? '✓ تمت القراءة سابقًا' : 'أنهيت القراءة · +15 XP'}
+      {storyCompletionError && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{storyCompletionError}</p>}
+      <button type="button" onClick={() => void finishReading()} disabled={isRead || storyCompleting || (!!user?.id && !storySessionId)} className="w-full rounded-2xl bg-blue-600 px-5 py-4 font-bold text-white disabled:bg-slate-400">
+        {isRead ? '✓ تمت القراءة سابقًا' : storyCompleting ? 'جارٍ التحقق والحفظ…' : user?.id ? 'أنهيت القراءة · تحقق واستلم المكافأة' : 'أنهيت القراءة · +15 XP'}
       </button>
-      <p className="text-center text-xs text-slate-500">{isRead ? 'تم تسجيل إكمال هذه القصة من قبل.' : 'تُمنح مكافأة القراءة مرة واحدة لكل قصة: 15 XP و5 عملات.'}</p>
+      <p className="text-center text-xs text-slate-500">{isRead ? 'تم تسجيل إكمال هذه القصة من قبل.' : 'للحساب المسجل، تُعتمد القراءة وتُمنح 15 XP و5 عملات بعد تحقق جلسة القراءة من الخادم.'}</p>
     </article>;
   }
 
@@ -308,6 +476,7 @@ function readHe1(): Record<string, unknown> {
   } catch { return {}; }
 }
 function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: DialogueContent; source: RoleplaySource; onBack: () => void }) {
+  const { user } = useAuth();
   const initialSession = (): RoleplaySession => {
     const state = readHe1();
     const root = state.chp && typeof state.chp === 'object' && !Array.isArray(state.chp) ? state.chp as Record<string, unknown> : {};
@@ -321,11 +490,44 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
       return { i: typeof value.i === 'number' ? Math.max(0, Math.min(source.T.length - 1, value.i)) : 0,
         m: messages, tr: typeof value.tr === 'number' ? value.tr : 0, xp: typeof value.xp === 'number' ? value.xp : 0,
         w: typeof value.w === 'number' ? value.w : 0, mine, mood: typeof value.mood === 'string' ? value.mood : '',
-        call: value.call === true, done: false, hint: false };
+        call: value.call === true, done: value.done === true, hint: false };
     }
     return { i: 0, m: [], tr: 0, xp: 0, w: 0, mine: [], mood: '', call: false, done: false, hint: false };
   };
   const [session, setSession] = useState<RoleplaySession>(initialSession);
+  const [rewardError, setRewardError] = useState('');
+  const [rewardBusy, setRewardBusy] = useState(false);
+  const [rewardClaimed, setRewardClaimed] = useState(false);
+  const [cloudReward, setCloudReward] = useState<{ xp: number; coins: number; stars?: number; trust?: number } | null>(null);
+  const [rewardClaimReady, setRewardClaimReady] = useState(!user?.id);
+  useEffect(() => {
+    if (!user?.id) {
+      setRewardClaimReady(true);
+      return;
+    }
+    let active = true;
+    setRewardClaimReady(false);
+    void hasV51DialogueRewardClaim(user.id, dialogue.id).then((claimed) => {
+      if (!active) return;
+      setRewardClaimed(claimed);
+      setRewardClaimReady(true);
+    }).catch((error: unknown) => {
+      if (!active) return;
+      console.error('Could not check trusted dialogue reward status:', error);
+      setRewardClaimReady(true);
+    });
+    return () => { active = false; };
+  }, [user?.id, dialogue.id]);
+  useEffect(() => {
+    if (!user?.id) return;
+    void syncLearnerContentProgress(user.id, [], [{
+      dialogueId: dialogue.id,
+      status: session.done ? 'completed' : 'in_progress',
+      completionCount: session.done ? 1 : 0,
+    }]).catch((error: unknown) => {
+      console.error('Immersion progress sync remains pending:', error);
+    });
+  }, [user?.id, dialogue.id, session.done, session.i]);
   const [draft, setDraft] = useState('');
   const [listening, setListening] = useState(false);
   const [thinking, setThinking] = useState(false);
@@ -340,10 +542,101 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   const micRef = useRef<() => void>(() => {});
   const chatScrollRef = useRef<HTMLDivElement | null>(null);
   const activeRef = useRef(true);
+  const learningSessionIdRef = useRef<string | null>(null);
+  const learningSessionStartedRef = useRef(false);
+  const learningSessionPromiseRef = useRef<Promise<string | null> | null>(null);
+  const learningEventPromiseRef = useRef<Promise<void> | null>(null);
+  const pendingRoleplayTurnsRef = useRef<Array<{ turnIndex: number; responseText: string; usedHint: boolean }>>([]);
+  const learningHeartbeatTimerRef = useRef<number | null>(null);
   const update = (next: RoleplaySession) => { sessionRef.current = next; setSession(next); };
-  const persist = (patch: Record<string, unknown>) => {
+  const persist = useCallback((patch: Record<string, unknown>) => {
     try { localStorage.setItem(getLearnerStorageKeys().state, JSON.stringify({ ...readHe1(), ...patch })); } catch { /* Local session remains available. */ }
+  }, []);
+  useEffect(() => {
+    if (session.done) return;
+    const root = readHe1();
+    const old = root.chp && typeof root.chp === 'object' && !Array.isArray(root.chp)
+      ? root.chp as Record<string, unknown> : {};
+    persist({ chp: { ...old, [dialogue.id]: {
+      i: session.i, m: session.m, tr: session.tr, xp: session.xp, w: session.w,
+      mine: session.mine, mood: session.mood, call: session.call, done: session.done,
+    } } });
+  }, [session, dialogue.id, persist]);
+  const startDialogueLearningSession = (): Promise<string | null> => {
+    if (!user?.id) return Promise.resolve(null);
+    if (learningSessionIdRef.current) return Promise.resolve(learningSessionIdRef.current);
+    if (learningSessionPromiseRef.current) return learningSessionPromiseRef.current;
+    learningSessionStartedRef.current = true;
+    const pending = startMeasuredLearningSession('dialogue', dialogue.id).then((id) => {
+      if (!activeRef.current) {
+        void endMeasuredLearningSession(id).catch((error: unknown) => console.error('Could not close inactive dialogue session:', error));
+        return null;
+      }
+      learningSessionIdRef.current = id;
+      learningHeartbeatTimerRef.current = window.setInterval(() => {
+        if (document.visibilityState !== 'visible') return;
+        void heartbeatMeasuredLearningSession(id).catch((error: unknown) => console.error('Dialogue session heartbeat will retry:', error));
+      }, 30000);
+      return id;
+    }).catch((error: unknown) => {
+      learningSessionStartedRef.current = false;
+      console.error('Server-measured dialogue time is unavailable:', error);
+      return null;
+    }).finally(() => { learningSessionPromiseRef.current = null; });
+    learningSessionPromiseRef.current = pending;
+    return pending;
   };
+  const flushRoleplayTurnEvidence = async () => {
+    if (!user?.id || pendingRoleplayTurnsRef.current.length === 0) return;
+    const id = await startDialogueLearningSession();
+    if (!id) throw new Error('The server-measured roleplay session is unavailable.');
+    while (pendingRoleplayTurnsRef.current.length) {
+      const item = pendingRoleplayTurnsRef.current[0];
+      if (item.usedHint) await recordRoleplayHint(id, dialogue.id, item.turnIndex);
+      await recordRoleplayTurnEvidence(id, dialogue.id, item.turnIndex, item.responseText);
+      pendingRoleplayTurnsRef.current.shift();
+    }
+  };
+  const claimDialogueReward = async () => {
+    if (!user?.id) return;
+    if (!rewardClaimReady) {
+      setRewardError('جارٍ التحقق من حالة مكافأة الحوار. انتظر لحظة ثم أعد المحاولة.');
+      return;
+    }
+    if (rewardClaimed) return;
+    const id = await startDialogueLearningSession();
+    if (!id) {
+      setRewardError('تعذر تجهيز جلسة الحوار الآمنة. أعد المحاولة.');
+      return;
+    }
+    if (rewardBusy || rewardClaimed) return;
+    setRewardBusy(true);
+    setRewardError('');
+    try {
+      if (learningEventPromiseRef.current) await learningEventPromiseRef.current.catch(() => undefined);
+      await flushRoleplayTurnEvidence();
+      const completed = await completeV51Content('dialogue', dialogue.id, id);
+      setCloudReward(completed.reward);
+      setRewardClaimed(true);
+      const root = readHe1();
+      const saved = root.chp && typeof root.chp === 'object' && !Array.isArray(root.chp)
+        ? { ...(root.chp as Record<string, unknown>) } : {};
+      delete saved[dialogue.id];
+      persist({ chp: saved });
+    } catch (error) {
+      console.error('Dialogue completion reward could not be verified:', error);
+      setRewardError('لم يكتمل وقت الحوار المسجّل بعد. اترك جلسة الحوار مفتوحة ثم أعد التحقق.');
+    } finally {
+      setRewardBusy(false);
+    }
+  };
+  useEffect(() => () => {
+    activeRef.current = false;
+    if (learningHeartbeatTimerRef.current !== null) window.clearInterval(learningHeartbeatTimerRef.current);
+    if (learningSessionIdRef.current) {
+      void endMeasuredLearningSession(learningSessionIdRef.current).catch((error: unknown) => console.error('Could not close dialogue session:', error));
+    }
+  }, []);
   const speak = (text: string, autoListen = true) => {
     let completed = false;
     let fallbackTimer: number | null = null;
@@ -380,7 +673,15 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     const oldStars = state.cs && typeof state.cs === 'object' && !Array.isArray(state.cs) ? state.cs as Record<string, unknown> : {};
     const oldCounts = state.cc && typeof state.cc === 'object' && !Array.isArray(state.cc) ? state.cc as Record<string, unknown> : {};
     const saved = state.chp && typeof state.chp === 'object' && !Array.isArray(state.chp) ? { ...(state.chp as Record<string, unknown>) } : {};
-    delete saved[dialogue.id];
+    if (user?.id && !rewardClaimed) {
+      saved[dialogue.id] = {
+        i: completed.i, m: completed.m, tr: completed.tr, xp: completed.xp,
+        w: completed.w, mine: completed.mine, mood: completed.mood,
+        call: completed.call, done: true,
+      };
+    } else {
+      delete saved[dialogue.id];
+    }
     const lessonId = dialogue.id.startsWith('L_') ? dialogue.id.slice(2) : null;
     const oldProgress = state.lp && typeof state.lp === 'object' && !Array.isArray(state.lp) ? state.lp as Record<string, unknown> : {};
     const oldMastery = state.dm && typeof state.dm === 'object' && !Array.isArray(state.dm) ? state.dm as Record<string, unknown> : {};
@@ -390,11 +691,12 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     const dailyCoinBonus = lessonId && state.imd !== today ? 10 : 0;
     const todayBase = state.td === today ? (typeof state.today === 'number' ? state.today : 0)
       : !state.td && state.last === today ? (typeof state.today === 'number' ? state.today : 0) : 0;
+    if (user?.id) void claimDialogueReward();
     const result = { ...state,
-      xp: (typeof state.xp === 'number' ? state.xp : 0) + completed.xp + 20 + progressBonus,
-      today: todayBase + completed.xp + progressBonus,
+      xp: (typeof state.xp === 'number' ? state.xp : 0) + (user?.id ? 0 : completed.xp + 20 + progressBonus),
+      today: todayBase + (user?.id ? 0 : completed.xp + progressBonus),
       td: today,
-      coins: (typeof state.coins === 'number' ? state.coins : 0) + stars * 3 + 5 + dailyCoinBonus,
+      coins: (typeof state.coins === 'number' ? state.coins : 0) + (user?.id ? 0 : stars * 3 + 5 + dailyCoinBonus),
       sw: (typeof state.sw === 'number' ? state.sw : 0) + completed.w,
       cn: (typeof state.cn === 'number' ? state.cn : 0) + 1,
       cs: { ...oldStars, [dialogue.id]: Math.max(typeof oldStars[dialogue.id] === 'number' ? oldStars[dialogue.id] as number : 0, stars) },
@@ -427,6 +729,10 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     const current = sessionRef.current;
     const text = rawText.trim();
     if (!text || current.done) return;
+    if (user?.id && !rewardClaimed && !rewardClaimReady) {
+      setRewardError('جارٍ التحقق من حالة مكافأة الحوار. انتظر لحظة ثم أعد المحاولة.');
+      return;
+    }
     setDraft('');
     const messages: RoleplayMessage[] = [...current.m, { u: 1, t: text }];
     if (/[\u0600-\u06FF]/.test(text)) {
@@ -442,6 +748,17 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     if (count <= 4 && /don.?t know|help|idea/i.test(text)) {
       const response = 'No problem! Look at the ideas below.';
       deliverBotReply({ ...current, hint: true, m: messages }, response); return;
+    }
+    if (user?.id && !rewardClaimed) {
+      pendingRoleplayTurnsRef.current.push({ turnIndex: current.i, responseText: text, usedHint: fromHint });
+      learningEventPromiseRef.current = (learningEventPromiseRef.current ?? Promise.resolve())
+        .catch(() => undefined)
+        .then(flushRoleplayTurnEvidence)
+        .catch((error: unknown) => {
+          console.error('Verified roleplay turn evidence could not be recorded:', error);
+          setRewardError('تعذر تسجيل إجابتك على الخادم. ستتم إعادة المحاولة قبل اعتماد المكافأة.');
+          throw error;
+        });
     }
     if (count < 3 && !fromHint) messages.push({ tip: '💡 جرّب جملة كاملة، مثل: ' + (turn[2][0]?.[0] ?? ''), t: '' });
     let matched = turn[3].find((item) => { try { return new RegExp(item[0], 'i').test(text); } catch { return false; } });
@@ -526,7 +843,28 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
     persist({ sl: next });
     setSlowSpeech(next);
   };
-  const close = () => {
+  useEffect(() => {
+    if (session.done && user?.id && rewardClaimReady && !rewardClaimed && !rewardBusy && !rewardError) {
+      void claimDialogueReward();
+    }
+  }, [session.done, user?.id, rewardClaimReady, rewardClaimed, rewardBusy, rewardError]);
+  const close = async () => {
+    const current = sessionRef.current;
+    if (!current.done) {
+      const root = readHe1();
+      const old = root.chp && typeof root.chp === 'object' && !Array.isArray(root.chp) ? root.chp as Record<string, unknown> : {};
+      persist({ chp: { ...old, [dialogue.id]: { i: current.i, m: current.m, tr: current.tr, xp: current.xp, w: current.w, mine: current.mine, mood: current.mood, call: current.call } } });
+    }
+    if (user?.id && !rewardClaimed && pendingRoleplayTurnsRef.current.length) {
+      try {
+        if (learningEventPromiseRef.current) await learningEventPromiseRef.current.catch(() => undefined);
+        await flushRoleplayTurnEvidence();
+      } catch (error) {
+        console.error('Could not flush roleplay evidence before closing:', error);
+        setRewardError('تعذر حفظ إجابات الحوار على الخادم. أبقِ الشاشة مفتوحة ثم أعد المحاولة.');
+        return;
+      }
+    }
     activeRef.current = false;
     if (botTimerRef.current !== null) { window.clearTimeout(botTimerRef.current); botTimerRef.current = null; }
     speechService.stopRecognition();
@@ -535,10 +873,7 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   };
   const pause = () => {
     if (thinking) return;
-    const current = sessionRef.current, root = readHe1();
-    const old = root.chp && typeof root.chp === 'object' && !Array.isArray(root.chp) ? root.chp as Record<string, unknown> : {};
-    persist({ chp: { ...old, [dialogue.id]: { i: current.i, m: current.m, tr: current.tr, xp: current.xp, w: current.w, mine: current.mine, mood: current.mood, call: current.call } } });
-    close();
+    void close();
   };
   const currentTurn = source.T[Math.min(session.i, source.T.length - 1)];
   const stars = 1 + Number(session.tr >= 40) + Number(session.tr >= 75);
@@ -547,10 +882,10 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
   return <section className={`chov ${source.dk ? 'dk' : 'chlt'}`} dir="rtl" style={{ background: source.g ?? source.c, color: source.dk ? '#fff' : '#222' }}>
     <div className="chsc">{Array.from({ length: 5 }, (_, index) => <span key={index} style={{ left: (index * 22 + 4) + '%', animationDelay: (index * 1.6) + 's' }}>{sceneIcons[index % sceneIcons.length]}</span>)}</div>
     <header className="chhd">
-      <button type="button" onClick={close} aria-label="إغلاق المحادثة">&#x2715;</button>
+      <button type="button" onClick={close} disabled={rewardBusy} aria-label="إغلاق المحادثة">&#x2715;</button>
       <span className={`cav ${thinking ? 'tk' : ''}`}>{source.e}<i>{session.mood}</i></span>
       <div><b>{source.n} {session.mood}</b><small>{thinking ? 'يكتب…' : 'متصل'} · سؤال {Math.min(session.i + 1, source.T.length)} / {source.T.length}</small></div>
-      {!session.done && <button type="button" onClick={pause} disabled={thinking} aria-label="إيقاف مؤقت" title="إيقاف مؤقت">&#x23F8;</button>}
+      {!session.done && <button type="button" onClick={pause} disabled={thinking || rewardBusy} aria-label="إيقاف مؤقت" title="إيقاف مؤقت">&#x23F8;</button>}
       <button type="button" onClick={toggleCallMode} aria-label="وضع المكالمة">{session.call ? String.fromCodePoint(0x1F4DE, 0x2705) : String.fromCodePoint(0x1F4DE)}</button>
       <button type="button" onClick={toggleSpeechSpeed} aria-label={slowSpeech ? 'إلغاء إبطاء النطق' : 'إبطاء النطق'}>{slowSpeech ? String.fromCodePoint(0x1F422) : String.fromCodePoint(0x1F407)}</button>
     </header>
@@ -576,14 +911,20 @@ function ImmersionRoleplayView({ dialogue, source, onBack }: { dialogue: Dialogu
       {thinking && <div className="chb b">• • •</div>}
       {session.done && <div className="chs">
         <b>أحسنت! اكتملت المهمة</b>
-        <div className="ch-stars">{'⭐'.repeat(stars)}{'☆'.repeat(3 - stars)}</div>
-        <div>ثقة {source.n} بك: {session.tr}%</div>
-        <div>+{session.xp} XP · {session.mine.length} ردود · {session.w} كلمة قلتها</div>
+        <div className="ch-stars">{'⭐'.repeat(user?.id && cloudReward?.stars ? cloudReward.stars : stars)}{'☆'.repeat(3 - (user?.id && cloudReward?.stars ? cloudReward.stars : stars))}</div>
+        <div>ثقة {source.n} بك: {user?.id && cloudReward?.trust !== undefined ? cloudReward.trust : session.tr}%</div>
+        <div>{user?.id ? cloudReward ? `مكافأتك المعتمدة: +${cloudReward.xp} XP و+${cloudReward.coins} عملة` : rewardClaimed ? 'تم اعتماد مكافأة الحساب السحابي' : 'مكافأة الحساب السحابي بانتظار التحقق من إجاباتك' : '+' + session.xp + ' XP'} · {session.mine.length} ردود · {session.w} كلمة قلتها</div>
+        {user?.id && <div className="mt-3 space-y-2 rounded-xl bg-white/80 p-3 text-sm">
+          <button type="button" disabled={rewardBusy || rewardClaimed} onClick={() => void claimDialogueReward()} className="rounded-lg bg-indigo-600 px-4 py-2 font-bold text-white disabled:bg-emerald-600">
+            {rewardBusy ? 'جارٍ التحقق…' : rewardClaimed ? '✓ تم اعتماد المكافأة' : 'اعتماد المكافأة السحابية'}
+          </button>
+          {rewardError && <p role="alert" className="text-rose-700">{rewardError}</p>}
+        </div>}
         <b>مراجعة جملك:</b>
         {session.mine.map((item, index) => <div key={index} className="chq"><span dir="ltr">{item[0]}</span><br /><small>{item[1]}</small></div>)}
-        <button type="button" onClick={() => {
+        <button type="button" disabled={rewardBusy || (!!user?.id && !rewardClaimed)} onClick={() => {
           const root = readHe1(), saved = root.chp && typeof root.chp === 'object' && !Array.isArray(root.chp) ? { ...(root.chp as Record<string, unknown>) } : {};
-          delete saved[dialogue.id]; persist({ chp: saved }); setDraft('');
+          delete saved[dialogue.id]; persist({ chp: saved }); setDraft(''); setCloudReward(null);
           deliverBotReply({ i: 0, m: [], tr: 0, xp: 0, w: 0, mine: [], mood: '', call: false, done: false, hint: false }, source.T[0][0], source.T[0][1]);
         }} className="chx">&#x1F501; أعد المحادثة</button>
       </div>}
@@ -695,6 +1036,7 @@ function shuffleLessonChoices(values: string[]) {
 function ImmersionLessonView({ dialogue, dialogues, onBack }: {
   dialogue: DialogueContent; dialogues: DialogueContent[]; onBack: () => void;
 }) {
+  const { user } = useAuth();
   type LessonView = 'detail' | 'video' | 'phrases' | 'audio' | 'chat' | 'quiz';
   const [view, setView] = useState<LessonView>('detail');
   const [lineIndex, setLineIndex] = useState(0);
@@ -707,6 +1049,14 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
   const [quizAnswered, setQuizAnswered] = useState(false);
   const [quizFirstTry, setQuizFirstTry] = useState(0);
   const [quizDone, setQuizDone] = useState(false);
+  const [completionBusy, setCompletionBusy] = useState(false);
+  const [completionError, setCompletionError] = useState('');
+  const [dialogueSessionId, setDialogueSessionId] = useState<string | null>(null);
+  const dialogueSessionIdRef = useRef<string | null>(null);
+  const dialogueSessionStartRef = useRef<Promise<string | null> | null>(null);
+  const dialogueHeartbeatRef = useRef<number | null>(null);
+  const dialogueCompletionOperationRef = useRef<string | null>(null);
+  const dialogueQuizEventPromisesRef = useRef<Record<number, Promise<void>>>({});
   const [, refresh] = useState(0);
   const meta = dialogue.metadata ?? {};
   const state = readHe1();
@@ -718,6 +1068,17 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
   const rating = typeof ratingMap[dialogue.id] === 'number' ? ratingMap[dialogue.id] as number : 0;
   const masteryMap = state.dm && typeof state.dm === 'object' && !Array.isArray(state.dm) ? state.dm as Record<string, unknown> : {};
   const bestStars = typeof masteryMap[dialogue.id] === 'number' ? Math.max(0, Math.min(3, masteryMap[dialogue.id] as number)) : 0;
+  useEffect(() => {
+    if (!user?.id) return;
+    void syncLearnerContentProgress(user.id, [], [{
+      dialogueId: dialogue.id,
+      status: progress >= 5 ? 'completed' : 'in_progress',
+      bestScore: bestStars * 100 / 3,
+      completionCount: progress >= 5 ? 1 : 0,
+    }]).catch((error: unknown) => {
+      console.error('Dialogue progress sync remains pending:', error);
+    });
+  }, [user?.id, dialogue.id, progress, bestStars]);
   const pausedMap = state.chp && typeof state.chp === 'object' && !Array.isArray(state.chp) ? state.chp as Record<string, unknown> : {};
   const paused = !!pausedMap['L_' + dialogue.id];
   const topicTitle = typeof meta.topic === 'string' ? meta.topic : 'محادثة تعليمية';
@@ -737,8 +1098,37 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
     const unique = [...new Set(distractors)];
     return shuffleLessonChoices([correct, ...shuffleLessonChoices(unique).slice(0, 2)]);
   };
+  const ensureDialogueLearningSession = (): Promise<string | null> => {
+    if (!user?.id) return Promise.resolve(null);
+    if (dialogueSessionIdRef.current) return Promise.resolve(dialogueSessionIdRef.current);
+    if (dialogueSessionStartRef.current) return dialogueSessionStartRef.current;
+    const pending = startMeasuredLearningSession('dialogue', 'lesson:' + dialogue.id).then((id) => {
+      dialogueSessionIdRef.current = id;
+      setDialogueSessionId(id);
+      dialogueHeartbeatRef.current = window.setInterval(() => {
+        if (document.visibilityState !== 'visible') return;
+        void heartbeatMeasuredLearningSession(id).catch((error: unknown) => console.error('Dialogue lesson heartbeat will retry:', error));
+      }, 30000);
+      return id;
+    }).finally(() => { dialogueSessionStartRef.current = null; });
+    dialogueSessionStartRef.current = pending;
+    return pending;
+  };
+  useEffect(() => () => {
+    if (dialogueHeartbeatRef.current !== null) window.clearInterval(dialogueHeartbeatRef.current);
+    if (dialogueSessionIdRef.current) {
+      void endMeasuredLearningSession(dialogueSessionIdRef.current).catch((error: unknown) => console.error('Could not close regular dialogue session:', error));
+    }
+  }, [dialogue.id, user?.id]);
+
   const beginStep = (step: number) => {
     if (progress < step) return;
+    if (step !== 3 && user?.id) {
+      void ensureDialogueLearningSession().catch((error: unknown) => {
+        console.error('Could not start regular dialogue learning session:', error);
+        setCompletionError('تعذر بدء جلسة الحوار السحابية. تحقق من الاتصال ثم أعد المحاولة.');
+      });
+    }
     if (step === 0) { setLineIndex(0); setPlaybackDone(false); setIsPlaying(true); setView('video'); }
     else if (step === 1) setView('phrases');
     else if (step === 2) { setLineIndex(0); setPlaybackDone(false); setIsPlaying(true); setView('audio'); }
@@ -753,6 +1143,11 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
     const list = Array.isArray(current.favD) ? current.favD.filter((item): item is string => typeof item === 'string') : [];
     const next = list.includes(dialogue.id) ? list.filter((item) => item !== dialogue.id) : [...list, dialogue.id];
     try { localStorage.setItem(getLearnerStorageKeys().state, JSON.stringify({ ...current, favD: next })); } catch { /* optional */ }
+    if (user?.id) {
+      void setLearnerContentFavorite(user.id, 'dialogue', dialogue.id, !list.includes(dialogue.id)).catch((error: unknown) => {
+        console.error('Dialogue favorite queued for retry:', error);
+      });
+    }
     refresh((value) => value + 1);
   };
   const setRating = (value: number) => {
@@ -818,23 +1213,62 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
       audioService.stop();
     };
   }, [view, isPlaying, playbackDone, lineIndex, dialogue.id, dialogue.lines]);
+  useEffect(() => {
+    if (!user?.id || !dialogueSessionId || (view !== 'video' && view !== 'audio')) return;
+    const line = dialogue.lines[lineIndex];
+    if (!line) return;
+    void recordMeasuredLearningEvent(dialogueSessionId, 'dialogue_line', line.id, lineIndex)
+      .catch((error: unknown) => console.error('Dialogue line evidence could not be recorded:', error));
+  }, [user?.id, dialogueSessionId, view, lineIndex, dialogue.lines]);
+
   const answerQuiz = (answer: string) => {
     if (quizAnswered || quizDone) return;
     const correct = dialogue.lines[quizIndex * 2 + 1]?.english;
     setQuizSelected(answer);
     if (answer === correct) {
+      if (user?.id) {
+        dialogueQuizEventPromisesRef.current[quizIndex] = (async () => {
+          const id = await ensureDialogueLearningSession();
+          if (!id) throw new Error('Dialogue session is unavailable.');
+          await recordMeasuredLearningEvent(id, 'dialogue_quiz_answer', 'quiz-' + quizIndex, quizIndex);
+        })();
+      }
       setQuizAnswered(true);
       if (!quizWrong) setQuizFirstTry((value) => value + 1);
     } else {
       setQuizWrong(true);
     }
   };
-  const advanceQuiz = () => {
-    if (!quizAnswered) return;
+  const advanceQuiz = async () => {
+    if (!quizAnswered || completionBusy) return;
     if (quizIndex + 1 >= totalQuizQuestions) {
+      if (progress < 5 && user?.id) {
+        setCompletionBusy(true);
+        setCompletionError('');
+        try {
+          const eventPromise = dialogueQuizEventPromisesRef.current[quizIndex];
+          if (eventPromise) await eventPromise;
+          const sessionId = await ensureDialogueLearningSession();
+          if (!sessionId) throw new Error('A verified dialogue session is unavailable.');
+          dialogueCompletionOperationRef.current ??= crypto.randomUUID();
+          await completeV51Content('dialogue', 'lesson:' + dialogue.id, sessionId, dialogueCompletionOperationRef.current);
+          dialogueCompletionOperationRef.current = null;
+          if (dialogueHeartbeatRef.current !== null) window.clearInterval(dialogueHeartbeatRef.current);
+          dialogueHeartbeatRef.current = null;
+          dialogueSessionIdRef.current = null;
+          setDialogueSessionId(null);
+        } catch (error) {
+          console.error('Regular dialogue completion could not be verified:', error);
+          setCompletionError('تعذر اعتماد الحوار الآن. واصل الجلسة ثم أعد المحاولة؛ لن تُمنح المكافأة قبل تحقق الخادم.');
+          return;
+        } finally {
+          setCompletionBusy(false);
+        }
+      } else if (progress < 5) {
+        // Guest mode retains the source v51 local five-coin completion reward.
+        addLessonCoins(5);
+      }
       updateLessonProgress(dialogue.id, 5);
-      // Award the source +5 coin completion reward only on the first completion.
-      if (progress < 5) addLessonCoins(5);
       setQuizDone(true);
       return;
     }
@@ -910,7 +1344,8 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
         return <button key={index} type="button" disabled={quizAnswered} onClick={() => answerQuiz(option)} className={'w-full rounded-xl border p-4 text-left text-sm font-semibold transition ' + style} dir="ltr">{option}</button>;
       })}</div>
       {quizWrong && !quizAnswered && <p className="text-sm text-rose-700">حاول مرة أخرى.</p>}
-      {quizAnswered && <button type="button" onClick={advanceQuiz} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">{quizIndex + 1 >= totalQuizQuestions ? 'إنهاء التمرين' : 'السؤال التالي ←'}</button>}
+      {completionError && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{completionError}</p>}
+      {quizAnswered && <button type="button" disabled={completionBusy} onClick={() => void advanceQuiz()} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white disabled:bg-slate-400">{completionBusy ? 'جارٍ التحقق من إكمال الحوار…' : quizIndex + 1 >= totalQuizQuestions ? 'إنهاء التمرين' : 'السؤال التالي ←'}</button>}
     </>}
   </section>;
 
@@ -953,9 +1388,44 @@ function ImmersionLessonView({ dialogue, dialogues, onBack }: {
 }
 
 function DialogueView({ dialogues, vocabulary, selectedId, onSelect }: { dialogues: DialogueContent[]; vocabulary: VocabularyPackContent[]; selectedId?: string; onSelect: (id: string) => void }) {
+  const { user } = useAuth();
   const [section, setSection] = useState<'lessons' | 'paused' | 'favorites' | 'review' | 'topics'>('lessons');
   const [, forceRefresh] = useState(0);
   const [topicIndex, setTopicIndex] = useState<number | null>(null);
+  useEffect(() => {
+    if (!user?.id) return;
+    let active = true;
+    void retryLearnerContentFavorites(user.id).then(() => loadLearnerContentSnapshot(user.id)).then((remote) => {
+      if (!active) return;
+      const current = readHe1();
+      const localProgress = current.lp && typeof current.lp === 'object' && !Array.isArray(current.lp)
+        ? current.lp as Record<string, unknown> : {};
+      const localMastery = current.dm && typeof current.dm === 'object' && !Array.isArray(current.dm)
+        ? current.dm as Record<string, unknown> : {};
+      const nextProgress = { ...localProgress };
+      const nextMastery = { ...localMastery };
+      for (const item of remote.dialogues) {
+        if (item.status === 'completed') nextProgress[item.dialogueId] = 5;
+        const remoteStars = Math.max(0, Math.min(3, Math.round((item.bestScore ?? 0) / 100 * 3)));
+        if (remoteStars > 0) {
+          const localStars = typeof nextMastery[item.dialogueId] === 'number' ? nextMastery[item.dialogueId] as number : 0;
+          nextMastery[item.dialogueId] = Math.max(localStars, remoteStars);
+        }
+      }
+      const next = {
+        ...current,
+        favD: [...new Set(remote.dialogueFavorites)],
+        lp: nextProgress,
+        dm: nextMastery,
+      };
+      try { localStorage.setItem(getLearnerStorageKeys(user.id).state, JSON.stringify(next)); }
+      catch { /* Cloud state remains available on the next authenticated refresh. */ }
+      forceRefresh((value) => value + 1);
+    }).catch((error: unknown) => {
+      console.error('Cloud dialogue state could not be loaded; local progress was preserved:', error);
+    });
+    return () => { active = false; };
+  }, [user?.id]);
   const selected = dialogues.find((dialogue) => dialogue.id === selectedId);
   if (selected) {
     const roleplay = roleplaySource(selected);
@@ -1192,85 +1662,156 @@ export function FeatureWorkspace({ route, params, registry, lessonProgress, onNa
   </div>;
 }
 
-type VocabularyReviewRecord = { repetitions: number; intervalDays: number; nextReviewAt: number };
-
+type VocabularyReviewRecord = { repetitions: number; intervalDays: number; nextReviewAt: number; easeFactor: number; learningActive: boolean; learningStep: 0 | 1; previousIntervalDays: number; lapseCount: number };
 const VOCABULARY_REVIEW_KEY = () => getLearnerStorageKeys().review;
+const VOCABULARY_REVIEW_V51_KEY = (userId?: string) => (userId ? getLearnerStorageKeys(userId).review : VOCABULARY_REVIEW_KEY()) + '.v51';
 
 function readVocabularyReviews(): Record<string, VocabularyReviewRecord> {
   try {
-    const raw: unknown = JSON.parse(readScopedValue(localStorage, VOCABULARY_REVIEW_KEY(), getLearnerStorageKeys().state.endsWith('.guest') ? 'lingivo.vocabulary-review.v1' : undefined) ?? '{}');
+    const raw: unknown = JSON.parse(readScopedValue(localStorage, VOCABULARY_REVIEW_V51_KEY(), getLearnerStorageKeys().state.endsWith('.guest') ? 'lingivo.vocabulary-review.v51' : undefined) ?? '{}');
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
     return Object.fromEntries(Object.entries(raw).flatMap(([id, value]) => {
       if (!value || typeof value !== 'object' || Array.isArray(value)) return [];
       const item = value as Record<string, unknown>;
       if (typeof item.repetitions !== 'number' || typeof item.intervalDays !== 'number' || typeof item.nextReviewAt !== 'number') return [];
-      return [[id, { repetitions: Math.max(0, item.repetitions), intervalDays: Math.max(0, item.intervalDays), nextReviewAt: Math.max(0, item.nextReviewAt) }]];
+      return [[id, { repetitions: item.repetitions, intervalDays: item.intervalDays, nextReviewAt: item.nextReviewAt, easeFactor: typeof item.easeFactor === 'number' ? item.easeFactor : 2.5, learningActive: item.learningActive === true, learningStep: item.learningStep === 1 ? 1 : 0, previousIntervalDays: typeof item.previousIntervalDays === 'number' ? item.previousIntervalDays : 0, lapseCount: typeof item.lapseCount === 'number' ? item.lapseCount : 0 }]];
     }));
-  } catch {
-    return {};
-  }
+  } catch { return {}; }
+}
+function fromRemoteReview(row: VocabularyReviewState): VocabularyReviewRecord {
+  return { repetitions: row.repetitions, intervalDays: Number(row.interval_days), nextReviewAt: Date.parse(row.next_review_at), easeFactor: row.ease_factor ?? 2.5, learningActive: row.learning_active, learningStep: row.learning_step, previousIntervalDays: Number(row.previous_interval_days), lapseCount: row.lapse_count };
+}
+function guestReview(previous: VocabularyReviewRecord | undefined, grade: V51ReviewGrade, now: number): VocabularyReviewRecord {
+  const r = previous ?? { repetitions: 0, intervalDays: 0, nextReviewAt: now, easeFactor: 2.5, learningActive: true, learningStep: 0 as const, previousIntervalDays: 0, lapseCount: 0 };
+  let { repetitions, intervalDays, easeFactor, learningActive, learningStep, previousIntervalDays, lapseCount } = r;
+  let due = now;
+  if (!previous) {
+    if (grade < 2) due += 60000;
+    else if (grade === 2) { learningStep = 1; due += 600000; }
+    else { intervalDays = 4; repetitions = 1; learningActive = false; due += 4 * 86400000; }
+  } else if (learningActive) {
+    if (grade === 0) { learningStep = 0; due += 60000; }
+    else if (grade === 1) due += learningStep === 0 ? 60000 : 600000;
+    else if (grade === 2 && learningStep === 0) { learningStep = 1; due += 600000; }
+    else { intervalDays = Math.max(previousIntervalDays > 0 ? 2 : 4, Math.round(previousIntervalDays * (grade === 3 ? 0.6 : 0.4))); repetitions++; learningActive = false; learningStep = 0; due += intervalDays * 86400000; }
+  } else if (grade === 0) { lapseCount++; easeFactor = Math.max(1.3, easeFactor - 0.2); previousIntervalDays = intervalDays; learningActive = true; learningStep = 0; due += 60000; }
+  else if (grade === 1) { easeFactor = Math.max(1.3, easeFactor - 0.15); intervalDays = Math.max(intervalDays + 1, Math.round(intervalDays * 1.2)); repetitions++; due += intervalDays * 86400000; }
+  else if (grade === 2) { intervalDays = Math.max(intervalDays + 1, Math.round(intervalDays * easeFactor)); repetitions++; due += intervalDays * 86400000; }
+  else { easeFactor += 0.15; intervalDays = Math.max(intervalDays + 2, Math.round(intervalDays * easeFactor * 1.3)); repetitions++; due += intervalDays * 86400000; }
+  return { repetitions, intervalDays, nextReviewAt: due, easeFactor, learningActive, learningStep, previousIntervalDays, lapseCount };
 }
 
 function PracticeView({ packs, words: scopedWords, title = 'مراجعة متباعدة', boundedSession = false, onComplete }: { packs: VocabularyPackContent[]; words?: WordItem[]; title?: string; boundedSession?: boolean; onComplete?: () => void }) {
+  const { user } = useAuth();
+  const userId = user?.id;
   const words = useMemo(() => scopedWords ?? packs.flatMap((pack) => pack.words), [packs, scopedWords]);
-  const [reviews, setReviews] = useState<Record<string, VocabularyReviewRecord>>(readVocabularyReviews);
+  const [reviews, setReviews] = useState<Record<string, VocabularyReviewRecord>>({});
+  const [ready, setReady] = useState(false);
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [sessionReviewed, setSessionReviewed] = useState<string[]>([]);
   const [finished, setFinished] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+  const [pendingGrade, setPendingGrade] = useState<V51ReviewGrade | null>(null);
+  const wordIdsKey = words.map((word) => word.id).join('\\u0000');
+  const wordIds = useMemo(() => wordIdsKey ? wordIdsKey.split('\\u0000') : [], [wordIdsKey]);
   const now = Date.now();
+  useEffect(() => {
+    if (!userId || !words.length || finished) return;
+    let active = true;
+    let sessionId: string | undefined;
+    let heartbeatTimer: number | undefined;
+    void startMeasuredLearningSession('review', 'v51-vocabulary-review').then((id) => {
+      if (!active) {
+        void endMeasuredLearningSession(id).catch((cause: unknown) => console.error('Could not close inactive review session:', cause));
+        return;
+      }
+      sessionId = id;
+      heartbeatTimer = window.setInterval(() => {
+        if (document.visibilityState !== 'visible') return;
+        void heartbeatMeasuredLearningSession(id).catch((cause: unknown) => console.error('Review session heartbeat will retry:', cause));
+      }, 30000);
+    }).catch((cause: unknown) => {
+      console.error('Server-measured review time is unavailable:', cause);
+    });
+    return () => {
+      active = false;
+      if (heartbeatTimer !== undefined) window.clearInterval(heartbeatTimer);
+      if (sessionId) void endMeasuredLearningSession(sessionId).catch((cause: unknown) => console.error('Could not close review session:', cause));
+    };
+  }, [userId, wordIdsKey, finished]);
+
+  useEffect(() => {
+    let active = true;
+    setReady(false); setError('');
+    if (!userId) { setReviews(readVocabularyReviews()); setReady(true); return () => { active = false; }; }
+    void loadVocabularyReviewStates(wordIds, 'v51').then((rows) => {
+      if (active) { setReviews(Object.fromEntries(rows.map((row) => [row.word_id, fromRemoteReview(row)]))); setReady(true); }
+    }).catch((cause: unknown) => {
+      if (active) { setError(cause instanceof Error ? cause.message : 'تعذر تحميل سجل المراجعة.'); setReady(true); }
+    });
+    return () => { active = false; };
+  }, [userId, wordIds]);
+
   const dueWords = useMemo(() => words.filter((word) => !reviews[word.id] || reviews[word.id].nextReviewAt <= now), [words, reviews, now]);
-  const orderedWords = useMemo(() => [
-    ...dueWords,
-    ...words.filter((word) => reviews[word.id] && reviews[word.id].nextReviewAt > now)
-      .sort((a, b) => reviews[a.id].nextReviewAt - reviews[b.id].nextReviewAt),
-  ], [words, dueWords, reviews, now]);
+  const orderedWords = useMemo(() => [...dueWords, ...words.filter((word) => reviews[word.id] && reviews[word.id].nextReviewAt > now).sort((a, b) => reviews[a.id].nextReviewAt - reviews[b.id].nextReviewAt)], [words, dueWords, reviews, now]);
 
   if (!words.length) return <EmptyState title="لا توجد كلمات للتدريب" description="أضف محتوى مفردات صالحًا إلى سجل المحتوى." />;
-
+  if (!ready) return <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center" dir="rtl">جارٍ تحميل سجل المراجعة…</div>;
+  if (userId && error) return <section className="rounded-2xl border border-rose-200 bg-rose-50 p-5 text-rose-800" dir="rtl"><b>تعذر تحميل سجل المراجعة السحابي.</b><p className="mt-2">{error}</p><button type="button" onClick={() => { setReady(false); setError(''); void loadVocabularyReviewStates(wordIds, 'v51').then((rows) => { setReviews(Object.fromEntries(rows.map((row) => [row.word_id, fromRemoteReview(row)]))); setReady(true); }).catch((cause: unknown) => { setError(cause instanceof Error ? cause.message : 'تعذر تحميل سجل المراجعة.'); setReady(true); }); }} className="mt-3 rounded-xl bg-rose-700 px-4 py-2 font-bold text-white">إعادة المحاولة</button></section>;
+  if (!orderedWords.length) return <EmptyState title="لا توجد كلمات للتدريب" description="لم يتم العثور على كلمات في هذا النطاق." />;
   const activeIndex = index % orderedWords.length;
   const word = orderedWords[activeIndex];
-  const saveAssessment = (remembered: boolean) => {
-    const previous = reviews[word.id] ?? { repetitions: 0, intervalDays: 0, nextReviewAt: 0 };
-    const intervals = [1, 3, 7, 14, 30];
-    const repetitions = remembered ? previous.repetitions + 1 : 0;
-    const intervalDays = remembered ? intervals[Math.min(repetitions - 1, intervals.length - 1)] : 1;
-    const next = {
-      ...reviews,
-      [word.id]: {
-        repetitions,
-        intervalDays,
-        nextReviewAt: Date.now() + intervalDays * 24 * 60 * 60 * 1000,
-      },
-    };
-    setReviews(next);
-    try { localStorage.setItem(VOCABULARY_REVIEW_KEY(), JSON.stringify(next)); } catch { /* Practice remains available for this session. */ }
-    // The reviewed card moves to the end of the newly sorted queue; keep the same index to show the next due card.
-    const reviewed = [...new Set([...sessionReviewed, word.id])];
-    setSessionReviewed(reviewed);
-    if (boundedSession && reviewed.length >= new Set(words.map((item) => item.id)).size) setFinished(true);
-    setIndex((value) => value % orderedWords.length);
-    setRevealed(false);
+
+  const saveAssessment = async (grade: V51ReviewGrade) => {
+    if (saving) return;
+    setSaving(true); setError('');
+    try {
+      let next: VocabularyReviewRecord;
+      if (userId) {
+        const pendingKey = 'lingivo.review-pending.v1:' + userId + ':' + word.id;
+        let pending: { grade: V51ReviewGrade; operationId: string } | null = null;
+        try { const raw = localStorage.getItem(pendingKey); pending = raw ? JSON.parse(raw) as { grade: V51ReviewGrade; operationId: string } : null; }
+        catch { throw new Error('تعذر قراءة عملية المراجعة المعلّقة.'); }
+        if (pending && pending.grade !== grade) throw new Error('أعد إرسال التقييم السابق نفسه قبل اختيار تقييم مختلف.');
+        if (!pending) {
+          if (!globalThis.crypto?.randomUUID) throw new Error('تعذر إنشاء معرّف آمن لعملية المراجعة.');
+          pending = { grade, operationId: globalThis.crypto.randomUUID() };
+          try { localStorage.setItem(pendingKey, JSON.stringify(pending)); } catch { throw new Error('تعذر حفظ معرّف إعادة المحاولة.'); }
+        }
+        const result = await applyVocabularyReview(word.id, 'v51', grade, pending.operationId);
+        if (!result) throw new Error('خدمة قاعدة البيانات غير مهيأة؛ لم يتم حفظ التقييم.');
+        next = fromRemoteReview(result);
+        // The same operation ID makes activity recording safe to retry if the
+        // review was committed but the Edge Function response was interrupted.
+        await recordVocabularyReviewActivity(word.id, pending.operationId);
+        localStorage.removeItem(pendingKey);
+      } else {
+        next = guestReview(reviews[word.id], grade, Date.now());
+        const updated = { ...reviews, [word.id]: next };
+        localStorage.setItem(VOCABULARY_REVIEW_V51_KEY(), JSON.stringify(updated));
+        setReviews(updated);
+      }
+      if (userId) setReviews((previous) => ({ ...previous, [word.id]: next }));
+      const reviewed = [...new Set([...sessionReviewed, word.id])];
+      setSessionReviewed(reviewed);
+      if (boundedSession && reviewed.length >= new Set(words.map((item) => item.id)).size) setFinished(true);
+      setIndex((value) => value % orderedWords.length); setRevealed(false); setPendingGrade(null);
+    } catch (cause) {
+      setPendingGrade((current) => current ?? grade); setError(cause instanceof Error ? cause.message : 'تعذر حفظ التقييم. أعد المحاولة.');
+    } finally { setSaving(false); }
   };
 
   if (finished) return <section className="space-y-4 rounded-3xl border border-emerald-200 bg-white p-6 text-center" dir="rtl"><div className="text-4xl">✅</div><h3 className="text-xl font-black">اكتملت مراجعة كلمات الدرس</h3><p className="text-sm text-slate-600">راجعت {sessionReviewed.length} كلمة من محتوى هذا الدرس.</p><button type="button" onClick={onComplete} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">إنهاء المراجعة والعودة للمسار</button></section>;
-
   return <section className="space-y-4" dir="rtl">
-    <div className="flex flex-wrap items-center justify-between gap-2">
-      <div><h3 className="font-black text-slate-900">🧠 {title}</h3><p className="text-xs text-slate-500">تتغير مواعيد المراجعة حسب إجابتك، وتُحفظ على هذا الجهاز.</p></div>
-      <span className="rounded-full bg-indigo-50 px-3 py-2 text-xs font-bold text-indigo-700">{dueWords.length} بطاقة مستحقة</span>
-    </div>
-    <div className="rounded-3xl border border-slate-200 bg-white p-8 text-center">
-      <p className="text-xs text-slate-400">بطاقة {activeIndex + 1} من {orderedWords.length} · {word.id}</p>
-      <p dir="ltr" className="mt-6 text-3xl font-black text-slate-900">{word.english}</p>
-      {revealed ? <p className="mt-4 text-xl font-semibold text-indigo-700">{word.translation || 'لا توجد ترجمة في المصدر'}</p> : <p className="mt-4 text-sm text-slate-400">حاول تذكر المعنى قبل إظهاره</p>}
-      <button type="button" onClick={() => setRevealed((value) => !value)} className="mt-7 rounded-xl bg-indigo-600 px-5 py-3 font-bold text-white">{revealed ? 'إخفاء الإجابة' : 'إظهار الإجابة'}</button>
-    </div>
-    {revealed ? <div className="grid grid-cols-2 gap-3">
-      <button type="button" onClick={() => saveAssessment(false)} className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 font-bold text-amber-900">أحتاج إلى مراجعتها</button>
-      <button type="button" onClick={() => saveAssessment(true)} className="rounded-xl bg-emerald-600 px-4 py-3 font-bold text-white">عرفتها ✓</button>
-    </div> : <button type="button" onClick={() => { setIndex((value) => (value + 1) % orderedWords.length); setRevealed(false); }} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 font-bold text-slate-700">تخطّي البطاقة</button>}
-    <p className="text-xs leading-6 text-slate-500">عند تذكّر الكلمة تتدرج المراجعة بعد يوم ثم 3 و7 و14 و30 يومًا. وعند نسيانها تعود إلى مراجعة اليوم التالي. لا يُعد ذلك مزامنة سحابية.</p>
+    <div className="flex flex-wrap items-center justify-between gap-2"><div><h3 className="font-black text-slate-900">🧠 {title}</h3><p className="text-xs text-slate-500">{userId ? 'تُحفظ التقييمات في حسابك عبر قاعدة البيانات.' : 'تُحفظ المراجعة محليًا على هذا الجهاز.'}</p></div><span className="rounded-full bg-indigo-50 px-3 py-2 text-xs font-bold text-indigo-700">{dueWords.length} بطاقة مستحقة</span></div>
+    <div className="rounded-3xl border border-slate-200 bg-white p-8 text-center"><p className="text-xs text-slate-400">بطاقة {activeIndex + 1} من {orderedWords.length} · {word.id}</p><p dir="ltr" className="mt-6 text-3xl font-black text-slate-900">{word.english}</p>{revealed ? <p className="mt-4 text-xl font-semibold text-indigo-700">{word.translation || 'لا توجد ترجمة في المصدر'}</p> : <p className="mt-4 text-sm text-slate-400">حاول تذكر المعنى قبل إظهاره</p>}<button type="button" disabled={saving} onClick={() => setRevealed((value) => !value)} className="mt-7 rounded-xl bg-indigo-600 px-5 py-3 font-bold text-white disabled:opacity-50">{revealed ? 'إخفاء الإجابة' : 'إظهار الإجابة'}</button></div>
+    {revealed && <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{([[0,'نسيت','border-rose-200 bg-rose-50 text-rose-900'],[1,'صعبة','border-amber-200 bg-amber-50 text-amber-900'],[2,'جيدة','border-emerald-200 bg-emerald-50 text-emerald-900'],[3,'سهلة','border-indigo-200 bg-indigo-50 text-indigo-900']] as const).map(([grade,label,style]) => <button key={grade} type="button" disabled={saving || (pendingGrade !== null && pendingGrade !== grade)} onClick={() => void saveAssessment(grade)} className={'rounded-xl border px-3 py-3 font-bold disabled:opacity-50 ' + style}>{saving && pendingGrade === grade ? 'جارٍ الحفظ…' : label}</button>)}</div>}
+    {pendingGrade !== null && error && <button type="button" disabled={saving} onClick={() => void saveAssessment(pendingGrade)} className="w-full rounded-xl bg-rose-700 px-4 py-3 font-bold text-white">إعادة إرسال التقييم نفسه</button>}
+    {error && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-800">{error}</p>}
+    {!revealed && <button type="button" disabled={saving} onClick={() => { setIndex((value) => (value + 1) % orderedWords.length); setRevealed(false); }} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 font-bold text-slate-700">تخطّي البطاقة</button>}
+    <p className="text-xs leading-6 text-slate-500">تقييمات v51 الأربعة تطبق خطوات التعلّم بعد دقيقة و10 دقائق، ثم فواصل المراجعة المتدرجة. لا يُنهى درس المراجعة إلا بعد حفظ تقييم كل كلمة.</p>
   </section>;
 }
 
@@ -1361,28 +1902,153 @@ function ProgressView({ registry, lessonProgress }: { registry: ContentRegistry;
 
 function RewardsView() {
   const state = readHe1();
+  const { user } = useAuth();
   const today = new Date().toDateString();
   const todayXp = state.td === today || (!state.td && state.last === today)
     ? (typeof state.today === 'number' && Number.isFinite(state.today) ? state.today : 0) : 0;
   const goal = typeof state.goal === 'number' && state.goal > 0 ? state.goal : 50;
-  const xp = typeof state.xp === 'number' && Number.isFinite(state.xp) ? state.xp : 0;
-  const coins = typeof state.coins === 'number' && Number.isFinite(state.coins) ? state.coins : 0;
+  const localXp = typeof state.xp === 'number' && Number.isFinite(state.xp) ? state.xp : 0;
+  const localCoins = typeof state.coins === 'number' && Number.isFinite(state.coins) ? state.coins : 0;
   const streak = typeof state.streak === 'number' && Number.isFinite(state.streak) ? state.streak : 0;
   const chestClaimed = state.chest === today;
+  const [trustedBalance, setTrustedBalance] = useState<{ xp: number; coins: number } | null>(null);
+  const [taskResults, setTaskResults] = useState<Partial<Record<V51DailyTaskId, V51DailyTaskResult['task']>>>({});
+  const [taskBusy, setTaskBusy] = useState<V51DailyTaskId | null>(null);
+  const [taskError, setTaskError] = useState('');
+  const [chestResult, setChestResult] = useState<V51MysteryChestResult['chest'] | null>(null);
+  const [chestBusy, setChestBusy] = useState(false);
+  const [chestError, setChestError] = useState('');
+  const chestOperationId = useRef<string | null>(null);
+  const operationIds = useRef<Partial<Record<V51DailyTaskId, string>>>({});
+
+  useEffect(() => {
+    if (!user?.id) { setTrustedBalance(null); return; }
+    let active = true;
+    void loadTrustedEconomyBalance(user.id).then((balance) => {
+      if (active) setTrustedBalance(balance);
+    }).catch((error: unknown) => {
+      console.error('Could not load trusted economy balance:', error);
+      if (active) setTaskError('تعذر تحميل أرصدة الحساب من سجل المكافآت السحابي.');
+    });
+    return () => { active = false; };
+  }, [user?.id]);
+
+  const claimTask = async (taskId: V51DailyTaskId) => {
+    if (!user?.id || taskBusy) return;
+    const operationId = operationIds.current[taskId] ?? crypto.randomUUID();
+    operationIds.current[taskId] = operationId;
+    setTaskBusy(taskId);
+    setTaskError('');
+    try {
+      const result = await claimV51DailyTask(taskId, operationId);
+      setTaskResults((previous) => ({ ...previous, [taskId]: result.task }));
+      if (result.task.status === 'claimed') {
+        delete operationIds.current[taskId];
+        const balance = await loadTrustedEconomyBalance(user.id);
+        setTrustedBalance(balance);
+      }
+    } catch (error) {
+      console.error('Daily task claim could not be verified:', error);
+      setTaskError('تعذر التحقق من المهمة أو استلام مكافأتها. أعد المحاولة؛ سيُستخدم معرّف العملية نفسه لمنع تكرار المكافأة.');
+    } finally {
+      setTaskBusy(null);
+    }
+  };
+
+  const claimMysteryChest = async () => {
+    if (!user?.id || chestBusy) return;
+    chestOperationId.current ??= crypto.randomUUID();
+    setChestBusy(true);
+    setChestError('');
+    try {
+      const result = await claimV51MysteryChest(chestOperationId.current);
+      setChestResult(result.chest);
+      if (result.chest.status === 'claimed') {
+        chestOperationId.current = null;
+        const balance = await loadTrustedEconomyBalance(user.id);
+        setTrustedBalance(balance);
+      }
+    } catch (error) {
+      console.error('Mystery chest claim could not be verified:', error);
+      setChestError('تعذر فتح الصندوق الآن. أعد المحاولة؛ سيظل معرّف العملية نفسه لمنع تكرار المكافأة.');
+    } finally {
+      setChestBusy(false);
+    }
+  };
+
+  const dailyTasks: Array<{ id: V51DailyTaskId; title: string; goal: number }> = [
+    { id: 'xp', title: 'اكسب 30 XP', goal: 30 },
+    { id: 'cd', title: 'راجع 5 بطاقات', goal: 5 },
+    { id: 'mn', title: 'ادرس 5 دقائق', goal: 5 },
+  ];
+
   return <section className="space-y-4" dir="rtl">
     <div className="grid gap-3 sm:grid-cols-2">
-      {[['رصيد الخبرة XP', xp, '⭐'], ['رصيد العملات', coins, '🪙'], ['خبرة اليوم', todayXp, '📅'], ['سلسلة الأيام', streak, '🔥']].map(([label, value, icon]) => <article key={String(label)} className="rounded-2xl border border-slate-200 bg-white p-5"><p className="text-sm text-slate-500">{String(icon)} {String(label)}</p><p className="mt-2 text-3xl font-black text-indigo-700">{String(value)}</p></article>)}
+      {[['رصيد الخبرة XP', trustedBalance?.xp ?? localXp, '⭐'], ['رصيد العملات', trustedBalance?.coins ?? localCoins, '🪙'], ['خبرة اليوم', todayXp, '📅'], ['سلسلة الأيام', streak, '🔥']].map(([label, value, icon]) => <article key={String(label)} className="rounded-2xl border border-slate-200 bg-white p-5"><p className="text-sm text-slate-500">{String(icon)} {String(label)}</p><p className="mt-2 text-3xl font-black text-indigo-700">{String(value)}</p></article>)}
     </div>
     <section className="rounded-2xl border border-slate-200 bg-white p-5">
       <div className="flex items-center justify-between gap-3"><div><h3 className="font-black">🎁 الصندوق اليومي</h3><p className="mt-1 text-xs text-slate-500">{chestClaimed ? 'تم تسجيل استلامه اليوم.' : 'حالة الصندوق محفوظة في سجل v51.'}</p></div><span className="text-3xl">{chestClaimed ? '✅' : '🎁'}</span></div>
       <div className="mt-3 flex items-center justify-between text-sm"><span>التقدم نحو هدف اليوم</span><b>{todayXp} / {goal} XP</b></div>
       <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-emerald-500" style={{ width: Math.min(100, todayXp / goal * 100) + '%' }} /></div>
     </section>
-    <p className="text-xs leading-6 text-slate-500">هذه أرصدة محفوظة محليًا كما سجلها التطبيق. عرض الرصيد لا ينشئ عملات جديدة، ولا يخصمها، ولا يفترض وجود متجر أو عملية دفع غير مهيأة.</p>
+    <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5">
+      <div><h3 className="font-black">🎯 تحديات اليوم</h3><p className="mt-1 text-xs leading-5 text-slate-500">تُحسب من سجل XP ومراجعات المفردات ووقت الدراسة المسجل من الخادم. مكافأة كل مهمة 10 عملات.</p></div>
+      {!user?.id && <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-800">سجّل الدخول لاستخدام المهام اليومية المتزامنة والمكافآت السحابية.</p>}
+      {dailyTasks.map((task) => {
+        const result = taskResults[task.id];
+        const rawProgress = result?.progress ?? 0;
+        const progress = task.id === 'mn' ? Math.floor(rawProgress / 60) : rawProgress;
+        const target = task.id === 'mn' ? 5 : task.goal;
+        const claimed = result?.status === 'claimed';
+        return <article key={task.id} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div className="flex items-center justify-between gap-3"><b>{task.title}</b><span className="text-xs text-slate-500">{Math.min(progress, target)} / {target}</span></div>
+          <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full rounded-full bg-indigo-600" style={{ width: Math.min(100, progress / target * 100) + '%' }} /></div>
+          <button type="button" disabled={!user?.id || taskBusy !== null || claimed} onClick={() => void claimTask(task.id)} className="mt-3 w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white disabled:cursor-not-allowed disabled:bg-slate-300">
+            {taskBusy === task.id ? 'جارٍ التحقق…' : claimed ? '✓ تم استلام 10 عملات' : 'تحقق واستلم 10 🪙'}
+          </button>
+        </article>;
+      })}
+      {taskError && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{taskError}</p>}
+    </section>
+    <section className="space-y-3 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+      <div className="flex items-center justify-between gap-3">
+        <div><h3 className="font-black text-amber-950">🎁 صندوق الغموض</h3><p className="mt-1 text-xs leading-5 text-amber-900">افتح صندوقًا بعد كل 4 دروس مكتملة ومتحقق منها. المكافأة تُختار عشوائيًا على الخادم.</p></div>
+        <span className="text-3xl">🎁</span>
+      </div>
+      {chestResult?.status === 'in_progress' && <p className="text-sm text-amber-950">تقدمك: {chestResult.completed_lessons ?? 0} / {chestResult.required_lessons ?? 4} دروس للصندوق التالي.</p>}
+      {chestResult?.status === 'claimed' && <p className="text-sm font-semibold text-emerald-800">{chestResult.already_claimed ? 'تم استلام هذا الصندوق سابقًا.' : 'تم فتح الصندوق وإضافة المكافأة إلى سجلاتك السحابية.'}</p>}
+      <button type="button" disabled={!user?.id || chestBusy} onClick={() => void claimMysteryChest()} className="w-full rounded-xl bg-amber-500 px-4 py-3 font-bold text-amber-950 disabled:bg-slate-300">
+        {chestBusy ? 'جارٍ فتح الصندوق…' : 'تحقق وافتح الصندوق'}
+      </button>
+      {chestError && <p role="alert" className="rounded-xl bg-rose-100 p-3 text-sm text-rose-800">{chestError}</p>}
+      {!user?.id && <p className="text-xs text-amber-900">سجّل الدخول لفتح الصناديق بمكافآت موثوقة ومتزامنة.</p>}
+    </section>
+    <p className="text-xs leading-6 text-slate-500">أرصدة الحساب المسجل تُقرأ من سجلات XP والعملات السحابية. أما بيانات الضيف فتبقى محلية. مهام اليوم والصناديق لا تقبل أرقام تقدم يرسلها المتصفح.</p>
   </section>;
 }
 
 function AchievementsView({ data, registry, lessonProgress }: { data?: unknown; registry: ContentRegistry; lessonProgress: Record<string, { percentage: number; completedAt: string }> }) {
+  const { user } = useAuth();
+  const [trustedAchievementIds, setTrustedAchievementIds] = useState<string[]>([]);
+  const [trustedAchievementsReady, setTrustedAchievementsReady] = useState(!user?.id);
+  useEffect(() => {
+    if (!user?.id) {
+      setTrustedAchievementIds([]);
+      setTrustedAchievementsReady(true);
+      return;
+    }
+    let active = true;
+    setTrustedAchievementsReady(false);
+    void loadTrustedAchievements(user.id).then((rows) => {
+      if (active) setTrustedAchievementIds(rows.map((row) => row.achievement_id));
+    }).catch((error: unknown) => {
+      console.error('Could not load trusted achievements:', error);
+      if (active) setTrustedAchievementIds([]);
+    }).finally(() => {
+      if (active) setTrustedAchievementsReady(true);
+    });
+    return () => { active = false; };
+  }, [user?.id]);
   if (!data || typeof data !== 'object' || Array.isArray(data)) return <EmptyState title="بيانات الإنجازات غير متاحة" description="لم يتم العثور على ملف إنجازات صالح في سجل المحتوى." />;
   const metadata = (data as Record<string, unknown>).metadata;
   const achievements = metadata && typeof metadata === 'object' && !Array.isArray(metadata)
@@ -1409,22 +2075,22 @@ function AchievementsView({ data, registry, lessonProgress }: { data?: unknown; 
     xp100: xp >= 100, xp500: xp >= 500, xp1000: xp >= 1000,
     st3: streak >= 3, st7: streak >= 7, st30: streak >= 30,
     lw10: learnedCount >= 10, lw25: learnedCount >= 25,
-    c100: coins >= 100, cd10: reviewCount >= 10,
+    c100: coins >= 100, cd10: reviewCount >= 10, tm60: (typeof state.sec === 'number' ? state.sec : 0) >= 3600,
   };
-  const unsupported = new Set(['cw3', 'sp10', 'tm60']);
+  const unsupported = new Set(['cw3', 'sp10']);
   return <section className="grid gap-3 sm:grid-cols-2" dir="rtl">
     {achievements.map((item) => {
       if (!item || typeof item !== 'object' || Array.isArray(item)) return null;
       const achievement = item as Record<string, unknown>;
       if (typeof achievement.id !== 'string' || typeof achievement.title !== 'string') return null;
       const available = Object.prototype.hasOwnProperty.call(supported, achievement.id);
-      const unlocked = available && supported[achievement.id];
-      const notTracked = unsupported.has(achievement.id);
+      const unlocked = user?.id ? trustedAchievementIds.includes(achievement.id) : available && supported[achievement.id];
+      const notTracked = !user?.id && unsupported.has(achievement.id) && !unlocked;
       return <article key={achievement.id} className="rounded-2xl border border-slate-200 bg-white p-4">
-        <div className="flex items-center gap-3"><span className="text-2xl">{typeof achievement.icon === 'string' ? achievement.icon : '🏅'}</span><div className="min-w-0 flex-1"><b className="block text-sm text-slate-900">{achievement.title}</b><span className="text-xs text-slate-500">{unlocked ? 'تم فتح الإنجاز' : notTracked ? 'يتطلب تفعيل مقياسه' : 'لم يتحقق الشرط بعد'}</span></div><span>{unlocked ? '✓' : notTracked ? '—' : '🔒'}</span></div>
+        <div className="flex items-center gap-3"><span className="text-2xl">{typeof achievement.icon === 'string' ? achievement.icon : '🏅'}</span><div className="min-w-0 flex-1"><b className="block text-sm text-slate-900">{achievement.title}</b><span className="text-xs text-slate-500">{user?.id && !trustedAchievementsReady ? 'جارٍ تحميل إنجازات الحساب…' : unlocked ? 'تم فتح الإنجاز' : notTracked ? 'يتطلب تفعيل مقياسه' : 'لم يتحقق الشرط بعد'}</span></div><span>{user?.id && !trustedAchievementsReady ? '…' : unlocked ? '✓' : notTracked ? '—' : '🔒'}</span></div>
       </article>;
     })}
-    <p className="text-xs leading-6 text-slate-500 sm:col-span-2">شروط الإنجازات مأخوذة من قائمة v51. لا نعرض الإنجازات غير المدعومة على أنها مكتملة؛ بعض المقاييس مثل تحدّي السرعة ووقت الدراسة لم تُفعّل بعد.</p>
+    <p className="text-xs leading-6 text-slate-500 sm:col-span-2">شروط الإنجازات مأخوذة من قائمة v51. لا نعرض الإنجازات غير المدعومة على أنها مكتملة؛ للحسابات المسجلة، تُفتح إنجازات الكلمات المخصصة وتحدّي السرعة بعد تسجيل العمليات والتحقق منها على الخادم.</p>
   </section>;
 }
 

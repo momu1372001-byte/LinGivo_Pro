@@ -3,6 +3,10 @@ import type { Session, User } from '@supabase/supabase-js';
 import { appConfig } from '@/app/configuration/appConfig';
 import { getSupabaseClient } from '@/services/supabase/client';
 import { setActiveLearnerId } from '@/services/storage/learnerStorage';
+import { retryLessonProgress } from '@/services/supabase/learningData';
+import { importGuestSnapshot } from '@/services/supabase/guestAccountImport';
+import { retryLearnerAccountSettings } from '@/services/supabase/learnerAccountData';
+import { refreshLearnerCustomVocabulary, retryLearnerContentFavorites, retryLearnerContentProgress } from '@/services/supabase/learnerContentSync';
 
 interface AuthContextValue {
   configured: boolean;
@@ -58,6 +62,55 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       listener.subscription.unsubscribe();
     };
   }, []);
+
+  useEffect(() => {
+    const userId = session?.user.id;
+    if (!userId) return;
+    let active = true;
+
+    const retryPending = async () => {
+      if (!active) return;
+      const tasks = [
+        retryLessonProgress(userId),
+        retryLearnerAccountSettings(userId),
+        retryLearnerContentFavorites(userId),
+        retryLearnerContentProgress(userId),
+        refreshLearnerCustomVocabulary(userId),
+      ];
+      const results = await Promise.allSettled(tasks);
+      if (!active) return;
+      results.forEach((result, index) => {
+        if (result.status === 'rejected') {
+          const domains = ['lesson progress', 'account settings', 'content favorites', 'content progress', 'custom vocabulary'];
+          console.error(`Learner ${domains[index]} sync remains queued for retry:`, result.reason);
+        }
+      });
+    };
+
+    const initializeAccountSync = async () => {
+      try {
+        const result = await importGuestSnapshot(userId);
+        if (active && result) {
+          console.info('Guest data import verified:', result.importedItems + result.replayedItems);
+        }
+      } catch (error: unknown) {
+        if (active) console.error('Guest data import paused; local guest data was retained:', error);
+      }
+      if (active) await retryPending();
+    };
+
+    void initializeAccountSync();
+    const retryWhenVisible = () => {
+      if (document.visibilityState === 'visible') void retryPending();
+    };
+    window.addEventListener('online', retryPending);
+    document.addEventListener('visibilitychange', retryWhenVisible);
+    return () => {
+      active = false;
+      window.removeEventListener('online', retryPending);
+      document.removeEventListener('visibilitychange', retryWhenVisible);
+    };
+  }, [session?.user.id]);
 
   const value = useMemo<AuthContextValue>(() => ({
     configured: appConfig.supabase.isConfigured,

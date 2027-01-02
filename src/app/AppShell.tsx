@@ -9,6 +9,8 @@ import { AuthProvider } from '@/features/auth/AuthProvider';
 import { getLearnerStorageKeys, readScopedValue } from '@/services/storage/learnerStorage';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { saveLessonProgress, syncLessonProgress } from '@/services/supabase/learningData';
+import { submitTrustedLessonAttempt } from '@/services/supabase/lessonAttempts';
+import { endMeasuredLearningSession, heartbeatMeasuredLearningSession, startMeasuredLearningSession } from '@/services/supabase/learningSessions';
 import { persistV51Profile, readV51Profile, V51BootScreen, type V51Profile } from './V51Chrome';
 import { V51Intro, type V51IntroResult } from './V51Intro';
 import { V51LearnHome } from '@/features/learning/V51LearnHome';
@@ -92,6 +94,38 @@ function ContentBrowser() {
     }
   }, [progress, progressKey, userId, syncedUserId]);
 
+  useEffect(() => {
+    const activeLessonId = location.name === 'learning' ? location.params.lessonId : undefined;
+    if (!userId || !activeLessonId) return;
+    let active = true;
+    let sessionId: string | undefined;
+    let heartbeatTimer: number | undefined;
+    void startMeasuredLearningSession('lesson', activeLessonId).then((id) => {
+      if (!active) {
+        void endMeasuredLearningSession(id).catch((error: unknown) => console.error('Could not close inactive learning session:', error));
+        return;
+      }
+      sessionId = id;
+      heartbeatTimer = window.setInterval(() => {
+        if (document.visibilityState !== 'visible') return;
+        void heartbeatMeasuredLearningSession(id).catch((error: unknown) => {
+          console.error('Learning session heartbeat will retry:', error);
+        });
+      }, 30000);
+    }).catch((error: unknown) => {
+      console.error('Server-measured learning time is unavailable:', error);
+    });
+    return () => {
+      active = false;
+      if (heartbeatTimer !== undefined) window.clearInterval(heartbeatTimer);
+      if (sessionId) {
+        void endMeasuredLearningSession(sessionId).catch((error: unknown) => {
+          console.error('Could not close learning session:', error);
+        });
+      }
+    };
+  }, [userId, location.name, location.params.lessonId]);
+
   const registry = result?.registry;
   const dictionary = useMemo(() => {
     const words = new Map<string, WordItem>();
@@ -118,8 +152,11 @@ function ContentBrowser() {
         lesson={lesson}
         dictionary={dictionary}
         onBack={() => navigate('lessons', { unitId: lesson.unitId })}
-        onComplete={(id, percentage) => {
-          updateProgress((previous) => ({ ...previous, [id]: { percentage, completedAt: new Date().toISOString() } }));
+        onComplete={async (id, percentage, answers, durationSeconds, operationId) => {
+          const verifiedPercentage = userId
+            ? (await submitTrustedLessonAttempt(id, answers, durationSeconds, operationId)).attempt.score
+            : percentage;
+          updateProgress((previous) => ({ ...previous, [id]: { percentage: verifiedPercentage, completedAt: new Date().toISOString() } }));
           const sourceNodeIndex = Number(location.params.sourceNodeIndex);
           if (Number.isInteger(sourceNodeIndex) && sourceNodeIndex >= 0) {
             try {
@@ -127,7 +164,7 @@ function ContentBrowser() {
               const state = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw as Record<string, unknown> : {};
               const current = typeof state.p === 'number' ? state.p : 0;
               const stars = state.stars && typeof state.stars === 'object' && !Array.isArray(state.stars) ? state.stars as Record<string, unknown> : {};
-              const nextStars = Math.max(typeof stars[String(sourceNodeIndex)] === 'number' ? stars[String(sourceNodeIndex)] as number : 0, percentage >= 100 ? 3 : percentage >= 80 ? 2 : 1);
+              const nextStars = Math.max(typeof stars[String(sourceNodeIndex)] === 'number' ? stars[String(sourceNodeIndex)] as number : 0, verifiedPercentage >= 100 ? 3 : verifiedPercentage >= 80 ? 2 : 1);
               localStorage.setItem(getLearnerStorageKeys().state, JSON.stringify({ ...state, p: sourceNodeIndex === current ? current + 1 : current, stars: { ...stars, [String(sourceNodeIndex)]: nextStars } }));
             } catch { /* The lesson completion remains saved in the React progress store. */ }
           }

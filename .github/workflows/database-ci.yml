@@ -1,0 +1,134 @@
+name: Lingivo database verification
+
+on:
+  push:
+    branches:
+      - "database/**"
+  pull_request:
+    branches:
+      - main
+      - docs/database-integration-gap-audit
+    paths:
+      - "supabase/**"
+      - ".github/workflows/database-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lingivo-database-ci-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  local-database:
+    name: Apply migrations and verify database contracts locally
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: 3.8.0
+
+      - name: Show Supabase CLI version and supported commands
+        run: |
+          supabase --version
+          supabase migration --help
+          supabase test --help
+
+      - name: Start isolated local Supabase
+        run: supabase start
+
+      - name: Recreate local database from committed migrations
+        run: supabase db reset
+
+      - name: Generate TypeScript database contract from the migrated schema
+        run: supabase gen types typescript --local > src/services/supabase/database.types.ts
+
+      - name: Commit reproducible database types on branch pushes
+        if: github.event_name == 'push'
+        run: |
+          git add src/services/supabase/database.types.ts
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore(database): regenerate Supabase TypeScript types"
+            pushed=false
+            for attempt in 1 2 3 4 5; do
+              git fetch --no-tags origin "${GITHUB_REF_NAME}"
+              git rebase FETCH_HEAD
+              if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+                pushed=true
+                break
+              fi
+              sleep 2
+            done
+            if [ "$pushed" != "true" ]; then
+              echo "Could not push regenerated database types after five fetch/rebase attempts."
+              exit 1
+            fi
+          fi
+
+      - name: Verify committed database types on pull requests
+        if: github.event_name == 'pull_request'
+        env:
+          PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          git fetch --no-tags origin "$PR_HEAD_REF"
+          git show "FETCH_HEAD:src/services/supabase/database.types.ts" > /tmp/committed-database.types.ts
+          cmp src/services/supabase/database.types.ts /tmp/committed-database.types.ts
+
+
+      - name: Run pgTAP database tests
+        run: supabase test db
+
+      - name: Set up Deno for Edge Function integration tests
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Start local Supabase Edge Functions
+        shell: bash
+        run: |
+          supabase status -o env > /tmp/supabase-local.env
+          set -a
+          source /tmp/supabase-local.env
+          set +a
+          cat > /tmp/lingivo-functions.env <<EOF
+          SUPABASE_URL=$API_URL
+          SUPABASE_ANON_KEY=$ANON_KEY
+          SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY
+          EOF
+          supabase functions serve --env-file /tmp/lingivo-functions.env > /tmp/lingivo-functions.log 2>&1 &
+          echo $! > /tmp/lingivo-functions.pid
+          for attempt in $(seq 1 60); do
+            status=$(curl -s -o /dev/null -w "%{http_code}" -X POST http://127.0.0.1:54321/functions/v1/lingivo-learning-session -H "Content-Type: application/json" -d '{}')
+            if [ "$status" = "401" ] || [ "$status" = "400" ]; then
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/lingivo-functions.log
+          exit 1
+
+      - name: Test authenticated Edge Function boundaries and idempotent rewards
+        env:
+          SUPABASE_URL: http://127.0.0.1:54321
+          SUPABASE_FUNCTIONS_URL: http://127.0.0.1:54321/functions/v1
+        shell: bash
+        run: |
+          source /tmp/supabase-local.env
+          export SUPABASE_ANON_KEY="$ANON_KEY"
+          export SUPABASE_SERVICE_ROLE_KEY="$SERVICE_ROLE_KEY"
+          deno test --node-modules-dir=auto --allow-env --allow-net supabase/functions/tests/learner-activity.integration.test.ts
+
+      - name: Stop local Supabase
+        if: always()
+        run: |
+          if command -v supabase >/dev/null 2>&1; then
+            supabase stop --no-backup
+          fi

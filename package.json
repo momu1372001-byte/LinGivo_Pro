@@ -12,6 +12,7 @@
     "verify-content": "node --experimental-strip-types scripts/verify-content.ts",
     "extract-content": "node scripts/extract-content.mjs",
     "verify-lesson-engine": "node --experimental-strip-types scripts/verify-lesson-engine.ts",
+    "verify-trusted-lesson-key": "node --experimental-strip-types scripts/verify-trusted-lesson-key.ts",
     "verify-audio-services": "node --experimental-strip-types scripts/verify-audio-services.ts",
     "verify-auth": "node scripts/verify-auth.mjs",
     "verify-learner-storage": "node --experimental-strip-types scripts/verify-learner-storage.ts",
@@ -24,7 +25,8 @@
     "cap:configure:ios": "node scripts/configure-ios-permissions.mjs",
     "verify-platform-hardening": "node scripts/verify-platform-hardening.mjs",
     "verify-phase11-regression": "node scripts/verify-phase11-regression.mjs",
-    "verify-learner-repository": "node --experimental-strip-types scripts/verify-learner-repository.ts"
+    "verify-learner-repository": "node --experimental-strip-types scripts/verify-learner-repository.ts",
+    "verify-v51-roleplay-answer-key": "node scripts/verify-v51-roleplay-answer-key.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.4",
