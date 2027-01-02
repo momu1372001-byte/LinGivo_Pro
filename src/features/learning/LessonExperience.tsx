@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { ExerciseItem, LessonContent, WordItem } from '@/content/schemas/types';
 import { AudioActionButton } from '@/components/audio/AudioActionButton';
 import { speechService } from '@/services/speech/speechService';
+import { V51Owl } from '@/app/V51Chrome';
 import type { UnitNode } from '@/content/manifest/registry';
 import {
   calculateLessonScore,
@@ -167,12 +168,11 @@ function ExercisePanel({
           {passageTranslation && <p className="mt-3 border-t border-indigo-100 pt-3 text-sm leading-7 text-slate-600">{passageTranslation}</p>}
         </article>
       )}
+      <div className="v51-lesson-mascot"><V51Owl mood={checked ? (correct ? 'happy' : 'sad') : 'wave'} /></div>
       <h3 className="text-xl font-bold leading-relaxed text-slate-900">{exercise.prompt}</h3>
-      {(exercise.type === 'listening' || audioReference) && audioReference && (
-        <div className="rounded-xl bg-white/95 p-3 text-slate-900">
-          <AudioActionButton text={exercise.prompt} audio={audioReference} options={{ language: 'en', dialect: 'US' }} />
-        </div>
-      )}
+      <div className="v51-lesson-audio">
+        <AudioActionButton text={exercise.prompt} audio={audioReference} options={{ language: 'en-US', dialect: 'US' }} />
+      </div>
       {isMatching && (
         <div className="v51-match-board grid grid-cols-2 gap-3" aria-label="وصّل كل عبارة بترجمتها">
           <div className="space-y-2">
@@ -423,10 +423,11 @@ export function LessonPlayer({ lesson, dictionary, onBack, onComplete, draftKey 
                   <article key={word.id} className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
                     <div className="flex items-center gap-3">
                       <span className="text-2xl">{word.emoji ?? '📘'}</span>
-                      <div className="min-w-0">
+                      <div className="min-w-0 flex-1">
                         <p dir="ltr" className="text-left text-lg font-bold text-slate-900">{word.english}</p>
                         {word.pronunciation?.ipa && <p dir="ltr" className="text-left text-xs text-slate-500">{word.pronunciation.ipa}</p>}
                       </div>
+                      <AudioActionButton text={word.english} audio={word.pronunciation?.audio} options={{ language: 'en-US', dialect: 'US' }} />
                     </div>
                     {word.translation && <p className="mt-3 text-sm text-slate-600">{word.translation}</p>}
                   </article>
@@ -440,9 +441,10 @@ export function LessonPlayer({ lesson, dictionary, onBack, onComplete, draftKey 
           <div className="space-y-4">
             <h2 className="text-xl font-bold">تدرب على الجمل</h2>
             {(step.items as Array<{ id: string; english: string; translation: string }>).map((sentence, index) => (
-              <article key={sentence.id} className="rounded-2xl bg-slate-50 p-4">
+              <article key={sentence.id} className="v51-lesson-sentence rounded-2xl bg-slate-50 p-4">
                 <p className="mb-2 text-xs text-slate-400">الجملة {index + 1}</p>
                 <p dir="ltr" className="text-left text-lg font-semibold text-slate-900">{sentence.english}</p>
+                <AudioActionButton text={sentence.english} audio={sentence.audio} options={{ language: 'en-US', dialect: 'US' }} />
                 {sentence.translation && <p className="mt-2 text-sm text-slate-600">{sentence.translation}</p>}
               </article>
             ))}
