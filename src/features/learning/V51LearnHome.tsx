@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useState } from 'react';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { loadTrustedEconomyBalance } from '@/services/supabase/dailyTasks';
 import type { ContentRegistry } from '@/content/manifest/registry';
@@ -91,16 +91,6 @@ function getLessonSource(lesson: LessonContent): LessonSource | null {
   };
 }
 
-const UNIT_MASCOTS: Array<[string, string, string, string]> = [
-  ['😄', '👋', 'wave', 'Hello!'], ['🧑‍✈️', '🗺️', 'look', 'Where are you from?'],
-  ['🍔', '😋', 'bounce', 'Yummy!'], ['👨‍👩‍👧', '❤️', 'sway', 'This is my family.'],
-  ['🎨', '🌈', 'hue', 'What color is it?'], ['🔢', '✨', 'jump', 'One, two, three!'],
-  ['🧭', '📍', 'spin', 'Let us go!'], ['⏰', '😴', 'shake', 'Good morning!'],
-  ['☀️', '☁️', 'float', 'It is sunny today.'], ['👩‍⚕️', '💊', 'nod', 'How do you feel?'],
-  ['🛍️', '💳', 'hop', 'How much is it?'], ['✈️', '🌍', 'fly', 'Have a nice trip!'],
-  ['🥰', '🎸', 'pulse', 'I love it!'],
-];
-
 export function V51LearnHome({ registry, onNavigate }: Props) {
   const [game, setGame] = useState<GameState>(() => readGameState());
   const [audioError, setAudioError] = useState('');
@@ -130,7 +120,6 @@ export function V51LearnHome({ registry, onNavigate }: Props) {
   const today = new Date().toDateString();
   const todayXp = game.last === today ? game.today : 0;
   const goal = game.goal || 50;
-  const goalPercent = Math.min(100, Math.max(0, todayXp * 100 / goal));
 
   const sourceLessons = registry.lessons
     .filter((lesson) => lesson.metadata?.sourceSection === 'L')
@@ -248,14 +237,3 @@ export function V51LearnHome({ registry, onNavigate }: Props) {
   );
 }
 
-function readName(): string {
-  try {
-    const raw: unknown = JSON.parse(readScopedValue(localStorage, getLearnerStorageKeys().state, getLearnerStorageKeys().state.endsWith('.guest') ? 'he1' : undefined) ?? 'null');
-    if (raw && typeof raw === 'object' && !Array.isArray(raw) && typeof (raw as Record<string, unknown>).name === 'string') {
-      return (raw as Record<string, unknown>).name as string;
-    }
-  } catch {
-    // Use the neutral greeting if profile storage is unavailable.
-  }
-  return '';
-}
