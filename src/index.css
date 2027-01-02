@@ -1070,3 +1070,10 @@ button.v51-c3.l { left: 2px; }
 }
 .v51-image-choice-emoji { font-size:56px; line-height:1; filter:drop-shadow(0 4px 4px #5a4c7a33); }
 .v51-lesson-player .v51-exercise-choice-row:has(.v51-image-choice-emoji) .v51-exercise-choice-audio { top:8px; left:8px; z-index:2; }
+
+/* Calibrated against the sampled purple pixels from the 720×1600 lesson screenshots. */
+.v51-lesson-player:not(.v51-lesson-result) {
+  background:
+    radial-gradient(ellipse 125% 34% at 50% 0%,rgba(91,57,190,.96) 0%,rgba(55,32,130,.88) 45%,transparent 100%),
+    linear-gradient(180deg,#211052 0%,#140b3a 43%,#1e1254 72%,#190e46 100%);
+}
