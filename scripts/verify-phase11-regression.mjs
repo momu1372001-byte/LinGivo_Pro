@@ -260,7 +260,7 @@ assert.match(lessonExperience, /const sentenceTypes = \['tbuild', 'sc', 'ec', 'c
   'The Learn lesson engine must preserve the v51 mk2 sentence exercise rotation');
 assert.match(lessonExperience, /const passes = Math\.max\(1, Math\.min\(\(mode === 'practice' \? 3 : 2\) \+ sourceIndex/,
   'Learn, practice and review sessions must use the source mode and unit-level question count rules');
-assert.match(lessonExperience, /sourceMode \? Math\.min\(totalActivities, exerciseIndex \+ 1\)/,
+assert.match(lessonExperience, /sourceMode\s*\?\s*Math\.min\(totalActivities, exerciseIndex \+ 1\)/,
   'A Learn path session must progress through one continuous source exercise sequence');
 assert.match(lessonExperience, /sourceLessons: LessonContent\[\]/,
   'The activity generator must receive the shared lesson catalog for real distractors');
