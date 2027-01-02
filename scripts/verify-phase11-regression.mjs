@@ -217,5 +217,20 @@ assert.match(learnHome, /completedPathNodes = Math\.min\(totalPathNodes, Math\.m
 assert.match(learnHome, /role="progressbar"/,
   'Learning-path progress must expose accessible progress semantics');
 
+const lessonExperience = readFileSync(join(root, 'src/features/learning/LessonExperience.tsx'), 'utf8');
+assert.match(lessonExperience, /localStorage\.setItem\(draftKey/,
+  'Lesson step, answer, and operation state must be durably checkpointed for resume');
+assert.match(lessonExperience, /localStorage\.removeItem\(draftKey\)/,
+  'A lesson draft must be cleared only after the completion handler succeeds');
+assert.match(lessonExperience, /draft\?\.operationId/,
+  'Lesson retry must retain its idempotency operation id across reloads');
+assert.match(lessonExperience, /draft\?\.responses/,
+  'Lesson answers must be restored when the learner resumes an interrupted lesson');
+assert.match(lessonExperience, /draftKey: string/,
+  'Lesson drafts must be explicitly scoped by the caller');
+assert.match(readFileSync(join(root, 'src/app/AppShell.tsx'), 'utf8'),
+  /lingivo\.lesson-draft\.v1\.\$\{userId \? encodeURIComponent\(userId\) : 'guest'\}/,
+  'Lesson drafts must be isolated between guest and authenticated learner accounts');
+
 console.log('Phase 11 source-integrity and extraction-regression checks passed.');
 console.log(`Verified ${generatedContentFiles} content JSON files (+ 2 extraction metadata artifacts) against the approved v51 baseline.`);
