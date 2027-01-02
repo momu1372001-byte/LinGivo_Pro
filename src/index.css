@@ -780,3 +780,133 @@ button.v51-c3.l { left: 2px; }
 @media (prefers-reduced-motion: reduce) {
   .v51-learn-home *, .v51-learn-home *::before, .v51-learn-home *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Full-screen lesson flow from the supplied violet lesson references. */
+.v51-app:has(.v51-lesson-player) { background: #21104f; color: #fff; }
+.v51-scroll:has(.v51-lesson-player) { inset: 0; padding: 0; background: #21104f; }
+.v51-app:has(.v51-lesson-player) .v51-nav { display: none; }
+.v51-lesson-player {
+  width: 100%;
+  max-width: none;
+  min-height: 100%;
+  margin: 0;
+  padding: max(14px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom));
+  overflow: visible;
+  background:
+    radial-gradient(ellipse at 50% 30%,rgba(125,70,205,.35),transparent 44%),
+    linear-gradient(180deg,#29145e 0%,#1d104a 56%,#180c3d 100%);
+  color: #fff;
+}
+.v51-lesson-player > header {
+  position: relative;
+  margin: 8px 0 14px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: rgba(255,255,255,.08);
+  box-shadow: none;
+}
+.v51-lesson-player > header span { color: rgba(255,255,255,.82); }
+.v51-lesson-player .v51-lesson-stage {
+  min-height: min(64vh,620px);
+  padding: 18px 14px 22px;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  box-shadow: none;
+}
+.v51-lesson-player .v51-lesson-stage h2,
+.v51-lesson-player .v51-lesson-stage h3 { color: #fff; }
+.v51-lesson-player .v51-lesson-stage article {
+  border-color: rgba(255,255,255,.15);
+  background: rgba(255,255,255,.1);
+  color: #fff;
+}
+.v51-lesson-player .v51-lesson-stage article p,
+.v51-lesson-player .v51-lesson-stage label { color: #f2edff; }
+.v51-lesson-player .v51-lesson-stage .grid > button:not(.v51-match-tile) {
+  min-height: 54px;
+  border: 1px solid rgba(183,153,255,.35);
+  border-radius: 16px;
+  background: linear-gradient(180deg,rgba(108,66,190,.8),rgba(61,33,128,.9));
+  color: #fff;
+  box-shadow: 0 4px 0 rgba(31,13,76,.8);
+  text-align: center;
+}
+.v51-lesson-player .v51-lesson-stage .grid > button.border-emerald-500 {
+  border-color: #44d8a5;
+  background: rgba(24,145,112,.4);
+}
+.v51-lesson-player .v51-lesson-stage input {
+  border: 1px solid #8e6bc9;
+  border-radius: 14px;
+  background: rgba(255,255,255,.96);
+  color: #21133f;
+}
+.v51-lesson-player .v51-lesson-stage button.w-full {
+  min-height: 54px;
+  border: 0;
+  border-radius: 28px;
+  background: linear-gradient(180deg,#ffdf65,#f5b91b);
+  color: #41236c;
+  box-shadow: 0 5px 0 #c98e0b;
+  font-weight: 900;
+}
+.v51-lesson-player .v51-lesson-exit {
+  background: rgba(255,255,255,.1);
+  border-color: rgba(255,255,255,.25);
+}
+.v51-match-board { direction: rtl; }
+.v51-match-tile {
+  display: flex;
+  width: 100%;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 8px;
+  border: 1px solid rgba(193,165,255,.4);
+  border-radius: 14px;
+  background: linear-gradient(180deg,#55319d,#352071);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: center;
+  box-shadow: 0 3px 0 #24134d;
+}
+.v51-match-tile.selected { border-color: #ffdb61; background: #6742b5; box-shadow: 0 0 0 2px #ffdb6140; }
+.v51-match-tile.matched { border-color: #3bd49c; background: #155f54; color: #d7fff0; }
+.v51-speech-control { margin-top: 10px; }
+.v51-speech-button {
+  width: 100%;
+  min-height: 56px;
+  border: 2px solid rgba(255,221,98,.7);
+  border-radius: 18px;
+  background: linear-gradient(135deg,#7446c1,#4d2a91);
+  color: #fff;
+  font-weight: 900;
+  box-shadow: 0 4px 0 #291453;
+}
+.v51-speech-button:disabled { opacity: .55; cursor: not-allowed; }
+.v51-lesson-result {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 22px;
+  border: 0;
+  border-radius: 0;
+  background:
+    radial-gradient(circle at 50% 28%,rgba(75,222,174,.28),transparent 38%),
+    linear-gradient(180deg,#152d3a,#101c2a);
+  color: #fff;
+}
+.v51-lesson-result h2 { color: #fff; }
+.v51-lesson-result .text-slate-500,
+.v51-lesson-result .text-slate-600 { color: #d2dbe4; }
+.v51-lesson-result .text-indigo-700 { color: #ffcf49; }
+.v51-lesson-result button { min-height: 56px; border-radius: 28px; background: #00c58b; color: #fff; font-weight: 900; box-shadow: 0 5px 0 #078b69; }
+@media (max-width: 380px) {
+  .v51-lesson-player { padding-inline: 12px; }
+  .v51-lesson-player .v51-lesson-stage { padding-inline: 6px; }
+}
