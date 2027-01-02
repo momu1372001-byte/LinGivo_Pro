@@ -380,7 +380,7 @@ export function LessonPlayer({ lesson, dictionary, onBack, onComplete, draftKey 
   if (finished) {
     const score = calculateLessonScore(exercises, responses);
     return (
-      <section className="mx-auto max-w-xl space-y-5 rounded-3xl border border-slate-200 bg-white p-6 text-center" dir="rtl">
+      <section className="v51-lesson-player v51-lesson-result mx-auto max-w-xl space-y-5 text-center" dir="rtl">
         <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-100 text-3xl text-emerald-700">✓</div>
         <p className="text-sm font-semibold text-emerald-700">اكتمل الدرس</p>
         <h2 className="text-2xl font-bold">{lesson.title}</h2>
