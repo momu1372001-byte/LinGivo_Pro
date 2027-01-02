@@ -152,7 +152,9 @@ function ContentBrowser() {
         lesson={lesson}
         sourceLessons={registry.lessons}
         dictionary={dictionary}
-        draftKey={`lingivo.lesson-draft.v1.${userId ? encodeURIComponent(userId) : 'guest'}.${encodeURIComponent(lesson.id)}`}
+        sourceMode={location.params.sourceMode === 'practice' || location.params.sourceMode === 'review' || location.params.sourceMode === 'learn' ? location.params.sourceMode : undefined}
+        sourceIndex={typeof lesson.metadata?.sourceIndex === 'number' ? lesson.metadata.sourceIndex : lesson.order - 1}
+        draftKey={`lingivo.lesson-draft.v1.${userId ? encodeURIComponent(userId) : 'guest'}.${encodeURIComponent(lesson.id)}.${location.params.sourceMode ?? 'standard'}`}
         onBack={() => navigate('lessons', { unitId: lesson.unitId })}
         onComplete={async (id, percentage, answers, durationSeconds, operationId) => {
           const verifiedPercentage = userId
