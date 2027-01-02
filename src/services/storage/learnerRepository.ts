@@ -26,12 +26,21 @@ export class LearnerRepositoryError extends Error {
 }
 
 export class LearnerRepository<T> {
+  private readonly storage: KeyValueStorage;
+  private readonly key: string;
+  private readonly codec: LearnerCodec<T>;
+  private readonly now: () => Date;
+
   constructor(
-    private readonly storage: KeyValueStorage,
-    private readonly key: string,
-    private readonly codec: LearnerCodec<T>,
-    private readonly now: () => Date = () => new Date(),
+    storage: KeyValueStorage,
+    key: string,
+    codec: LearnerCodec<T>,
+    now: () => Date = () => new Date(),
   ) {
+    this.storage = storage;
+    this.key = key;
+    this.codec = codec;
+    this.now = now;
     if (!key.trim()) throw new LearnerRepositoryError('A storage key is required.');
     if (!Number.isInteger(codec.schemaVersion) || codec.schemaVersion < 1) {
       throw new LearnerRepositoryError('schemaVersion must be a positive integer.');
