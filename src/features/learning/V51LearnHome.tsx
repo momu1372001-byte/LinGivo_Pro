@@ -32,7 +32,7 @@ interface LessonSource {
 
 interface Props {
   registry: ContentRegistry;
-  onNavigate: (route: 'lessons' | 'learning' | 'practice' | 'review' | 'rewards' | 'progress', params?: Record<string, string>) => void;
+  onNavigate: (route: 'lessons' | 'learning' | 'practice' | 'review' | 'rewards' | 'progress' | 'achievements', params?: Record<string, string>) => void;
 }
 
 const DEFAULT_GAME: GameState = {
