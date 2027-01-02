@@ -323,7 +323,7 @@ function ExercisePanel({
                 </button>
                 <AudioActionButton
                   text={option}
-                  options={{ language: /[\\u0600-\\u06FF]/.test(option) ? 'ar-EG' : 'en-US', dialect: /[\\u0600-\\u06FF]/.test(option) ? 'EG' : 'US' }}
+                  options={{ language: /[\u0600-\u06FF]/.test(option) ? 'ar-EG' : 'en-US', dialect: /[\u0600-\u06FF]/.test(option) ? 'EG' : 'US' }}
                   label=" "
                   className="v51-exercise-choice-audio"
                 />
