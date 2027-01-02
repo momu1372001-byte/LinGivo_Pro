@@ -151,6 +151,7 @@ function ContentBrowser() {
       <LessonPlayer
         lesson={lesson}
         dictionary={dictionary}
+        draftKey={`lingivo.lesson-draft.v1.${userId ? encodeURIComponent(userId) : 'guest'}.${encodeURIComponent(lesson.id)}`}
         onBack={() => navigate('lessons', { unitId: lesson.unitId })}
         onComplete={async (id, percentage, answers, durationSeconds, operationId) => {
           const verifiedPercentage = userId

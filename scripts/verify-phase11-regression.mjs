@@ -205,5 +205,53 @@ const generatedContentFiles = contentDirectories.reduce((sum, directory) => sum 
 const generatedJsonArtifacts = generatedContentFiles + 2; // source-catalog.json and extraction-report.json are generated alongside content JSON.
 assert.equal(generatedJsonArtifacts, report.generatedFiles, 'Generated JSON artifacts do not match the extraction report');
 
+const learnHome = readFileSync(join(root, 'src/features/learning/V51LearnHome.tsx'), 'utf8');
+assert.match(learnHome, /loadTrustedEconomyBalance\(user\.id\)/,
+  'Authenticated learning-home coin balance must come from the trusted server ledger');
+assert.match(learnHome, /if \(!user\?\.id && game\.wd !== today\)/,
+  'The browser may award the daily-word coin bonus only in guest mode');
+assert.match(learnHome, /registry\.units\.length/,
+  'The learning-home course shortcut must reflect the actual registered unit count');
+assert.match(learnHome, /completedPathNodes = Math\.min\(totalPathNodes, Math\.max\(0, Math\.floor\(game\.p\)\)\)/,
+  'Learning-path progress must be bounded by the actual source lesson count');
+assert.match(learnHome, /role="progressbar"/,
+  'Learning-path progress must expose accessible progress semantics');
+
+const lessonExperience = readFileSync(join(root, 'src/features/learning/LessonExperience.tsx'), 'utf8');
+assert.match(lessonExperience, /localStorage\.setItem\(draftKey/,
+  'Lesson step, answer, and operation state must be durably checkpointed for resume');
+assert.match(lessonExperience, /localStorage\.removeItem\(draftKey\)/,
+  'A lesson draft must be cleared only after the completion handler succeeds');
+assert.match(lessonExperience, /draft\?\.operationId/,
+  'Lesson retry must retain its idempotency operation id across reloads');
+assert.match(lessonExperience, /value\.stepIndex.*lesson\.steps\.length/,
+  'Restored lesson step indexes must be bounded by the current lesson definition');
+assert.match(lessonExperience, /value\.exerciseIndex.*exerciseCount/,
+  'Restored exercise indexes must be bounded by the current step exercise count');
+assert.match(lessonExperience, /function createLessonOperationId\(\)/,
+  'Lesson attempts must retain a supported idempotency ID fallback');
+assert.match(lessonExperience, /answerNeedsText/,
+  'Non-choice exercise types must expose a writable answer control');
+assert.match(lessonExperience, /AudioActionButton/,
+  'Listening activities must use the shared cross-platform audio control');
+assert.match(lessonExperience, /isWordOrder && wordTokens.length > 0/,
+  'Arrange and ordering activities must expose interactive word tiles');
+assert.match(lessonExperience, /const usedUp = selectedCount >= availableCount/,
+  'Word-order tiles must not allow selecting a token more times than it exists in the choices');
+assert.match(lessonExperience, /disabled=\{checked \|\| usedUp\}/,
+  'Already-used word-order tokens must be disabled until the learner clears the sequence');
+assert.match(lessonExperience, /exerciseLabels/,
+  'Exercise types must expose their correct activity labels');
+assert.match(lessonExperience, /v51-lesson-stage/,
+  'The lesson player must use its reference-aligned visual stage');
+
+assert.match(lessonExperience, /draft\?\.responses/,
+  'Lesson answers must be restored when the learner resumes an interrupted lesson');
+assert.match(lessonExperience, /draftKey: string/,
+  'Lesson drafts must be explicitly scoped by the caller');
+assert.match(readFileSync(join(root, 'src/app/AppShell.tsx'), 'utf8'),
+  /lingivo\.lesson-draft\.v1\.\$\{userId \? encodeURIComponent\(userId\) : 'guest'\}/,
+  'Lesson drafts must be isolated between guest and authenticated learner accounts');
+
 console.log('Phase 11 source-integrity and extraction-regression checks passed.');
 console.log(`Verified ${generatedContentFiles} content JSON files (+ 2 extraction metadata artifacts) against the approved v51 baseline.`);

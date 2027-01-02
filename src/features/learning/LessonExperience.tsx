@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { ExerciseItem, LessonContent, WordItem } from '@/content/schemas/types';
+import { AudioActionButton } from '@/components/audio/AudioActionButton';
 import type { UnitNode } from '@/content/manifest/registry';
 import {
   calculateLessonScore,
@@ -55,11 +56,17 @@ export function LessonBrowser({ unit, completedLessonIds, onSelectLesson, onBack
   );
 }
 
+function createLessonOperationId(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  return `lesson-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 14)}`;
+}
+
 interface LessonPlayerProps {
   lesson: LessonContent;
   dictionary: ReadonlyMap<string, WordItem>;
   onBack: () => void;
   onComplete: (lessonId: string, percentage: number, answers: Record<string, string>, durationSeconds: number, operationId: string) => Promise<void> | void;
+  draftKey: string;
 }
 
 function resolveWord(word: WordItem, dictionary: ReadonlyMap<string, WordItem>): WordItem {
@@ -99,12 +106,21 @@ function ExercisePanel({
   const passage = typeof metadata?.passage === 'string' ? metadata.passage : '';
   const passageTranslation = typeof metadata?.passageTranslation === 'string' ? metadata.passageTranslation : '';
   const usesChoices = Array.isArray(exercise.options) && exercise.options.length > 0;
+  const exerciseLabels: Record<string, string> = {
+    'multiple-choice': 'اختر الإجابة', matching: 'التوصيل', typing: 'اكتب الإجابة', listening: 'استمع واختر',
+    arrange: 'رتّب الكلمات', speaking: 'تدرّب على النطق', 'fill-blank': 'أكمل الفراغ',
+    'true-false': 'صح أم خطأ', translation: 'الترجمة', ordering: 'ترتيب الكلمات', reading: 'فهم المقروء', custom: 'نشاط',
+  };
+  const answerNeedsText = !usesChoices || exercise.type === 'typing' || exercise.type === 'translation' || exercise.type === 'speaking';
+  const audioReference = exercise.audio ?? (typeof metadata?.audio === 'string' ? metadata.audio : undefined);
+  const isWordOrder = exercise.type === 'arrange' || exercise.type === 'ordering';
+  const wordTokens = usesChoices && isWordOrder ? exercise.options ?? [] : [];
 
   return (
     <div className="space-y-5" dir="rtl">
       <div className="flex items-center justify-between text-sm text-slate-500">
         <span>السؤال {index + 1} من {total}</span>
-        <span>{exercise.type === 'reading' ? 'فهم المقروء' : exercise.type === 'fill-blank' ? 'أكمل الفراغ' : 'اختر الإجابة'}</span>
+        <span>{exerciseLabels[exercise.type] ?? 'نشاط الدرس'}</span>
       </div>
       {passage && (
         <article className="rounded-2xl bg-indigo-50 p-4">
@@ -113,6 +129,11 @@ function ExercisePanel({
         </article>
       )}
       <h3 className="text-xl font-bold leading-relaxed text-slate-900">{exercise.prompt}</h3>
+      {(exercise.type === 'listening' || audioReference) && audioReference && (
+        <div className="rounded-xl bg-white/95 p-3 text-slate-900">
+          <AudioActionButton text={exercise.prompt} audio={audioReference} options={{ language: 'en', dialect: 'US' }} />
+        </div>
+      )}
       {usesChoices && (
         <div className="grid gap-2">
           {exercise.options?.map((option, optionIndex) => {
@@ -133,16 +154,40 @@ function ExercisePanel({
           })}
         </div>
       )}
-      {exercise.type === 'fill-blank' && (
+      {isWordOrder && wordTokens.length > 0 && (
+        <div className="space-y-3 rounded-xl bg-white/95 p-3 text-slate-900">
+          <p className="text-sm font-semibold">اضغط الكلمات بالترتيب الصحيح:</p>
+          <div className="min-h-12 rounded-lg border border-dashed border-violet-300 bg-violet-50 p-2 text-left" dir="ltr">{response || 'Your sentence…'}</div>
+          <div className="flex flex-wrap gap-2" dir="ltr">
+            {wordTokens.map((token, tokenIndex) => {
+              const selectedCount = response.trim().split(/\\s+/).filter((part) => part === token).length;
+              const availableCount = wordTokens.filter((candidate) => candidate === token).length;
+              const usedUp = selectedCount >= availableCount;
+              return (
+                <button
+                  key={tokenIndex}
+                  type="button"
+                  disabled={checked || usedUp}
+                  aria-pressed={usedUp}
+                  onClick={() => onResponse(response ? response + ' ' + token : token)}
+                  className="rounded-lg border border-violet-200 bg-white px-3 py-2 text-sm font-semibold text-violet-900 disabled:cursor-not-allowed disabled:opacity-40"
+                >{token}</button>
+              );
+            })}
+          </div>
+          <button type="button" disabled={checked || !response} onClick={() => onResponse('')} className="text-sm font-semibold text-rose-700">مسح الترتيب</button>
+        </div>
+      )}
+      {answerNeedsText && !isWordOrder && (
         <label className="block space-y-2 text-sm font-medium text-slate-600">
-          أو اكتب إجابتك
+          {exercise.type === 'speaking' ? 'اكتب ما نطقت به للتحقق من الإجابة' : exercise.type === 'translation' ? 'اكتب الترجمة' : 'اكتب إجابتك'}
           <input
             value={response}
             disabled={checked}
             onChange={(event) => onResponse(event.target.value)}
             className="w-full rounded-xl border border-slate-300 bg-white p-3 text-left text-base text-slate-900 outline-none focus:border-indigo-500"
             dir="auto"
-            placeholder="Type your answer"
+            placeholder={exercise.type === "speaking" ? "اكتب الجملة التي نطقتها" : "Type your answer"}
           />
         </label>
       )}
@@ -153,6 +198,7 @@ function ExercisePanel({
           {!correct && exercise.hint && <p className="mt-2 text-sm">{exercise.hint}</p>}
         </div>
       )}
+      {exercise.explanation && checked && <p className="rounded-xl bg-white/90 p-3 text-sm text-slate-700">{exercise.explanation}</p>}
       {!checked ? (
         <button type="button" disabled={!response.trim()} onClick={onCheck} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white disabled:cursor-not-allowed disabled:bg-slate-300">
           تحقق من الإجابة
@@ -166,17 +212,39 @@ function ExercisePanel({
   );
 }
 
-export function LessonPlayer({ lesson, dictionary, onBack, onComplete }: LessonPlayerProps) {
-  const [stepIndex, setStepIndex] = useState(0);
-  const [exerciseIndex, setExerciseIndex] = useState(0);
-  const [response, setResponse] = useState('');
-  const [checked, setChecked] = useState(false);
-  const [responses, setResponses] = useState<Record<string, string>>({});
+export function LessonPlayer({ lesson, dictionary, onBack, onComplete, draftKey }: LessonPlayerProps) {
+  const [draft] = useState(() => {
+    try {
+      const raw: unknown = JSON.parse(localStorage.getItem(draftKey) ?? 'null');
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+      const value = raw as Record<string, unknown>;
+      const stepIndex = Number.isInteger(value.stepIndex) && Number(value.stepIndex) >= 0 && Number(value.stepIndex) < lesson.steps.length ? Number(value.stepIndex) : 0;
+      const step = lesson.steps[stepIndex];
+      const exerciseCount = step && (step.type === 'exercises' || step.type === 'review') && Array.isArray(step.items) ? step.items.length : 0;
+      const exerciseIndex = Number.isInteger(value.exerciseIndex) && Number(value.exerciseIndex) >= 0 && Number(value.exerciseIndex) < Math.max(1, exerciseCount) ? Number(value.exerciseIndex) : 0;
+      return {
+        stepIndex,
+        exerciseIndex,
+        response: typeof value.response === 'string' ? value.response : '',
+        checked: value.checked === true,
+        responses: value.responses && typeof value.responses === 'object' && !Array.isArray(value.responses)
+          ? Object.fromEntries(Object.entries(value.responses).filter((entry): entry is [string, string] => typeof entry[1] === 'string'))
+          : {},
+        startedAt: typeof value.startedAt === 'number' && Number.isFinite(value.startedAt) ? value.startedAt : Date.now(),
+        operationId: typeof value.operationId === 'string' && /^[a-zA-Z0-9-]{8,100}$/.test(value.operationId) ? value.operationId : createLessonOperationId(),
+      };
+    } catch { return null; }
+  });
+  const [stepIndex, setStepIndex] = useState(draft?.stepIndex ?? 0);
+  const [exerciseIndex, setExerciseIndex] = useState(draft?.exerciseIndex ?? 0);
+  const [response, setResponse] = useState(draft?.response ?? '');
+  const [checked, setChecked] = useState(draft?.checked ?? false);
+  const [responses, setResponses] = useState<Record<string, string>>(draft?.responses ?? {});
   const [finished, setFinished] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
-  const [startedAt] = useState(() => Date.now());
-  const [operationId] = useState(() => crypto.randomUUID());
+  const [startedAt] = useState(() => draft?.startedAt ?? Date.now());
+  const [operationId] = useState(() => draft?.operationId ?? createLessonOperationId());
   const exercises = useMemo(() => collectLessonExercises(lesson), [lesson]);
   const step = lesson.steps[stepIndex];
   const stepExercises = step && (step.type === 'exercises' || step.type === 'review')
@@ -184,6 +252,13 @@ export function LessonPlayer({ lesson, dictionary, onBack, onComplete }: LessonP
     : [];
   const currentExercise = stepExercises[exerciseIndex];
   const progress = getLessonProgress(stepIndex, lesson.steps.length);
+
+  useEffect(() => {
+    if (finished) return;
+    try {
+      localStorage.setItem(draftKey, JSON.stringify({ stepIndex, exerciseIndex, response, checked, responses, startedAt, operationId }));
+    } catch { /* The current lesson remains usable when durable browser storage is unavailable. */ }
+  }, [draftKey, stepIndex, exerciseIndex, response, checked, responses, startedAt, operationId, finished]);
 
   const updateResponse = (value: string) => {
     setResponse(value);
@@ -197,6 +272,7 @@ export function LessonPlayer({ lesson, dictionary, onBack, onComplete }: LessonP
     setSubmitError('');
     try {
       await onComplete(lesson.id, score.percentage, responses, Math.max(0, Math.round((Date.now() - startedAt) / 1000)), operationId);
+      try { localStorage.removeItem(draftKey); } catch { /* Completion is already confirmed by the completion handler. */ }
       setFinished(true);
     } catch (error) {
       console.error('Lesson completion could not be verified or saved:', error);
@@ -245,9 +321,10 @@ export function LessonPlayer({ lesson, dictionary, onBack, onComplete }: LessonP
   if (!step) return <p className="p-6 text-rose-700">تعذر تحميل خطوات هذا الدرس.</p>;
 
   return (
-    <section className="mx-auto max-w-2xl space-y-5" dir="rtl">
+    <section className="v51-lesson-player mx-auto max-w-2xl space-y-5" dir="rtl">
+      {draft && <p role="status" className="rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 text-sm text-indigo-800">تم استعادة تقدمك السابق؛ يمكنك المتابعة من حيث توقفت.</p>}
       <div className="flex items-center justify-between gap-3">
-        <button type="button" onClick={onBack} className="text-sm font-semibold text-indigo-700">← خروج من الدرس</button>
+        <button type="button" onClick={onBack} aria-label="الخروج من الدرس والعودة" className="v51-lesson-exit text-sm font-semibold">✕</button>
         <span className="text-xs text-slate-500">{lesson.level} · {lesson.title}</span>
       </div>
       <header className="rounded-2xl border border-slate-200 bg-white p-4">
@@ -255,13 +332,13 @@ export function LessonPlayer({ lesson, dictionary, onBack, onComplete }: LessonP
           <span className="font-bold text-slate-800">{getLessonStepLabel(step)}</span>
           <span className="text-slate-500">المرحلة {stepIndex + 1} من {lesson.steps.length}</span>
         </div>
-        <div className="h-2 overflow-hidden rounded-full bg-slate-100">
+        <div className="v51-lesson-progress h-2 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label="تقدم الدرس">
           <div className="h-full rounded-full bg-indigo-600 transition-all" style={{ width: `${progress}%` }} />
         </div>
       </header>
       {submitError && <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">{submitError}<button type="button" disabled={submitting} onClick={() => void completeLesson()} className="mt-3 block rounded-lg bg-rose-700 px-4 py-2 font-bold text-white disabled:opacity-50">{submitting ? 'جارٍ التحقق والحفظ…' : 'إعادة المحاولة'}</button></div>}
       {submitting && <p role="status" className="text-center text-sm text-slate-500">جارٍ التحقق من الإجابات وحفظ المحاولة…</p>}
-      <div className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-7">
+      <div className="v51-lesson-stage rounded-3xl border border-slate-200 bg-white p-5 sm:p-7">
         {step.type === 'vocabulary' && (
           <div className="space-y-4">
             <h2 className="text-xl font-bold">تعلم الكلمات</h2>
