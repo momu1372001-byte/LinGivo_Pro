@@ -224,6 +224,15 @@ assert.match(lessonExperience, /localStorage\.removeItem\(draftKey\)/,
   'A lesson draft must be cleared only after the completion handler succeeds');
 assert.match(lessonExperience, /draft\?\.operationId/,
   'Lesson retry must retain its idempotency operation id across reloads');
+assert.match(lessonExperience, /value\.stepIndex.*lesson\.steps\.length/,
+  'Restored lesson step indexes must be bounded by the current lesson definition');
+assert.match(lessonExperience, /value\.exerciseIndex.*exerciseCount/,
+  'Restored exercise indexes must be bounded by the current step exercise count');
+assert.match(lessonExperience, /function createLessonOperationId\(\)/,
+  'Lesson attempts must retain a supported idempotency ID fallback');
+assert.match(lessonExperience, /v51-lesson-stage/,
+  'The lesson player must use its reference-aligned visual stage');
+
 assert.match(lessonExperience, /draft\?\.responses/,
   'Lesson answers must be restored when the learner resumes an interrupted lesson');
 assert.match(lessonExperience, /draftKey: string/,
