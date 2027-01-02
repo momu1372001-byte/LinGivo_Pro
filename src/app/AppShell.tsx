@@ -150,6 +150,7 @@ function ContentBrowser() {
     return (
       <LessonPlayer
         lesson={lesson}
+        sourceLessons={registry.lessons}
         dictionary={dictionary}
         draftKey={`lingivo.lesson-draft.v1.${userId ? encodeURIComponent(userId) : 'guest'}.${encodeURIComponent(lesson.id)}`}
         onBack={() => navigate('lessons', { unitId: lesson.unitId })}
