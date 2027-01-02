@@ -60,6 +60,7 @@ interface LessonPlayerProps {
   dictionary: ReadonlyMap<string, WordItem>;
   onBack: () => void;
   onComplete: (lessonId: string, percentage: number, answers: Record<string, string>, durationSeconds: number, operationId: string) => Promise<void> | void;
+  draftKey: string;
 }
 
 function resolveWord(word: WordItem, dictionary: ReadonlyMap<string, WordItem>): WordItem {
@@ -166,17 +167,35 @@ function ExercisePanel({
   );
 }
 
-export function LessonPlayer({ lesson, dictionary, onBack, onComplete }: LessonPlayerProps) {
-  const [stepIndex, setStepIndex] = useState(0);
-  const [exerciseIndex, setExerciseIndex] = useState(0);
-  const [response, setResponse] = useState('');
-  const [checked, setChecked] = useState(false);
-  const [responses, setResponses] = useState<Record<string, string>>({});
+export function LessonPlayer({ lesson, dictionary, onBack, onComplete, draftKey }: LessonPlayerProps) {
+  const [draft] = useState(() => {
+    try {
+      const raw: unknown = JSON.parse(localStorage.getItem(draftKey) ?? 'null');
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+      const value = raw as Record<string, unknown>;
+      return {
+        stepIndex: Number.isInteger(value.stepIndex) && Number(value.stepIndex) >= 0 ? Number(value.stepIndex) : 0,
+        exerciseIndex: Number.isInteger(value.exerciseIndex) && Number(value.exerciseIndex) >= 0 ? Number(value.exerciseIndex) : 0,
+        response: typeof value.response === 'string' ? value.response : '',
+        checked: value.checked === true,
+        responses: value.responses && typeof value.responses === 'object' && !Array.isArray(value.responses)
+          ? Object.fromEntries(Object.entries(value.responses).filter((entry): entry is [string, string] => typeof entry[1] === 'string'))
+          : {},
+        startedAt: typeof value.startedAt === 'number' && Number.isFinite(value.startedAt) ? value.startedAt : Date.now(),
+        operationId: typeof value.operationId === 'string' && value.operationId ? value.operationId : crypto.randomUUID(),
+      };
+    } catch { return null; }
+  });
+  const [stepIndex, setStepIndex] = useState(draft?.stepIndex ?? 0);
+  const [exerciseIndex, setExerciseIndex] = useState(draft?.exerciseIndex ?? 0);
+  const [response, setResponse] = useState(draft?.response ?? '');
+  const [checked, setChecked] = useState(draft?.checked ?? false);
+  const [responses, setResponses] = useState<Record<string, string>>(draft?.responses ?? {});
   const [finished, setFinished] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
-  const [startedAt] = useState(() => Date.now());
-  const [operationId] = useState(() => crypto.randomUUID());
+  const [startedAt] = useState(() => draft?.startedAt ?? Date.now());
+  const [operationId] = useState(() => draft?.operationId ?? crypto.randomUUID());
   const exercises = useMemo(() => collectLessonExercises(lesson), [lesson]);
   const step = lesson.steps[stepIndex];
   const stepExercises = step && (step.type === 'exercises' || step.type === 'review')
@@ -184,6 +203,13 @@ export function LessonPlayer({ lesson, dictionary, onBack, onComplete }: LessonP
     : [];
   const currentExercise = stepExercises[exerciseIndex];
   const progress = getLessonProgress(stepIndex, lesson.steps.length);
+
+  useEffect(() => {
+    if (finished) return;
+    try {
+      localStorage.setItem(draftKey, JSON.stringify({ stepIndex, exerciseIndex, response, checked, responses, startedAt, operationId }));
+    } catch { /* The current lesson remains usable when durable browser storage is unavailable. */ }
+  }, [draftKey, stepIndex, exerciseIndex, response, checked, responses, startedAt, operationId, finished]);
 
   const updateResponse = (value: string) => {
     setResponse(value);
@@ -197,6 +223,7 @@ export function LessonPlayer({ lesson, dictionary, onBack, onComplete }: LessonP
     setSubmitError('');
     try {
       await onComplete(lesson.id, score.percentage, responses, Math.max(0, Math.round((Date.now() - startedAt) / 1000)), operationId);
+      try { localStorage.removeItem(draftKey); } catch { /* Completion is already confirmed by the completion handler. */ }
       setFinished(true);
     } catch (error) {
       console.error('Lesson completion could not be verified or saved:', error);
