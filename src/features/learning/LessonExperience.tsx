@@ -127,6 +127,22 @@ function buildReferencePracticeExercises(
       metadata: { sourceKind: 'v51-word-translation' },
     });
   });
+  const visualWords = words.filter((word) => word.emoji).slice(0, 4);
+  if (visualWords.length >= 3) {
+    const visualAnswer = visualWords[0];
+    const visualOptions = stableShuffle(visualWords, `${lesson.id}-visual-choice`);
+    tasks.push({
+      id: `${lesson.id}-reference-image-choice`,
+      type: 'multiple-choice',
+      prompt: 'اختر الصورة الصحيحة',
+      answer: visualAnswer.english,
+      options: visualOptions.map((word) => word.english),
+      metadata: {
+        sourceKind: 'v51-image-choice',
+        visualOptions: visualOptions.map((word) => ({ value: word.english, emoji: word.emoji })),
+      },
+    });
+  }
 
   const sentenceModes = ['arrange', 'ec', 'sc', 'fill-blank', 'ordering', 'listening'] as const;
   const passes = Math.max(1, Math.min(6, 2, Math.ceil(7 / Math.max(1, sentences.length))));
@@ -223,6 +239,14 @@ function ExercisePanel({
       ? [{ left: pair.left, right: pair.right }] : [];
   });
   const isMatching = exercise.type === 'matching' && matchingPairs.length > 0;
+  const visualOptions = Array.isArray(metadata?.visualOptions)
+    ? metadata.visualOptions.flatMap((item) => {
+      if (!item || typeof item !== 'object' || Array.isArray(item)) return [];
+      const option = item as Record<string, unknown>;
+      return typeof option.value === 'string' && typeof option.emoji === 'string'
+        ? [{ value: option.value, emoji: option.emoji }] : [];
+    })
+    : [];
   const [selectedMatchLeft, setSelectedMatchLeft] = useState('');
   const [matchedPairs, setMatchedPairs] = useState<Record<string, string>>({});
   const [listening, setListening] = useState(false);
@@ -319,7 +343,7 @@ function ExercisePanel({
                   onClick={() => onResponse(option)}
                   className={`v51-exercise-choice ${isAnswer ? 'correct' : selected ? 'selected' : ''} ${checked && !isAnswer && selected ? 'wrong' : ''}`}
                 >
-                  {option}
+                  {visualOptions.length ? <><span className="v51-image-choice-emoji" aria-hidden="true">{visualOptions.find((item) => item.value === option)?.emoji ?? '⭐'}</span><span className="sr-only">{option}</span></> : option}
                 </button>
                 <AudioActionButton
                   text={option}
