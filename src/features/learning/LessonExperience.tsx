@@ -280,7 +280,7 @@ function ExercisePanel({
       <div className="v51-lesson-mascot"><V51Owl mood={checked ? (correct ? 'happy' : 'sad') : 'wave'} /></div>
       <h3 className="text-xl font-bold leading-relaxed text-slate-900">{exercise.prompt}</h3>
       <div className="v51-lesson-audio">
-        <AudioActionButton text={exercise.prompt} audio={audioReference} options={{ language: 'en-US', dialect: 'US' }} />
+        <AudioActionButton text={typeof metadata?.audioText === 'string' ? metadata.audioText : exercise.prompt} audio={audioReference} options={{ language: 'en-US', dialect: 'US' }} />
       </div>
       {isMatching && (
         <div className="v51-match-board grid grid-cols-2 gap-3" aria-label="وصّل كل عبارة بترجمتها">
@@ -395,7 +395,43 @@ function ExercisePanel({
   );
 }
 
-export function LessonPlayer({ lesson, dictionary, onBack, onComplete, draftKey }: LessonPlayerProps) {
+function SpeechCheckButton({ target }: { target: string }) {
+  const [listening, setListening] = useState(false);
+  const [transcript, setTranscript] = useState('');
+  const [error, setError] = useState('');
+  const capabilities = speechService.getCapabilities();
+  useEffect(() => () => speechService.stopRecognition(), []);
+  async function start() {
+    setTranscript('');
+    setError('');
+    try {
+      const permitted = await speechService.requestPermission();
+      if (!permitted) throw new Error('إذن الميكروفون غير متاح.');
+      setListening(true);
+      const result = await speechService.startRecognition({ language: 'en-US', continuous: false, interimResults: false });
+      setTranscript(result);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'تعذّر التعرف على الكلام.');
+    } finally {
+      setListening(false);
+    }
+  }
+  return (
+    <div className="v51-word-microphone">
+      <button type="button" disabled={listening || capabilities.recognition === 'unavailable'} onClick={() => void start()}>
+        {listening ? '🎙️ جارٍ الاستماع…' : '🎙️'}
+      </button>
+      {transcript && <span dir="ltr" className={transcript.trim().toLocaleLowerCase() === target.trim().toLocaleLowerCase() ? 'correct' : ''}>{transcript}</span>}
+      {error && <span role="alert">{error}</span>}
+    </div>
+  );
+}
+
+export function LessonPlayer({ lesson, sourceLessons, dictionary, onBack, onComplete, draftKey }: LessonPlayerProps) {
+  const generatedExercises = useMemo(
+    () => buildReferencePracticeExercises(lesson, sourceLessons, dictionary),
+    [lesson, sourceLessons, dictionary],
+  );
   const [draft] = useState(() => {
     try {
       const raw: unknown = JSON.parse(localStorage.getItem(draftKey) ?? 'null');
@@ -403,7 +439,8 @@ export function LessonPlayer({ lesson, dictionary, onBack, onComplete, draftKey 
       const value = raw as Record<string, unknown>;
       const stepIndex = Number.isInteger(value.stepIndex) && Number(value.stepIndex) >= 0 && Number(value.stepIndex) < lesson.steps.length ? Number(value.stepIndex) : 0;
       const step = lesson.steps[stepIndex];
-      const exerciseCount = step && (step.type === 'exercises' || step.type === 'review') && Array.isArray(step.items) ? step.items.length : 0;
+      const baseCount = step && Array.isArray(step.items) ? step.items.length : 0;
+      const exerciseCount = step && (step.type === 'exercises' || step.type === 'review') ? baseCount + generatedExercises.length : baseCount;
       const exerciseIndex = Number.isInteger(value.exerciseIndex) && Number(value.exerciseIndex) >= 0 && Number(value.exerciseIndex) < Math.max(1, exerciseCount) ? Number(value.exerciseIndex) : 0;
       return {
         stepIndex,
@@ -431,10 +468,29 @@ export function LessonPlayer({ lesson, dictionary, onBack, onComplete, draftKey 
   const exercises = useMemo(() => collectLessonExercises(lesson), [lesson]);
   const step = lesson.steps[stepIndex];
   const stepExercises = step && (step.type === 'exercises' || step.type === 'review')
-    ? step.items as ExerciseItem[]
+    ? [...generatedExercises, ...(step.items as ExerciseItem[])]
     : [];
   const currentExercise = stepExercises[exerciseIndex];
-  const progress = getLessonProgress(stepIndex, lesson.steps.length);
+  const currentWord = step?.type === 'vocabulary' ? resolveWord((step.items as WordItem[])[exerciseIndex], dictionary) : undefined;
+  const currentSentence = step?.type === 'sentences' ? (step.items as SentenceItem[])[exerciseIndex] : undefined;
+  const activityCounts = lesson.steps.map((item) => {
+    if (item.type === 'exercises' || item.type === 'review') return (item.items as ExerciseItem[]).length + generatedExercises.length;
+    if ((item.type === 'vocabulary' || item.type === 'sentences') && Array.isArray(item.items)) return item.items.length;
+    return 1;
+  });
+  const totalActivities = activityCounts.reduce((sum, count) => sum + count, 0);
+  const completedBefore = activityCounts.slice(0, stepIndex).reduce((sum, count) => sum + count, 0);
+  const completedActivities = Math.min(totalActivities, completedBefore + Math.min(exerciseIndex + 1, activityCounts[stepIndex] ?? 1));
+  const progress = totalActivities ? Math.round(completedActivities / totalActivities * 100) : 0;
+  const activityTitle = step?.type === 'vocabulary' ? 'كلمة جديدة'
+    : step?.type === 'sentences' ? 'جملة جديدة'
+      : currentExercise?.type === 'listening' ? 'اختر ما تسمعه'
+        : currentExercise?.type === 'matching' ? 'اختر الزوجين المناسبين'
+          : currentExercise?.type === 'arrange' || currentExercise?.type === 'ordering' ? 'رتّب الجملة'
+            : currentExercise?.type === 'fill-blank' ? 'أكمل الجملة'
+              : currentExercise?.type === 'speaking' ? 'تدرّب على النطق'
+                : currentExercise?.type === 'reading' ? 'فهم المقروء'
+                  : 'اختر الإجابة الصحيحة';
 
   useEffect(() => {
     if (finished) return;
@@ -450,11 +506,12 @@ export function LessonPlayer({ lesson, dictionary, onBack, onComplete, draftKey 
 
   const completeLesson = async () => {
     if (submitting) return;
-    const score = calculateLessonScore(exercises, responses);
+    const trustedAnswers = Object.fromEntries(exercises.map((exercise) => [exercise.id, responses[exercise.id] ?? '']));
+    const score = calculateLessonScore(exercises, trustedAnswers);
     setSubmitting(true);
     setSubmitError('');
     try {
-      await onComplete(lesson.id, score.percentage, responses, Math.max(0, Math.round((Date.now() - startedAt) / 1000)), operationId);
+      await onComplete(lesson.id, score.percentage, trustedAnswers, Math.max(0, Math.round((Date.now() - startedAt) / 1000)), operationId);
       try { localStorage.removeItem(draftKey); } catch { /* Completion is already confirmed by the completion handler. */ }
       setFinished(true);
     } catch (error) {
@@ -476,6 +533,17 @@ export function LessonPlayer({ lesson, dictionary, onBack, onComplete, draftKey 
     void completeLesson();
   };
 
+  const advanceItem = () => {
+    const itemCount = step && Array.isArray(step.items) ? step.items.length : 0;
+    if (exerciseIndex < itemCount - 1) {
+      setExerciseIndex((value) => value + 1);
+      setResponse('');
+      setChecked(false);
+    } else {
+      advance();
+    }
+  };
+
   const continueExercise = () => {
     if (exerciseIndex < stepExercises.length - 1) {
       setExerciseIndex((value) => value + 1);
@@ -488,15 +556,20 @@ export function LessonPlayer({ lesson, dictionary, onBack, onComplete, draftKey 
 
   if (finished) {
     const score = calculateLessonScore(exercises, responses);
+    const stars = score.percentage >= 100 ? 3 : score.percentage >= 80 ? 2 : 1;
     return (
-      <section className="v51-lesson-player v51-lesson-result mx-auto max-w-xl space-y-5 text-center" dir="rtl">
-        <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-100 text-3xl text-emerald-700">✓</div>
-        <p className="text-sm font-semibold text-emerald-700">اكتمل الدرس</p>
-        <h2 className="text-2xl font-bold">{lesson.title}</h2>
-        <p className="text-slate-500">نتيجتك في التدريبات</p>
-        <p className="text-4xl font-black text-indigo-700">{score.percentage}%</p>
-        <p className="text-sm text-slate-600">{score.correct} إجابات صحيحة من {score.total}</p>
-        <button type="button" onClick={onBack} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">العودة إلى قائمة الدروس</button>
+      <section className="v51-lesson-player v51-lesson-result space-y-5 text-center" dir="rtl">
+        <div className="v51-result-rays" aria-hidden="true" />
+        <V51Owl mood="happy" />
+        <h2 className="text-3xl font-black">{score.percentage >= 100 ? 'عمل رائع!' : score.percentage >= 80 ? 'أحسنت!' : 'واصل التقدم!'}</h2>
+        <p className="text-sm">{score.percentage >= 80 ? 'إجاباتك ممتازة، واصل بهذا المستوى!' : 'التدريب يصنع الإتقان، أعد المحاولة لتحسين دقتك.'}</p>
+        <div className="v51-result-stars" aria-label={`${stars} نجوم`}>{[1, 2, 3].map((star) => <span key={star}>{star <= stars ? '★' : '☆'}</span>)}</div>
+        <div className="v51-result-stats">
+          <div><small>الدقة</small><b>🎯 {score.percentage}%</b></div>
+          <div><small>الإجابات الصحيحة</small><b>{score.correct}/{score.total}</b></div>
+          <div><small>الوقت</small><b>⏱️ {Math.max(0, Math.round((Date.now() - startedAt) / 1000))}ث</b></div>
+        </div>
+        <button type="button" onClick={onBack} className="v51-result-continue">متابعة</button>
       </section>
     );
   }
@@ -504,60 +577,54 @@ export function LessonPlayer({ lesson, dictionary, onBack, onComplete, draftKey 
   if (!step) return <p className="p-6 text-rose-700">تعذر تحميل خطوات هذا الدرس.</p>;
 
   return (
-    <section className="v51-lesson-player mx-auto max-w-2xl space-y-5" dir="rtl">
-      {draft && <p role="status" className="rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 text-sm text-indigo-800">تم استعادة تقدمك السابق؛ يمكنك المتابعة من حيث توقفت.</p>}
-      <div className="flex items-center justify-between gap-3">
-        <button type="button" onClick={onBack} aria-label="الخروج من الدرس والعودة" className="v51-lesson-exit text-sm font-semibold">✕</button>
-        <span className="text-xs text-slate-500">{lesson.level} · {lesson.title}</span>
+    <section className="v51-lesson-player" dir="rtl">
+      {draft && <p role="status" className="v51-lesson-resume">تم استعادة تقدمك السابق؛ يمكنك المتابعة من حيث توقفت.</p>}
+      <div className="v51-lesson-topbar">
+        <span className="v51-lesson-hints">3 💡</span>
+        <div className="v51-lesson-top-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label="تقدم الدرس">
+          <i style={{ width: `${progress}%` }} />
+        </div>
+        <button type="button" onClick={onBack} aria-label="الخروج من الدرس والعودة" className="v51-lesson-exit">✕</button>
       </div>
-      <header className="rounded-2xl border border-slate-200 bg-white p-4">
-        <div className="mb-2 flex items-center justify-between text-sm">
-          <span className="font-bold text-slate-800">{getLessonStepLabel(step)}</span>
-          <span className="text-slate-500">المرحلة {stepIndex + 1} من {lesson.steps.length}</span>
-        </div>
-        <div className="v51-lesson-progress h-2 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label="تقدم الدرس">
-          <div className="h-full rounded-full bg-indigo-600 transition-all" style={{ width: `${progress}%` }} />
-        </div>
-      </header>
-      {submitError && <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">{submitError}<button type="button" disabled={submitting} onClick={() => void completeLesson()} className="mt-3 block rounded-lg bg-rose-700 px-4 py-2 font-bold text-white disabled:opacity-50">{submitting ? 'جارٍ التحقق والحفظ…' : 'إعادة المحاولة'}</button></div>}
-      {submitting && <p role="status" className="text-center text-sm text-slate-500">جارٍ التحقق من الإجابات وحفظ المحاولة…</p>}
-      <div className="v51-lesson-stage rounded-3xl border border-slate-200 bg-white p-5 sm:p-7">
-        {step.type === 'vocabulary' && (
-          <div className="space-y-4">
-            <h2 className="text-xl font-bold">تعلم الكلمات</h2>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {(step.items as WordItem[]).map((rawWord) => {
-                const word = resolveWord(rawWord, dictionary);
-                return (
-                  <article key={word.id} className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                    <div className="flex items-center gap-3">
-                      <span className="text-2xl">{word.emoji ?? '📘'}</span>
-                      <div className="min-w-0 flex-1">
-                        <p dir="ltr" className="text-left text-lg font-bold text-slate-900">{word.english}</p>
-                        {word.pronunciation?.ipa && <p dir="ltr" className="text-left text-xs text-slate-500">{word.pronunciation.ipa}</p>}
-                      </div>
-                      <AudioActionButton text={word.english} audio={word.pronunciation?.audio} options={{ language: 'en-US', dialect: 'US' }} />
-                    </div>
-                    {word.translation && <p className="mt-3 text-sm text-slate-600">{word.translation}</p>}
-                  </article>
-                );
-              })}
+      <div className="v51-lesson-activity-row">
+        <span>{activityTitle}</span>
+        <b>{completedActivities} من {totalActivities}</b>
+      </div>
+      {submitError && <div role="alert" className="v51-lesson-submit-error">{submitError}<button type="button" disabled={submitting} onClick={() => void completeLesson()}>{submitting ? 'جارٍ التحقق والحفظ…' : 'إعادة المحاولة'}</button></div>}
+      {submitting && <p role="status" className="text-center text-sm text-violet-100">جارٍ التحقق من الإجابات وحفظ المحاولة…</p>}
+      <div className="v51-lesson-stage">
+        {step.type === 'vocabulary' && currentWord && (
+          <div className="v51-lesson-word-screen">
+            <div className="v51-lesson-word-card">
+              <div className="v51-lesson-word-english" dir="ltr">
+                <span>{currentWord.english}</span>
+                <small>ــــــــــــــــ</small>
+              </div>
+              <V51Owl mood="wave" />
             </div>
-            <button type="button" onClick={advance} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">متابعة</button>
+            <p className="v51-lesson-word-translation">{currentWord.translation}</p>
+            {currentWord.pronunciation?.ipa && <p className="v51-lesson-word-ipa" dir="ltr">{currentWord.pronunciation.ipa}</p>}
+            <div className="v51-lesson-word-controls">
+              <button type="button" className="v51-lesson-people" aria-label="المساعدة">●</button>
+              <AudioActionButton text={currentWord.english} audio={currentWord.pronunciation?.audio} options={{ language: 'en-US', dialect: 'US' }} className="v51-lesson-speaker" />
+              <SpeechCheckButton target={currentWord.english} />
+            </div>
+            <button type="button" className="v51-lesson-primary" onClick={advanceItem}>متابعة</button>
           </div>
         )}
-        {step.type === 'sentences' && (
-          <div className="space-y-4">
-            <h2 className="text-xl font-bold">تدرب على الجمل</h2>
-            {(step.items as SentenceItem[]).map((sentence, index) => (
-              <article key={sentence.id} className="v51-lesson-sentence rounded-2xl bg-slate-50 p-4">
-                <p className="mb-2 text-xs text-slate-400">الجملة {index + 1}</p>
-                <p dir="ltr" className="text-left text-lg font-semibold text-slate-900">{sentence.english}</p>
-                <AudioActionButton text={sentence.english} audio={sentence.audio} options={{ language: 'en-US', dialect: 'US' }} />
-                {sentence.translation && <p className="mt-2 text-sm text-slate-600">{sentence.translation}</p>}
-              </article>
-            ))}
-            <button type="button" onClick={advance} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">متابعة</button>
+        {step.type === 'sentences' && currentSentence && (
+          <div className="v51-lesson-word-screen">
+            <div className="v51-lesson-word-card sentence">
+              <div className="v51-lesson-word-english" dir="ltr"><span>{currentSentence.english}</span><small>ــــــــــــــــ</small></div>
+              <V51Owl mood="wave" />
+            </div>
+            <p className="v51-lesson-word-translation">{currentSentence.translation}</p>
+            <div className="v51-lesson-word-controls">
+              <button type="button" className="v51-lesson-people" aria-label="المساعدة">●</button>
+              <AudioActionButton text={currentSentence.english} audio={currentSentence.audio} options={{ language: 'en-US', dialect: 'US' }} className="v51-lesson-speaker" />
+              <SpeechCheckButton target={currentSentence.english} />
+            </div>
+            <button type="button" className="v51-lesson-primary" onClick={advanceItem}>متابعة</button>
           </div>
         )}
         {(step.type === 'exercises' || step.type === 'review') && currentExercise && (
@@ -582,21 +649,20 @@ export function LessonPlayer({ lesson, dictionary, onBack, onComplete, draftKey 
                 {item.examples?.map((example, index) => <p key={index} className="rounded-lg bg-slate-50 p-3"><span dir="ltr" className="block text-left">{example.english}</span><span className="mt-1 block text-sm text-slate-500">{example.translation}</span></p>)}
               </article>
             ))}
-            <button type="button" onClick={advance} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">متابعة</button>
+            <button type="button" className="v51-lesson-primary" onClick={advance}>متابعة</button>
           </div>
         )}
         {!['vocabulary', 'sentences', 'exercises', 'review', 'grammar'].includes(step.type) && (
           <div className="space-y-4">
             <h2 className="text-xl font-bold">{step.title ?? getLessonStepLabel(step)}</h2>
-            <p className="text-sm leading-7 text-slate-600">هذا النوع من الأنشطة محفوظ في بيانات المصدر، وسيتم توصيل عارضه عند إضافة دعمه.</p>
-            <button type="button" onClick={advance} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">متابعة</button>
+            <p className="text-sm leading-7 text-slate-100">هذا النوع من الأنشطة محفوظ في بيانات المصدر، وسيتم توصيل عارضه عند إضافة دعمه.</p>
+            <button type="button" className="v51-lesson-primary" onClick={advance}>متابعة</button>
           </div>
         )}
         {(step.type === 'exercises' || step.type === 'review') && !currentExercise && (
-          <button type="button" onClick={advance} className="w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">متابعة</button>
+          <button type="button" className="v51-lesson-primary" onClick={advance}>متابعة</button>
         )}
       </div>
     </section>
   );
 }
-
